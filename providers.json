@@ -582,6 +582,24 @@
         { "type": "curated", "note": "Access, endpoint, schema, identity and provenance docs from the specs; token request, region codes and paging behaviour from VALD's MIT-licensed valdr 4.0.0 R package (https://cran.r-project.org/package=valdr)" }
       ],
       "last_crawled": "2026-09-30"
+    },
+    "fifa-football-language": {
+      "description": "FIFA's published framework of operational definitions for football actions (in possession, out of possession, in contest, goalkeeping, possession outcomes) used in FIFA's own performance analysis, plus FIFA's Enhanced Football Intelligence (EFI) match metrics and phases of play. A vocabulary, not a data feed",
+      "display_name": "FIFA Football Language",
+      "aliases": ["fifa-language", "fifa-football-intelligence", "fifa-efi", "enhanced-football-intelligence", "fifa-training-centre-football-language"],
+      "access_level": "public-web",
+      "licence_status": "Public FIFA Training Centre pages, readable without a login (checked 2026-11-30). FIFA's Terms of Service reserve its rights in site content and allow non-commercial display with attribution and a link back; FIFA gives no licence for the language although its 2021 launch page calls it open-source. Docs give short paraphrases with a source link per term and do not copy FIFA's definitions.",
+      "public_safety_notes": "Paraphrase each definition briefly and link the FIFA page; never reproduce FIFA's definition text or videos at length. Do not map FIFA terms to other providers' event types unless FIFA states the mapping. FIFA publishes no API, file format or dataset for the language. No betting content.",
+      "version": "No version stated; term pages dated 4 Nov 2021 to 13 Jul 2022; EFI Explanation Document v1.1 (11 Jul 2023)",
+      "package": null,
+      "sources": [
+        { "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/", "type": "curated", "note": "Study the FIFA Football Language (24 Aug 2021) and the term pages under it; every term page cited in docs/fifa-football-language/ is watched in data/upstream-pins.json" },
+        { "url": "https://www.fifatrainingcentre.com/en/game/performance-analysis/football-language-analysis/the-fifa-football-language.php", "type": "curated", "note": "Explainer article (24 Nov 2022): structure, units and team shape, manual and automated collection" },
+        { "url": "https://www.fifatrainingcentre.com/media/native/tournaments/womens-world-cup/2023/FIFA%20Enhanced%20Football%20Intelligence%20%28EFI%29%20Explainations_EN%20v1.1.pdf", "type": "curated", "note": "EFI Explanation Document v1.1 (11 Jul 2023): the public match metrics and phases of play" },
+        { "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/data-analysis-definitions.php", "type": "curated", "note": "Data analysis definitions (29 Jul 2024): summary statistics and normalisations" },
+        { "url": "https://www.fifatrainingcentre.com/en/terms-of-service.php", "type": "curated", "note": "FIFA Terms of Service linked from the Training Centre; read 2026-11-30 for reuse terms" }
+      ],
+      "last_crawled": "2026-11-30"
     }
   },
   "not_indexed": {

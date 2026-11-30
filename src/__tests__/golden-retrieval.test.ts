@@ -46,6 +46,16 @@ describe("golden retrieval evals", () => {
       expected: ["## Values in the delivered CSV", "`first` / `second_last` / `last`"],
     },
     {
+      // FIFA's line-break direction values; through must stay below head height, over above it.
+      id: "fifa-football-language-line-break-direction",
+      args: {
+        query: "FIFA line break direction through around over",
+        provider: "fifa-football-language",
+        max_results: 3,
+      },
+      expected: ["### Line break: direction", "| Through | Ball goes between the unit's two widest players, below head height."],
+    },
+    {
       id: "fmdb-pro-players-endpoint",
       args: { query: "FMDB Pro players endpoint", provider: "fmdb-pro", max_results: 5 },
       expected: ["/api/players", "x-api-key"],

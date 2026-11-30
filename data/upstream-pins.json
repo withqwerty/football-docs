@@ -221,6 +221,1082 @@
       "note": "cited by docs/skillcorner/api-access.md in PR #131, which is not merged into this branch yet; pinned ahead of it",
       "kind": "html",
       "sha256": "c8dd85e688e01b993d0c213a5399ee0f4d7d620d224fd95d2c1653b39cba6ae8"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/game/performance-analysis/football-language-analysis/landing-page.php",
+      "docs": [
+        "docs/fifa-football-language/overview.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "37f459c770fc422f2ef322599a53806fee72b57d4c76d7dad14b0003d1d21765"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/game/performance-analysis/football-language-analysis/movement-to-receive.php",
+      "docs": [
+        "docs/fifa-football-language/overview.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "8ac38d8d245402ba39f9c018c1bac30bf9697a7c3a4e436dd04ab4077633c9d3"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/game/performance-analysis/football-language-analysis/offering-to-receive.php",
+      "docs": [
+        "docs/fifa-football-language/overview.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "392cbd8980f3fae64f8a78c652efb0de2b5f2298ecd38c51802920b35b8acfd0"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/game/performance-analysis/football-language-analysis/the-fifa-football-language.php",
+      "kind": "html",
+      "sha256": "2aefeaaa3c0faf08c4355af463158f524b489ce960a722f0ba36bae0c7a1445b"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/game/tournaments/fifa-womens-world-cup/2023/efi-metrics/attempt-creation.php",
+      "docs": [
+        "docs/fifa-football-language/efi-metrics.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "4652f351a8153ecd1f450ffabf48df96610c9f83d28378eab781bb8f522582d8"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/game/tournaments/fifa-womens-world-cup/2023/efi-metrics/ball-recovery-time.php",
+      "docs": [
+        "docs/fifa-football-language/efi-metrics.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "08257282c01adcd1f879ce057afeb8c6deca3ab5fed51516f6c9b3a5c9312558"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/game/tournaments/fifa-womens-world-cup/2023/efi-metrics/defensive-line-height-and-team-length.php",
+      "docs": [
+        "docs/fifa-football-language/efi-metrics.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "71c7cb71b3c2b5b58fd5118e46e4232aa9208f3afc4500dbec3ae85357f6626e"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/game/tournaments/fifa-womens-world-cup/2023/efi-metrics/efi-metric--possession-control.php",
+      "docs": [
+        "docs/fifa-football-language/efi-metrics.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "ccc1c8a3aea2a92c56f3da1879008b4fa386a11aed2e88e95bbb0c272d80a2ec"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/game/tournaments/fifa-womens-world-cup/2023/efi-metrics/expected-goals.php",
+      "docs": [
+        "docs/fifa-football-language/efi-metrics.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "9a959f9813b795acfdb86398a9397e1fe32b68f98be21d7a1798444c7b8f8d3c"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/game/tournaments/fifa-womens-world-cup/2023/efi-metrics/final-third-entries.php",
+      "docs": [
+        "docs/fifa-football-language/efi-metrics.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "82766132a85f692004d818b499456792062751ac55426915c155f7f8a7eb92c6"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/game/tournaments/fifa-womens-world-cup/2023/efi-metrics/forced-turnovers.php",
+      "docs": [
+        "docs/fifa-football-language/efi-metrics.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "7305491c7d700928126fc7ff6cb3ca8602d9ada2b67a2ddfeb1403783e17a770"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/game/tournaments/fifa-womens-world-cup/2023/efi-metrics/line-breaks.php",
+      "docs": [
+        "docs/fifa-football-language/efi-metrics.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "cd31ff5075836d645ae46659f7e9d677e6aa1fc45c92c24052e085ab14c90b33"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/game/tournaments/fifa-womens-world-cup/2023/efi-metrics/phases-of-play.php",
+      "docs": [
+        "docs/fifa-football-language/efi-metrics.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "1c51f16dfaf42668f840a21b92a2c5adda406c08845995e43a0dd3efe125cc3a"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/game/tournaments/fifa-womens-world-cup/2023/efi-metrics/player-involvement.php",
+      "docs": [
+        "docs/fifa-football-language/efi-metrics.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "dd7084045c1cb3b825b2372d562ecc44b7c39dfac0570a35d2d2f170722b1908"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/game/tournaments/fifa-womens-world-cup/2023/efi-metrics/pressure-on-the-ball.php",
+      "docs": [
+        "docs/fifa-football-language/efi-metrics.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "203a550eeacb003cb8bd83db43005bdb57b9db327fd489a75f388aa06e388f57"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/game/tournaments/fifa-womens-world-cup/2023/efi-metrics/receptions-behind-midfield-and-defensive-lines.php",
+      "docs": [
+        "docs/fifa-football-language/efi-metrics.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "4ef0291e560cddb27f59aa581de0c269f19dd107050213542ae847d46796db8f"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/game/tournaments/fifa-womens-world-cup/2023/efi-metrics/team-shape.php",
+      "docs": [
+        "docs/fifa-football-language/efi-metrics.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "e268bdf4e299a8e4d6a808a653244f11e8d3802627bb50d167b320a19acf1017"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/",
+      "kind": "html",
+      "sha256": "55e0ab4f01a67ff8f13d5cf7a58aa3c93aae91600352158643cbcb8a6b5f043e"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/data-analysis-definitions.php",
+      "docs": [
+        "docs/fifa-football-language/efi-metrics.md",
+        "docs/fifa-football-language/overview.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "3daaee072eefc23b7a538c90bf28059baafe509d09f0ea876ecee6330be64e2b"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/goalkeeping/in-possession/ball-in-hand/claim-and-ball-to-feet/index.php",
+      "docs": [
+        "docs/fifa-football-language/goalkeeping.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "34832544ca291aefefb891b1632e753eb5f99449ac5d20da118fbb7af3dff91f"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/goalkeeping/in-possession/ball-in-hand/index.php",
+      "docs": [
+        "docs/fifa-football-language/goalkeeping.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "61117d521f52ba0376edd0a8bed76af30de38067a0a3571c7add40d25fb4c58f"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/goalkeeping/in-possession/ball-in-hand/kick-from-hands/index.php",
+      "docs": [
+        "docs/fifa-football-language/goalkeeping.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "51ff5022cd6b6dee79d7c8185b7ba7c1b25211084939d41d8a5996ed259a499e"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/goalkeeping/in-possession/ball-in-hand/throw/index.php",
+      "docs": [
+        "docs/fifa-football-language/goalkeeping.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "4b95c196826a4b7cb19c8e914efe40b9b4481411a23f2971e75bd63a2c169305"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/goalkeeping/in-possession/distribution-style/index.php",
+      "docs": [
+        "docs/fifa-football-language/goalkeeping.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "9fbe3a08126d43836c9880dcf6172b00b59c42c04c3d9f6db2b4d838a232800c"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/goalkeeping/in-possession/index.php",
+      "docs": [
+        "docs/fifa-football-language/goalkeeping.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "e7af270ab57fe6872b321a86fa5a754130d2cec4a48fc12e3f724f29704d531e"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/goalkeeping/index.php",
+      "kind": "html",
+      "sha256": "e8550251b7a2058a0018dc475722e82f89f09ab083a08061d2a7002b324c26e1"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/goalkeeping/out-of-possession/active-engagement/index.php",
+      "docs": [
+        "docs/fifa-football-language/goalkeeping.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "121795c9e020fb789e0030c044c04936848d1316148ef5d167310dee5c0a8a77"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/goalkeeping/out-of-possession/active-engagement/origin/index.php",
+      "docs": [
+        "docs/fifa-football-language/goalkeeping.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "a5217c4b12b1810ed079f4c9d57f963720ffdd2b56cd3f357e349bef2b23e6bc"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/goalkeeping/out-of-possession/active-engagement/outcome/index.php",
+      "docs": [
+        "docs/fifa-football-language/goalkeeping.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "7686b536f5bec702f6941ae32aa390fab2d0e5b5962fea573ae184e67063eb7c"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/goalkeeping/out-of-possession/active-engagement/pressure-applied/index.php",
+      "docs": [
+        "docs/fifa-football-language/goalkeeping.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "523749f3b6c9b8543a10182934256530263a8e6f0cb600ff3ed7bdc4794d401b"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/goalkeeping/out-of-possession/aerial-control/index.php",
+      "docs": [
+        "docs/fifa-football-language/goalkeeping.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "a7b7e3d6b298e7c96abddeebee0471d83f7a2ad5790e454d164ed704d676aa64"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/goalkeeping/out-of-possession/aerial-control/intervention-type/index.php",
+      "docs": [
+        "docs/fifa-football-language/goalkeeping.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "8b5b176a31b3f02bf05c91eb5f5026f798c93ec8d2c514611d080b48a90adb69"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/goalkeeping/out-of-possession/aerial-control/origin/index.php",
+      "docs": [
+        "docs/fifa-football-language/goalkeeping.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "c9a46ca6daf3a1514ccb785fabb9b9ef171cb07cd0c69deedd1c71def5bf8e34"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/goalkeeping/out-of-possession/defensive-line-support/index.php",
+      "docs": [
+        "docs/fifa-football-language/goalkeeping.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "78589f6c96da53b385abf462e09b1f5955301edcf77b4d357dadc05697f33e23"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/goalkeeping/out-of-possession/defensive-line-support/intervention-type/index.php",
+      "docs": [
+        "docs/fifa-football-language/goalkeeping.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "f244af5aeb0e9b63d856ae766253003474e19ea94480d607d4def788f6515b80"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/goalkeeping/out-of-possession/defensive-line-support/origin/index.php",
+      "docs": [
+        "docs/fifa-football-language/goalkeeping.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "4748f9b2468b092cfffd365867417e2516f5169bb8964378c024b6dbc8881289"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/goalkeeping/out-of-possession/defensive-line-support/type/index.php",
+      "docs": [
+        "docs/fifa-football-language/goalkeeping.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "51e8d3d15ed518523adb0ef4b4a8d9edd0d7ef0cde4f1325c8afd790a2d67f60"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/goalkeeping/out-of-possession/goal-prevention/body-type/index.php",
+      "docs": [
+        "docs/fifa-football-language/goalkeeping.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "2b5218b3624b576529926cabcfcc0317f59ea178a0a936c293e0826a51ec51e8"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/goalkeeping/out-of-possession/goal-prevention/game-state/index.php",
+      "docs": [
+        "docs/fifa-football-language/goalkeeping.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "c548732ce270a8fd5b0231c6916b54219cc6603f0bb9bcf6ff12f0e7911cec7e"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/goalkeeping/out-of-possession/goal-prevention/index.php",
+      "docs": [
+        "docs/fifa-football-language/goalkeeping.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "40387c4c748efae0b5a10ea05fda0b71869519b14b159e128efd0bd09ceff10c"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/goalkeeping/out-of-possession/goal-prevention/intervention-detail/index.php",
+      "docs": [
+        "docs/fifa-football-language/goalkeeping.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "a0b62390786bb07d3ed02a76a49ff5c0faa57472eddb1106c80af6fb13946f47"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/goalkeeping/out-of-possession/goal-prevention/intervention-outcome/index.php",
+      "docs": [
+        "docs/fifa-football-language/goalkeeping.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "81629d8d235e7440a3c6b260d5f29812e938686a1fe43b8295534e9b522bef15"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/goalkeeping/out-of-possession/goal-prevention/intervention-type/index.php",
+      "docs": [
+        "docs/fifa-football-language/goalkeeping.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "7aae059cef2ecd744bb083c65248487aebe66da6743dc6892de59d1bebaedf2b"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/goalkeeping/out-of-possession/goal-prevention/origin-additional/index.php",
+      "docs": [
+        "docs/fifa-football-language/goalkeeping.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "9b1dc81bb825584c3006d3ca1d695d8cb12b6ac04a78c5033a3c66cfa66139be"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/goalkeeping/out-of-possession/goal-prevention/origin/index.php",
+      "docs": [
+        "docs/fifa-football-language/goalkeeping.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "47eb23f9cf60455f3065d02a9d24623bd4225f13977be3760bbc21b240cc1257"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/goalkeeping/out-of-possession/goal-prevention/pressure/index.php",
+      "docs": [
+        "docs/fifa-football-language/goalkeeping.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "59f2fa52a5b12292b0decd265e52d6afc647d11ec54d41b1f914e3fb0f5214e6"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/goalkeeping/out-of-possession/goal-prevention/save-detail/index.php",
+      "docs": [
+        "docs/fifa-football-language/goalkeeping.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "73c91bacd5803f4e17d8803b35b4a6013c4f4cfb84aa2ab74a279a69968cfafd"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/goalkeeping/out-of-possession/goal-prevention/stance/index.php",
+      "docs": [
+        "docs/fifa-football-language/goalkeeping.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "ac1f70cfcd976f18b041748e5b3041638d9a9f3064292f910cb6718234585d6f"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/goalkeeping/out-of-possession/index.php",
+      "docs": [
+        "docs/fifa-football-language/goalkeeping.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "fe58900fa7b6c222f7358371596b34591b2e4fee675ef7405bd20c4dbaaa9f1d"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/goalkeeping/out-of-possession/intervention-outcome/index.php",
+      "docs": [
+        "docs/fifa-football-language/goalkeeping.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "0c55ccbdc2aa5dc6f72c740655ceaccc9b5ef2d589153b7d3e2dba9b722a1664"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/in-contest/aerial-duel/index.php",
+      "docs": [
+        "docs/fifa-football-language/in-contest.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "c65b0328c0843edef591041070fcb9ea9ffb78375f482366c24a4f7dc7e4164b"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/in-contest/duel/index.php",
+      "docs": [
+        "docs/fifa-football-language/in-contest.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "5c360bd8dd956fc5bb1231d406157bbcbb240a32ed4c4e05b61a8e7a11c95672"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/in-contest/in-contest.php",
+      "kind": "html",
+      "sha256": "1a9f5389a797777020b83fcb264925efe9a4a732fadbd64f6d43068597b66641"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/in-contest/physical-duel/index.php",
+      "docs": [
+        "docs/fifa-football-language/in-contest.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "8aefa858e8dcb7b34b07e23fc983296e8806ee7a39b4fdbea5fd29b8ca8fef37"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/in-possession/distributing-the-ball/attempt-at-goal/attempt-at-goal-body-part/index.php",
+      "docs": [
+        "docs/fifa-football-language/in-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "ef2454b8494daf90a436706bbdb3a69838a00fb95a61a77045ecd82d752300f0"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/in-possession/distributing-the-ball/attempt-at-goal/attempt-at-goal-outcome/index.php",
+      "docs": [
+        "docs/fifa-football-language/in-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "8ef51c83dd6e8f34b95d1c71925f82fde46c075057b4892d0ff456a92c2e15c8"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/in-possession/distributing-the-ball/attempt-at-goal/attempt-at-goal-pressure/index.php",
+      "docs": [
+        "docs/fifa-football-language/in-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "52d4d4291f4993082848ea54a7adfa88c40ecce750294f50362fd9566e1e2a1e"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/in-possession/distributing-the-ball/attempt-at-goal/index.php",
+      "docs": [
+        "docs/fifa-football-language/in-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "dfd1a127b372e253531d395ae7d95d8cdf492067fa9a25bdb86c262c840388d7"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/in-possession/distributing-the-ball/ball-progression/index.php",
+      "docs": [
+        "docs/fifa-football-language/in-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "edecd2b6872a7f851dd0aad3ba41d8c3dc60d0c89764a138583f34939bfd3bf0"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/in-possession/distributing-the-ball/ball-progression/step-in/index.php",
+      "docs": [
+        "docs/fifa-football-language/in-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "3e5361628f98b285a4e24b03097633ab1b46c7435053c41794500d5fc94e6834"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/in-possession/distributing-the-ball/ball-progression/take-on/index.php",
+      "docs": [
+        "docs/fifa-football-language/in-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "bacc2396ac6e3d76edaa3d91f8974c6ab21d4e94c9ed1c3c0ff4cb922d10a444"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/in-possession/distributing-the-ball/cross/cross-body-part/index.php",
+      "docs": [
+        "docs/fifa-football-language/in-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "d80204765ca6c6c09fa4f5e024021be5a6a0400b9a9f9aba94c8ac414dd089fb"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/in-possession/distributing-the-ball/cross/cross-pressure/index.php",
+      "docs": [
+        "docs/fifa-football-language/in-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "4509d1a5a19f8e40328538435a29ede6be893b6a4883529194d10324afeb9ff2"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/in-possession/distributing-the-ball/cross/cross-timing-location/index.php",
+      "docs": [
+        "docs/fifa-football-language/in-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "ef5a688ba43acb3573fd94b704267db2b58d2167449a5a450a0e09ca4b8eb461"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/in-possession/distributing-the-ball/cross/cross-type/index.php",
+      "docs": [
+        "docs/fifa-football-language/in-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "a18dce74b76d37fe788f14b0b191d4cb233f6b5fc4ce139c47ec235b8371b012"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/in-possession/distributing-the-ball/cross/index.php",
+      "docs": [
+        "docs/fifa-football-language/in-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "25904f81c53944896f3b96d31dc3d4f9ac39915319e02721cb6226693a284ee8"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/in-possession/distributing-the-ball/index.php",
+      "docs": [
+        "docs/fifa-football-language/in-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "61e66fd564c1f5027837b0aa9916aa320ceb15f8bef5d315a6cb3bfad0d83aba"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/in-possession/distributing-the-ball/no-event/index.php",
+      "docs": [
+        "docs/fifa-football-language/in-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "9cd3f0739a56ca992c0f4487e06261c525fcf56f34306e330ab5b31846655de6"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/in-possession/distributing-the-ball/pass/body-part/index.php",
+      "docs": [
+        "docs/fifa-football-language/in-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "62eead5f15d9457b84d1e34ef306ab314bdc4fa584e474c41fa5ab662c8d893a"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/in-possession/distributing-the-ball/pass/index.php",
+      "docs": [
+        "docs/fifa-football-language/in-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "1c87640f565add1eee0257bdeaa4a3fc4b72cc34612a6172c94b75579d5ca100"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/in-possession/distributing-the-ball/pass/pass-pressure/index.php",
+      "docs": [
+        "docs/fifa-football-language/in-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "fb0b03490d9dc2e6265102ef5629e307db8ee9d796b8792bde3e3d9dc7bc8c18"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/in-possession/distributing-the-ball/pass/pass-type/index.php",
+      "docs": [
+        "docs/fifa-football-language/in-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "d4bf71f36fec2747ce09b88a0d88a8c23c01b3596200e5d825e048746bce0d69"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/in-possession/index.php",
+      "kind": "html",
+      "sha256": "6cddfdb70791f24ced816c28c667cbd8b8e1098b71dc0641749090f0795aebf5"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/in-possession/movement-to-receive/index.php",
+      "docs": [
+        "docs/fifa-football-language/in-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "bc947bc154c31b877e1f11ff1774f3819330540104f4737f988c296cf1a3c53f"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/in-possession/offering-to-receive/index.php",
+      "docs": [
+        "docs/fifa-football-language/in-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "7439d40bb9b5adc92e2f597ce0382027acd7c404833077d9a0d44456ce5b5398"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/in-possession/offering-to-receive/offer/team-shape/index.php",
+      "docs": [
+        "docs/fifa-football-language/in-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "6937b3f3cfda74cec17c139a93bc0ed4444fd178bcee9e85d23c86f863a45b9b"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/in-possession/offering-to-receive/offer/team-unit/index.php",
+      "docs": [
+        "docs/fifa-football-language/in-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "4b196066e3ba9e21d444b75445409a5bb8b3db383b53e05e3fab6e0f429dc86f"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/in-possession/penetrative-action/index.php",
+      "docs": [
+        "docs/fifa-football-language/in-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "a88dacd8618190742087131dcb0bf1f9c2a38fd498451edb111d22bd55c9eb3b"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/in-possession/penetrative-action/line-break/direction/index.php",
+      "docs": [
+        "docs/fifa-football-language/in-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "7356e7d82f30b6c7f70b14381b7e3d71f5731562f5b3a753f4d5f5b1d43668ea"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/in-possession/penetrative-action/line-break/index.php",
+      "docs": [
+        "docs/fifa-football-language/in-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "42ac892cb04cefbb95b4df25a0860eaf0428ffb6fe977ea068eb1d3ec1ff4b7f"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/in-possession/penetrative-action/line-break/location/index.php",
+      "docs": [
+        "docs/fifa-football-language/in-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "009fdc028f4488866c4f094e1aca843c3bcb6d8be7a1ead9a692a13e2229488f"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/in-possession/penetrative-action/line-break/number-of-units-broken/index.php",
+      "docs": [
+        "docs/fifa-football-language/in-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "9642fb21d9c24028aa8b93f3b1b848febb983fe1eb6f9c46e470c474526a7386"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/in-possession/penetrative-action/line-break/total-opposition-units/index.php",
+      "docs": [
+        "docs/fifa-football-language/in-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "631943e41a55199196729a5241e09ce2b0f8eec6f30b18ac32f07505ffa4c827"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/in-possession/penetrative-action/line-break/unit-broken/index.php",
+      "docs": [
+        "docs/fifa-football-language/in-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "0bda5c7109367ebdf94798bcb683449f542a233494d4a8e6066aeb84f339b85e"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/in-possession/penetrative-action/no-line-break/index.php",
+      "docs": [
+        "docs/fifa-football-language/in-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "e34114fe033085f5aab5efe709d28b3e23b93294bb21153b6ac38b46b3c2eed6"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/in-possession/receiving-the-ball/index.php",
+      "docs": [
+        "docs/fifa-football-language/in-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "7228fcd8ad2a7f8ec8980ce43cb60d4e6a7a82f72f54aa76efe13023439d9f5a"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/in-possession/receiving-the-ball/receiving-action/index.php",
+      "docs": [
+        "docs/fifa-football-language/in-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "1d75e3d660e12f5a03d8d9bfa14c4975852b27ba1a2f86bd70d82f504497a510"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/in-possession/receiving-the-ball/receiving-location/index.php",
+      "docs": [
+        "docs/fifa-football-language/in-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "620296c1533db30e53359bfbb6a4d6641c9d442e4c2e971df825bc15884c70a0"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/in-possession/receiving-the-ball/receiving-pressure/index.php",
+      "docs": [
+        "docs/fifa-football-language/in-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "39665b7af5426e2743cf4b0139974ce177854addbeaeeba22797f7245b78c238"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/in-possession/set-play/index.php",
+      "docs": [
+        "docs/fifa-football-language/in-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "9f70ba6331b198aacdef846ab8a449f63efcd8a3e1dbc59581a8c38d847f1251"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/in-possession/set-plays/corner/index.php",
+      "docs": [
+        "docs/fifa-football-language/in-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "5fc128078a90c21e2adf41a9add0342d37d91b242c0eac8350748f8c8b19112d"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/in-possession/set-plays/free-kick/index.php",
+      "docs": [
+        "docs/fifa-football-language/in-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "2a75d595c6f0bc998f19e441af41973de381ae11435b4a06c73f0d4ce0d02711"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/in-possession/set-plays/penalty/index.php",
+      "docs": [
+        "docs/fifa-football-language/in-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "e287ba87ec8896a8ac63acaa5b763d1f81e51946a9165813f3d07173a84d4c26"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/in-possession/set-plays/throw-in/index.php",
+      "docs": [
+        "docs/fifa-football-language/in-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "6169a557a842935540edef4d480edb61475f16b55412d16ca884643443b5b327"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/out-of-possession/defensive-event/block/index.php",
+      "docs": [
+        "docs/fifa-football-language/out-of-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "81c9d0c008fe52f242a25951a6de8c4b53b7f873486a64050dc528e537681ae1"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/out-of-possession/defensive-event/clearance/clearance-body-part/index.php",
+      "docs": [
+        "docs/fifa-football-language/out-of-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "2691944507ff54cb1b71f12493a6dd0708eb7b7fa057ff1ed07033c01f1ba17d"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/out-of-possession/defensive-event/clearance/clearance-type/index.php",
+      "docs": [
+        "docs/fifa-football-language/out-of-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "c1137e388f9a80be99213fdb671cffbdae75a05e769810cee3e83d9a3a165f5a"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/out-of-possession/defensive-event/clearance/index.php",
+      "docs": [
+        "docs/fifa-football-language/out-of-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "14614ccc022b5854fda13ae5b2110a2fbd0098ece557edaecc34f2f1abf4c3eb"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/out-of-possession/defensive-event/index.php",
+      "docs": [
+        "docs/fifa-football-language/out-of-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "a5860c9f9bac321329ce828461a994156f44c098f9858b6c7c97e36b7eca52f3"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/out-of-possession/defensive-event/interception/index.php",
+      "docs": [
+        "docs/fifa-football-language/out-of-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "c27e5a9566e7279f79ca6a9e6c06d4f17cd45b56b48e300204bed71bb6f057ff"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/out-of-possession/defensive-event/tackle/index.php",
+      "docs": [
+        "docs/fifa-football-language/out-of-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "d61a60180923cb42b96c619f6d66abd4dd379673d426c4ec9ad038fd3abaf505"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/out-of-possession/defensive-event/take-on-against/index.php",
+      "docs": [
+        "docs/fifa-football-language/out-of-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "2be2a8e9689837231f9449488960de93062973145260273483cdd66f18b56e73"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/out-of-possession/defensive-event/take-on-against/take-on-against-direction/index.php",
+      "docs": [
+        "docs/fifa-football-language/out-of-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "409a92c0ecd7e3d0bf7c853d053680cf90769dca5dac23844fc1acac2c0b361a"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/out-of-possession/defensive-event/take-on-against/take-on-against-pressure/index.php",
+      "docs": [
+        "docs/fifa-football-language/out-of-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "4951b916305204b7d9102476ecf22f5140170490a01d414c204cc13bac60d373"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/out-of-possession/defensive-event/take-on-against/take-on-against-type/index.php",
+      "docs": [
+        "docs/fifa-football-language/out-of-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "3658d7b6b0553e5c9f7812a8ed1e387811bf84b3322ae1437ac47e036462dd43"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/out-of-possession/defensive-pressure/index.php",
+      "docs": [
+        "docs/fifa-football-language/out-of-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "1affefb02dfd3160bf78424bbefc7ea33d9b636cfb8cf0ee35ce2a448def48b1"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/out-of-possession/defensive-pressure/pressing/index.php",
+      "docs": [
+        "docs/fifa-football-language/out-of-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "dae44e3f38ec80727e53f71687aefa01684d3ba34ef44133e0afc6e2f290b071"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/out-of-possession/defensive-pressure/pressing/pressing-direction/index.php",
+      "docs": [
+        "docs/fifa-football-language/out-of-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "e85c118ba064facbcf277e863106b9c80459278e4ebe8671e7e3ac0fa443624a"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/out-of-possession/defensive-pressure/pressing/type-of-pressure/index.php",
+      "docs": [
+        "docs/fifa-football-language/out-of-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "c5834a59914e949237aaa5d92c000c5b977be8613032a9ae59ff5a59585cc945"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/out-of-possession/defensive-pressure/pushing-on/index.php",
+      "docs": [
+        "docs/fifa-football-language/out-of-possession.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "8eef9ad3fa426af0f7fb8a6bc856fd180e611750e18b7e70903817d022df7ae0"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/out-of-possession/index.php",
+      "kind": "html",
+      "sha256": "1ee6c5fa69e0f2c3714c2d56a8ff0164c39cd2014472680d5fd7b67ad3be8d9e"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/possession-outcomes/disciplinary-actions/index.php",
+      "docs": [
+        "docs/fifa-football-language/possession-outcomes.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "92beb1dd972db2566ff9aee0f44ae2716d2153844bb89c320b867069b8cc2a8a"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/possession-outcomes/index.php",
+      "kind": "html",
+      "sha256": "1ce2240f806bbb68261849081167146448060d859a03ec0cce4a44100035c43d"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/possession-outcomes/possession-actions/index.php",
+      "docs": [
+        "docs/fifa-football-language/possession-outcomes.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "0547dc75c076ecc6f4d136ddafaa204167999b848d9ec93b1170e218af450279"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/possession-outcomes/possession-outcomes/goalkeeping/index.php",
+      "docs": [
+        "docs/fifa-football-language/possession-outcomes.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "c205ea72e414539b7d7423b5746e6c2c6f67eaf540b12eee55c87bb3143bdc57"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/possession-outcomes/possession-outcomes/in-contest/index.php",
+      "docs": [
+        "docs/fifa-football-language/possession-outcomes.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "b371b3e8cd13868785612647b56a1123ebcfa34f88550b790603ca5e87e1f168"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/possession-outcomes/possession-outcomes/in-possession/index.php",
+      "docs": [
+        "docs/fifa-football-language/possession-outcomes.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "5b1d533cfe0c7da86d14507cee48066029cfd14f4e0852a4d12dcc2faf342fd7"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/possession-outcomes/possession-outcomes/index.php",
+      "docs": [
+        "docs/fifa-football-language/possession-outcomes.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "c43fbd1fac9eae654b248c44d4919553cd589ff2583d023cf99b7b3d8a7a5a5b"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/possession-outcomes/possession-outcomes/out-of-possession/index.php",
+      "docs": [
+        "docs/fifa-football-language/possession-outcomes.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "68a9cd7d8c2978218b48f7fffc87c9df205cc9807c28ed650d9b4f63413a5d77"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/possession-outcomes/possession-outcomes/unintentional-touch/index.php",
+      "docs": [
+        "docs/fifa-football-language/possession-outcomes.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "237353bac5ae8311bf4b4d755defa721b41f10aa1ba430ac7ca19663daba776e"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/en/terms-of-service.php",
+      "docs": [
+        "docs/fifa-football-language/data-provenance.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "html",
+      "sha256": "8e0ff3a558ec9ec151de944ce18c2005f7a6dd01b03142f8a24d0f92ce7f401c"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/media/native/tournaments/womens-world-cup/2023/FIFA%20Enhanced%20Football%20Intelligence%20%28EFI%29%20Explainations_EN%20v1.1.pdf",
+      "kind": "pdf",
+      "sha256": "9114bf34fd5a2ae1dad12da1a1b1ea10035029f98568696ccfb98e191a7dda69"
+    },
+    {
+      "url": "https://www.fifatrainingcentre.com/media/native/world-cup-2022/Enhanced%20Football%20Intelligence%20EN.pdf",
+      "docs": [
+        "docs/fifa-football-language/efi-metrics.md"
+      ],
+      "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
+      "kind": "pdf",
+      "sha256": "2fd67787ac5f79004ddd8fdcb25324b16e7141c0e09d79719a10c5cd41df6fb7"
     }
   ]
 }
