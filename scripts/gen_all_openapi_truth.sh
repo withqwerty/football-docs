@@ -30,3 +30,5 @@ python3 scripts/gen_openapi_truth.py \
   specs/vald/externalforceframe.json specs/vald/extsmartspeed.json \
   specs/vald/extdynamo.json specs/vald/externalhumantrakv2.json \
   --provider vald
+# Teamworks AMS publishes one spec per reference page; specs/README.md says how they are joined.
+python3 scripts/gen_openapi_truth.py specs/teamworks-ams/openapi.json --provider teamworks-ams

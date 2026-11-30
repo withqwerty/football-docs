@@ -1198,6 +1198,11 @@ describe("golden retrieval evals", () => {
       args: { query: "ForceDecks test summaries ModifiedFromUtc TenantId", provider: "vald", max_results: 3 },
       expected: ["VALD ForceDecks: `GET /tests`", "`ModifiedFromUtc`", "`GetCursorPagedTestsResponse`"],
     },
+    {
+      id: "teamworks-ams-event-sync",
+      args: { query: "Smartabase synchronise event data lastSynchronisationTimeOnServer", provider: "teamworks-ams", max_results: 3 },
+      expected: ["`POST /api/v1/synchronise`", "`lastSynchronisationTimeOnServer`", "`formName`"],
+    },
   ])("answers $id from sourced docs", ({ args, expected, expectedProvider }) => {
     const result = searchDocs(db, args);
     const text = result.content[0].text;
@@ -1306,6 +1311,11 @@ describe("golden retrieval evals", () => {
       query: "Hawkin",
       provider: "hawkin-dynamics",
       expected: ["**Display name:** Hawkin Dynamics", "**Indexed:** yes", "hawkin"],
+    },
+    {
+      query: "Smartabase",
+      provider: "teamworks-ams",
+      expected: ["**Display name:** Teamworks AMS", "**Indexed:** yes", "smartabase"],
     },
     {
       query: "ForceDecks",

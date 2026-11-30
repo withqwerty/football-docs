@@ -582,6 +582,21 @@
         { "type": "curated", "note": "Access, endpoint, schema, identity and provenance docs from the specs; token request, region codes and paging behaviour from VALD's MIT-licensed valdr 4.0.0 R package (https://cran.r-project.org/package=valdr)" }
       ],
       "last_crawled": "2026-09-30"
+    },
+    "teamworks-ams": {
+      "description": "Athlete management system (formerly Smartabase); per-site API (v1, v2, v3) for a club's own users, groups, customer-configured event, profile and database forms, files and dashboards",
+      "display_name": "Teamworks AMS",
+      "aliases": ["smartabase", "teamworks-ams-api", "teamworks-athlete-management", "ams-api"],
+      "access_level": "public-api-docs",
+      "licence_status": "The API reference at docs.ams.teamworksapp.com is public and needs no login, but Teamworks publishes no licence for reusing it and the per-page OpenAPI documents have no license field (checked 2026-11-30). Calling the API needs an account on a customer's own AMS site; how customers get API access is not stated.",
+      "public_safety_notes": "The API returns personal and health data (names, email addresses, dates of birth, sex, phone numbers, addresses, and whatever wellness, medical or injury forms a club builds). Document field names and types only; never include athlete payloads or sample values. Form and field names are customer-configured, so no doc lists them. The Smartabase help centre (smartabase.zendesk.com) is closed and is not a source; the Postman collection says it is no longer maintained. specs/teamworks-ams/openapi.json joins the OpenAPI blocks of the public reference pages - see specs/README.md. Endpoint claims are validated against it in CI.",
+      "version": "Teamworks AMS API 1.0.0 (v1, v2, v3)",
+      "package": null,
+      "sources": [
+        { "url": "https://docs.ams.teamworksapp.com/llms.txt", "type": "openapi", "note": "Public ReadMe reference; each operation page's markdown (.md) holds an OpenAPI 3.1.0 block, joined into specs/teamworks-ams/openapi.json by scripts/extract_teamworks_ams_openapi.mjs" },
+        { "type": "curated", "note": "Access, endpoint, data-model, identity and provenance docs from the joined spec and the public guide and recipe pages (Authentication, Understanding AMS Data Structures, API Versions, Error Handling and seven recipes), read 2026-11-30. Client library facts from the smartabaseR and teamworksams READMEs on GitHub" }
+      ],
+      "last_crawled": "2026-11-30"
     }
   },
   "not_indexed": {
