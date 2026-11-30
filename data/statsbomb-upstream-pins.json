@@ -1,0 +1,134 @@
+{
+  "_note": "Pins for the StatsBomb part of scripts/check_upstream.py. 'specs' is the link list on Hudl's data specifications article, with the version and date read from each PDF. To refresh after reading a new spec and updating docs/statsbomb: edit 'specs' by hand (label, drive_id, title, version, updated), then run `python3 scripts/check_upstream.py --pin-statsbomb` to rewrite every sha256 from what is served now.",
+  "article": {
+    "url": "https://support.hudl.com/s/article/data-specifications",
+    "url_name": "data-specifications"
+  },
+  "specs": [
+    {
+      "label": "Matches in Competition",
+      "drive_id": "1ldXlgxhmKbzRgOkPBSNzSwARfnkelekv",
+      "title": "API Competitions",
+      "version": "4.0.0",
+      "updated": "2021-08-19",
+      "doc": "docs/statsbomb/data-model.md",
+      "sha256": "74a9e8340db9c2dd34ed22cecff59c7d900aed4f1eb9c27d01807cef79802e48"
+    },
+    {
+      "label": "Matches",
+      "drive_id": "1fIJ0Z7nGNr1nBHIkUr1B7Jq13GWaFgWW",
+      "title": "API Matches",
+      "version": "6.0.0",
+      "updated": "2023-07-10",
+      "doc": "docs/statsbomb/data-model.md",
+      "sha256": "81d8682ea3bf4989d21b487846f25a02c477e170996802ca335143a7cf5e63b0"
+    },
+    {
+      "label": "Events in Match",
+      "drive_id": "1GbXe5IOn3b0T0VYxjvdTLFwjPA_e2vOU",
+      "title": "API Events",
+      "version": "11.0.0",
+      "updated": "2026-07-29",
+      "doc": "docs/statsbomb/event-types.md",
+      "sha256": "b9a47394936c79cf9ee4c539f55a9a6c51646dbc598e4a9932aff94671806fb4"
+    },
+    {
+      "label": "360 Frames",
+      "drive_id": "1Y0T2-udmTxj_zahiNJBiK_GQA-DQPeXv",
+      "title": "API 360 Frames",
+      "version": "2.0.0",
+      "updated": "2022-09-12",
+      "doc": "docs/statsbomb/data-model.md",
+      "sha256": "f043ae8ee04ebd930de06ca013c19ed69855f9ca4fb2dce2c22c6fcefef23e05"
+    },
+    {
+      "label": "Player Match Stats",
+      "drive_id": "1AVSqDw-wPC8ZdOCHFeW5ioOyX8SvLSMM",
+      "title": "API Player Match Stats",
+      "version": "8.0.0",
+      "updated": "2026-07-29",
+      "doc": "docs/statsbomb/player-match-stats.md",
+      "sha256": "69f5c8ba51c1c4b6c7c44641ee4f20f3995499513ea4135444d8f926d406151c"
+    },
+    {
+      "label": "Player Season Stats",
+      "drive_id": "1C0u1eXK-iqkPiZTZCHC-EohX2W6wyNwg",
+      "title": "API Player Season Stats",
+      "version": "7.0.0",
+      "updated": "2026-07-29",
+      "doc": "docs/statsbomb/player-season-stats.md",
+      "sha256": "b37fcf00ab03c59b12eee48da78c9712f82b2cd2ff0f50925f81876c20b993f1"
+    },
+    {
+      "label": "Team Match Stats",
+      "drive_id": "1ZzT6Almd8mhcyfwMJL2a1N9MdHaW8MgF",
+      "title": "API Team Match Stats",
+      "version": "4.0.0",
+      "updated": "2026-07-29",
+      "doc": "docs/statsbomb/team-match-stats.md",
+      "sha256": "e8a3b2a20c32c7eb5e846274552823cd489c5bcd2ee355ad0941104d4e9deff9"
+    },
+    {
+      "label": "Team Season Stats",
+      "drive_id": "1HBUPMPpm5Hdzj2ORw2ejjJfhyRiEfFqE",
+      "title": "API Team Season Stats",
+      "version": "4.0.0",
+      "updated": "2026-07-29",
+      "doc": "docs/statsbomb/team-season-stats.md",
+      "sha256": "7e6c2b248f35a8c82e76b35d45c409050205ae2d6dae5618119c8e746a325527"
+    },
+    {
+      "label": "Player Mapping",
+      "drive_id": "1cznkMNJXAFD400cj9l3G53PeXZQZDPh4",
+      "title": "API Player Mapping",
+      "version": "1.0.0",
+      "updated": "2022-08-05",
+      "doc": "docs/statsbomb/player-mapping.md",
+      "sha256": "f415d2777284b0d3ab7e937c3d066addefc29f747cc5d12811c3d83945b840cd"
+    },
+    {
+      "label": "Line Ups",
+      "drive_id": "1AFIph0JMYn8ZECD9ixuzlrcTMnTl9WeX",
+      "title": "API Lineups",
+      "version": "5.0.0",
+      "updated": "2026-03-09",
+      "doc": "docs/statsbomb/charting-lineups.md",
+      "sha256": "310cef408c716f10d455061c65547d70d5f7ca6e9c434d7004f7ec260af0b321"
+    },
+    {
+      "label": "Live Data Specification",
+      "drive_id": "1grO0UxoAJsX3D5TCOR6WgOqVCFjZTdif",
+      "title": "Hudl Statsbomb Live Analysis Platform Data Specification",
+      "version": "0.1.2",
+      "updated": "2024-11-13",
+      "doc": "docs/statsbomb/live-data.md",
+      "sha256": "d5f03dfa5f44a00ea799088a1999be91d6e1d3ca8208ded4210a18a01d3a91a3"
+    },
+    {
+      "label": "360 Data Specifications",
+      "drive_id": "1l4652i_mtx7wAxCEUqeKYYIc4q7VOXMd",
+      "title": "API 360 Frames",
+      "version": "3.0.0",
+      "updated": "2026-10-28",
+      "doc": "docs/statsbomb/data-model.md",
+      "sha256": "b55e108aa1691730183b7a08f0d9e7d06c45bc30e555d407ddaf5cdc5c8f5e60"
+    }
+  ],
+  "guide_pages": [
+    {
+      "url": "https://live-data-api-guide.statsbomb.com/",
+      "doc": "docs/statsbomb/live-data.md",
+      "sha256": "5f65f77d73ed8b166a83727f8e104753d1e74ac755a1cace8e2f3756bbaa83b2"
+    },
+    {
+      "url": "https://live-data-api-guide.statsbomb.com/api-reference/live-data-api-schema.html",
+      "doc": "docs/statsbomb/live-data.md",
+      "sha256": "5e7c78e8169fa99bf34a8290aa3bc94c2153987b29591a3ef0cc0b834def86bb"
+    },
+    {
+      "url": "https://live-data-api-guide.statsbomb.com/api-reference/live-match-event-graph-schema.html",
+      "doc": "docs/statsbomb/live-data.md",
+      "sha256": "121df87fe2c6f9c2d7fdac4a9edd194abba6cd14ff7b4e0a43587945499a2729"
+    }
+  ]
+}

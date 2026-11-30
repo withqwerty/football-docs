@@ -151,11 +151,19 @@ export const TABLE_FIELDS: Record<string, string[]> = {
 };
 
 /**
- * IDs the sampled matches do not carry, each listed in both the Open Data
- * Events v4.0.0 specification and kloppy's StatsBomb parser. Editorial, not
- * derived from the data, which is why they live here and not in the truth file.
- * The specification is not trusted on its own: it has the card and 50/50 IDs
- * wrong.
+ * IDs the sampled matches do not carry. Editorial, not derived from the data,
+ * which is why they live here and not in the truth file.
+ *
+ * Most entries are listed in both the Open Data Events v4.0.0 specification and
+ * kloppy's StatsBomb parser. A specification is not trusted on its own: the Open
+ * Data v4.0.0 specification swaps the card IDs (5 and 7), and both it and the
+ * commercial API Events v11.0.0 specification (29 July 2026) give the 50/50
+ * outcomes IDs 108, 109, 147 and 148, where the data uses 1-4. The v11.0.0
+ * specification has the card IDs as the data does.
+ *
+ * Foul type 25 ("8 Seconds", the goalkeeper 8-second infringement) is the
+ * exception: it was added in API Events v11.0.0, and that specification is
+ * its only source. The sampled open data does not carry it.
  */
 const DOCUMENTED_ONLY: Record<string, Record<string, string>> = {
   "shot.type": { "65": "Kick Off" },
@@ -163,6 +171,7 @@ const DOCUMENTED_ONLY: Record<string, Record<string, string>> = {
   "goalkeeper.type": { "110": "Saved to Post" },
   "goalkeeper.outcome": { "17": "Success Out", "51": "In Play" },
   "interception.outcome": { "1": "Lost", "15": "Success" },
+  "foul_committed.type": { "25": "8 Seconds" },
 };
 
 export interface StatsBombDoc {

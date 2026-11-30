@@ -185,7 +185,7 @@ The `visible_area` in 360 data is a polygon defined as alternating x,y coordinat
 "visible_area": [8.98, 80.0, 41.46, 0.0, 80.34, 0.0, 113.33, 80.0, 8.98, 80.0]
 ```
 
-This decodes to vertices: (8.98, 80.0), (41.46, 0.0), (80.34, 0.0), (113.33, 80.0), closing back to (8.98, 80.0). The polygon represents the region of the pitch visible to the broadcast camera for that event. Players outside this polygon may exist but are not captured in the freeze frame.
+This decodes to vertices: (8.98, 80.0), (41.46, 0.0), (80.34, 0.0), (113.33, 80.0), closing back to (8.98, 80.0). The polygon represents the region of the pitch visible to the broadcast camera for that event. Players outside this polygon are usually not in the freeze frame, but the 360 specification says "player locations may be outside the visible area where these were manually placed", so do not assume every freeze-frame location lies inside it. The visible area can also be empty, when the camera was not on the pitch.
 
 To parse:
 
@@ -198,3 +198,33 @@ function parseVisibleArea(coords: number[]): Array<[number, number]> {
   return points;
 }
 ```
+
+---
+
+## Commercial API notes
+
+These come from the commercial specification PDFs linked from
+[Hudl's data specifications article](https://support.hudl.com/s/article/data-specifications):
+API Events v11.0.0 (29 July 2026) and API 360 Frames v3.0.0 (28 October 2026).
+
+- **`attacking_direction`** (Events v11) — `"left_to_right"` or
+  `"right_to_left"`: the event team's direction of play *relative to the
+  camera*. Event coordinates are still normalised so the acting team attacks
+  towards x=120; this field records the raw camera direction. It is present only
+  when the event has a team.
+- **`location_bucket`** (Events v11, open play only) — `"defensive_third"`,
+  `"midfield_third"` or `"final_third"`: the pitch third where the event starts,
+  relative to the possessing team's direction of play. Absent when the event has
+  no location.
+- **360 freeze-frame orientation** — the 360 specification says each player
+  `location` is "oriented in the same direction as the linked event (i.e. the
+  actor's team attacking 0 to 120 on the X axis)".
+- **360 distances** — `distance_to_nearest_defender` is in "standard pitch
+  coordinates"; `ball_receipt_exceeds_distance` is in yards (2, 5 or 10).
+- **Shot Z** — the Events v11.0.0 change log says data version 5.0.0 added a Z
+  coordinate for shots "to indicate the height in yards of the bottom of the
+  ball from the ground at the moment of impact". It is unclear whether this is
+  the same quantity as the z in `end_location` described above.
+
+The pitch and goal diagrams in the specifications (Appendix 2) are images; the
+landmark coordinates on this page were not checked against them.

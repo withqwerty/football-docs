@@ -1,5 +1,7 @@
 ---
 source_type: curated
+source_url: https://support.hudl.com/s/article/data-specifications
+archived_url: https://web.archive.org/web/20261130174448/https://support.hudl.com/s/article/data-specifications?language=en_US
 upstream_version: "1.0.0"
 crawled_at: null
 ---
@@ -12,6 +14,8 @@ the *live* system and the *offline* system — for players, teams, and countries
 
 - Endpoint: `GET https://data.statsbomb.com/api/v1/player-mapping?<params>` (v1)
 - Auth: HTTP Basic (StatsBomb credentials)
+- Source: "StatsBomb API Player Mapping Specification v1.0.0" PDF (last updated
+  5 August 2022), linked from Hudl's data specifications article.
 
 ## Why this matters: live vs offline IDs
 

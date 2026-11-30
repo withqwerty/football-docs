@@ -1,10 +1,12 @@
 ---
 source_type: curated
+source_url: https://support.hudl.com/s/article/data-specifications
+archived_url: https://web.archive.org/web/20261130174448/https://support.hudl.com/s/article/data-specifications?language=en_US
 ---
 
 # StatsBomb API Access
 
-StatsBomb data can be accessed through three channels: the free open data repository, the statsbombpy Python library, and the commercial REST API.
+StatsBomb data can be accessed through three channels: the free open data repository, the statsbombpy Python library, and the commercial REST API. A fourth, the **Live Analysis Platform** (a GraphQL API for in-match data), is separate and documented in `live-data.md`.
 
 ---
 
@@ -192,25 +194,27 @@ same credentials work across every endpoint.
 There is **no single base URL or global API version**. Each resource is
 independently versioned and the API spans **two hostnames**
 (`data.statsbombservices.com` and `data.statsbomb.com`). The full host/version
-matrix, query parameters, and caveats (including a host typo in StatsBomb's own
-Team Stats spec) are documented in **`api-endpoints.md`**. Summary:
+matrix, query parameters, and host caveats are documented in
+**`api-endpoints.md`**. Summary:
 
 | Resource | Path (see api-endpoints.md for host + version) |
 |----------|-----------------------------------------------|
 | Competitions | `/api/v4/competitions` |
 | Matches | `/api/v6/competitions/{cid}/seasons/{sid}/matches` |
-| Lineups | `/api/v4/lineups/{mid}` |
-| Events | `/api/v8/events/{mid}` |
-| 360 Frames | `/api/v2/360-frames/{mid}` |
+| Lineups | `/api/v5/lineups/{mid}` |
+| Events | `/api/v11/events/{mid}` |
+| 360 Frames | `/api/v3/360-frames/{mid}` |
 | Player Mapping | `/api/v1/player-mapping?<params>` |
-| Player Match / Season Stats | `/api/v5/matches/{mid}/player-stats`, `/api/v4/competitions/{cid}/seasons/{sid}/player-stats` |
-| Team Match / Season Stats | `/api/v1/matches/{mid}/team-stats`, `/api/v2/competitions/{cid}/seasons/{sid}/team-stats` |
+| Player Match / Season Stats | `/api/v8/matches/{mid}/player-stats`, `/api/v7/competitions/{cid}/seasons/{sid}/player-stats` |
+| Team Match / Season Stats | `/api/v4/matches/{mid}/team-stats`, `/api/v4/competitions/{cid}/seasons/{sid}/team-stats` |
 
 ### Response Format
 
 For competitions, matches, lineups, events, and 360 frames the commercial API
-returns the same JSON structure as the open data files (more competitions,
-fresher data). The **stats endpoints and player-mapping have no open-data
+returns a **superset** of the open data files' JSON (more competitions, fresher
+data, and extra fields: for example the Phases of Play fields in Events v11.0.0,
+HOPS ratings and player stats in Lineups v5.0.0, and `player_id` in 360 Frames
+v3.0.0). The **stats endpoints and player-mapping have no open-data
 equivalent** — see the parity table below and the dedicated docs
 (`player-match-stats.md`, `player-season-stats.md`, `team-match-stats.md`,
 `team-season-stats.md`, `player-mapping.md`, `iq-metrics-glossary.md`).

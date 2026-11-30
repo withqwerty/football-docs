@@ -1,6 +1,8 @@
 ---
 source_type: curated
-upstream_version: "2.0.0"
+source_url: https://support.hudl.com/s/article/data-specifications
+archived_url: https://web.archive.org/web/20261130174448/https://support.hudl.com/s/article/data-specifications?language=en_US
+upstream_version: "4.0.0"
 crawled_at: null
 ---
 
@@ -9,7 +11,11 @@ crawled_at: null
 Pre-computed per-team, per-competition-season metrics as found in
 StatsBomb-IQ. **Commercial API only** — not available in Open Data.
 
-- Endpoint: `GET https://data.statsbombservices.com/api/v2/competitions/{competition_id}/seasons/{season_id}/team-stats` (v2)
+- Endpoint: `GET https://data.statsbombservices.com/api/v4/competitions/{competition_id}/seasons/{season_id}/team-stats` (v4).
+  Note the host: Team Match Stats is on `data.statsbomb.com`.
+- Source: "StatsBomb API Season Team Stats Structure and Data Specification
+  v4.0.0" PDF (last updated 29 July 2026), linked from Hudl's data
+  specifications article.
 - Response: JSON array, one object per team in the competition-season.
 
 This is the season analogue of `team-match-stats.md`. Most counting metrics
@@ -184,6 +190,22 @@ aggregate `sp`, each per game with a `_conceded` mirror:
 | `team_season_sp_goals_pg` / `_pg_conceded` | double | Set-piece goals per game |
 | `team_season_sp_goal_ratio` / `_conceded` | double | Goals per set piece |
 
+### Indirect free kicks (separate family)
+
+As in Team Match Stats, v4.0.0 lists an `indirect_free_kick` family separate
+from the `free_kick` family, which it also describes as indirect free kicks. The
+specification does not say how the two differ.
+
+| Column pattern | Type | Description |
+|---|---|---|
+| `team_season_indirect_free_kicks_pg` / `_conceded_pg` | double | Indirect free kicks awarded per game (for / against) |
+| `team_season_indirect_free_kick_xg_pg` / `_conceded_pg` | double | xG from indirect free kicks per game |
+| `team_season_xg_per_indirect_free_kick` / `_conceded` | double | That xG divided by the number of indirect free kicks |
+| `team_season_shots_from_indirect_free_kicks_pg` / `_conceded_pg` | double | Shots from indirect free kicks per game |
+| `team_season_goals_from_indirect_free_kicks_pg` / `_conceded_pg` | double | Goals from indirect free kicks per game |
+| `team_season_indirect_free_kick_shot_ratio` / `_conceded` | double | Shots ÷ indirect free kicks |
+| `team_season_indirect_free_kick_goal_ratio` / `_conceded` | double | Goals ÷ indirect free kicks |
+
 ## Penalties & discipline
 
 | Column | Type | Description |
@@ -210,3 +232,22 @@ aggregate `sp`, each per game with a `_conceded` mirror:
 | `team_season_obv_defensive_action_conceded_pg` | double | Opposition OBV from defensive actions per game |
 | `team_season_obv_dribble_carry_conceded_pg` | double | Opposition OBV from dribbles and carries per game |
 | `team_season_obv_gk_conceded_pg` | double | Opposition OBV from goalkeeper actions per game |
+
+## Phases of Play: transition and directness
+
+Added in v4.0.0. See `team-match-stats.md` for the match-level definitions.
+
+| Column | Type | Description |
+|---|---|---|
+| `team_season_transition_possession_rate` | double | Season proportion of the team's possessions remaining in the In Possession Transition state. Ratio in [0, 1] |
+| `team_season_time_in_transition_pg` | double | Per-game average on-ball event duration (milliseconds) in the transition state (`control_degree` below 1) |
+| `team_season_time_in_control_pg` | double | Per-game average on-ball event duration (milliseconds) in the control state (`control_degree` = 1) |
+| `team_season_transition_xg_pg` | double | Transition xG per game |
+| `team_season_transition_xg_conceded_pg` | double | Transition xG conceded per game |
+| `team_season_transition_obv_pg` | double | Transition OBV per game |
+| `team_season_transition_obv_conceded_pg` | double | Transition OBV conceded per game |
+| `team_season_avg_team_possession_directness` | double | Season average `possession_directness` across all the team's possessions (accumulated, **not** per game) |
+| `team_season_avg_team_possession_directness_in_control` | double | The same, settled possessions (`control_degree` = 1) |
+| `team_season_avg_team_possession_directness_in_transition` | double | The same, transitional possessions (`is_transition` = true) |
+
+Team Season Stats v4.0.0 has no aerial (HOPS) fields and no 360-minutes field.
