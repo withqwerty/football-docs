@@ -73,6 +73,16 @@ The spec fetched on 2026-11-24 adds a version 4 for tracking and physical data:
 - New sync filters on `/matches/` and `/matches/custom/`: `extrapolated_tracking_v4_last_modified__gte`, `physical_v4_0_last_modified__gte`, `physical_events_v4_0_last_modified__gte`.
 - New data-collection fields: `physical_v4_0_last_modified`, `physical_v4_0_quality_index`, `physical_events_v4_0_last_modified`, `tracking_extra_v4_last_modified`, `tracking_extra_v4_ball_quality_index`, `tracking_extra_v4_players_quality_index`, `goal_event_provider_used_v4`, `shot_event_provider_used_v4`.
 
+### Migrating from v3 to v4
+
+The spec does not give these dates or rules. They come from SkillCorner's [v4 API migration note](https://skillcorner.crunch.help/en/product-updates-1/skill-corner-v4-api-migration) (changelog entry of 2026-11-19, read on 2026-11-30):
+
+- **Schedule:** v4 becomes the default for tracking and physical data in the week of 8 February 2027. SkillCorner retires v3 in June–July 2027. Until then, v3 and v4 run in parallel, and both cover all historical seasons.
+- **No fallback:** a request for a version that a match does not have returns an error. The API does not serve an older version in its place.
+- **Game Intelligence stays on tracking v3.** Game Intelligence v4, computed from tracking v4, is planned for the first half of 2027. If your work needs Game Intelligence and tracking to agree, keep tracking on v3.
+- **FIFA formats:** `fifa-xml` and `fifa-data` are deprecated for tracking v4. They remain for v3.
+- **Physical v4 changes:** new Elite Sprint distance and count metrics, and new acceleration definitions. Aggregations include only performances with a Physical Quality Index (0–6) of 3 or more. `goal_event_provider_used_v4` tells whether goals were synchronised with an external source to fill `game_state` in physical events.
+
 ## Custom feeds
 
 Endpoints under `/match/{id}/custom/...`, `/matches/custom/` and `/data_collections/custom/` serve **customer-specific** computed feeds (the standard, non-custom endpoints serve SkillCorner's catalogue products). `/data_collections/` tells you which data products are available for which matches.
