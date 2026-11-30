@@ -44,8 +44,11 @@ One report from the checks that otherwise live in separate places:
    a source in none of these is reported. A watched page is pinned by a sha256 of
    what it serves: the raw bytes of a PDF, canonical JSON, or the visible text of
    an HTML page. A page that renders in the browser and serves an almost empty
-   document is listed to check by hand, with its URL. Refresh the hashes with
-   `python3 scripts/check_upstream.py --pin` after reading the changed pages.
+   document is listed to check by hand, with its URL. A Hudl support article
+   (support.hudl.com/s/article/...) is such a page, so its body is read through
+   the Aura endpoint described in 4 and its visible text is hashed. Refresh the
+   hashes with `python3 scripts/check_upstream.py --pin` after reading the
+   changed pages.
 7. Metric card quotes: scripts/check-metric-sources.ts (`pnpm metrics:sources`).
 8. Live checks. scripts/check_free_sources_live.py and scripts/check_reep_live.py.
 
@@ -344,14 +347,19 @@ def _aura(page_html, page_path, descriptor, params):
     return action["returnValue"]
 
 
-def hudl_article_links(url_name):
-    """{drive_id: link label} from the Hudl article body."""
+def hudl_article_body(url_name):
+    """The HTML body of a Hudl support article, read through the guest Aura endpoint as the page does."""
     page_path = f"/s/article/{url_name}"
     page = fetch(HUDL_SITE + page_path).decode("utf-8")
     version_id = _aura(page, page_path, ARTICLE_VERSION_ACTION, {"urlName": url_name, "language": "en_US"})
     record = _aura(page, page_path, RECORD_FIELDS_ACTION,
                    {"recordId": version_id, "fields": ["Knowledge__kav.Content__c"]})
-    body = record["fields"]["Content__c"]["value"]
+    return record["fields"]["Content__c"]["value"]
+
+
+def hudl_article_links(url_name):
+    """{drive_id: link label} from the Hudl article body."""
+    body = hudl_article_body(url_name)
     links = {}
     for href, label in re.findall(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', body, re.S):
         match = re.search(r"drive\.google\.com/file/d/([A-Za-z0-9_-]+)", href)
@@ -581,7 +589,13 @@ def page_fingerprint(url, fetch_url=None):
     """(kind, sha256) of what a page serves now: raw bytes for a PDF, canonical JSON, or visible text.
 
     kind is "shell" for a page that renders in the browser and serves an almost empty document.
+    A Hudl support article is such a shell, so its body is read through the Aura endpoint instead.
     """
+    article = re.match(r"https://support\.hudl\.com/s/article/([\w-]+)$", url)
+    if article and not fetch_url:
+        parser = _VisibleText()
+        parser.feed(hudl_article_body(article[1]))
+        return "html", hashlib.sha256(" ".join(" ".join(parser.parts).split()).encode("utf-8")).hexdigest()
     body = fetch(fetch_url or _github_raw(url))
     if body.startswith(b"%PDF-"):
         return "pdf", hashlib.sha256(body).hexdigest()
