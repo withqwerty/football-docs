@@ -56,7 +56,7 @@ rather than guessing at casing or synonyms.
 Returned as a **file download**, not inline JSON:
 
 - `file_format=jsonl` — newline-delimited JSON; each line is one frame of player + ball positions in pitch coordinates. Players are keyed by their `trackable_object` id (join to `Player.trackable_object`).
-- `file_format=fifa-xml` / `fifa-data` — the **FIFA EPTS** standard format (a `.xml` metadata file + a `.txt` data file). See the [FIFA EPTS standard](https://www.fifa.com/technical/football-technology/standards/epts/research-development-epts-standard-data-format).
+- `file_format=fifa-xml` / `fifa-data` — the **FIFA EPTS** standard format (a `.xml` metadata file + a `.txt` data file). SkillCorner deprecates both for tracking v4 (see [api-access.md](api-access.md#migrating-from-v3-to-v4)). See the [FIFA EPTS standard](https://www.fifa.com/technical/football-technology/standards/epts/research-development-epts-standard-data-format).
 - `file_format=parquet` — "a flat parquet (one row per frame per entity, only available for data_version >= 4.0)".
 - `data_version` ∈ `3.0` (default, "the current version"), `4.0`.
 - `frame_rate` (`10` or `25` fps, default `10`), described as "only availabe if data_version >= 4.0". The spec fetched on 2026-11-24 is the first to list `4.0` and `parquet` in its enums; the spec fetched on 2026-11-16 described them but did not list them.
