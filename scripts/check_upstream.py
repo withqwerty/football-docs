@@ -14,8 +14,9 @@ One report from the checks that otherwise live in separate places:
    public URL and compared with the copy in specs/, byte for byte unless
    `comparable` says otherwise. Reep's snapshots are left to check_reep_live.py,
    which knows how its release stamps work.
-3. Derived truth. BeSoccer (a Postman collection) and Driblab (a Notion page)
-   publish no spec to mirror, so their truth files are regenerated from the
+3. Derived truth. BeSoccer (a Postman collection), Driblab (a Notion page) and
+   Polar Team Pro (a Slate page rendered from a spec it does not serve) publish no
+   spec to mirror, so their truth files are regenerated from the
    public source and compared with the committed ones, ignoring the `source`
    block. The committed files are restored afterwards, byte for byte.
    SkillCorner's dynamic-events truth is pinned to an open-data commit, so the
@@ -219,6 +220,8 @@ def check_specs():
 
 BESOCCER_COLLECTION = "https://documenter.gw.postman.com/api/collections/6414020/2s93JwM1t4"
 DRIBLAB_PAGE = "https://driblab.notion.site/Driblab-API-1-0-Guide-EN-65ce257f83b5451fb79896b01d41aede"
+# Polar renders its TeamPro OpenAPI document into a Slate page and serves no spec file.
+POLAR_TEAMPRO_PAGE = "https://www.polar.com/teampro-api/"
 
 
 def compare_regenerated(label, truth_file, command):
@@ -263,6 +266,11 @@ def check_derived_truth():
         "driblab",
         "driblab.notion.json",
         [sys.executable, "scripts/gen_notion_truth.py", DRIBLAB_PAGE, "--provider", "driblab"],
+    )
+    findings += compare_regenerated(
+        "polar-team-pro",
+        "polar-team-pro.openapi.json",
+        [sys.executable, "scripts/gen_slate_truth.py", POLAR_TEAMPRO_PAGE, "--provider", "polar-team-pro"],
     )
     findings += check_skillcorner_open_data()
     return findings
@@ -628,6 +636,7 @@ def covered_elsewhere(pins):
         covered[page["url"]] = "StatsBomb specs"
     covered["https://documenter.getpostman.com/view/6414020/2s93JwM1t4"] = "Derived truth (BeSoccer)"
     covered[DRIBLAB_PAGE] = "Derived truth (Driblab)"
+    covered[POLAR_TEAMPRO_PAGE] = "Derived truth (Polar Team Pro)"
     spec_script = SKILLCORNER_SPEC_SCRIPT.read_text(encoding="utf-8")
     covered[re.search(r'SPEC_URL =\s*"([^"]+)"', spec_script)[1]] = "Derived truth (SkillCorner spec PDF)"
     recrawled = set(pins["recrawl"]["providers"])

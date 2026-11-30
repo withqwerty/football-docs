@@ -30,3 +30,5 @@ python3 scripts/gen_openapi_truth.py \
   specs/vald/externalforceframe.json specs/vald/extsmartspeed.json \
   specs/vald/extdynamo.json specs/vald/externalhumantrakv2.json \
   --provider vald
+# Polar serves no TeamPro spec file, only a Slate page rendered from one; derive from the page.
+python3 scripts/gen_slate_truth.py https://www.polar.com/teampro-api/ --provider polar-team-pro
