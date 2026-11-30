@@ -15,7 +15,7 @@ StatsBomb uses named event types with numeric IDs. Every event in a match has a 
 | 2 | Ball Recovery | Player regains possession from a loose ball |
 | 3 | Dispossessed | Player loses the ball through opponent action (not a failed dribble) |
 | 4 | Duel | Contested situation between two players (aerial or ground) |
-| 5 | Camera On | Signals the stop of the camera to capture gameplay for a replay or video cut (deprecated in data version 1.0.3, when `off_camera` was added) |
+| 5 | Camera On | Signals the stop of the camera to capture gameplay for a replay or video cut (deprecated when `off_camera` was added; see the note below the table) |
 | 6 | Block | Player blocks a shot, pass, or cross |
 | 8 | Offside | Offside infringement resulting from a shot or clearance (non-pass); offsides from passes are recorded as pass outcomes |
 | 9 | Clearance | Defensive action to remove the ball from a dangerous area |
@@ -34,7 +34,7 @@ StatsBomb uses named event types with numeric IDs. Every event in a match has a 
 | 26 | Player On | Player returns to the pitch after a Player Off event (not a substitution) |
 | 27 | Player Off | Player goes or is carried off the pitch without a substitution, usually for injury |
 | 28 | Shield | Player shields the ball from an opponent |
-| 29 | Camera off | Video broadcast leaves gameplay to show a replay, or the video is cut (deprecated in data version 1.0.3, when `off_camera` was added) |
+| 29 | Camera off | Video broadcast leaves gameplay to show a replay, or the video is cut (deprecated when `off_camera` was added; see the note below the table) |
 | 30 | Pass | Any pass between players, including crosses, through balls, etc. |
 | 33 | 50/50 | Contested loose ball between two players |
 | 34 | Half End | Marks the end of each half/period |
@@ -48,11 +48,31 @@ StatsBomb uses named event types with numeric IDs. Every event in a match has a 
 | 42 | Ball Receipt* | Player receives a pass (the asterisk is part of the name) |
 | 43 | Carry | Player moves with the ball at their feet between events |
 
-> The event-type vocabulary and field set below describe the **Events API
-> v8.0.0** feed (`GET /api/v8/events/{match_id}`). Each match also carries a
-> `metadata.data_version` string (see `data-model.md`) — the exact set of
-> fields present on a given match depends on the data version it was collected
-> under.
+The two specifications number the camera deprecation differently. The Open Data
+Events v4.0.0 change log, which uses the match `metadata.data_version` numbers,
+puts it in data version 1.0.3. The change log in the commercial API Events
+v11.0.0 specification puts the same change ("off_camera variable added.
+camera_on and camera_off event-types are now deprecated") under "Data Version
+1.4.0". The v11.0.0 log numbers its entries differently throughout (for example,
+it puts Carry in "Data Version 4.0.0", where the open-data log has 1.1.0), so
+read its numbers as a separate scheme. The v11.0.0 type list does not include 29.
+
+## Commercial API: Events v11.0.0
+
+The ID tables on this page are the vocabulary the open data carries, and the
+test suite checks them against it. The field lists also describe the commercial
+**Events API v11.0.0** feed (`GET https://data.statsbombservices.com/api/v11/events/{match_id}`),
+from the "StatsBomb API Events Structure and Data Specification v11.0.0" PDF
+(last updated 29 July 2026), linked from
+[Hudl's data specifications article](https://support.hudl.com/s/article/data-specifications).
+The specification says earlier versions are reached at `/api/v10/events/{match_id}`.
+
+Fields marked *(API v11)* are in that specification and not in the open-data
+specification. The v11.0.0 release itself added the Phases of Play fields, the
+`advantage` attribute on Offside events and foul type 25 (8 Seconds). Each
+match also carries a `metadata.data_version` string (see `data-model.md`); the
+exact set of fields on a given match depends on the data version it was
+collected under.
 
 ---
 
@@ -87,8 +107,8 @@ Every event shares these base fields:
 - `period` -- 1 = first half, 2 = second half, 3 = first extra, 4 = second extra, 5 = penalties
 - `timestamp` -- time within the period (HH:MM:SS.mmm)
 - `minute` / `second` -- match clock time
-- `possession` -- possession sequence number (increments each time possession changes)
-- `possession_team` -- team that has possession during this event
+- `possession` -- possession sequence number. The v11.0.0 specification says a new possession starts "after a team demonstrate they've established control of the ball", and that "a new possession can begin even if the same team has possession of the ball" (for example, a blocked pass that goes out for a throw-in to the same team). It is not a count of changes of team.
+- `possession_team` -- the team that started this possession in control of the ball. It also appears on opposition events during the possession, such as attempted tackles
 - `play_pattern` -- how the current possession began
 - `location` -- [x, y] in StatsBomb coordinates (120x80 yards)
 - `duration` -- event duration in seconds (0.0 for instantaneous events)
@@ -97,6 +117,55 @@ Every event shares these base fields:
 - `off_camera` -- boolean, present and true only when the event occurred while the camera was off (data then logically inferred)
 - `out` -- boolean, present and true when the event's outcome is the ball going out of bounds
 - `counterpress` -- boolean, on various defensive events (pressure, dribbled past, 50-50, duel, block, interception, non-offensive foul committed): a pressing action within 5 seconds of an open-play turnover
+- `attacking_direction` *(API v11)* -- `"left_to_right"` or `"right_to_left"`: the direction of play for the event's team relative to the camera. Present only when the event has a `team`
+- `set_piece_phase` *(API v11)* -- integer, `1` or `2`: which set-piece phase the event is part of. Absent unless the event happened during a set piece. The specification does not define the phases
+- `defensive_responsibility` *(API v11)* -- see below
+
+### Phases of Play fields *(API v11)*
+
+Added in Events v11.0.0. **Open play only**: set-piece and dead-ball events are
+out of scope.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `control_degree` | float | The current degree of stability in possession. It builds towards 1.0 as the team establishes control; 1.0 means established possession. Absent (not null) when the model output is not present |
+| `is_transition` | boolean | Present whenever `control_degree` is. `true` when the event occurs while `control_degree` is below 1 (unsettled play) |
+| `is_controlled_possession` | boolean | Present whenever `control_degree` is. One value for the whole possession chain: `true` if `control_degree` reached 1 at any point in the possession |
+| `possession_directness` | float | 0 to 1. Near 1: the possession is dominated by sustained progression towards goal; near 0: circulation or recycling. The same for every event in a possession |
+| `player_possession_directness` | float | Unbounded (log-odds spatial progression) during a player's spell on the ball. Positive = advancement towards goal; negative = regression |
+| `location_bucket` | string | The pitch third where the event starts, relative to the possessing team's direction of play: `"defensive_third"`, `"midfield_third"`, `"final_third"`. Absent when the event has no location |
+
+The specification is not consistent: its summary of changes and its field table
+list all six fields, but its data-version change log (Appendix 9) lists five and
+leaves out `location_bucket`.
+
+### Defensive responsibility *(API v11)*
+
+`defensive_responsibility` predicts how likely each defending player is to make
+a defensive response to an attacking event:
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `categories` | array | One or both of `"pressure_like"` and `"interception_like"`, by the type of predicted defensive response |
+| `probability_sum` | float | Sum of all the individual player probabilities |
+| `players` | array | One entry per opposition player, in descending order of probability |
+
+Each `players` entry:
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `player_id` | integer | The player's ID |
+| `probability` | float | Probability that this defender would be expected to make a defensive response. The sum of the two components below |
+| `pressure_like_probability` | float | The pressure-like component, if any |
+| `interception_like_probability` | float | The interception-like component, if any |
+
+### Play pattern: From Counter
+
+The v11.0.0 specification defines play pattern 6 (From Counter) as derived, not
+collected: the possession started with an open-play turnover outside the
+counter-attacking team's final third, was at least 75% direct towards goal (by
+StatsBomb's possession-chain metrics), and travelled at least 18 yards towards
+goal.
 
 ### On-Ball Value fields
 
@@ -141,7 +210,7 @@ The `shot` object is nested within shot events.
 | Field | Type | Description |
 |-------|------|-------------|
 | `statsbomb_xg` | float | xG "chance quality" -- likelihood of scoring from the shot situation (location, GK and blocker positions), **not** considering shot execution |
-| `gk_save_difficulty_xg` | float | Likelihood of the keeper conceding, given shot placement/velocity and keeper position (on-target, unblocked shots only). Some feeds label this field `statsbomb_xg2` |
+| `gk_save_difficulty_xg` | float | Likelihood of the keeper conceding, given shot placement/velocity and keeper position (on-target, unblocked shots only). The v11.0.0 specification says it "replaces the older statsbomb_xg2 metric" |
 | `shot_execution_xg` | float | Likelihood of scoring after execution -- incorporates placement & velocity on top of the `statsbomb_xg` features |
 | `shot_execution_xg_uplift` | float | `shot_execution_xg − statsbomb_xg`; how much execution improved (or, if negative, worsened) the chance |
 | `gk_positioning_xg_suppression` | float | Goal-scoring threat suppressed by the keeper's positioning vs an average keeper |
@@ -160,6 +229,18 @@ The `shot` object is nested within shot events.
 | `redirect` | boolean | Whether the shot was a deflection/redirect |
 | `saved_to_post` | boolean | Whether the keeper saved onto the post |
 | `saved_off_target` | boolean | Whether the keeper saved to a position off target |
+| `deflected` | boolean | *(API v11)* Shot was redirected by another player's touch |
+| `kick_off` | boolean | *(API v11)* The shot was taken from kick-off |
+| `aerial_won` | boolean | *(API v11)* An aerial duel was contested for the shot |
+| `duel_win_probability` | float | *(API v11)* Added if the shot was an aerial duel: the estimated probability of the player winning it, based on the HOPS metric |
+| `shot_shot_assist` | boolean | *(API v11; data version 7.0.0)* The shot was an assist to a shot that did not score |
+| `shot_goal_assist` | boolean | *(API v11; data version 7.0.0)* The shot was an assist to a goal |
+
+The v11.0.0 change log says data version 5.0.0 added the Z coordinate for shots,
+"to indicate the height in yards of the bottom of the ball from the ground at the
+moment of impact". It does not say whether "impact" means the strike or the end of
+the shot, so it is unclear how that wording relates to the z value in
+`end_location`.
 
 ### Shot Techniques
 
@@ -255,6 +336,12 @@ The `pass` object is nested within pass events.
 | `pass_cluster_label` | string | Text description of that cluster, combining its starting third, side of the pitch, length (long/short), primary direction, and modal pass height |
 | `pass_cluster_probability` | float | Probability the pass belongs to `pass_cluster_id`/`label` |
 | `pass_success_probability` | float | Estimated likelihood of the attempted pass being completed, given pitch location, context and target |
+| `duel_win_probability` | float | *(API v11)* Added if the pass was an aerial duel: the estimated probability of the player winning it, based on the HOPS metric |
+| `xclaim` | float | *(API v11)* Probability (0-1) of the goalkeeper claiming the ball |
+| `inswinging` / `outswinging` / `straight` | boolean | *(API v11)* Inswinging, outswinging, or neither, for high/low corner kicks (boolean forms of the technique values) |
+
+The v11.0.0 specification writes the cut-back key as `cut-back`; the open data
+uses `cut_back`.
 
 ### Pass Types
 
@@ -353,6 +440,21 @@ A dribble is an attempt to beat a defender.
 
 A contest between two players.
 
+### Duel Fields
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `type` | object | Type of duel (below) |
+| `outcome` | object | Outcome of the duel (below) |
+| `duel_win_probability` | float | *(API v11)* Added if the duel was aerial: the estimated probability of the player winning it, based on the HOPS metric |
+| `hops_raw_rating` | float | *(API v11)* The current player's raw HOPS rating (e.g. 458.7626) |
+| `hops_rating` | float | *(API v11)* The current player's HOPS rating, normalised to 0-1 |
+| `hops_opponent_raw_rating` | float | *(API v11)* The opponent's raw HOPS rating |
+| `hops_opponent_rating` | float | *(API v11)* The opponent's HOPS rating, normalised to 0-1 |
+
+The specifications tie HOPS to aerial duels (aerial duel win probability here,
+aerial ratings in the team stats). None of them expands the name.
+
 ### Duel Types
 
 | ID | Name |
@@ -372,6 +474,9 @@ A contest between two players.
 | 16 | Success In Play |
 | 17 | Success Out |
 
+The v11.0.0 specification does not list Lost (1) as a duel outcome. The open
+data and kloppy's parser have it.
+
 ---
 
 ## 50/50 (type_id: 33)
@@ -385,8 +490,10 @@ A contest between two players.
 | 3 | Success To Team |
 | 4 | Won |
 
-The Open Data Events v4.0.0 specification gives these outcomes the IDs 108, 109,
-147 and 148. The open data uses 1-4, as above.
+The Open Data Events v4.0.0 specification and the commercial API Events v11.0.0
+specification both give these outcomes the IDs 108 (Won), 109 (Lost), 147
+(Success To Team) and 148 (Success To Opposition). The open data uses 1-4, as
+above. It is not confirmed which IDs the commercial feed sends.
 
 ---
 
@@ -473,7 +580,22 @@ The `goalkeeper` object contains keeper-specific action details.
 | 117 | Punched Out |
 
 The v4 events specification deprecates Lost (1), but older matches in the open
-data still carry it.
+data still carry it. The v11.0.0 change log repeats the deprecation (under data
+version 2.0.0) and its outcome list leaves Lost out.
+
+### Goalkeeper boolean fields *(API v11)*
+
+The v11.0.0 specification also lists these booleans on the `goalkeeper` object,
+alongside the outcome and type values with the same names:
+
+| Field | Description |
+|-------|-------------|
+| `lost_out` | A smother that knocked the ball out of bounds in favour of the opposition |
+| `punched_out` | The keeper punched the ball out of bounds |
+| `shot_saved_off_target` | Keeper save from an opposing shot that was going off target |
+| `shot_saved_to_post` | A save by the goalkeeper that hits the post |
+| `success_in_play` | A smother that knocked the ball to a teammate |
+| `success_out` | A smother that knocked the ball out of bounds in favour of the keeper's team |
 
 ---
 
@@ -501,7 +623,7 @@ data still carry it.
 |-------|------|-------------|
 | `deflection` | boolean | Whether the block deflected the ball |
 | `offensive` | boolean | Whether this was an offensive block |
-| `save_block` | boolean | Whether this block prevented a goal |
+| `save_block` | boolean | A block, by an outfield player, of a shot that was definitely going to be on target (v11.0.0 wording) |
 | `counterpress` | boolean | Whether this block was part of a counterpress |
 
 ---
@@ -540,6 +662,11 @@ data still carry it.
 | 22 | Dive |
 | 23 | Foul Out |
 | 24 | Handball |
+| 25 | 8 Seconds |
+
+Type 25 (the goalkeeper holding the ball for longer than 8 seconds) was added in
+API Events v11.0.0. It is in that specification only; the sampled open data does
+not carry it.
 
 ### Card Types
 
@@ -551,7 +678,69 @@ data still carry it.
 
 The same IDs apply to `bad_behaviour.card`. The Open Data Events v4.0.0
 specification lists 5 as Yellow Card and 7 as Red Card. The open data itself,
-and kloppy's StatsBomb parser, use 5 = Red Card and 7 = Yellow Card.
+kloppy's StatsBomb parser and the commercial API Events v11.0.0 specification
+use 5 = Red Card and 7 = Yellow Card.
+
+---
+
+## Foul Won (type_id: 21)
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `defensive` | boolean | The foul was won when out of possession |
+| `advantage` | boolean | Play continued (the referee played advantage) |
+| `penalty` | boolean | A penalty was awarded |
+
+---
+
+## Offside (type_id: 8)
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `advantage` | boolean | *(API v11)* Play continued (the referee played advantage). Added in v11.0.0 |
+
+---
+
+## Miscontrol (type_id: 38)
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `aerial_won` | boolean | The miscontrol was an aerial |
+| `duel_win_probability` | float | *(API v11)* Added if the miscontrol was part of an aerial duel: the estimated probability of the player winning it, based on the HOPS metric |
+
+---
+
+## Injury Stoppage (type_id: 40)
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `in_chain` | boolean | The ball was in the injured player's team's possession before the stoppage began |
+
+---
+
+## Half Start (type_id: 18) and Half End (type_id: 34)
+
+| Event | Attribute (as the specifications write it) | Description |
+|-------|-------|-------------|
+| Half Start | Late Video Start | The match video started after kick-off |
+| Half End | Early Video End | The match video ended before the period's final whistle |
+| Half End | Match Suspended | The referee decided to end or postpone the match |
+
+Both the Open Data Events v4.0.0 and the API Events v11.0.0 specifications give
+these attributes as display names, and the v11.0.0 change log writes them with
+hyphens (`late-video-start`). Neither gives the JSON key, so the exact key is not
+confirmed here.
+
+---
+
+## Player Off (type_id: 27)
+
+| Field | Type | Description |
+|-------|------|-------------|
+| Permanent | boolean | The player left the game permanently: no substitutes were left, but the player could not return because of injury |
+
+Both specifications write this attribute as "Permanent"; neither gives the JSON
+key.
 
 ---
 
@@ -567,6 +756,7 @@ and kloppy's StatsBomb parser, use 5 = Red Card and 7 = Yellow Card.
 | `right_foot` | boolean | Whether the clearance was with right foot |
 | `left_foot` | boolean | Whether the clearance was with left foot |
 | `other` | boolean | Whether cleared with another body part |
+| `duel_win_probability` | float | *(API v11)* Added if the clearance was an aerial duel: the estimated probability of the player winning it, based on the HOPS metric |
 
 ### Clearance Body Parts
 
@@ -661,4 +851,6 @@ StatsBomb uses a fixed set of position IDs across all events:
 
 Position 0 (Substitute) appears in the `position` field of some events in the
 open data. Starting XI lineups and shot freeze frames use 1-25 only. The events specification
-abbreviates 23 as ST (Striker); the data names it Center Forward.
+abbreviates 23 as ST (Striker); the data names it Center Forward. The commercial
+Lineups v5.0.0 specification says Secondary Striker (25) "has been deprecated as a
+position for future matches".
