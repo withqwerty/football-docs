@@ -1,9 +1,9 @@
 ---
 source_url: https://docs.sportmonks.com/football/llms-full.txt
-archived_url: https://web.archive.org/web/20261125124744/https://docs.sportmonks.com/v3/llms-full.txt
+archived_url: https://web.archive.org/web/20261130182242/https://docs.sportmonks.com/v3/llms-full.txt
 source_type: llms_txt
 upstream_version: v3
-crawled_at: 2026-08-31T00:17:40.848Z
+crawled_at: 2026-11-30T18:17:11.845Z
 ---
 # Error codes
 
@@ -212,7 +212,7 @@ const url = `https://api.sportmonks.com/v3/football/fixtures?api_token=${API_TOK
    * ❌ Hardcoding tokens in frontend code (security risk)
    * ❌ Including quotes around the token
    * ❌ Adding spaces before or after the token
-   * ❌ Using header authentication (use query parameter instead)
+   * ❌ Exposing a token in frontend code or logs
 
 **Security best practices:**
 
@@ -426,12 +426,17 @@ for (let i = 0; i < 1000; i++) {
   fetch(url); // Hitting rate limit!
 }
 
-// ✅ Correct - with delay
+// ✅ Correct - a configured limiter accounts for every request.
+const budget = Number(process.env.SPORTMONKS_ENTITY_BUDGET);
+if (!Number.isInteger(budget) || budget <= 0) throw new Error('Set a positive entity budget.');
+const limiter = new RateLimiter(budget, 3600);
 for (let i = 0; i < 1000; i++) {
+  await limiter.throttle();
   await fetch(url);
-  await sleep(100); // 100ms delay
 }
 ```
+
+The shorthand `fetch(url)` calls are illustrative. Use a full URL, raw-token authentication, and parsed responses in production.
 
 **2. Inefficient API usage**
 
@@ -456,25 +461,35 @@ for (const stat of statistics) {
 }
 
 // ✅ Correct - fetch once and cache
-const allTypes = await fetch('/types');
-const typesMap = new Map(allTypes.data.map(t => [t.id, t]));
-// Use cached types for lookups
+const allTypes = await getCompleteTypesCatalogue();
+const typesMap = new Map(allTypes.map(t => [t.id, t]));
+// Cache only a successful, complete catalogue. Never cache a partial response.
 ```
 
-**Example error response:**
-
-```json
-{
-  "error": "Too Many Requests",
-  "message": "Rate limit of 3000 requests per hour exceeded.",
-  "retry_after": 1847,
-  "rate_limit": {
-    "remaining": 0,
-    "total": 3000,
-    "resets_in": "30:47"
+```javascript
+async function getCompleteTypesCatalogue() {
+  const all = [];
+  for (let page = 1; ; page += 1) {
+    const response = await fetch(
+      `https://api.sportmonks.com/v3/core/types?page=${page}`,
+      { headers: { Authorization: process.env.SPORTMONKS_TOKEN } }
+    );
+    if (!response.ok) throw new Error(`Types request failed: ${response.status}`);
+    const payload = await response.json();
+    if (!Array.isArray(payload.data)) throw new Error('Invalid Types response');
+    all.push(...payload.data);
+    if (!payload.pagination?.has_more) return all;
   }
 }
 ```
+
+**Minimal response shape:**
+
+```http
+HTTP/1.1 429 Too Many Requests
+```
+
+This is illustrative, not a documented wire payload. Inspect the received JSON and any available reset metadata. Do not exhaust quota to test a 429.
 
 **How to fix:**
 
@@ -496,27 +511,38 @@ const typesMap = new Map(allTypes.data.map(t => [t.id, t]));
 ```javascript
 class RateLimiter {
   constructor(maxRequests, perSeconds) {
+    if (!Number.isInteger(maxRequests) || maxRequests <= 0) {
+      throw new Error('maxRequests must be a positive integer.');
+    }
+    if (!Number.isFinite(perSeconds) || perSeconds <= 0) {
+      throw new Error('perSeconds must be a positive finite number.');
+    }
     this.maxRequests = maxRequests;
     this.perSeconds = perSeconds;
     this.requests = [];
   }
   
   async throttle() {
-    const now = Date.now();
-    this.requests = this.requests.filter(time => now - time < this.perSeconds * 1000);
-    
-    if (this.requests.length >= this.maxRequests) {
+    for (;;) {
+      const now = Date.now();
+      this.requests = this.requests.filter(
+        time => now - time < this.perSeconds * 1000
+      );
+      if (this.requests.length < this.maxRequests) {
+        this.requests.push(now);
+        return;
+      }
       const oldestRequest = this.requests[0];
       const waitTime = (this.perSeconds * 1000) - (now - oldestRequest);
-      await new Promise(resolve => setTimeout(resolve, waitTime));
+      await new Promise(resolve => setTimeout(resolve, Math.max(0, waitTime)));
     }
-    
-    this.requests.push(Date.now());
   }
 }
 
 // Usage
-const limiter = new RateLimiter(3000, 3600); // 3000 requests per hour
+const budget = Number(process.env.SPORTMONKS_ENTITY_BUDGET);
+if (!Number.isInteger(budget) || budget <= 0) throw new Error('Set a positive entity budget.');
+const limiter = new RateLimiter(budget, 3600);
 
 async function makeRequest(url) {
   await limiter.throttle();
@@ -524,38 +550,41 @@ async function makeRequest(url) {
 }
 ```
 
-**3. Implement retry with exponential backoff:**
+Use one limiter instance per entity stream. Coordinate through a shared queue or counter when several processes send requests.
+
+**3. Apply a bounded retry policy:**
 
 ```javascript
-async function fetchWithRetry(url, maxRetries = 3) {
-  for (let i = 0; i < maxRetries; i++) {
-    try {
-      const response = await fetch(url);
-      
-      if (response.status === 429) {
-        const retryAfter = response.headers.get('Retry-After') || Math.pow(2, i);
-        console.log(`Rate limited. Retrying after ${retryAfter} seconds...`);
-        await sleep(retryAfter * 1000);
-        continue;
-      }
-      
-      return response;
-    } catch (error) {
-      if (i === maxRetries - 1) throw error;
-      await sleep(Math.pow(2, i) * 1000);
+async function fetchWith429Policy(send, maxAttempts = 2, maxWaitMs = 3600000) {
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    const response = await send(); // `send` enters the local limiter.
+    if (response.status !== 429) return response;
+    let body = {};
+    try { body = await response.json(); } catch {}
+    const reset = body.rate_limit?.resets_in_seconds;
+    const retryAfterHeader = response.headers.get('retry-after');
+    const retryAfter = retryAfterHeader?.trim() ? Number(retryAfterHeader) : NaN;
+    const seconds = Number.isFinite(reset) ? reset : retryAfter;
+    if (!Number.isFinite(seconds) || seconds < 0 || attempt === maxAttempts) {
+      throw new Error('Rate limited: defer this work for scheduling or review.');
     }
+    if (seconds * 1000 > maxWaitMs) {
+      throw new Error('Rate-limit reset exceeds the application wait limit.');
+    }
+    await sleep(seconds * 1000);
   }
+  throw new Error('Rate limited: maximum attempts reached.');
 }
 ```
 
 **4. Optimisation strategies:**
 
-| Strategy             | Savings | How                                      |
-| -------------------- | ------- | ---------------------------------------- |
-| Use includes         | 50-80%  | Combine related data in one request      |
-| Cache reference data | 30-50%  | Store types, states, leagues locally     |
-| Batch operations     | 40-60%  | Use multi-ID endpoints where available   |
-| Smart polling        | 30-40%  | Only poll live matches, reduce frequency |
+| Strategy             | How                                                  |
+| -------------------- | ---------------------------------------------------- |
+| Use includes         | Combine related data where supported                 |
+| Cache reference data | Store complete, successful catalogues locally        |
+| Batch operations     | Use multi-ID endpoints where available               |
+| Smart polling        | Poll a shared collection feed and budget each stream |
 
 **Example - Before & after optimisation:**
 
@@ -573,8 +602,8 @@ for (const fixtureId of fixtureIds) {
 const fixtures = await fetch(
   `/fixtures/multi/${fixtureIds.join(',')}?include=participants;events;statistics.type`
 );
-// Then fetch types once and cache
-const types = await fetch('/types');
+// Then load, validate, and cache the complete Types catalogue.
+const types = await getCompleteTypesCatalogue();
 ```
 
 **5. Monitor your usage:**
@@ -768,8 +797,7 @@ class SportmonksAPI {
           throw new Error(`Not Found: Resource doesn't exist`);
           
         case 429:
-          const retryAfter = data.retry_after || 60;
-          throw new Error(`Rate Limited: Retry after ${retryAfter} seconds`);
+          throw new Error('Rate limited: use available reset metadata, then defer or reschedule.');
           
         case 500:
           throw new Error('Server Error: Try again later or contact support');
@@ -844,13 +872,9 @@ class SportmonksAPI:
                 raise LookupError('Not Found: Resource does not exist')
             
             elif response.status_code == 429:
-                if retry_count < 3:
-                    retry_after = response.json().get('retry_after', 60)
-                    print(f"Rate limited. Retrying after {retry_after} seconds...")
-                    time.sleep(retry_after)
-                    return self.request(endpoint, params, retry_count + 1)
-                else:
-                    raise Exception('Rate limit exceeded. Max retries reached.')
+                raise RuntimeError(
+                    'Rate limited: use available reset metadata, then defer or reschedule.'
+                )
             
             elif response.status_code == 500:
                 if retry_count < 2:

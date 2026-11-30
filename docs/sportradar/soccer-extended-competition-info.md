@@ -1,9 +1,9 @@
 ---
 source_url: https://developer.sportradar.com/soccer/reference/soccer-extended-competition-info
-archived_url: https://web.archive.org/web/20261125125032/https://developer.sportradar.com/soccer/reference/soccer-extended-competition-info
+archived_url: https://web.archive.org/web/20261125233221/https://developer.sportradar.com/soccer/reference/soccer-extended-competition-info
 source_type: llms_txt
 upstream_version: Soccer v4 / Soccer Extended v4
-crawled_at: 2026-09-24T09:30:51.194Z
+crawled_at: 2026-11-30T18:16:45.738Z
 ---
 # Competition Info
 

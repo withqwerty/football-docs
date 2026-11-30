@@ -1,9 +1,9 @@
 ---
 source_url: https://developer.sportradar.com/soccer/reference/soccer-extended-season-lineups
-archived_url: https://web.archive.org/web/20261125131855/https://developer.sportradar.com/soccer/reference/soccer-extended-season-lineups
+archived_url: https://web.archive.org/web/20261126100153/https://developer.sportradar.com/soccer/reference/soccer-extended-season-lineups
 source_type: llms_txt
 upstream_version: Soccer v4 / Soccer Extended v4
-crawled_at: 2026-09-24T09:30:51.196Z
+crawled_at: 2026-11-30T18:16:45.742Z
 ---
 # Season Lineups
 
@@ -13,9 +13,9 @@ crawled_at: 2026-09-24T09:30:51.196Z
 
   30s Time To Live / Cache
 
-> 📘 Displaying Lineups
->
-> Learn how to use Season Lineups to pull lineups across a season's matches in our [Rosters, Lineups, and Transfers](https://developer.sportradar.com/soccer/docs/soccer-ig-rosters-lineups-transfers) integration scenario.
+  ### Displaying Lineups
+
+  Learn how to use Season Lineups to pull lineups across a season's matches in our [Rosters, Lineups, and Transfers](https://developer.sportradar.com/soccer/docs/soccer-ig-rosters-lineups-transfers) integration scenario.
 
 ***
 

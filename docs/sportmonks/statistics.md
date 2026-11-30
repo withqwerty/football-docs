@@ -1,9 +1,9 @@
 ---
 source_url: https://docs.sportmonks.com/football/llms-full.txt
-archived_url: https://web.archive.org/web/20261125124744/https://docs.sportmonks.com/v3/llms-full.txt
+archived_url: https://web.archive.org/web/20261130182242/https://docs.sportmonks.com/v3/llms-full.txt
 source_type: llms_txt
 upstream_version: v3
-crawled_at: 2026-08-31T00:17:40.856Z
+crawled_at: 2026-11-30T18:17:11.855Z
 ---
 # Statistics
 
@@ -24,4 +24,4 @@ You can find an overview of all the statistics we offer below.
 
 ---
 
-[Next Page](/v3/llms-full.txt/1)
+[Next Page](https://docs.sportmonks.com/v3/llms-full.txt/1)

@@ -1,9 +1,9 @@
 ---
 source_url: https://docs.sportmonks.com/football/llms-full.txt
-archived_url: https://web.archive.org/web/20261125124744/https://docs.sportmonks.com/v3/llms-full.txt
+archived_url: https://web.archive.org/web/20261130182242/https://docs.sportmonks.com/v3/llms-full.txt
 source_type: llms_txt
 upstream_version: v3
-crawled_at: 2026-08-31T00:17:40.847Z
+crawled_at: 2026-11-30T18:17:11.843Z
 ---
 # Nested includes
 
@@ -11,7 +11,7 @@ The nested include allows you to further enrich your data by requesting more inf
 
 ### Create your request&#x20;
 
-For example, in our [includes tutorial ](/v3/tutorials-and-guides/tutorials/includes)you’ve enriched your [GET Fixture by Date](/v3/endpoints-and-entities/endpoints/fixtures/get-fixtures-by-date) request with the `participant`, and `events` includes:
+For example, in our [includes tutorial ](https://docs.sportmonks.com/v3/tutorials-and-guides/tutorials/includes)you’ve enriched your [GET Fixture by Date](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/fixtures/get-fixtures-by-date) request with the `participant`, and `events` includes:
 
 ```javascript
 https://api.sportmonks.com/v3/football/fixtures/date/2022-09-03?api_token=YOUR_TOKEN&include=participants;events
@@ -121,7 +121,7 @@ But what if we want to know more about the players, who scored a goal, like thei
 The nested includes are represented in the form of dots (.), which are then linked to a standard include. This shows their relationship.&#x20;
 
 {% hint style="info" %}
-Check our [syntax section](/v3/api/syntax) for a complete syntax overview.
+Check our [syntax section](https://docs.sportmonks.com/v3/api/syntax) for a complete syntax overview.
 {% endhint %}
 
 Because the include event is related to a player. You can add `.player` to the include, which will result in the nested include: `events.player`

@@ -1,9 +1,9 @@
 ---
 source_url: https://developer.sportradar.com/soccer/reference/soccer-extended-season-standings
-archived_url: https://web.archive.org/web/20261125132409/https://developer.sportradar.com/soccer/reference/soccer-extended-season-standings
+archived_url: https://web.archive.org/web/20261126011846/https://developer.sportradar.com/soccer/reference/soccer-extended-season-standings
 source_type: llms_txt
 upstream_version: Soccer v4 / Soccer Extended v4
-crawled_at: 2026-09-24T09:30:51.196Z
+crawled_at: 2026-11-30T18:16:45.743Z
 ---
 # Season Standings
 
@@ -32,7 +32,8 @@ crawled_at: 2026-09-24T09:30:51.196Z
 | `parent_group_id` | `season_standing` - `groups` - `group` | String | Unique ID for a parent of a season's group. For example, Eastern Conference (`sr:league:71197`) could be a child of MLS (`sr:league:71197`) <br /><br />ex. `sr:league:71197` |
 | `end_date` | `season_standing` - `groups` - `group` - `stage` | Date | End date of a season's stage<br /><br />ex. `2024-05-19` |
 | `order` | `season_standing` - `groups` - `group` - `stage` | Integer | Order of a stage within a competition |
-| `phase` | `season_standing` - `groups` - `group` - `stage` | String | Name of a season's stage<br /><br />ex. `regular season`, `preliminary_round`, `qualification` |
+| `phase` | `season_standing` - `groups` - `group` - `stage` | String | General phase of a stage within a season.<br /><br />ex. `regular season`, `preliminary_round`, `qualification` |
+| `phase_type` | `season_standing` - `groups` - `group` - `stage` | String | Canonical, granular stage type. More specific than `phase`, and together with `type` forms a unique key `(type, phase_type)` for each stage within a season.<br /><br />ex. `apertura`, `clausura`, `group_stage`, `regular_season`, `playoffs` |
 | `start_date` | `season_standing` - `groups` - `group` - `stage` | Date | Start date of a season's stage<br /><br />ex. `2023-08-11` |
 | `type` | `season_standing` - `groups` - `group` - `stage` | String | Type of a season's stage<br /><br />`cup`, `league` |
 | `year` | `season_standing` - `groups` - `group` - `stage` | String | Year of a season's stage<br /><br />ex. `23/24` |

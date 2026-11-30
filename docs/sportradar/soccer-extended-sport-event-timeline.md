@@ -1,9 +1,9 @@
 ---
 source_url: https://developer.sportradar.com/soccer/reference/soccer-extended-sport-event-timeline
-archived_url: https://web.archive.org/web/20261125133849/https://developer.sportradar.com/soccer/reference/soccer-extended-sport-event-timeline
+archived_url: https://web.archive.org/web/20261127043430/https://developer.sportradar.com/soccer/reference/soccer-extended-sport-event-timeline
 source_type: llms_txt
 upstream_version: Soccer v4 / Soccer Extended v4
-crawled_at: 2026-09-24T09:30:51.199Z
+crawled_at: 2026-11-30T18:16:45.746Z
 ---
 # Sport Event Timeline
 
@@ -69,4 +69,4 @@ crawled_at: 2026-09-24T09:30:51.199Z
 | `x` | `timeline` - `event` | Integer | Horizontal X coordinate of a timeline event. `x` is a number between `0` and `100`. The reference point `0` is at the home team’s goal. See our [FAQ](https://developer.sportradar.com/soccer/reference/soccer-extended-faq#ball-location) for additional information on ball location. |
 | `y` | `timeline` - `event` | Integer | Vertical Y coordinate of a timeline event. `y` is a number between `0` and `100`. The reference point `0` is on the top of the pitch where the home team’s goal is on the left hand side. See our [FAQ](https://developer.sportradar.com/soccer/reference/soccer-extended-faq#ball-location) for additional information on ball location. |
 
-Also returns these data points, documented on the page named in brackets: Category & Sport (`soccer-extended-competitor-schedules`), Competition (`soccer-extended-competitor-schedules`), Group (`soccer-extended-competitor-schedules`), Round (`soccer-extended-competitor-schedules`), Season (`soccer-extended-competitor-schedules`), Stage (`soccer-extended-competitor-schedules`), Player (`soccer-extended-competitor-summaries`), Sport Event (`soccer-extended-competitor-schedules`), Sport Event - Channel (`soccer-extended-competitor-schedules`), Sport Event - Referee (`soccer-extended-competitor-schedules`), Sport Event - Coverage Properties (`soccer-extended-competitor-summaries`), Sport Event Situation (`soccer-extended-league-timeline`), Sport Event Status (`soccer-extended-competitor-schedules`), Ball Location (`soccer-extended-competitor-schedules`), Player Event Details (`soccer-extended-league-timeline`), Match Stats (Player) (`soccer-extended-competitor-summaries`), Match Stats (Team) (`soccer-extended-competitor-summaries`), Venue (`soccer-extended-competitor-schedules`).
+Also returns these data points, documented on the page named in brackets: Category & Sport (`soccer-extended-competitor-schedules`), Competition (`soccer-extended-competitor-schedules`), Group (`soccer-extended-competitor-schedules`), Round (`soccer-extended-competitor-schedules`), Season (`soccer-extended-competitor-schedules`), Stage (`soccer-extended-competitor-schedules`), Player (`soccer-extended-competitor-summaries`), Sport Event (`soccer-extended-competitor-schedules`), Sport Event - Channel (`soccer-extended-competitor-schedules`), Sport Event - Referee (`soccer-extended-competitor-schedules`), Sport Event - Coverage Properties (`soccer-extended-competitor-summaries`), Sport Event Situation (`soccer-extended-league-timeline`), Sport Event Status (`soccer-extended-competitor-schedules`), Ball Location (`soccer-extended-competitor-schedules`), Player Event Details (`soccer-extended-league-timeline`), Match Stats (Player) (`soccer-extended-competitor-summaries`), Match Stats (Team) (`soccer-extended-sport-event-summary`), Venue (`soccer-extended-competitor-schedules`).

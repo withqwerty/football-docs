@@ -1,9 +1,9 @@
 ---
 source_url: https://docs.sportmonks.com/football/llms-full.txt
-archived_url: https://web.archive.org/web/20261125124744/https://docs.sportmonks.com/v3/llms-full.txt
+archived_url: https://web.archive.org/web/20261130182242/https://docs.sportmonks.com/v3/llms-full.txt
 source_type: llms_txt
 upstream_version: v3
-crawled_at: 2026-08-31T00:17:40.854Z
+crawled_at: 2026-11-30T18:17:11.853Z
 ---
 # GET All Leagues
 
@@ -64,20 +64,20 @@ https://api.sportmonks.com/v3/football/leagues
 {% tabs %}
 {% tab title="Query parameters" %}
 
-<table><thead><tr><th>Name</th><th width="232.66666666666666">Required?</th><th>Description</th></tr></thead><tbody><tr><td><code>api_token</code></td><td><p>YES </p><p>Another option is to provide the API token in the header.</p></td><td>Your unique API token. Ex. ?api_token=YOUR_TOKEN</td></tr><tr><td><code>include</code></td><td>NO</td><td>Enrich the API response with more data by using includes. Ex. &#x26;include=participants;events</td></tr><tr><td><code>select</code></td><td>NO</td><td>Select specific fields on the<a href="https://docs.sportmonks.com/football2/endpoints-and-entities/entities/fixtures"> base entity</a>. Read how to select fields in our <a href="https://docs.sportmonks.com/football2/api/request-options/selecting-fields">tutorial</a>.</td></tr><tr><td><code>filters</code></td><td>NO</td><td>Filter the API response on multiple related entities. There are static filters and dynamic filters.​<br><br>Please find the possibilities in the Static and Dynamic Filter tab.</td></tr><tr><td><code>locale</code></td><td>NO</td><td>Translate name fields of the API Response in your selected language. Find more information and which languages are available on our <a href="/pages/IAfEN1RMb8ia2qKBsVkk">translations page</a>.</td></tr></tbody></table>
+<table><thead><tr><th>Name</th><th width="232.66666666666666">Required?</th><th>Description</th></tr></thead><tbody><tr><td><code>api_token</code></td><td><p>YES </p><p>Another option is to provide the API token in the header.</p></td><td>Your unique API token. Ex. ?api_token=YOUR_TOKEN</td></tr><tr><td><code>include</code></td><td>NO</td><td>Enrich the API response with more data by using includes. Ex. &#x26;include=participants;events</td></tr><tr><td><code>select</code></td><td>NO</td><td>Select specific fields on the<a href="https://docs.sportmonks.com/football2/endpoints-and-entities/entities/fixtures"> base entity</a>. Read how to select fields in our <a href="https://docs.sportmonks.com/football2/api/request-options/selecting-fields">tutorial</a>.</td></tr><tr><td><code>filters</code></td><td>NO</td><td>Filter the API response on multiple related entities. There are static filters and dynamic filters.​<br><br>Please find the possibilities in the Static and Dynamic Filter tab.</td></tr><tr><td><code>locale</code></td><td>NO</td><td>Translate name fields of the API Response in your selected language. Find more information and which languages are available on our <a href="https://docs.sportmonks.com/v3/api/translations-beta">translations page</a>.</td></tr></tbody></table>
 {% endtab %}
 
 {% tab title="Static filters" %}
-**Static filters** are always the same and filter in one specific way without any custom options. Each static filter is listed below and has a description of how it filters. For more information, please look at our[ Filters page](/v3/api/request-options/filtering).<br>
+**Static filters** are always the same and filter in one specific way without any custom options. Each static filter is listed below and has a description of how it filters. For more information, please look at our[ Filters page](https://docs.sportmonks.com/v3/api/request-options/filtering).<br>
 
 <table><thead><tr><th>Static filters</th><th>Available on Entity</th><th width="154">Description</th><th>Example</th></tr></thead><tbody><tr><td><code>IdAfter</code></td><td>All</td><td>Filter all leagues starting from a certain league ID. </td><td><code>&#x26;filters=IdAfter:leagueID</code><br><br><code>&#x26;filters=IdAfter:12</code></td></tr></tbody></table>
 {% endtab %}
 
 {% tab title="Dynamic filters" %}
-The **dynamic filters** are based on entities and includes. Each dynamic filter uses an entity to filter on and one entity to apply the filter on. Below are examples with explanations of how filters are set up. For more information, please look at our[ Filters page](/v3/api/request-options/filtering).
+The **dynamic filters** are based on entities and includes. Each dynamic filter uses an entity to filter on and one entity to apply the filter on. Below are examples with explanations of how filters are set up. For more information, please look at our[ Filters page](https://docs.sportmonks.com/v3/api/request-options/filtering).
 
 {% hint style="info" %}
-Using an include? Check their respective filters on their entity page. For example if you use `&include=fixtures`, you can apply [fixture-related filters](/v3/endpoints-and-entities/entities/fixture#fixture-entity-filters).&#x20;
+Using an include? Check their respective filters on their entity page. For example if you use `&include=fixtures`, you can apply [fixture-related filters](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/fixture#fixture-entity-filters).&#x20;
 {% endhint %}
 
 <table><thead><tr><th>Dynamic filters</th><th>Available on Entity</th><th width="154">Description</th><th>Example</th></tr></thead><tbody><tr><td><code>countries</code></td><td>Coaches, Leagues, Players, Teams, and way more.<br><br>Check this <a href="https://docs.sportmonks.com/football2/v/core/endpoints/filters/get-all-entity-filters">endpoint</a> for all possibilities.</td><td>Filter the leagues based on countries.</td><td><code>&#x26;include=country&#x26;filters=leagueCountries:countryIDs</code><br><br><code>&#x26;include=country&#x26;filters=leagueCountries:41</code></td></tr><tr><td><code>seasons</code></td><td>Statistics (players, team, coaches, referees), Standings, and way more.<br><br>Check this <a href="https://docs.sportmonks.com/football2/v/core/endpoints/filters/get-all-entity-filters">endpoint</a> for all possibilities.</td><td>Filter statistics, standings and topscorers based on seasons.</td><td><code>&#x26;include=seasons.statistics&#x26;filters=seasonStatisticTypes:TypeIDs</code><br><br><code>&#x26;include=seasons.statistics&#x26;filters=seasonStatisticTypes:52</code></td></tr><tr><td><code>types</code></td><td>Statistics, Events, Lineup, and way more.<br><br>Check this <a href="https://docs.sportmonks.com/football2/v/core/endpoints/filters/get-all-entity-filters">endpoint</a> for all possibilities.</td><td>Filter the league stages on a selection of type ID's separated by a comma. </td><td><code>&#x26;include=stages.type&#x26;filters=stageTypes:TypeIDs</code><br><br><code>&#x26;include=stages.type&#x26;filters=stageTypes:224</code></td></tr></tbody></table>
@@ -86,7 +86,7 @@ Using an include? Check their respective filters on their entity page. For examp
 
 ### Filters
 
-More information on how to use filters can be found on our tutorials on how to [filter](https://docs.sportmonks.com/football2/api/request-options/filtering). If you want more information on which filters to use you can check out the following [endpoint](/v3/core-api/endpoints/filters/get-all-entity-filters):
+More information on how to use filters can be found on our tutorials on how to [filter](https://docs.sportmonks.com/football2/api/request-options/filtering). If you want more information on which filters to use you can check out the following [endpoint](https://docs.sportmonks.com/v3/core-api/endpoints/filters/get-all-entity-filters):
 
 {% hint style="info" %}
 
@@ -110,13 +110,13 @@ You can use a total of `2` nested includes on this endpoint
 
 ### Include options
 
-[`sport`](https://docs.sportmonks.com/v3/core-api/)  [`country`](https://docs.sportmonks.com/v3/core-api/)  [`stages`](/v3/endpoints-and-entities/entities/league-season-schedule-stage-and-round#stage) [`latest`](/v3/endpoints-and-entities/entities/fixture#fixture) [`upcoming`](/v3/endpoints-and-entities/entities/fixture#fixture) [`inplay`](/v3/endpoints-and-entities/entities/fixture#fixture) [`today`](/v3/endpoints-and-entities/entities/fixture#fixture) [`currentSeason`](/v3/endpoints-and-entities/entities/league-season-schedule-stage-and-round#season) [`seasons`](/v3/endpoints-and-entities/entities/league-season-schedule-stage-and-round#season)
+[`sport`](https://docs.sportmonks.com/v3/core-api/)  [`country`](https://docs.sportmonks.com/v3/core-api/)  [`stages`](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/league-season-schedule-stage-and-round#stage) [`latest`](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/fixture#fixture) [`upcoming`](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/fixture#fixture) [`inplay`](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/fixture#fixture) [`today`](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/fixture#fixture) [`currentSeason`](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/league-season-schedule-stage-and-round#season) [`seasons`](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/league-season-schedule-stage-and-round#season)
 
 ### **Related Entities:**
 
 Get an overview and explanation of all the fields returned in the API response. The related entities for the leagues endpoints are:
 
-* [League](/v3/endpoints-and-entities/entities/league-season-schedule-stage-and-round#league)
+* [League](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/league-season-schedule-stage-and-round#league)
 
 ### Postman
 

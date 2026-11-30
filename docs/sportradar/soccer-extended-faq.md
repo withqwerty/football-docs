@@ -1,9 +1,9 @@
 ---
 source_url: https://developer.sportradar.com/soccer/reference/soccer-extended-faq
-archived_url: https://web.archive.org/web/20261125130129/https://developer.sportradar.com/soccer/reference/soccer-extended-faq
+archived_url: https://web.archive.org/web/20261126012309/https://developer.sportradar.com/soccer/reference/soccer-extended-faq
 source_type: llms_txt
 upstream_version: Soccer v4 / Soccer Extended v4
-crawled_at: 2026-09-24T09:30:51.201Z
+crawled_at: 2026-11-30T18:16:45.747Z
 ---
 # Extended FAQs
 
@@ -196,7 +196,7 @@ Friendly competitions are handled uniquely, with coverage being set on a case-by
 
 ### Why does the coverage of a cup competition not match the data?
 
-For cup competitions, coverage levels may vary from the early rounds to latter stages. Coverage properties are set at a competition level and display the best coverage we offer
+For cup competitions, coverage levels may vary from the early rounds to later stages. Coverage properties are set at the competition level and reflect the coverage of the round
 ... (example cut here; 3 KB in the source page)
 ```xml Sample (Season Info)
 <sport_event_properties basic_play_by_play="false" basic_player_stats="false" basic_team_stats="false" extended_player_stats="false" extended_team_stats="false" deeper_play_by_play="false" deeper_team_stats="false" deeper_player_stats="false" lineups="false" goal_scorers="false" scores="live" assists="false"/>
@@ -1218,7 +1218,7 @@ ex. `form="WDDLWW"`
 
 ### Why does the coverage of past seasons not match the data?
 
-Coverage properties are set at a competition level and only reflect the current or last season of that competition. Previous seasons may have greater or lesser coverage.
+Coverage properties are set at the competition level and reflect the competition's current coverage. Completed matches, including matches from previous seasons, carry the competition's current properties rather than the properties that applied when they were played, and the data their match feeds return follows the current properties. For example, while a cup competition is in its early rounds, last season's final shows the early-round coverage.
 
 <br />
 
@@ -1261,6 +1261,14 @@ Here are the valid pitch values:
 * `good`
 * `medium`
 * `bad`
+
+<br />
+
+### Why are the weather conditions missing for some matches?
+
+The weather values within `sport_event_conditions` are optional. Their availability often depends on the level of scout coverage for a given match, so they may be populated for some matches in a season and absent for others.
+
+Treat these values as optional in your integration — their absence is expected behavior rather than missing data.
 
 <br />
 

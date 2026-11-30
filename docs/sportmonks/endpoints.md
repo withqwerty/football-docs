@@ -1,9 +1,9 @@
 ---
 source_url: https://docs.sportmonks.com/football/llms-full.txt
-archived_url: https://web.archive.org/web/20261125124744/https://docs.sportmonks.com/v3/llms-full.txt
+archived_url: https://web.archive.org/web/20261130182242/https://docs.sportmonks.com/v3/llms-full.txt
 source_type: llms_txt
 upstream_version: v3
-crawled_at: 2026-08-31T00:17:40.849Z
+crawled_at: 2026-11-30T18:17:11.846Z
 ---
 # Endpoints
 
@@ -202,10 +202,10 @@ Each section below is collapsed by default - click a category to expand it.
 
 <summary><strong>Match facts</strong></summary>
 
-* [GET All available Match Facts](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/match-facts-beta/get-all-available-match-facts)
-* [GET Match Facts by Fixture ID](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/match-facts-beta/get-match-facts-by-fixture-id)
-* [GET Match Facts by Date Range](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/match-facts-beta/get-match-facts-by-date-range)
-* [GET Match Facts by League ID](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/match-facts-beta/get-match-facts-by-league-id)
+* [GET All available Match Facts](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/match-facts/get-all-available-match-facts)
+* [GET Match Facts by Fixture ID](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/match-facts/get-match-facts-by-fixture-id)
+* [GET Match Facts by Date Range](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/match-facts/get-match-facts-by-date-range)
+* [GET Match Facts by League ID](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/match-facts/get-match-facts-by-league-id)
 
 </details>
 
@@ -223,9 +223,9 @@ Each section below is collapsed by default - click a category to expand it.
 
 <summary><strong>Team of the Week (TOTW) (beta)</strong></summary>
 
-* [GET All available TOTWs](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/team-of-the-week-totw-beta/get-all-available-totws)
-* [GET TOTW per Round](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/team-of-the-week-totw-beta/get-totw-per-round)
-* [GET Latest TOTW](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/team-of-the-week-totw-beta/get-latest-totw)
+* [GET All available TOTWs](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/team-of-the-week-totw/get-all-available-totws)
+* [GET TOTW per Round](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/team-of-the-week-totw/get-totw-per-round)
+* [GET Latest TOTW](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/team-of-the-week-totw/get-latest-totw)
 
 </details>
 
@@ -275,6 +275,7 @@ Each section below is collapsed by default - click a category to expand it.
 * [GET Transfer Rumours Between Date Range](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/transfer-rumours/get-transfer-rumours-between-date-range)
 * [GET Transfer Rumours by Team ID](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/transfer-rumours/get-transfer-rumours-by-team-id)
 * [GET Transfer Rumours by Player ID](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/transfer-rumours/get-transfer-rumours-by-player-id)
+* [GET Transfer Rumours Config](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/transfer-rumours/get-transfer-rumours-config)
 
 </details>
 
@@ -324,6 +325,8 @@ Each section below is collapsed by default - click a category to expand it.
 * [GET Probabilities](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/predictions/get-probabilities)
 * [GET Predictability by League ID](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/predictions/get-predictability-by-league-id)
 * [GET Probabilities by Fixture ID](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/predictions/get-probabilities-by-fixture-id)
+* [GET Live Probabilities](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/predictions/get-live-probabilities)
+* [GET Live Probabilities by Fixture ID](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/predictions/get-live-probabilities-by-fixture-id)
 * [GET Value Bets](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/predictions/get-value-bets)
 * [GET Value Bets by Fixture ID](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/predictions/get-value-bets-by-fixture-id)
 

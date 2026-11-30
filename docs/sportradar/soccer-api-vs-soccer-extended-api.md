@@ -1,9 +1,9 @@
 ---
 source_url: https://developer.sportradar.com/soccer/docs/soccer-api-vs-soccer-extended-api
-archived_url: https://web.archive.org/web/20261125125000/https://developer.sportradar.com/soccer/docs/soccer-api-vs-soccer-extended-api
+archived_url: https://web.archive.org/web/20261125182003/https://developer.sportradar.com/soccer/docs/soccer-api-vs-soccer-extended-api
 source_type: llms_txt
 upstream_version: Soccer v4 / Soccer Extended v4
-crawled_at: 2026-09-24T09:30:51.191Z
+crawled_at: 2026-11-30T18:16:45.731Z
 ---
 # Soccer API vs. Soccer Extended: Feature Comparison
 

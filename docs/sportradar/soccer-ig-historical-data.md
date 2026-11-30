@@ -1,9 +1,9 @@
 ---
 source_url: https://developer.sportradar.com/soccer/docs/soccer-ig-historical-data
-archived_url: https://web.archive.org/web/20261125134435/https://developer.sportradar.com/soccer/docs/soccer-ig-historical-data
+archived_url: https://web.archive.org/web/20261126073128/https://developer.sportradar.com/soccer/docs/soccer-ig-historical-data
 source_type: llms_txt
 upstream_version: Soccer v4 / Soccer Extended v4
-crawled_at: 2026-09-24T09:30:51.194Z
+crawled_at: 2026-11-30T18:16:45.737Z
 ---
 # Historical Data
 
@@ -252,7 +252,7 @@ https://api.sportradar.com/soccer/{access_level}/v4/{language_code}/ sport_event
 
 To build this request, we will need the unique `sport_event_id` for each game in the 2023 season, which we can locate in the [Season Schedule](https://developer.sportradar.com/soccer/reference/soccer-season-schedule) feed.
 
-Season Schedule requires the the `season_id` which we can access from the [Seasons](https://developer.sportradar.com/soccer/reference/soccer-seasons) feed.
+Season Schedule requires the `season_id` which we can access from the [Seasons](https://developer.sportradar.com/soccer/reference/soccer-seasons) feed.
 
 2023 Premier League Season Schedule: `https://api.sportradar.com/soccer/trial/v4/en/seasons/sr:season:105353/schedules.xml`
 

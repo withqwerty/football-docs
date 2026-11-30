@@ -1,41 +1,105 @@
 ---
 source_url: https://docs.sportmonks.com/football/llms-full.txt
-archived_url: https://web.archive.org/web/20261125124744/https://docs.sportmonks.com/v3/llms-full.txt
+archived_url: https://web.archive.org/web/20261130182242/https://docs.sportmonks.com/v3/llms-full.txt
 source_type: llms_txt
 upstream_version: v3
-crawled_at: 2026-08-31T00:17:40.845Z
+crawled_at: 2026-11-30T18:17:11.841Z
 ---
 # Making your first request
 
 Now that all prerequisites have been fulfilled, we’re ready to send our first request to the API!
 
+Create a MySportmonks account to get an API token for your requests. You can start with the free plan or choose a plan with the data features you need.
+
 {% hint style="info" %}
-Before being able to make a request, you need to create your account in [MySportmonks](https://docs.sportmonks.com/v3/welcome/www.my.sportmonks.com). Here you can create your personal API token, which you need to [authenticate](/v3/welcome/authentication) your requests. You can use the free plan or choose one of the various plans and data features of Sportmonks.&#x20;
+Before being able to make a request, you need to create your account in [MySportmonks](https://my.sportmonks.com/login). Here you can create your personal API token, which you need to [authenticate](https://docs.sportmonks.com/v3/welcome/authentication) your requests. You can use the free plan or choose one of the various plans and data features of Sportmonks.
 {% endhint %}
 
-## Build the request&#x20;
+### No account yet?
 
-The request consists of the following components:&#x20;
+Create an account at [MySportmonks](https://my.sportmonks.com/register) before generating an API token. Already registered? [Log in to MySportmonks](https://my.sportmonks.com/login).
 
-* The base URL&#x20;
+Follow [Authentication](https://docs.sportmonks.com/v3/welcome/authentication) for the complete token steps
+
+Choose a version: [Beginner](https://docs.sportmonks.com/v3/welcome/making-your-first-request?visitor.experience=beginner) | [Experienced](https://docs.sportmonks.com/v3/welcome/making-your-first-request?visitor.experience=experienced)
+
+### Start here
+
+1. Create your account in [MySportmonks](https://my.sportmonks.com/login).
+2. Create a personal API token and keep it private.
+3. Send the fixture request below with `api_token=YOUR_TOKEN`.
+4. Add query parameters when you need related data or narrower results.
+
+The walkthrough below explains each request component.
+
+#### Check your first response
+
+Replace `YOUR_TOKEN` with your private token in `api_token=YOUR_TOKEN`. Do not send the literal value `YOUR_TOKEN`.
+
+A successful request returns HTTP `200` with JSON in `data`. A fixture list returns a `data` array. A specific fixture returns a `data` object. An empty `data` array is a successful empty result, not automatically an error.
+
+Illustrative excerpt; other response fields omitted. Your fixtures depend on your request and coverage.
+
+```json
+{
+  "data": [
+    {
+      "id": 19722777,
+      "name": "Motherwell vs Celtic"
+    }
+  ]
+}
+```
+
+See [Authentication](https://docs.sportmonks.com/v3/welcome/authentication) and [Response Codes](https://docs.sportmonks.com/v3/definitions/response-codes).
+
+### Quick start
+
+```shell
+curl --get \
+  --url https://api.sportmonks.com/v3/football/fixtures \
+  --data-urlencode "api_token=YOUR_TOKEN"
+```
+
+Replace `YOUR_TOKEN` with your private token. Execute requests server-side.
+
+* Add only the includes, filters, and fields your application needs.
+* See [Request options](https://docs.sportmonks.com/v3/api/request-options), [Syntax](https://docs.sportmonks.com/v3/api/syntax), and [Fixtures](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/fixtures) for available options.
+
+#### Troubleshooting
+
+* `400` — malformed request.
+* `401` — authentication failed.
+* `403` — your plan or feed does not allow access.
+* `429` — rate limit reached.
+
+See [Response Codes](https://docs.sportmonks.com/v3/definitions/response-codes) and [Rate limit](https://docs.sportmonks.com/v3/api/rate-limit).
+
+Plan and coverage: Your plan and add-ons determine which leagues and feeds you can request. Check [Plans and Pricing](https://www.sportmonks.com/football-api/) to confirm your coverage before building around a feed.
+
+## Build the request
+
+The request consists of the following components:
+
+* The base URL
 * A path parameter, in this example, we use *fixtures*
 * Optional: Query string parameters, to filter on enrich your requests.
 * And finally, your API token
 
 ### The base URL
 
-In this example we're using the [fixtures endpoint](/v3/endpoints-and-entities/endpoints/fixtures). The base URL of the fixtures endpoint is:
+In this example we're using the [fixtures endpoint](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/fixtures). The base URL of the fixtures endpoint is:
 
 <pre class="language-javascript"><code class="lang-javascript"><strong>https://api.sportmonks.com/v3/football
 </strong></code></pre>
 
 ### Your API token
 
-We offer two different options for passing your API token. You are free to choose between the authentication methods. You can also use both of them at the same time. Please note that both methods count towards the same [rate-limiting.](/v3/api/rate-limit)
+We offer two different options for passing your API token. You are free to choose between the authentication methods. You can also use both of them at the same time. Please note that both methods count towards the same [rate-limiting.](https://docs.sportmonks.com/v3/api/rate-limit)
 
 **Authenticate using a query parameter:**\
-You can pass your API token by passing 'api\_token' in your request parameters, like so: \
-`https://api.sportmonks.com/v3/football?api_token=YOUR_TOKEN`
+You can pass your API token by passing 'api\_token' in your request parameters, like so:\
+`https://api.sportmonks.com/v3/football/fixtures?api_token=YOUR_TOKEN`
 
 **Authenticate using a request header:**\
 You can also pass your token via an 'Authorization' header, like so:
@@ -105,7 +169,7 @@ https://api.sportmonks.com/v3/football/fixtures?api_token=YOUR_TOKEN
 
 The example above was the most basic request you can create, while our highly flexible football API 3.0 can handle way more advanced requests. Our API's data will enable you to create excellent and specialized applications.
 
-Let’s make another request, and add an include to get more information. The includes can be found on the specific endpoint page. In our case, [fixtures](/v3/endpoints-and-entities/endpoints/fixtures).&#x20;
+Let’s make another request, and add an include to get more information. The includes can be found on the specific endpoint page. In our case, [fixtures](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/fixtures).
 
 {% code overflow="wrap" %}
 
@@ -120,19 +184,20 @@ You are getting the hang of it now. Let’s make one more request with multiple 
 {% code overflow="wrap" %}
 
 ```javascript
-https://api.sportmonks.com/v3/football/fixtures?apitoken=YOUR_TOKEN&include=statistics;events
+https://api.sportmonks.com/v3/football/fixtures?api_token=YOUR_TOKEN&include=statistics;events
 ```
 
 {% endcode %}
 
 {% hint style="info" %}
-Are you interested in seeing the difference in response when you use includes vs when you don't? Check the below response examples.&#x20;
+Are you interested in seeing the difference in response when you use includes vs when you don't? Check the below response examples.
+{% endhint %}
 
-<details>
+{% tabs %}
+{% tab title="Response without includes" %}
 
-<summary>Response without includes</summary>
+```json
 
-```javascript
 {
   "data": [
     {
@@ -181,13 +246,11 @@ Are you interested in seeing the difference in response when you use includes vs
         // and more
 ```
 
-</details>
+{% endtab %}
 
-<details>
+{% tab title="Response with includes" %}
 
-<summary>Response with includes</summary>
-
-```javascript
+```json
 {
   "data": [
     {
@@ -254,12 +317,12 @@ Are you interested in seeing the difference in response when you use includes vs
 // and more!        
 ```
 
-</details>
-{% endhint %}
+{% endtab %}
+{% endtabs %}
 
 ## API Syntax
 
-Great, now you have used the first part of API 3.0’s [syntax.](/v3/api/syntax) A quick overview of the new syntax:
+Great, now you have used the first part of API 3.0’s [syntax.](https://docs.sportmonks.com/v3/api/syntax) A quick overview of the new syntax:
 
 <table><thead><tr><th>Syntax</th><th width="211">Usage</th><th>Example</th></tr></thead><tbody><tr><td><code>&#x26;select=</code></td><td>Select specific fields on the base entity</td><td><code>&#x26;select=name</code></td></tr><tr><td><code>&#x26;include=</code></td><td>Include relations</td><td><code>&#x26;include=lineups</code></td></tr><tr><td><code>&#x26;filters=</code></td><td>Filter your request</td><td><code>&#x26;filters=eventTypes:15</code></td></tr><tr><td><code>;</code></td><td>Mark end of (nested) relation. You can start including other relations from here</td><td><code>&#x26;include=lineups;events;participants</code></td></tr><tr><td><code>:</code></td><td>Mark field selection</td><td><code>&#x26;include=lineups:player_name;events:player_name,related_player_name,minute</code></td></tr><tr><td><code>,</code></td><td>Used as separation to select or filter on more ids</td><td><code>&#x26;include=events:player_name,related_player_name,minute&#x26;filters=eventTypes:15</code></td></tr></tbody></table>
 
@@ -405,9 +468,9 @@ https://api.sportmonks.com/v3/football/fixtures/18535517?api_token=YOUR_TOKEN
 
 </details>
 
-As you can see, the API response is rather large if you're only interested in the fixture's name. Let's select that API field to reduce the response length and size.&#x20;
+As you can see, the API response is rather large if you're only interested in the fixture's name. Let's select that API field to reduce the response length and size.
 
-We're using the [fixtures endpoint](/v3/endpoints-and-entities/endpoints/fixtures). This means we can select on all the fields of the [fixtures entity.](/v3/endpoints-and-entities/entities/fixture#fixture) You can do this by adding `&select=`{specific fields on the base [entity](/v3/endpoints-and-entities/entities)}.&#x20;
+We're using the [fixtures endpoint](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/fixtures). This means we can select on all the fields of the [fixtures entity.](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/fixture#fixture) You can do this by adding `&select=`{specific fields on the base [entity](https://docs.sportmonks.com/v3/endpoints-and-entities/entities)}.
 
 In our example, this would result in the below API request and response:
 
@@ -591,7 +654,7 @@ https://api.sportmonks.com/v3/football/fixtures/18535517?api_token=YOUR_TOKEN&in
 
 </details>
 
-As you can see in the response, you will receive all match events. But what if you’re only interested in a specific event like goals, cards or substitutions? **You can filter on the specific data you're interested in:**&#x20;
+As you can see in the response, you will receive all match events. But what if you’re only interested in a specific event like goals, cards or substitutions? **You can filter on the specific data you're interested in:**
 
 {% code overflow="wrap" %}
 
@@ -839,3 +902,5 @@ Right now, you're getting all the data available for that endpoint. In the real 
 Learn how to do all of this and more with our comprehensive **Request Options** guide. It shows you exactly how to fine-tune every API call to retrieve precisely what your application needs.
 
 [Explore Request Options →](https://docs.sportmonks.com/football/api/request-options)
+
+If your token does not work, see [Authentication](https://docs.sportmonks.com/v3/welcome/authentication#my-token-is-not-working).

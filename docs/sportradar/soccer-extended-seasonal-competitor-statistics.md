@@ -1,9 +1,9 @@
 ---
 source_url: https://developer.sportradar.com/soccer/reference/soccer-extended-seasonal-competitor-statistics
-archived_url: https://web.archive.org/web/20261125133016/https://developer.sportradar.com/soccer/reference/soccer-extended-seasonal-competitor-statistics
+archived_url: https://web.archive.org/web/20261126020256/https://developer.sportradar.com/soccer/reference/soccer-extended-seasonal-competitor-statistics
 source_type: llms_txt
 upstream_version: Soccer v4 / Soccer Extended v4
-crawled_at: 2026-09-24T09:30:51.197Z
+crawled_at: 2026-11-30T18:16:45.744Z
 ---
 # Seasonal Competitor Statistics
 
@@ -123,6 +123,7 @@ crawled_at: 2026-09-24T09:30:51.197Z
 | `loss_of_possession` | `competitor` - `statistics` | Integer | Total team possession losses for a season |
 | `matches_played` | `competitor` - `statistics` | Integer | Number of matches played for a team in a season |
 | `offsides` | `competitor` - `statistics` | Integer | Total team offside infringements for a season |
+| `own_goals` | `competitor` - `statistics` | Integer | Total team own goals for a season |
 | `passes_successful` | `competitor` - `statistics` | Integer | Total team successful passes for a season |
 | `passes_total` | `competitor` - `statistics` | Integer | Total team passes for a season |
 | `passes_unsuccessful` | `competitor` - `statistics` | Integer | Total team unsuccessful passes for a season |
