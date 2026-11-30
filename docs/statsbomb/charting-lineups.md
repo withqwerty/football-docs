@@ -143,7 +143,8 @@ Keep these boundaries explicit:
 |---|---|
 | Every lineups player is a starter | Starters require `Starting XI` evidence. |
 | Every bench player was used | Used substitutes require a `Substitution` event or interval. |
-| Team sheets contain player ratings | Ratings are not part of the open-data lineups/events seam. The commercial Lineups v5.0.0 feed adds a HOPS rating per player (`skills.HOPS`), which the specifications tie to aerial duels; do not present it as an overall player rating. Use commercial player stats only when licensed and present. |
+| Team sheets contain player ratings | Ratings are not part of the open-data lineups/events seam. Use commercial player stats only when licensed and present. |
+| `skills.HOPS` is an overall rating | The commercial Lineups v5.0.0 HOPS rating is tied to aerial duels in the specifications. Do not present it as an overall player rating. |
 | `tactics.formation` is minute-by-minute state | It is tied to Starting XI and Tactical Shift events. Reconstruct state from those events if needed. |
 | Position intervals are x/y coordinates | They are role intervals, not explicit pitch coordinates. Use event locations or 360 frames for spatial analysis. |
 
@@ -156,5 +157,5 @@ When building an adapter or chart from StatsBomb lineups, include fixtures for:
 | Substitute appears in `lineup[]` but has no type `19` event | Keep them on the bench / unused. |
 | Starter has multiple `positions[]` intervals | Use the first `Starting XI` interval for kickoff; later intervals are tactical state. |
 | Tactical Shift event changes formation | Update in-game formation state from type `36`. |
-| Missing player rating field (open data, or no `skills.HOPS`) | Render the team sheet without ratings. |
+| Missing player rating field | Render the team sheet without ratings. |
 | `to` and `to_period` are `null` | Treat the interval as active through the final whistle or current endpoint. |

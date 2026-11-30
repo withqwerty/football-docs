@@ -1,5 +1,7 @@
 ---
 source_type: curated
+source_url: https://support.hudl.com/s/article/data-specifications
+archived_url: https://web.archive.org/web/20261130174448/https://support.hudl.com/s/article/data-specifications?language=en_US
 upstream_version: null
 crawled_at: null
 ---
@@ -41,6 +43,21 @@ StatsBomb ID is a `(system, id)` pair rather than a bare integer.
 The commercial **Player Mapping** endpoint (`/api/v1/player-mapping`) returns
 paired `live_*`/`offline_*` IDs — see `player-mapping.md`. Open Data does not
 expose this duality or the mapping endpoint.
+
+### Other IDs in the commercial feeds
+
+- **360 Frames v3.0.0** adds `player_id` to each freeze-frame player "where
+  available". Open-data 360 frames carry no player identity.
+- **Lineups v5.0.0** adds `counterpart_id` (and `counterpart_name`) to a
+  substitution interval in `positions[]`: the other player in the substitution.
+- **Matches v6.0.0** carries `{id, name}` pairs for the competition, season,
+  stadium, referee, referee country, team countries and managers
+  (`home_team_manager.id`).
+- **Events v11.0.0** `defensive_responsibility.players[].player_id`.
+- **Live Analysis Platform** (`live-data.md`): `match_id`, `player_id`,
+  `team_id`, `competition_id`, `season_id`, plus `license_competition_id` and
+  `license_season_id`. The live guide does not say whether these equal the
+  regular API's IDs.
 
 ## Other fields
 

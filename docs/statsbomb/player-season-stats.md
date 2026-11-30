@@ -1,6 +1,8 @@
 ---
 source_type: curated
-upstream_version: "4.0.0"
+source_url: https://support.hudl.com/s/article/data-specifications
+archived_url: https://web.archive.org/web/20261130174448/https://support.hudl.com/s/article/data-specifications?language=en_US
+upstream_version: "7.0.0"
 crawled_at: null
 ---
 
@@ -9,7 +11,10 @@ crawled_at: null
 Pre-computed per-player, per-competition-season metrics as found in
 StatsBomb-IQ. **Commercial API only** — not available in Open Data.
 
-- Endpoint: `GET https://data.statsbombservices.com/api/v4/competitions/{competition_id}/seasons/{season_id}/player-stats` (v4)
+- Endpoint: `GET https://data.statsbombservices.com/api/v7/competitions/{competition_id}/seasons/{season_id}/player-stats` (v7)
+- Source: "StatsBomb API Season Player Stats Structure and Data Specification
+  v7.0.0" PDF (last updated 29 July 2026), linked from Hudl's data
+  specifications article.
 - Response: JSON array, one object per player in the competition-season.
 
 See `iq-metrics-glossary.md` for concept definitions. This is the season analogue
@@ -152,7 +157,7 @@ competition has partial 360 coverage.
 | `player_season_aerial_ratio` | percentage | % of aerial duels won |
 | `player_season_blocks_per_shot` | double | Blocks per shot faced |
 | `player_season_aggressive_actions_90` | double | Tackles/pressures/fouls within 2 s of opposition ball receipt |
-| `player_season_defensive_action_90` | float | Tackles, pressure events and fouls per 90 |
+| `player_season_defensive_action_90` | float | Tackles, pressure events and fouls per 90 (the specification's field table spells it `defensive_action_90`; its change log says `defensive_actions_90`) |
 | `player_season_defensive_action_regains_90` | double | Team won ball back within 5 s of the player's defensive action |
 | `player_season_errors_90` | double | On-ball mistakes leading to a shot |
 | `player_season_fouls_90` | double | Fouls committed |
@@ -266,3 +271,45 @@ Scale these with `player_season_360_minutes`, not `player_season_minutes`.
 The 360 space/LBP suite is only populated for matches that have 360 data;
 scale it with `player_season_360_minutes` as described above. Older
 competition-seasons may omit the 360 suite entirely.
+
+## Defensive responsibility
+
+| Column | Type | Description |
+|---|---|---|
+| `player_season_defensive_responsibility_actions_90` | float | Defensive actions made in response to attacking events, per 90 |
+| `player_season_expected_defensive_actions` | float | Responsibility-based expectation of how many defensive actions the player should be involved in, given the situations faced (season total) |
+| `player_season_expected_defensive_actions_90` | float | The same, per 90 |
+| `player_season_defensive_actions_above_expectation` | float | Actual minus expected defensive actions (season total) |
+| `player_season_defensive_actions_above_expectation_90` | float | The same, per 90 |
+| `player_season_obv_conceded_responsibility_weighted_90` | float | OBV conceded, weighted by defensive responsibility probability, per 90 |
+
+## Aerial (HOPS)
+
+| Column | Type | Description |
+|---|---|---|
+| `player_season_predicted_headers_90` | float | Predicted headers won, based on the difficulty of each duel, per 90 |
+
+## Phases of Play: transition and directness
+
+Added in v7.0.0. See `event-types.md` for the per-event fields.
+
+| Column | Type | Description |
+|---|---|---|
+| `player_season_transition_possession_rate` | double | Season proportion of the player's possessions remaining in the In Possession Transition state. Ratio in [0, 1] |
+| `player_season_transition_xg_90` | double | Transition xG per 90 |
+| `player_season_transition_obv_90` | double | Transition OBV per 90 |
+| `player_season_avg_player_possession_directness` | double | Season average `player_possession_directness` over the player's on-ball events (count-weighted; accumulated, **not** per 90). Unbounded and can be negative |
+| `player_season_avg_player_possession_directness_in_control` | double | The same, on events at `control_degree` = 1 (settled play) |
+| `player_season_avg_player_possession_directness_in_transition` | double | The same, on events where `is_transition` = true |
+
+## Version history
+
+| Version | Added |
+|---|---|
+| 7.0.0 | The six transition and possession-directness fields |
+| 6.0.0 | `obv_conceded_responsibility_weighted_90`, `predicted_headers_90` |
+| 5.0.0 | `defensive_responsibility_actions_90`, `expected_defensive_actions` (and `_90`), `defensive_actions_above_expectation` (and `_90`) |
+| 4.0.0 | `defensive_actions_90` (see the naming note in the Defending table) |
+| 3.0.0 | The 360 space and LBP fields and `player_season_360_minutes` |
+| 2.0.0 | The six OBV fields, `deep_completions_90`, `ball_recoveries_90`, `np_psxg_90`, `penalties_faced_90`, `penalties_conceded_90`, `fhalf_ball_recoveries_90` |
+| 1.0.0 | Initial version |

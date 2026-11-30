@@ -1,6 +1,8 @@
 ---
 source_type: curated
-upstream_version: "1.0.0"
+source_url: https://support.hudl.com/s/article/data-specifications
+archived_url: https://web.archive.org/web/20261130174448/https://support.hudl.com/s/article/data-specifications?language=en_US
+upstream_version: "4.0.0"
 crawled_at: null
 ---
 
@@ -9,9 +11,12 @@ crawled_at: null
 Pre-computed per-team, per-match metrics as found in StatsBomb-IQ.
 **Commercial API only** — not available in Open Data.
 
-- Endpoint: `GET https://data.statsbomb.com/api/v1/matches/{match_id}/team-stats` (v1)
-  — some StatsBomb documentation gives the host as `data.statsbom.com`, a
-  typo; use `data.statsbomb.com` (see `api-endpoints.md`).
+- Endpoint: `GET https://data.statsbomb.com/api/v4/matches/{match_id}/team-stats` (v4).
+  Note the host: Team Season Stats is on `data.statsbombservices.com`.
+- Source: "StatsBomb API Match Team Stats Structure and Data Specification
+  v4.0.0" PDF (last updated 29 July 2026), linked from Hudl's data
+  specifications article. The v1.0.0 PDF printed the host as
+  `data.statsbom.com`; v4.0.0 prints it correctly.
 - Response: JSON array, one object per team in the match (includes the
   opposition's id/name on each row).
 
@@ -188,6 +193,23 @@ a `_conceded` mirror:
 | `team_match_sp_goals` / `_conceded` | integer | Goals from set pieces |
 | `team_match_sp_goal_ratio` / `_conceded` | double | Goals per set piece |
 
+### Indirect free kicks (separate family)
+
+The v4.0.0 specification also lists an `indirect_free_kick` family, separate
+from the `free_kick` family above, although it describes `team_match_free_kicks`
+as "Number of indirect free kicks" too. The specification does not say how the
+two families differ.
+
+| Column pattern | Type | Description |
+|---|---|---|
+| `team_match_indirect_free_kicks` / `_conceded` | integer | Indirect free kicks awarded (for / against) |
+| `team_match_indirect_free_kick_xg` / `_conceded` | double | xG resulting from indirect free kicks |
+| `team_match_xg_per_indirect_free_kick` / `_conceded` | double | That xG divided by the number of indirect free kicks |
+| `team_match_shots_from_indirect_free_kicks` / `_conceded` | integer | Shots resulting from indirect free kicks |
+| `team_match_goals_from_indirect_free_kicks` / `_conceded` | integer | Goals resulting from indirect free kicks |
+| `team_match_indirect_free_kick_shot_ratio` / `_conceded` | double | Shots ÷ indirect free kicks |
+| `team_match_indirect_free_kick_goal_ratio` / `_conceded` | double | Goals ÷ indirect free kicks |
+
 ## Penalties & discipline
 
 | Column | Type | Description |
@@ -214,3 +236,32 @@ a `_conceded` mirror:
 | `team_match_obv_defensive_action_conceded` | double | Opposition OBV from defensive actions |
 | `team_match_obv_dribble_carry_conceded` | double | Opposition OBV from dribbles and carries |
 | `team_match_obv_gk_conceded` | double | Opposition OBV from goalkeeper actions |
+
+## Aerial (HOPS)
+
+| Column | Type | Description |
+|---|---|---|
+| `team_match_aerial_duel_difficulty` | double | Average win % of the aerial duels contested, as estimated by the HOPS player scores |
+| `team_match_aerial_unit_rating` | double | Time-weighted average normalised HOPS rating (0-1) of the team's top 5 aerial players on the pitch |
+| `team_match_aerial_team_rating` | double | Time-weighted average normalised HOPS rating (0-1) of all 11 players on the pitch |
+
+## Phases of Play: transition and directness
+
+Added in v4.0.0. Built on the per-event `control_degree`, `is_transition` and
+`possession_directness` fields (see `event-types.md`).
+
+| Column | Type | Description |
+|---|---|---|
+| `team_match_time_in_transition` | double | Total duration (milliseconds) of the team's on-ball events (passes, shots, carries) in the transition state (`control_degree` below 1) |
+| `team_match_time_in_control` | double | The same, in the control state (`control_degree` = 1). With `time_in_transition` this sums to the team's total on-ball event duration |
+| `team_match_transition_xg` | double | xG generated within the In Possession Transition state (before `control_degree` reaches 1) |
+| `team_match_transition_xg_conceded` | double | Defensive mirror: xG allowed during the team's own Out of Possession Transition state |
+| `team_match_transition_obv` | double | OBV generated within the In Possession Transition state |
+| `team_match_transition_obv_conceded` | double | Defensive mirror: OBV allowed during the team's own Out of Possession Transition state |
+| `team_match_transition_possession_rate` | double | Proportion of the team's possessions that remain in the transition state (never reach `control_degree` = 1). Ratio in [0, 1]; absent or null when the model output is unavailable |
+| `team_match_avg_team_possession_directness` | double | Average `possession_directness` across all the team's possessions |
+| `team_match_avg_team_possession_directness_in_control` | double | The same, settled possessions only (`control_degree` = 1) |
+| `team_match_avg_team_possession_directness_in_transition` | double | The same, transitional possessions only (`is_transition` = true) |
+
+`team_match_directness` (above) is a different, older metric: distance towards
+goal divided by total build-up distance, for shot-ending possessions only.

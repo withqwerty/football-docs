@@ -1,5 +1,7 @@
 ---
 source_type: curated
+source_url: https://support.hudl.com/s/article/data-specifications
+archived_url: https://web.archive.org/web/20261130174448/https://support.hudl.com/s/article/data-specifications?language=en_US
 upstream_version: null
 crawled_at: null
 ---
@@ -20,6 +22,13 @@ single global API version or base path.
 > the version segment per resource when the response shape changes, so the URL
 > itself tells you which version a feed is; a higher version than listed here
 > may carry additional fields not described on this page.
+
+## Live Analysis Platform (separate API)
+
+The live product is a different API: GraphQL at
+`https://live-api.statsbomb.com/v1/graphql` with a 24-hour bearer token, not
+HTTP Basic, and its own field names (`live_match_event`, kebab-case event names).
+See **`live-data.md`**.
 
 ## Authentication
 

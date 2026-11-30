@@ -1,6 +1,8 @@
 ---
 source_type: curated
-upstream_version: "5.0.0"
+source_url: https://support.hudl.com/s/article/data-specifications
+archived_url: https://web.archive.org/web/20261130174448/https://support.hudl.com/s/article/data-specifications?language=en_US
+upstream_version: "8.0.0"
 crawled_at: null
 ---
 
@@ -9,7 +11,10 @@ crawled_at: null
 Pre-computed per-player, per-match metrics as found in StatsBomb-IQ.
 **Commercial API only** — not available in Open Data.
 
-- Endpoint: `GET https://data.statsbombservices.com/api/v5/matches/{match_id}/player-stats` (v5)
+- Endpoint: `GET https://data.statsbombservices.com/api/v8/matches/{match_id}/player-stats` (v8)
+- Source: "StatsBomb API Match Player Stats Structure and Data Specification
+  v8.0.0" PDF (last updated 29 July 2026), linked from Hudl's data
+  specifications article.
 - Response: JSON array, one object per player who featured in the match.
 - Wrappers: `statsbombpy`, `StatsBombR`.
 
@@ -45,8 +50,8 @@ suffix conventions (`op_`, `np_`, `fhalf_`, `f3_`, `_360`).
 | `player_match_op_shots` | double | Number of shots from open play |
 | `player_match_shots_blocked` | double | Number of shots blocked |
 | `player_match_np_shots_on_target` | double | Non-penalty shots on target |
-| `player_match_np_xg` | double | Non-penalty xG |
-| `player_match_np_xg_per_shot` | double | Non-penalty xG per shot |
+| `player_match_np_xg` | double | Non-penalty xG (the v8.0.0 specification describes it as "xG assisted (not from penalties)", which looks like a copying error) |
+| `player_match_np_xg_per_shot` | double | Non-penalty xG per shot (the specification again says "xG assisted") |
 | `player_match_np_psxg` | double | Post-shot xG earned from on-target shots |
 | `player_match_assists` | double | Number of assists |
 | `player_match_op_assists` | double | Open-play assists |
@@ -115,7 +120,6 @@ suffix conventions (`op_`, `np_`, `fhalf_`, `f3_`, `_360`).
 | `player_match_aerials` | double | Aerial duels |
 | `player_match_successful_aerials` | double | Successful aerials |
 | `player_match_aerial_ratio` | percentage | % of aerial duels entered that are won |
-| `player_match_blocks_per_shot` | double | Blocks made per shot faced |
 | `player_match_aggressive_actions` | double | Tackles, pressures and fouls within 2 s of an opposition ball receipt |
 | `player_match_defensive_actions` | integer | Tackles, pressure events and fouls recorded |
 | `player_match_fouls` | double | Fouls committed |
@@ -128,7 +132,7 @@ suffix conventions (`op_`, `np_`, `fhalf_`, `f3_`, `_360`).
 |---|---|---|
 | `player_match_pressures` | double | Times the player pressures an opposition player |
 | `player_match_pressure_regains` | double | Ball won back within 5 s of the player pressuring |
-| `player_match_pressured_action_fails` | double | Opponent actions failed within 5 s of being pressured |
+| `player_match_pressured_action_fails` | double | Times the player failed to win the ball back within 5 s of pressuring an opponent |
 | `player_match_pressure_duration_avg` | double | Average pressure duration |
 | `player_match_pressure_duration_total` | double | Total pressure duration |
 | `player_match_counterpressures` | double | Counterpressures (pressures within 5 s of a turnover) |
@@ -219,7 +223,7 @@ Only populated for matches with 360 data (`player_match_360_minutes > 0`).
 | `player_match_fhalf_obv_lbp` | float | Pass-OBV from LBPs in the opposition half |
 | `player_match_f3_obv_lbp` | float | Pass-OBV from LBPs in the final third |
 | `player_match_lbp_received` | integer | LBPs received in open play |
-| `player_match_fhalf_lbp_received` | integer | LBPs received in the opposition half (some feeds misspell this key as `layer_match_fhalf_lbp_received`) |
+| `player_match_fhalf_lbp_received` | integer | LBPs received in the opposition half (the v8.0.0 specification misspells this key as `layer_match_fhalf_lbp_received`) |
 | `player_match_f3_lbp_received` | integer | LBPs received in the final third |
 | `player_match_lbp_to_space_2` | integer | Completed LBP received in >2 m of space |
 | `player_match_lbp_to_space_5` | integer | …>5 m (subset of 2 m) |
@@ -236,9 +240,53 @@ Only populated for matches with 360 data (`player_match_360_minutes > 0`).
 | `player_match_fhalf_average_lbp_to_space_received_distance` | float | …opposition half |
 | `player_match_f3_average_lbp_to_space_received_distance` | float | …final third |
 
-The GK suite (`ccaa`, `claim_success`, `da_aggressive_distance`,
-`goals_conceded`, `gsaa`, `gsaa_ratio`, `gk_positioning_error`,
-`npot_psxg_faced`, `npot_shots_faced`, `save_ratio`,
-`positive_outcome_score`) and the 360 space/LBP suite are only present on
-feeds collected at the data versions that include them; older matches may omit
-them.
+## Defensive responsibility
+
+Built on the per-event `defensive_responsibility` model (see `event-types.md`).
+
+| Column | Type | Description |
+|---|---|---|
+| `player_match_defensive_responsibility_actions` | float | Defensive actions the player made in response to attacking events |
+| `player_match_expected_defensive_actions` | float | Responsibility-based expectation of how many defensive actions the player should be involved in, given the situations faced while on the pitch (defensive opportunity / load) |
+| `player_match_defensive_actions_above_expectation` | float | Actual minus expected defensive actions (aggressiveness or passivity relative to opportunity) |
+| `player_match_obv_conceded_responsibility_weighted` | float | OBV conceded by the player, weighted by their defensive responsibility probability for each attacking event |
+
+## Aerial (HOPS)
+
+| Column | Type | Description |
+|---|---|---|
+| `player_match_predicted_headers` | float | Predicted headers won in the match, based on the difficulty of each duel |
+
+## Phases of Play: transition and directness
+
+Built on the per-event Phases of Play fields (`control_degree`, `is_transition`,
+`player_possession_directness`; see `event-types.md`). Added in v8.0.0.
+
+| Column | Type | Description |
+|---|---|---|
+| `player_match_transition_possession_rate` | double | Proportion of the player's possessions that remain in the In Possession Transition state. Ratio in [0, 1]; absent or null when the model output is unavailable |
+| `player_match_transition_xg` | double | Expected goals the player generates within the In Possession Transition state |
+| `player_match_transition_obv` | double | On-ball value the player generates within the In Possession Transition state |
+| `player_match_avg_player_possession_directness` | double | Average `player_possession_directness` over the player's on-ball events (count-weighted). Unbounded and can be negative, unlike the team's [0, 1] `possession_directness` |
+| `player_match_avg_player_possession_directness_in_control` | double | The same average, on events where the possession has reached `control_degree` = 1 (settled play) |
+| `player_match_avg_player_possession_directness_in_transition` | double | The same average, on events where `is_transition` = true (unsettled play) |
+
+## Version history
+
+The specification's change log ("Data Version") for this endpoint:
+
+| Version | Added |
+|---|---|
+| 8.0.0 | The six transition and possession-directness fields |
+| 7.0.0 | `obv_conceded_responsibility_weighted`, `predicted_headers` |
+| 6.0.0 | `defensive_responsibility_actions`, `expected_defensive_actions`, `defensive_actions_above_expectation` |
+| 4.0.0 | `defensive_actions` |
+| 3.0.0 | The 360 space, LBP, `*_360` and `360_minutes` fields |
+| 2.0.0 | The six OBV fields, `deep_completions`, `ball_recoveries`, `np_psxg`, `penalties_faced`, `penalties_conceded`, `fhalf_ball_recoveries` |
+| 1.0.0 | Initial version |
+
+The specification has no entry for 5.0.0. Older matches, or feeds requested at
+an older version, may omit the fields added later.
+
+`player_match_blocks_per_shot` was listed on this page before; it is not in the
+v8.0.0 specification (the season endpoint has `player_season_blocks_per_shot`).

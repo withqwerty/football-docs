@@ -1,10 +1,12 @@
 ---
 source_type: curated
+source_url: https://support.hudl.com/s/article/data-specifications
+archived_url: https://web.archive.org/web/20261130174448/https://support.hudl.com/s/article/data-specifications?language=en_US
 ---
 
 # StatsBomb API Access
 
-StatsBomb data can be accessed through three channels: the free open data repository, the statsbombpy Python library, and the commercial REST API.
+StatsBomb data can be accessed through three channels: the free open data repository, the statsbombpy Python library, and the commercial REST API. A fourth, the **Live Analysis Platform** (a GraphQL API for in-match data), is separate and documented in `live-data.md`.
 
 ---
 

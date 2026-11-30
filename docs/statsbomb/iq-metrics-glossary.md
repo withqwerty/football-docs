@@ -1,5 +1,7 @@
 ---
 source_type: curated
+source_url: https://support.hudl.com/s/article/data-specifications
+archived_url: https://web.archive.org/web/20261130174448/https://support.hudl.com/s/article/data-specifications?language=en_US
 upstream_version: null
 crawled_at: null
 ---
@@ -21,7 +23,7 @@ pre-aggregated by the stats endpoints.
 OBV models the change in the likelihood of scoring/conceding caused by an event,
 expressed in expected-goal-difference units.
 
-On an **event** (Events v8) it appears decomposed as:
+On an **event** (Events v11) it appears decomposed as:
 - `obv_for_after` / `obv_for_before` — probability of scoring within the
   possession chain after / before the event.
 - `obv_for_net` — net change in scoring likelihood from the event.
@@ -88,7 +90,7 @@ goalkeeping.
 - `goals_conceded` (player-match) — goals conceded by the keeper, excluding
   penalties and own goals.
 
-The Events v8 shot object decomposes shot xG into: `statsbomb_xg` (chance
+The Events v11 shot object decomposes shot xG into: `statsbomb_xg` (chance
 quality — pre-strike situation including GK/defender positions),
 `shot_execution_xg` (incorporates placement & velocity),
 `shot_execution_xg_uplift` (`shot_execution_xg − statsbomb_xg`; can be
@@ -113,8 +115,9 @@ distance from a team's own goal at which it makes those defensive actions.
 - `pressure_regains` / `counterpressure_regains` /
   `defensive_action_regains` — ball won back within 5 seconds of a pressure /
   counterpressure / any defensive action.
-- `pressured_action_fails` / `counterpressured_action_fails` — opponent actions
-  forced to fail under (counter)pressure.
+- `pressured_action_fails` — times the player failed to win the ball back within
+  5 seconds of pressuring an opponent (Player Match Stats v8.0.0 wording).
+  `counterpressured_action_fails` — counterpressures attempted that failed.
 - `aggressive_actions` — tackles, pressures and fouls within 2 seconds of an
   opposition ball receipt. `aggression` — the proportion of an opponent's pass
   receipts so contested.
@@ -140,7 +143,9 @@ raw defensive counts are normalised for fair cross-team comparison.
 - `passes_inside_box` — passes completed both starting and ending in the box.
 - `directness` (team) — distance gained towards goal during a shot-ending
   possession divided by total distance travelled in the build-up (1.0 = perfectly
-  direct).
+  direct). Not the same as the newer `possession_directness` (see Phases of
+  Play below), which covers every open-play possession, not only shot-ending
+  ones.
 - `pace_towards_goal` (team) — average build-up speed (m/s) from start of
   possession to shot, for shot-ending possessions.
 - `pass_length` family — `s_pass_length` (avg completed), `p_pass_length` /
@@ -170,9 +175,10 @@ stats endpoints expose a large LBP suite:
 These (and the `ball_receipts_in_space_{2,5,10}`,
 `average_space_received_in`, `*_passes_360`, `*_ball_receipts_360`,
 `360_minutes`) metrics are derived from 360 data and only populated for matches
-that have it. **Per-90 conversion for 360-derived season metrics uses
-`player_season_360_minutes` / `team_season` 360 minutes, not the standard
-minutes field** — see `player-season-stats.md`.
+that have it. **Per-90 conversion for 360-derived player-season metrics uses
+`player_season_360_minutes`, not `player_season_minutes`** — see
+`player-season-stats.md`. Team Season Stats v4.0.0 has no 360 metrics and no
+360-minutes field.
 
 ## Ball receipts in space (360)
 
@@ -207,6 +213,75 @@ For each: counts, `*_xg`, `xg_per_*`, `shots_from_*`, `goals_from_*`, and
 `high_press_shots` (shots from possessions won within 5 s of a defensive action
 in the opposition half), `shots_in_clear` (only the keeper between shooter and
 goal) — all with `_conceded` mirrors.
+
+Team Match/Season Stats v4.0.0 also list an `indirect_free_kick` family
+(`indirect_free_kicks`, `indirect_free_kick_xg`, `xg_per_indirect_free_kick`,
+`shots_from_indirect_free_kicks`, `goals_from_indirect_free_kicks`,
+`indirect_free_kick_shot_ratio`, `indirect_free_kick_goal_ratio`, each with a
+`_conceded` mirror), separate from the `free_kick` family that the same
+specifications also describe as indirect. They do not say how the two differ.
+
+## Phases of Play: control, transition and directness
+
+Added in Events v11.0.0, Player Match Stats v8.0.0, Player Season Stats v7.0.0
+and Team Match/Season Stats v4.0.0 (all dated 29 July 2026). **Open play only.**
+
+- `control_degree` (event) — the degree of stability in possession, building
+  towards 1.0 as the team establishes control. 1.0 = established possession
+  (the **control** state); below 1 = unsettled play (the **transition** state,
+  flagged by `is_transition`). `is_controlled_possession` marks a whole
+  possession that reached 1 at any point.
+- **In Possession Transition** / **Out of Possession Transition** — the stats
+  specifications' names for the transition state from the attacking and the
+  defending side. `transition_xg` / `transition_obv` are xG / OBV generated in
+  the In Possession Transition state; the team `_conceded` mirrors are what the
+  team allows in its own Out of Possession Transition state.
+- `transition_possession_rate` — the share of possessions that stay in the
+  transition state (never reach `control_degree` = 1).
+- `time_in_transition` / `time_in_control` (team) — milliseconds of on-ball event
+  duration (passes, shots, carries) in each state.
+- `possession_directness` (event; team averages `avg_team_possession_directness`)
+  — 0 to 1 per possession: near 1 = sustained progression towards goal, near 0 =
+  circulation or recycling.
+- `player_possession_directness` (event; player averages
+  `avg_player_possession_directness`) — unbounded log-odds spatial progression
+  during a player's spell on the ball; positive = towards goal, negative =
+  backwards. `_in_control` / `_in_transition` variants filter to settled /
+  unsettled play.
+
+The specifications do not publish the model behind `control_degree`.
+
+## Defensive responsibility
+
+Added in Events v11.0.0 (event field) and the player stats endpoints (Player
+Match Stats 6.0.0-7.0.0, Player Season Stats 5.0.0-6.0.0 in their change logs).
+
+- `defensive_responsibility` (event) — for an attacking event, the predicted
+  probability that each defending player makes a defensive response, split into
+  pressure-like and interception-like components.
+- `defensive_responsibility_actions` — defensive actions a player made in
+  response to attacking events.
+- `expected_defensive_actions` — the responsibility-based expectation of how many
+  defensive actions the player should be involved in, given the situations faced
+  (defensive opportunity / load).
+- `defensive_actions_above_expectation` — actual minus expected: defensive
+  aggressiveness or passivity relative to opportunity.
+- `obv_conceded_responsibility_weighted` — OBV conceded, weighted by the player's
+  defensive responsibility probability for each attacking event.
+
+## HOPS (aerial duels)
+
+The specifications use HOPS scores for aerial duels and do not expand the name.
+
+- Events v11.0.0: `duel_win_probability` on aerial duels (pass, shot, clearance,
+  miscontrol and duel events), and `hops_rating` / `hops_raw_rating` (and the
+  opponent's) on duel events. `hops_rating` is normalised to 0-1.
+- Lineups v5.0.0: `skills.HOPS.rating` (0-1) and `raw_rating` per player.
+- Player stats: `predicted_headers` — predicted headers won, based on the
+  difficulty of each duel.
+- Team Match Stats v4.0.0: `aerial_duel_difficulty` (average win % of aerial
+  duels contested), `aerial_unit_rating` (top 5 aerial players on the pitch) and
+  `aerial_team_rating` (all 11), each time-weighted.
 
 ## Suffix conventions
 
