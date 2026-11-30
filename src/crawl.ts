@@ -20,6 +20,10 @@
  *   npm run crawl                         # crawl all providers with sources
  *   npm run crawl -- --provider kloppy    # crawl one provider
  *   npm run crawl -- --discover           # probe sources without crawling
+ *   npm run crawl -- --out-dir /tmp/x     # write to another directory, not docs/
+ *
+ * --out-dir lets scripts/check_upstream.py re-crawl into a temporary directory
+ * and compare the result with the committed docs, without touching docs/.
  */
 
 import {
@@ -904,9 +908,10 @@ export function slugify(text: string): string {
 function writeCrawledDoc(
   provider: string,
   doc: CrawledDoc,
-  upstreamVersion: string | null
+  upstreamVersion: string | null,
+  docsDir: string = DOCS_DIR
 ): void {
-  const dir = resolve(DOCS_DIR, provider);
+  const dir = resolve(docsDir, provider);
   mkdirSync(dir, { recursive: true });
 
   const frontmatter = [
@@ -934,6 +939,8 @@ async function main() {
   const providerArg = args.indexOf("--provider");
   const singleProvider = providerArg >= 0 ? args[providerArg + 1] : undefined;
   const discoverOnly = args.includes("--discover");
+  const outDirArg = args.indexOf("--out-dir");
+  const docsDir = outDirArg >= 0 && args[outDirArg + 1] ? resolve(args[outDirArg + 1]) : DOCS_DIR;
 
   if (!existsSync(PROVIDERS_PATH)) {
     console.error("providers.json not found. Create it first.");
@@ -969,7 +976,7 @@ async function main() {
         config.exclude_sections
       );
       for (const doc of docs) {
-        writeCrawledDoc(name, doc, config.version);
+        writeCrawledDoc(name, doc, config.version, docsDir);
         console.log(`  wrote ${name}/${doc.category}.md (${doc.content.length} chars) [${doc.source_type}]`);
       }
       console.log(`  → ${docs.length} doc(s) written`);
@@ -1035,7 +1042,7 @@ async function main() {
     docs = kept;
 
     for (const doc of docs) {
-      writeCrawledDoc(name, doc, config.version);
+      writeCrawledDoc(name, doc, config.version, docsDir);
       console.log(`  wrote ${name}/${doc.category}.md (${doc.content.length} chars) [${doc.source_type}]`);
     }
 
