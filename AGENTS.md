@@ -68,6 +68,7 @@ pnpm lint:fix                         # biome check --write src/
 pnpm discover                         # probe sources without crawling
 pnpm crawl                            # crawl all providers
 pnpm crawl -- --provider kloppy       # crawl one provider
+pnpm crawl -- --provider kloppy --out-dir /tmp/x  # crawl into another directory, not docs/
 pnpm ingest                           # rebuild data/docs.db from docs/
 pnpm ingest -- --provider kloppy      # incremental re-ingest
 pnpm provider:truth                   # regenerate package ground truth (python3.11)
@@ -77,7 +78,9 @@ pnpm statsbomb:truth                  # regenerate StatsBomb ID ground truth fro
 pnpm skillcorner:truth                # regenerate SkillCorner dynamic-events ground truth from its open data (--check to diff only)
 pnpm skillcorner:spec                 # rebuild docs/skillcorner/dynamic-events.md from SkillCorner's spec PDF (--check to diff only)
 python3 scripts/gen_vendor_tables.py  # rebuild the generated tables in the wearable vendor docs from specs/ (--check to diff only)
-pnpm check:upstream                   # check packages, specs and live sources against upstream (run before a release)
+pnpm check:upstream                   # check packages, specs, re-crawls, cited pages, metric quotes and live sources against upstream (run before a release)
+pnpm check:upstream -- --only recrawl # one section (packages, specs, derived, statsbomb, recrawl, pages, metrics, free-sources, reep)
+pnpm check:upstream -- --pin          # refresh the page hashes in data/upstream-pins.json after reading the changed pages
 python3 scripts/gen_metric_cards.py   # rebuild metrics/cards.json and docs/metric-cards/ from metrics/cards/*.toml (--check to diff only)
 python3 -m pytest metrics/tests       # metric card reference code against its test values (downloads pinned StatsBomb open data)
 pnpm metrics:sources                  # re-check every metric card quote against its live source (run before a release)

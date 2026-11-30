@@ -1,0 +1,226 @@
+{
+  "_note": "Pins for the 'recrawl' and 'pages' sections of scripts/check_upstream.py. Every source_url in docs/ must be watched here ('pages'), covered by another section of the script (spec snapshots, StatsBomb, derived truth, re-crawl; worked out from the files those sections read), or match an 'excluded' rule; anything else is reported as unclassified. 'pages' holds a sha256 of what each page serves: the raw bytes of a PDF, canonical JSON, or the visible text of an HTML page with whitespace collapsed. 'fetch' replaces the URL that is fetched when the cited URL is not the file itself. A page marked 'by_hand' renders in the browser, so the script lists it to open by hand. Refresh every hash with `python3 scripts/check_upstream.py --pin` after reading the changed pages and fixing the docs.",
+  "recrawl": {
+    "_note": "Providers whose committed crawled docs are exactly what src/crawl.ts writes today, so a re-crawl into a temporary directory can be compared with docs/ file by file. The others with crawled docs are not re-crawled: their docs came from an earlier pipeline and a crawl today writes different files.",
+    "providers": {
+      "fast-forward": "ReadTheDocs site",
+      "floodlight": "ReadTheDocs site",
+      "sportmonks": "llms-full.txt",
+      "sportradar": "two llms.txt indexes (llms_indexes in providers.json)",
+      "unravelsports": "ReadTheDocs site"
+    },
+    "not_recrawled": {
+      "fmdb-pro": "the crawl finds no content on app.fmdb.pro/docs; its OpenAPI document is a spec snapshot",
+      "skillcorner": "the crawl writes index.md and page.md, not the committed files; apidocs.json is a spec snapshot and the dynamic-events PDF is pinned in Derived truth",
+      "transferroom": "the crawl writes index.md and page.md, not the committed files; its two source pages are watched in 'pages'",
+      "wyscout": "the crawl finds no content on apidocs.wyscout.com; the v3 and v4 specs are spec snapshots and the glossary is watched in 'pages'"
+    }
+  },
+  "excluded": [
+    {
+      "pattern": "^https://web\\.archive\\.org/",
+      "reason": "a Wayback Machine snapshot: it cannot change"
+    },
+    {
+      "pattern": "^https://github\\.com/[^/]+/[^/]+/(blob|tree)/(v?\\d[^/]*|[0-9a-f]{40})(/|$)",
+      "reason": "pinned to a release tag or a commit, so it cannot change; a newer release shows under Package versions"
+    },
+    {
+      "pattern": "^https://(site|sports\\.core)\\.api\\.espn\\.com/",
+      "reason": "a live ESPN API response that changes with every match; scripts/observe_espn.py refreshes the observations by hand"
+    },
+    {
+      "pattern": "^https://www\\.hudl\\.com/(blog|en_gb/products)/",
+      "reason": "Hudl blog post or product page: marketing, not documentation"
+    },
+    {
+      "pattern": "^https://www\\.sports-reference\\.com/blog/",
+      "reason": "a blog post (FBref's data update notice); FBref itself is bot-protected"
+    },
+    {
+      "pattern": "^https://www\\.catapult\\.com/blog/|^https://blog\\.transferroom\\.com/|^https://statsports\\.com/article/",
+      "reason": "vendor blog post or news article: not documentation"
+    },
+    {
+      "pattern": "^https://www\\.fotmob\\.com/",
+      "reason": "FotMob news and team pages: a news statement and a live data page, and the site renders in the browser"
+    },
+    {
+      "pattern": "^https://www\\.transfermarkt\\.co\\.uk/|^https://www\\.soccerdonna\\.de/",
+      "reason": "bot-protected (Transfermarkt and its sister site; see check_free_sources_live.py), and the pages are live data pages"
+    },
+    {
+      "pattern": "^https://www\\.statsperform\\.com/products/|^https://www\\.sportmonks\\.com/football-api/|^https://landing\\.skillcorner\\.com/|^https://www\\.driblab\\.com/|^https://api\\.besoccer\\.com/en/aboutus|^https://www\\.thesportsdb\\.com/$",
+      "reason": "vendor marketing or home page: cited for provenance, not for fields or endpoints"
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://apidocs.firstbeat.com/basic-concepts/",
+      "kind": "html",
+      "sha256": "ec4688a40a198df93babf5ef5e319080ee73f7c62e5e08618fe8727e9670032c"
+    },
+    {
+      "url": "https://apidocs.firstbeat.com/getting-started/",
+      "kind": "html",
+      "sha256": "0d9cf26c7b465f43ba7aa81eece3ff0f9aa642b3e5936bbd79953ad09e0a5185"
+    },
+    {
+      "url": "https://apidocs.firstbeat.com/variables/",
+      "kind": "html",
+      "sha256": "818c428a2bfec52091228a03a0d4e629a32cdbbc5ffa044d671221678c242dc6"
+    },
+    {
+      "url": "https://apidocs.wyscout.com/",
+      "by_hand": "renders in the browser; the HTML has almost no text"
+    },
+    {
+      "url": "https://databallpy.readthedocs.io/en/latest/getting_started/loading_in_a_game_page.html",
+      "kind": "html",
+      "sha256": "377991715b826559362342d313e2ce52d3f5ac64e482e07aad5e61cb5ab20764"
+    },
+    {
+      "url": "https://databallpy.readthedocs.io/en/latest/introduction/intro_page.html",
+      "kind": "html",
+      "sha256": "6be68bc9ad1878337837efbc5cbeb2c61ec1dc54542dca0062d1f2e4b9380b95"
+    },
+    {
+      "url": "https://dataglossary.wyscout.com/",
+      "kind": "html",
+      "sha256": "498276d67df4c6494461d621fcf4da1e94bf1a44f2e4eeb2d21b1d3e8cfb3865"
+    },
+    {
+      "url": "https://developer.sportradar.com/soccer/reference/soccer-overview",
+      "kind": "html",
+      "sha256": "c7250b9f8d4372b5d71d0464d61101f7af41c5136466876b354efd7b273ac86f"
+    },
+    {
+      "url": "https://docs.sportmonks.com/v3",
+      "kind": "html",
+      "sha256": "1ceef73ab33b3bfe08f6757e49bf67f10ff5172b2cf5a91697db733f168757ff"
+    },
+    {
+      "url": "https://docs.sportmonks.com/v3/definitions/types",
+      "kind": "html",
+      "sha256": "992d0b942d5fd5a93b00a0882b45abfd218bb3141313f6bbd2e1c00b622910d8"
+    },
+    {
+      "url": "https://github.com/dcaribou/transfermarkt-datasets",
+      "fetch": "https://raw.githubusercontent.com/dcaribou/transfermarkt-datasets/master/README.md",
+      "note": "the repository root: its README describes the datasets",
+      "kind": "text",
+      "sha256": "f45ff7109d741714020b934ebdc48084d482a568fa7770830295d2dbe6e55285"
+    },
+    {
+      "url": "https://github.com/hudl/open-data/blob/master/doc/Open%20Data%20Lineups%20v2.0.0.pdf",
+      "kind": "pdf",
+      "sha256": "95cce126e28bd65b7b7c2530fdf9ae2bc4bf9ef512f4edecfe7da52dd07820ee"
+    },
+    {
+      "url": "https://github.com/hudl/open-data/blob/master/doc/StatsBomb%20Open%20Data%20Specification%20v1.1.pdf",
+      "kind": "pdf",
+      "sha256": "d5a8267939c5db35a9501b1a272cc9861a2bb3bef2f53c723d4a43ec1f5ef477"
+    },
+    {
+      "url": "https://kloppy.pysport.org/user-guide/getting-started/",
+      "kind": "html",
+      "sha256": "9213c0e3ebbf09011e41db9bfd0c3ab92076f3c938c2eca3cf46dd77d21f95c9"
+    },
+    {
+      "url": "https://mplsoccer.readthedocs.io/en/latest/",
+      "kind": "html",
+      "sha256": "534225e664551bfab43660cf17cdee78e344253d02b3deac3589df0b5c2afc4f"
+    },
+    {
+      "url": "https://mplsoccer.readthedocs.io/en/latest/gallery/pitch_setup/plot_pitch_types.html",
+      "kind": "html",
+      "sha256": "9fb235d5d61c203a61ad0d44cc0cdfed448759a5f2ab87a665a1b6562bdb9eac"
+    },
+    {
+      "url": "https://mplsoccer.readthedocs.io/en/latest/mplsoccer.soccer.pitch.html",
+      "kind": "html",
+      "sha256": "1734a265e1dd3d3b58919545e34c0f61fa197626d43893b61b620d21e1d35a1e"
+    },
+    {
+      "url": "https://prd-euw-api-extforcedecks.valdperformance.com/swagger/index.html",
+      "by_hand": "renders in the browser; the HTML has almost no text"
+    },
+    {
+      "url": "https://proud-island-049eed003.2.azurestaticapps.net/",
+      "kind": "html",
+      "sha256": "133c4f6ec11d99afebbcbc845048907d027fd20587644caf46c8e15ef9c639e9"
+    },
+    {
+      "url": "https://reep.football/api",
+      "kind": "html",
+      "sha256": "cf337a13b508a0406d993a1a6eea0eadbe45202c2ee036839ebdcc31d2023d1b"
+    },
+    {
+      "url": "https://reep.football/coverage",
+      "kind": "html",
+      "sha256": "9e20b24ddf476527f488a00816e2f5d88945e355e6cbd2e2532aa6c48aaf11b9"
+    },
+    {
+      "url": "https://reep.football/data/",
+      "kind": "html",
+      "sha256": "cf337a13b508a0406d993a1a6eea0eadbe45202c2ee036839ebdcc31d2023d1b"
+    },
+    {
+      "url": "https://reep.football/get-started",
+      "kind": "html",
+      "sha256": "c267551e747f560a770f38574b5138cb61f2730e9eb69dbe515d84160913addd"
+    },
+    {
+      "url": "https://reep.football/id-policy",
+      "kind": "html",
+      "sha256": "91614198c33fabb98e5d06a02428d3a67d392c414309d0fe1f2c271cdfecbdc0"
+    },
+    {
+      "url": "https://socceraction.readthedocs.io/en/stable/documentation/spadl/spadl.html",
+      "kind": "html",
+      "sha256": "e48f47ce611deab5eae94a27f21100dcc7419f834a2739c603aab00001fa90ec"
+    },
+    {
+      "url": "https://socceraction.readthedocs.io/en/stable/documentation/valuing_actions/vaep.html",
+      "kind": "html",
+      "sha256": "8defc1dbb711d984728ec0320c8d7af9c50e29313e61a6318f895abb1742433a"
+    },
+    {
+      "url": "https://soccerdata.readthedocs.io/en/latest/intro.html",
+      "kind": "html",
+      "sha256": "4b419994f0eba2ab85c8b4d09e599fcad7d90b6c856618a488862ee1096f2f93"
+    },
+    {
+      "url": "https://statsportsproseries.com/thirdpartyapi/index.html",
+      "by_hand": "renders in the browser; the HTML has almost no text"
+    },
+    {
+      "url": "https://www.api-football.com/documentation-v3",
+      "by_hand": "answers HTTP 403 to this script (bot protection); open it in a browser"
+    },
+    {
+      "url": "https://www.thesportsdb.com/docs_api_data",
+      "kind": "html",
+      "sha256": "026ffc0830e1cd6cb5045dd276c158c102aed0f52a261f0cce50b1384a22b292"
+    },
+    {
+      "url": "https://www.thesportsdb.com/docs_api_guide",
+      "kind": "html",
+      "sha256": "2c9ba062d2ffcf099f1266f28db2a1727824eed55506f886b747f209bbf87d0b"
+    },
+    {
+      "url": "https://www.transferroom.com/api-docs",
+      "kind": "html",
+      "sha256": "f07bf00b2cb10fd85801947001a6fbacdcb3a0691ae9a67bc1fe3a2b6503e261"
+    },
+    {
+      "url": "https://skillcorner.crunch.help/en/product-updates-1/skill-corner-v4-api-migration",
+      "docs": [
+        "docs/skillcorner/api-access.md"
+      ],
+      "note": "cited by docs/skillcorner/api-access.md in PR #131, which is not merged into this branch yet; pinned ahead of it",
+      "kind": "html",
+      "sha256": "c8dd85e688e01b993d0c213a5399ee0f4d7d620d224fd95d2c1653b39cba6ae8"
+    }
+  ]
+}
