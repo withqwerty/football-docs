@@ -31,6 +31,7 @@ crawled_at: 2026-09-30
 | `GET` | `/tests/{testId}` | Retrieves a Nordbord test summary. |  |
 | `GET` | `/tests` | Retrieves a collection of pageable Nordbord test summaries. | yes |
 | `GET` | `/tests/v2` | Retrieves a collection of Nordbord test summaries by modified date. |  |
+| `GET` | `/tests/{testId}/repetitions` | Retrieves repetitions for a Nordbord test summary. |  |
 | `GET` | `/tests/{testId}/metrics` | Retrieves additional metrics for a Nordbord test summary. |  |
 | `GET` | `/training/programs/current` | Retrieves a list of Nordbord training programs or a single program. |  |
 | `GET` | `/training/sessions/eccentric` | Retrieves a list of Nordbord eccentric training sessions |  |
@@ -48,10 +49,10 @@ crawled_at: 2026-09-30
 <!-- generated:vald-nordbord-health start -->
 | Endpoint | Parameters | Responses |
 |---|---|---|
-| `GET /version` |  | `200` OK: `string` |
-| `GET /liveness` |  | `204` No Content |
-| `GET /readiness` |  | `204` No Content<br>`503` Service Unavailable |
-| `GET /diagnostics` | `Diagnostics-Key` (header, string) | `401` Unauthorized: `Microsoft.AspNetCore.Mvc.ProblemDetails`<br>`200` OK: `Vald.Api.ExternalNordbord.V1.Features.Diagnostics.Responses.GetDiagnosticsResponse` |
+| `GET /version` |  | `200` OK: `string`<br>`429` Too Many Requests: `string` |
+| `GET /liveness` |  | `204` No Content<br>`429` Too Many Requests: `string` |
+| `GET /readiness` |  | `204` No Content<br>`503` Service Unavailable: `Microsoft.AspNetCore.Mvc.ProblemDetails`<br>`429` Too Many Requests: `string` |
+| `GET /diagnostics` | `Diagnostics-Key` (header, string) | `401` Unauthorized: `Microsoft.AspNetCore.Mvc.ProblemDetails`<br>`200` OK: `Vald.Api.ExternalNordbord.V1.Features.Diagnostics.Responses.GetDiagnosticsResponse`<br>`429` Too Many Requests: `string` |
 <!-- generated:vald-nordbord-health end -->
 
 ## VALD NordBord: `GET /tests/{testId}/nordbordtrace`
@@ -288,6 +289,15 @@ The 27 component schemas of the NordBord spec, in spec order. No field has a des
 | `instance` | `string` |  | yes |
 | `errors` | object (map of array of `string`) |  | yes |
 
+### `Vald.Api.ExternalNordbord.V1.Domain.Tests.ForceSide`
+
+Type `string`.
+
+| Value |
+|---|
+| `Left` |
+| `Right` |
+
 ### `Vald.Api.ExternalNordbord.V1.Features.Diagnostics.DiagnosticsResult`
 
 | Field | Type | Nullable |
@@ -303,7 +313,48 @@ The 27 component schemas of the NordBord spec, in spec order. No field has a des
 | `machineName` | `string` | yes |
 | `results` | array of `Vald.Api.ExternalNordbord.V1.Features.Diagnostics.DiagnosticsResult` | yes |
 
-### `Vald.Api.ExternalNordbord.V1.Features.Tests.Messages.GetTestSummaryAdditionalMetrics.GetTestSummaryAdditionalMetricsResult`
+### `Vald.Api.ExternalNordbord.V1.Features.Tests.Responses.ForceTrace`
+
+| Field | Type | Format |
+| --- | --- | --- |
+| `ticks` | `integer` | `int64` |
+| `leftForce` | `number` | `double` |
+| `rightForce` | `number` | `double` |
+
+### `Vald.Api.ExternalNordbord.V1.Features.Tests.Responses.GetPagedTestSummariesResponse`
+
+| Field | Type | Format | Nullable |
+| --- | --- | --- | --- |
+| `tests` | array of `Vald.Api.ExternalNordbord.V1.Features.Tests.Responses.GetTestSummaryResponse` |  | yes |
+| `page` | `integer` | `int32` |  |
+| `pageCount` | `integer` | `int32` |  |
+
+### `Vald.Api.ExternalNordbord.V1.Features.Tests.Responses.GetTestForceTraceResponse`
+
+| Field | Type | Format | Nullable |
+| --- | --- | --- | --- |
+| `athleteId` | `string` | `uuid` |  |
+| `testId` | `string` | `uuid` |  |
+| `testTypeId` | `string` | `uuid` |  |
+| `testTypeName` | `string` |  | yes |
+| `forces` | array of `Vald.Api.ExternalNordbord.V1.Features.Tests.Responses.ForceTrace` |  | yes |
+| `device` | `string` |  | yes |
+| `testDateUtc` | `string` | `date-time` |  |
+| `notes` | `string` |  | yes |
+
+### `Vald.Api.ExternalNordbord.V1.Features.Tests.Responses.GetTestRepetitionsResponse`
+
+| Field | Type | Nullable |
+| --- | --- | --- |
+| `repetitions` | array of `Vald.Api.ExternalNordbord.V1.Features.Tests.Responses.TestRepetition` | yes |
+
+### `Vald.Api.ExternalNordbord.V1.Features.Tests.Responses.GetTestSummariesByModifiedDateResponse`
+
+| Field | Type | Nullable |
+| --- | --- | --- |
+| `tests` | array of `Vald.Api.ExternalNordbord.V1.Features.Tests.Responses.TestSummary` | yes |
+
+### `Vald.Api.ExternalNordbord.V1.Features.Tests.Responses.GetTestSummaryAdditionalMetricsResponse`
 
 | Field | Type | Format | Nullable |
 | --- | --- | --- | --- |
@@ -366,41 +417,6 @@ The 27 component schemas of the NordBord spec, in spec order. No field has a des
 | `rightMaxImpulse250msNewtonSeconds` | `number` | `double` | yes |
 | `rightAvgImpulse250msNewtonSeconds` | `number` | `double` | yes |
 
-### `Vald.Api.ExternalNordbord.V1.Features.Tests.Responses.ForceTrace`
-
-| Field | Type | Format |
-| --- | --- | --- |
-| `ticks` | `integer` | `int64` |
-| `leftForce` | `number` | `double` |
-| `rightForce` | `number` | `double` |
-
-### `Vald.Api.ExternalNordbord.V1.Features.Tests.Responses.GetPagedTestSummariesResponse`
-
-| Field | Type | Format | Nullable |
-| --- | --- | --- | --- |
-| `tests` | array of `Vald.Api.ExternalNordbord.V1.Features.Tests.Responses.GetTestSummaryResponse` |  | yes |
-| `page` | `integer` | `int32` |  |
-| `pageCount` | `integer` | `int32` |  |
-
-### `Vald.Api.ExternalNordbord.V1.Features.Tests.Responses.GetTestForceTraceResponse`
-
-| Field | Type | Format | Nullable |
-| --- | --- | --- | --- |
-| `athleteId` | `string` | `uuid` |  |
-| `testId` | `string` | `uuid` |  |
-| `testTypeId` | `string` | `uuid` |  |
-| `testTypeName` | `string` |  | yes |
-| `forces` | array of `Vald.Api.ExternalNordbord.V1.Features.Tests.Responses.ForceTrace` |  | yes |
-| `device` | `string` |  | yes |
-| `testDateUtc` | `string` | `date-time` |  |
-| `notes` | `string` |  | yes |
-
-### `Vald.Api.ExternalNordbord.V1.Features.Tests.Responses.GetTestSummariesByModifiedDateResponse`
-
-| Field | Type | Nullable |
-| --- | --- | --- |
-| `tests` | array of `Vald.Api.ExternalNordbord.V1.Features.Tests.Responses.TestSummary` | yes |
-
 ### `Vald.Api.ExternalNordbord.V1.Features.Tests.Responses.GetTestSummaryResponse`
 
 | Field | Type | Format | Nullable |
@@ -425,6 +441,36 @@ The 27 component schemas of the NordBord spec, in spec order. No field has a des
 | `rightCalibration` | `number` | `double` |  |
 | `leftRepetitions` | `integer` | `int32` |  |
 | `rightRepetitions` | `integer` | `int32` |  |
+| `hasRepetitions` | `boolean` |  |  |
+
+### `Vald.Api.ExternalNordbord.V1.Features.Tests.Responses.TestRepetition`
+
+| Field | Type | Format | Nullable |
+| --- | --- | --- | --- |
+| `id` | `string` | `uuid` |  |
+| `testId` | `string` | `uuid` |  |
+| `forceSide` | `Vald.Api.ExternalNordbord.V1.Domain.Tests.ForceSide` |  |  |
+| `repNumber` | `integer` | `int32` |  |
+| `startOffsetSeconds` | `number` | `double` | yes |
+| `endOffsetSeconds` | `number` | `double` | yes |
+| `repDurationSeconds` | `number` | `double` | yes |
+| `maxForce` | `number` | `double` |  |
+| `impulse` | `number` | `double` |  |
+| `maxForcePerKg` | `number` | `double` | yes |
+| `maxRFDNewtonsPerSecond` | `number` | `double` | yes |
+| `timeToMaxForceSeconds` | `number` | `double` | yes |
+| `maxTorque` | `number` | `double` | yes |
+| `maxTorquePerKg` | `number` | `double` | yes |
+| `rfd50msNewtonsPerSecond` | `number` | `double` | yes |
+| `rfd100msNewtonsPerSecond` | `number` | `double` | yes |
+| `rfd150msNewtonsPerSecond` | `number` | `double` | yes |
+| `rfd200msNewtonsPerSecond` | `number` | `double` | yes |
+| `rfd250msNewtonsPerSecond` | `number` | `double` | yes |
+| `impulse50msNewtonSeconds` | `number` | `double` | yes |
+| `impulse100msNewtonSeconds` | `number` | `double` | yes |
+| `impulse150msNewtonSeconds` | `number` | `double` | yes |
+| `impulse200msNewtonSeconds` | `number` | `double` | yes |
+| `impulse250msNewtonSeconds` | `number` | `double` | yes |
 
 ### `Vald.Api.ExternalNordbord.V1.Features.Tests.Responses.TestSummary`
 
@@ -450,6 +496,7 @@ The 27 component schemas of the NordBord spec, in spec order. No field has a des
 | `rightTorque` | `number` | `double` |  |
 | `rightCalibration` | `number` | `double` |  |
 | `rightRepetitions` | `integer` | `int32` |  |
+| `hasRepetitions` | `boolean` |  |  |
 
 ### `Vald.Api.ExternalNordbord.V1.Features.Training.Responses.EccentricPrescriptionType`
 

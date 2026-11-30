@@ -44,7 +44,7 @@
         "version": "v2"
       }
     ],
-    "generated_at": "2026-10-09"
+    "generated_at": "2026-11-30"
   },
   "basePaths": [],
   "paths": {
@@ -385,14 +385,17 @@
     "Vald.Api.ExternalHumanTrak.V2.Proxies.Vald_.HumanTrakV2.GetTestTypeMetricsResponse_TestType_MetricGroup_AsymmetryMetricType",
     "Vald.Api.ExternalHumanTrak.V2.Proxies.Vald_.HumanTrakV2.GetTestTypeMetricsResponse_TestType_MetricGroup_RepetitionMetricType",
     "Vald.Api.ExternalHumanTrak.V2.Proxies.Vald_.HumanTrakV2.GetTestTypeMetricsResponse_TestType_MetricGroup_SummaryMetricType",
+    "Vald.Api.ExternalNordbord.V1.Domain.Tests.ForceSide",
     "Vald.Api.ExternalNordbord.V1.Features.Diagnostics.DiagnosticsResult",
     "Vald.Api.ExternalNordbord.V1.Features.Diagnostics.Responses.GetDiagnosticsResponse",
-    "Vald.Api.ExternalNordbord.V1.Features.Tests.Messages.GetTestSummaryAdditionalMetrics.GetTestSummaryAdditionalMetricsResult",
     "Vald.Api.ExternalNordbord.V1.Features.Tests.Responses.ForceTrace",
     "Vald.Api.ExternalNordbord.V1.Features.Tests.Responses.GetPagedTestSummariesResponse",
     "Vald.Api.ExternalNordbord.V1.Features.Tests.Responses.GetTestForceTraceResponse",
+    "Vald.Api.ExternalNordbord.V1.Features.Tests.Responses.GetTestRepetitionsResponse",
     "Vald.Api.ExternalNordbord.V1.Features.Tests.Responses.GetTestSummariesByModifiedDateResponse",
+    "Vald.Api.ExternalNordbord.V1.Features.Tests.Responses.GetTestSummaryAdditionalMetricsResponse",
     "Vald.Api.ExternalNordbord.V1.Features.Tests.Responses.GetTestSummaryResponse",
+    "Vald.Api.ExternalNordbord.V1.Features.Tests.Responses.TestRepetition",
     "Vald.Api.ExternalNordbord.V1.Features.Tests.Responses.TestSummary",
     "Vald.Api.ExternalNordbord.V1.Features.Training.Responses.EccentricPrescriptionType",
     "Vald.Api.ExternalNordbord.V1.Features.Training.Responses.EccentricThresholdType",
@@ -586,6 +589,7 @@
     "flightTimeSeconds",
     "forceGoal",
     "forceNewtons",
+    "forceSide",
     "forceTrace",
     "forceVelocityCurve",
     "forces",
@@ -602,6 +606,7 @@
     "groupUnderTestId",
     "groups",
     "hardwareInfo",
+    "hasRepetitions",
     "heightInCm",
     "heightM",
     "heightMeters",
@@ -781,6 +786,8 @@
     "maxRateOfForceDevelopment200msNewtonsPerSecond",
     "maxRateOfForceDevelopment250msNewtonsPerSecond",
     "maxRateOfForceDevelopmentNewtonsPerSecond",
+    "maxTorque",
+    "maxTorquePerKg",
     "maxVelocity",
     "meanVelocityMetersPerSecond",
     "message",
@@ -1464,6 +1471,10 @@
       "Left",
       "None",
       "NotApplicable",
+      "Right"
+    ],
+    "Vald.Api.ExternalNordbord.V1.Domain.Tests.ForceSide": [
+      "Left",
       "Right"
     ],
     "Vald.Api.ExternalNordbord.V1.Features.Training.Responses.EccentricPrescriptionType": [

@@ -77,6 +77,7 @@ Aggregated with `group_by`, `average_per`, `order_by`, `variants`, plus the stan
 | `GET /physical/` | Aggregated physical metrics (see [physical-data.md](physical-data.md)) |
 | `GET /physical/referee/` | Physical v4 main-referee metrics: "one record per main referee and match (data_version 4.0 only)". Cursor-paginated (`after`, `cursor_after`) |
 | `GET /match/{match_id}/physical_events/` | Physical v4 physical events of one match (`data_version` `4.0` only): `file_format` ∈ csv (default)/json/sportscode-xml/matchtracker-xml/focus-json; `frame_rate` ∈ 10/25 ("csv and json only"); `period_starts` syncs the video formats |
+| `GET /match/{match_id}/physical/` | "The physical data of one match, every player at once", with human-readable column names (`data_version` ∈ 3.0.2/3.0.3/4.0, default 3.0.3; `response_format` ∈ csv/json/nested_json, default `csv`, `nested_json` 4.0 only). Added in the spec fetched on 2026-11-30 |
 | `GET /match/{match_id}/custom/physical/` | Customer physical feed for a match (`data_version` ∈ 3.0.2/3.0.3/4.0, default 3.0.3; `response_format` ∈ csv/json/nested_json, default `csv`, `nested_json` 4.0 only; `feed_type` ∈ broadcast/clean_feed/tactical) |
 | `GET /match/{match_id}/custom/physical/referee/` | Physical v4 main referee of one match, "with every breakdown at once and no normalisation" (`data_version` `4.0` only; CSV by default) |
 | `GET /match/{match_id}/custom/physical_events/` | Physical v4 physical events from the custom provider's feed, in the formats of `physical_events/` |

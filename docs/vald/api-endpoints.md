@@ -65,6 +65,7 @@ service has. Each product's page has the parameters, responses and schemas.
 | NordBord | `externalnordbord` | `GET` | `/tests/{testId}` | Retrieves a Nordbord test summary. |  |
 | NordBord | `externalnordbord` | `GET` | `/tests` | Retrieves a collection of pageable Nordbord test summaries. | yes |
 | NordBord | `externalnordbord` | `GET` | `/tests/v2` | Retrieves a collection of Nordbord test summaries by modified date. |  |
+| NordBord | `externalnordbord` | `GET` | `/tests/{testId}/repetitions` | Retrieves repetitions for a Nordbord test summary. |  |
 | NordBord | `externalnordbord` | `GET` | `/tests/{testId}/metrics` | Retrieves additional metrics for a Nordbord test summary. |  |
 | NordBord | `externalnordbord` | `GET` | `/training/programs/current` | Retrieves a list of Nordbord training programs or a single program. |  |
 | NordBord | `externalnordbord` | `GET` | `/training/sessions/eccentric` | Retrieves a list of Nordbord eccentric training sessions |  |
@@ -103,7 +104,7 @@ service has. Each product's page has the parameters, responses and schemas.
 | Tenants | `externaltenants` | `v1` | 16 | 18 | 53 |
 | Profiles | `externalprofile` | `v1` | 13 | 14 | 67 |
 | ForceDecks | `extforcedecks` | `v2019q3` | 24 | 33 | 188 |
-| NordBord | `externalnordbord` | `v1` | 16 | 27 | 270 |
+| NordBord | `externalnordbord` | `v1` | 17 | 30 | 297 |
 | ForceFrame | `externalforceframe` | `v1` | 14 | 22 | 278 |
 | SmartSpeed | `extsmartspeed` | `v1` | 7 | 32 | 186 |
 | DynaMo | `extdynamo` | `v1` | 8 | 23 | 149 |
