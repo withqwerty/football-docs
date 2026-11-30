@@ -1,13 +1,21 @@
 ---
 source_url: https://docs.sportmonks.com/football/llms-full.txt
-archived_url: https://web.archive.org/web/20261125124744/https://docs.sportmonks.com/v3/llms-full.txt
+archived_url: https://web.archive.org/web/20261130182242/https://docs.sportmonks.com/v3/llms-full.txt
 source_type: llms_txt
 upstream_version: v3
-crawled_at: 2026-08-31T00:17:40.846Z
+crawled_at: 2026-11-30T18:17:11.841Z
 ---
 # Best practices
 
 Our API provides well-structured responses with strictly typed entities, such as statistics and lineups. This page provides best practices for using our data effectively in sports applications.
+
+### Build up in three steps
+
+1. Make one small request work and check its data.
+2. Request only the fields and relations you need. Use the documented [Selecting fields](https://docs.sportmonks.com/v3/api/request-options/selecting-fields), [Includes](https://docs.sportmonks.com/v3/api/request-options/includes), and [Filtering](https://docs.sportmonks.com/v3/api/request-options/filtering) guides.
+3. Cache suitable stable lookup data, such as states and types. Choose refreshes based on actual freshness needs. Do not assume it stays immutable forever.
+
+For a results screen, team names need participants. They do not need every player, event, or statistic.
 
 ### Initial data load & syncing strategy
 
@@ -90,7 +98,7 @@ Follow-up request:
 
 ```http
 https://api.sportmonks.com/v3/football/fixtures
-?api_token=YOUR_TOKEN&order=desc&per_page=25&cursor=WzEsMixbMTk3MTAxMD...
+?api_token=YOUR_TOKEN&order=desc&cursor=WzEsMixbMTk3MTAxMD...
 ```
 
 {% hint style="info" %}
@@ -127,7 +135,7 @@ By caching these, you can often eliminate half or more of your includes, trimmin
 Suppose a match entity has a field `type_id` pointing to a “match type” (e.g. league, cup, friendly). You can do this:
 
 * During app startup (or daily), call `/types` and cache all type records (ID → full type object).
-* When fetching fixtures or matches, **omit** `include=type` (or remove it) and rely on your local cache to resolve `type_id` to the developer\_name of the type.&#x20;
+* When fetching fixtures or matches, **omit** `include=type` (or remove it) and rely on your local cache to resolve `type_id` to the developer\_name of the type.
 * Only if you see a `type_id` not in your cache, you can fetch `/types/{id}` once to update your cache.
 
 This avoids bloating every match response with full type objects.
@@ -161,6 +169,18 @@ Response size compounds quickly on the livescores endpoint. Each additional incl
 
 Late-minute fixtures are particularly heavy because they have accumulated the most data. When several late-minute fixtures are live at the same time as early-minute ones receiving new events, a single enriched livescores request is at its highest risk of timing out.
 
+{% hint style="warning" %}
+**Seeing timeouts on `livescores/latest` with `include=trends.type` on weekend afternoons?** This is a known, common pattern. `trends` returns a row per metric, per team, per minute, roughly 350 rows for a single 90-minute match, and `.type` attaches a full type object to every one of those rows. With several hundred matches live at once (typical for Saturday/Sunday afternoons), the response can grow to tens of megabytes and exceed a 20-second client timeout.
+
+Three options, pick based on your implementation:
+
+1. **Drop `.type` from the include.** Use `include=trends` instead of `include=trends.type`, fetch `/v3/core/types` once, cache it, and map `type_id` locally. **This alone cuts response size roughly in half.**
+2. **Drop `trends` entirely** if you don't need it for your live feed. This reduces response size by roughly 90%.
+3. **Raise your client timeout** above 20-30 seconds if you want to keep the current include as-is.
+
+For a more advanced approach that avoids fetching trends on every poll at all, see the trends caching strategy below.
+{% endhint %}
+
 #### Recommendations
 
 **Cache types and states locally**
@@ -184,15 +204,18 @@ The same principle applies to `lineups.details` and `periods.statistics`. Both u
 
 **Example: splitting livescores from trends**
 
+Latest Updated Livescores has a fixed ten-second lookback. It lists changes to selected fixture fields, not every included-data change. Five seconds is an application starting interval, not a delivery guarantee. Reconcile with a snapshot after delays or outages, and refresh events or statistics independently.
+
 ```javascript
 const apiToken = 'YOUR_API_TOKEN';
 const leagueFilter = 'fixtureLeagues:8';
 
-// Main poll — scores and events only, every 10 seconds
+// Application pseudocode. Prevent overlapping polls.
 async function pollLivescores() {
   const r = await fetch(
     `https://api.sportmonks.com/v3/football/livescores/latest?api_token=${apiToken}&include=scores;events;participants&filters=${leagueFilter}`
   );
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
   const data = await r.json();
   updateScoreboard(data.data);
 }
@@ -207,7 +230,18 @@ async function pollTrends() {
 }
 
 // Start main polling
-setInterval(pollLivescores, 10000);
+// Start a new poll only after the preceding one has completed.
+async function runLivescoreLoop() {
+  for (;;) {
+    try {
+      await pollLivescores();
+    } catch (error) {
+      await recoverFromSnapshot(error);
+    }
+    await new Promise(resolve => setTimeout(resolve, 5000));
+  }
+}
+runLivescoreLoop();
 
 // Start trends polling — offset 30 seconds past each minute
 const now = new Date();
@@ -319,16 +353,16 @@ Even though the API enforces limits, relying solely on that enforcement results 
 * Jitter or latency spikes
 * Poor predictability under load
 
-By proactively controlling your request velocity, you reduce failed calls and improve stability. Many systems use client-side throttling for exactly this reason.&#x20;
+By proactively controlling your request velocity, you reduce failed calls and improve stability. Many systems use client-side throttling for exactly this reason.
 
 **Common rate-limiting algorithms**
 
 Choosing the right algorithm affects how smooth your request pattern is. [Some standard approaches](https://www.sportmonks.com/glossary/api-rate-limit/):
 
-* **Fixed window**: Count requests per fixed time interval (e.g. max 100 per minute). Simple, but bursty at window boundaries.&#x20;
+* **Fixed window**: Count requests per fixed time interval (e.g. max 100 per minute). Simple, but bursty at window boundaries.
 * **Sliding window**: Keeps a rolling window of time, smoothing out burst edges.
-* **Token bucket**: Tokens are refilled at a steady rate; each request “costs” a token. Allows bursts if tokens are available.&#x20;
-* **Leaky bucket**: Requests queue up and are processed at a constant rate; excess requests “leak” out or are dropped.&#x20;
+* **Token bucket**: Tokens are refilled at a steady rate; each request “costs” a token. Allows bursts if tokens are available.
+* **Leaky bucket**: Requests queue up and are processed at a constant rate; excess requests “leak” out or are dropped.
 
 Often a token bucket or sliding window is a good fit for API clients.
 
@@ -336,15 +370,15 @@ Often a token bucket or sliding window is a good fit for API clients.
 
 Even with client-side throttling, you may still hit rate limits (e.g. under concurrency or traffic shifts). Handle `429` responses gracefully:
 
-* Check for a `Retry-After` header, if provided, and wait that duration.
-* Use **exponential backoff** (with jitter) on repeated failures: e.g. wait 0.5s, then 1s, then 2s, etc.
-* Cap the maximum backoff delay and eventually give up or notify the user.
-* After backing off, resume a conservative request rate rather than jumping back to full speed.
+* Read `rate_limit.resets_in_seconds` when it is available. It is in seconds.
+* Use `Retry-After` only when that header is present.
+* If neither gives a reliable delay, stop and defer work for a scheduler or review.
+* Do not shorten a server-provided delay. If it exceeds your wait limit, stop and resume later.
 
 **Best practices & tips**
 
 * Use analytics / monitoring to track how often you hit the rate limit, to tune your client-side throttling thresholds.
-* If your app makes multiple types of API calls (e.g. livescores vs historical data), allocate separate rate buckets or priorities.
+* Budget each request stream. Use `3600 / interval × pages`, then add details, retries, and refreshes.
 * During low traffic periods, you can increase throughput; during peaks, be conservative.
 * Log request metadata (endpoint, timestamp) to help debugging when limits are hit.
 * Use jitter (random small variation) in backoff timing to avoid synchronized retries across many clients.
@@ -369,7 +403,7 @@ Because many queries are repetitive or stable over time, you can cache responses
 * **Cache entire query responses** for endpoints that don’t change often (e.g. historical stats, standings).
 * Use a **cache-aside** or **lazy caching** model: on a cache miss, fetch from the API, store it, then respond.
 * Set sensible TTLs (time-to-live) depending on how often that data really changes.
-* Invalidate or refresh caches when you know an underlying change occurred (for example, via webhooks or scheduled refreshes).
+* Invalidate or refresh caches through scheduled refreshes or when your application detects a change in a polled response. The Sportmonks Football API does not support webhooks.
 
 **Example scenario**
 

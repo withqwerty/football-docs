@@ -1,9 +1,9 @@
 ---
 source_url: https://developer.sportradar.com/soccer/reference/soccer-extended-season-info
-archived_url: https://web.archive.org/web/20261125131747/https://developer.sportradar.com/soccer/reference/soccer-extended-season-info
+archived_url: https://web.archive.org/web/20261126030357/https://developer.sportradar.com/soccer/reference/soccer-extended-season-info
 source_type: llms_txt
 upstream_version: Soccer v4 / Soccer Extended v4
-crawled_at: 2026-09-24T09:30:51.196Z
+crawled_at: 2026-11-30T18:16:45.742Z
 ---
 # Season Info
 
@@ -88,7 +88,8 @@ crawled_at: 2026-09-24T09:30:51.196Z
 | --------- | -------------- | ---- | ----------- |
 | `end_date` | `stage` | Date | End date of a season or stage<br /><br />ex. `2024-05-19`  |
 | `order` | `stage` | Integer | Order of a stage within a season |
-| `phase` | `stage` | String | Name of a season or stage<br /><br />ex. `regular season`, `preliminary_round`, `qualification` |
+| `phase` | `stage` | String | General phase of a stage within a season.<br /><br />ex. `regular season`, `preliminary_round`, `qualification` |
+| `phase_type` | `stage` | String | Canonical, granular stage type. More specific than `phase`, and together with `type` forms a unique key `(type, phase_type)` for each stage within a season.<br /><br />ex. `apertura`, `clausura`, `group_stage`, `regular_season`, `playoffs` |
 | `start_date` | `stage` | Date | Start date of a season or stage<br /><br />ex. `2023-08-11` |
 | `type` | `stage` | String | Type of a season or stage<br /><br />`cup`, `league` |
 | `year` | `stage` | String | Year of a season or stage<br /><br />ex. `23/24` |

@@ -3,7 +3,7 @@ source_url: https://developer.sportradar.com/soccer/reference/soccer-extended-se
 archived_url: https://web.archive.org/web/20261125131616/https://developer.sportradar.com/soccer/reference/soccer-extended-season-competitors
 source_type: llms_txt
 upstream_version: Soccer v4 / Soccer Extended v4
-crawled_at: 2026-09-24T09:30:51.196Z
+crawled_at: 2026-11-30T18:16:45.741Z
 ---
 # Season Competitors
 

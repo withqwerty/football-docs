@@ -1222,7 +1222,7 @@ describe("golden retrieval evals", () => {
     expect(text).toContain("api-endpoints (13)");
     expect(text).toContain("charting-analysis-metrics (7)");
     expect(text).toContain("aliases: hudl, hudl-wyscout");
-    expect(text).toContain("**sportmonks** (568 chunks)");
+    expect(text).toContain("**sportmonks** (578 chunks)");
     expect(text).toContain("charting-season-stories (7)");
     expect(text).toContain("**fmdb-pro** (39 chunks)");
     expect(text).toContain("aliases: fmdb");
@@ -1257,7 +1257,7 @@ describe("golden retrieval evals", () => {
     expect(text).toContain("event-derived-metrics (13)");
     expect(text).toContain("tracking-rendering (13)");
     expect(text).toContain("aliases: secondspectrum, second-spectrum");
-    expect(text).toContain("**sportradar** (481 chunks)");
+    expect(text).toContain("**sportradar** (482 chunks)");
     expect(text).toContain(
       "aliases: sport-radar, sportradar-api, soccer-extended, sportradar-soccer",
     );

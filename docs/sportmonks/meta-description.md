@@ -1,9 +1,9 @@
 ---
 source_url: https://docs.sportmonks.com/football/llms-full.txt
-archived_url: https://web.archive.org/web/20261125124744/https://docs.sportmonks.com/v3/llms-full.txt
+archived_url: https://web.archive.org/web/20261130182242/https://docs.sportmonks.com/v3/llms-full.txt
 source_type: llms_txt
 upstream_version: v3
-crawled_at: 2026-08-31T00:17:40.848Z
+crawled_at: 2026-11-30T18:17:11.844Z
 ---
 # Meta description
 
@@ -58,5 +58,5 @@ In the *rate\_limit* object, the following information is available:
 * *resets\_in\_seconds:* amount of seconds left before the rate limit resets for the requested entity
 
 {% hint style="info" %}
-Check how our rate limit works in our [rate limit section.](/v3/api/rate-limit)
+Check how our rate limit works in our [rate limit section.](https://docs.sportmonks.com/v3/api/rate-limit)
 {% endhint %}

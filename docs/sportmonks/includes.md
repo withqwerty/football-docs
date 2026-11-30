@@ -1,13 +1,75 @@
 ---
 source_url: https://docs.sportmonks.com/football/llms-full.txt
-archived_url: https://web.archive.org/web/20261125124744/https://docs.sportmonks.com/v3/llms-full.txt
+archived_url: https://web.archive.org/web/20261130182242/https://docs.sportmonks.com/v3/llms-full.txt
 source_type: llms_txt
 upstream_version: v3
-crawled_at: 2026-08-31T00:17:40.847Z
+crawled_at: 2026-11-30T18:17:11.843Z
 ---
 # Includes
 
 The `includes` parameter in the Sportmonks Football API allows you to enrich your API responses by including related resources in a single request. By using includes, you can avoid making multiple API calls to gather related data, making your integrations more efficient and performant.
+
+### Start with one relation
+
+A fixture response contains the fixture itself. Add `include=participants` when you also need the teams playing it. The response then keeps the fixture fields and adds a `participants` list with each team's details.
+
+Start with one include. Add more only when your screen needs them.
+
+#### Compare a fixture with and without participants
+
+Request the base fixture:
+
+{% code overflow="wrap" %}
+
+```http
+https://api.sportmonks.com/v3/football/fixtures/19722777?api_token=YOUR_TOKEN
+```
+
+{% endcode %}
+
+Shortened excerpt for illustration, not a complete response:
+
+```json
+{
+  "data": {
+    "id": 19722777,
+    "name": "Motherwell vs Celtic"
+  }
+}
+```
+
+Request the same fixture with participants:
+
+{% code overflow="wrap" %}
+
+```http
+https://api.sportmonks.com/v3/football/fixtures/19722777?api_token=YOUR_TOKEN&include=participants
+```
+
+{% endcode %}
+
+Shortened excerpt for illustration, not a complete response:
+
+```json
+{
+  "data": {
+    "id": 19722777,
+    "name": "Motherwell vs Celtic",
+    "participants": [
+      {
+        "id": 53,
+        "name": "Celtic"
+      },
+      {
+        "id": 309,
+        "name": "Motherwell"
+      }
+    ]
+  }
+}
+```
+
+The second request adds participant records. Do not use their array order to identify home or away teams. Use `meta.location` when you need that distinction.
 
 ### Overview
 
@@ -23,7 +85,7 @@ Let's say you want to retrieve fixture alongside with the associated teams for t
 {% tab title="Request" %}
 
 ```
-https://api.sportmonks.com/v3/football/fixtures/{ID}&include=participants
+https://api.sportmonks.com/v3/football/fixtures/{ID}?api_token=YOUR_TOKEN&include=participants
 ```
 
 {% endtab %}
@@ -104,5 +166,5 @@ https://api.sportmonks.com/v3/football/fixtures/{ID}&include=participants
 Some includes allow you to drill down even further into related data by using nested includes.You can read more on that on this page:
 
 {% content-ref url="/pages/2m6obvxTccNxE5VC0zWS" %}
-[Nested includes](/v3/api/request-options/includes/nested-includes)
+[Nested includes](https://docs.sportmonks.com/v3/api/request-options/includes/nested-includes)
 {% endcontent-ref %}

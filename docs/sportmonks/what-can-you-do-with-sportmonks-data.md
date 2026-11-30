@@ -1,9 +1,9 @@
 ---
 source_url: https://docs.sportmonks.com/football/llms-full.txt
-archived_url: https://web.archive.org/web/20261125124744/https://docs.sportmonks.com/v3/llms-full.txt
+archived_url: https://web.archive.org/web/20261130182242/https://docs.sportmonks.com/v3/llms-full.txt
 source_type: llms_txt
 upstream_version: v3
-crawled_at: 2026-08-31T00:17:40.844Z
+crawled_at: 2026-11-30T18:17:11.839Z
 ---
 # What can you do with Sportmonks' data?
 
@@ -21,7 +21,7 @@ Use our real-time endpoints to keep your users in sync with live matches and cha
 * **Fantasy sports platforms**: Update player statistics in real time so fantasy leagues reflect current performance.
 * **Betting / in-play portals**: Deliver live odds, in-match statistics, and instant match outcomes.
 
-<figure><img src="/files/wu9okO7zqBkYh9zp8Pf2" alt="" width="563"><figcaption></figcaption></figure>
+<figure><img src="https://3469464275-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2F9zsNGu3HAzSnl5DWBD3Y%2Fuploads%2FOViPK6AQWCpm9vV05D7v%2FReal-time%20applications.png?alt=media&amp;token=e9030aa1-3817-414c-b7ae-ee6a92ba679b" alt="" width="563"><figcaption></figcaption></figure>
 
 **Endpoint starting points**
 
@@ -41,7 +41,7 @@ Integrate our data into blogs, news portals, fan sites, or club pages to provide
 * **League pages**: List active & historical seasons, current standings, upcoming fixtures.
 * **“On this day” features**: Historical matches on the same date.
 
-<figure><img src="/files/ZahIiPEZ0zDOQrDftXII" alt="" width="563"><figcaption></figcaption></figure>
+<figure><img src="https://3469464275-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2F9zsNGu3HAzSnl5DWBD3Y%2Fuploads%2FefJ7btmKAxXcCJ5AHMFk%2FMacbook-Air-footi.team.png?alt=media&amp;token=aec4e039-a35d-48a2-8ce4-7435d972cffc" alt="" width="563"><figcaption></figcaption></figure>
 
 **Key endpoints to use**
 
@@ -70,7 +70,7 @@ With deep statistics, you can build analytical tools, dashboards, or prediction 
 * **Performance dashboards**: track team or player trends, strengths/weaknesses over time.
 * **Trend discovery**: identify up-and-coming players, momentum shifts, league-wide shifts.
 
-<figure><img src="/files/hxvlYy4aguy9xdamoe0C" alt="" width="563"><figcaption></figcaption></figure>
+<figure><img src="https://3469464275-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2F9zsNGu3HAzSnl5DWBD3Y%2Fuploads%2FZMOEu5L7XfyBkBpKieQL%2FSonAnalysis.png?alt=media&amp;token=688c9429-bb85-467c-8ee2-6ac0a13675b7" alt="" width="563"><figcaption></figcaption></figure>
 
 **Helpful endpoints**
 

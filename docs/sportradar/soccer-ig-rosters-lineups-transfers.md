@@ -1,9 +1,9 @@
 ---
 source_url: https://developer.sportradar.com/soccer/docs/soccer-ig-rosters-lineups-transfers
-archived_url: https://web.archive.org/web/20261125134851/https://developer.sportradar.com/soccer/docs/soccer-ig-rosters-lineups-transfers
+archived_url: https://web.archive.org/web/20261126093914/https://developer.sportradar.com/soccer/docs/soccer-ig-rosters-lineups-transfers
 source_type: llms_txt
 upstream_version: Soccer v4 / Soccer Extended v4
-crawled_at: 2026-09-24T09:30:51.193Z
+crawled_at: 2026-11-30T18:16:45.735Z
 ---
 # Rosters, Lineups, and Transfers
 
@@ -766,7 +766,7 @@ The following image shows how you can visualize roster data pulled from the *Com
 
 Match lineup data captures all team formations and player participation, including starting lineups, and bench assignments. This data is valuable for tracking player availability, tactical adjustments, and team strategy throughout the match.
 
-You can use the the [Sport Event Lineups](https://developer.sportradar.com/soccer/reference/soccer-sport-event-lineups) feed to track lineup and formation data throughout a match.
+You can use the [Sport Event Lineups](https://developer.sportradar.com/soccer/reference/soccer-sport-event-lineups) feed to track lineup and formation data throughout a match.
 
 <TutorialTile backgroundColor="#f4b401" emoji="⚽" id="6878f1ffc97b9f76647c57f2" link="https://developer.sportradar.com/v4/recipes/accessing-lineup-changes" slug="accessing-lineup-changes" title="TAccessing Lineup Changes" />
 

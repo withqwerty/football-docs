@@ -1,9 +1,9 @@
 ---
 source_url: https://docs.sportmonks.com/football/llms-full.txt
-archived_url: https://web.archive.org/web/20261125124744/https://docs.sportmonks.com/v3/llms-full.txt
+archived_url: https://web.archive.org/web/20261130182242/https://docs.sportmonks.com/v3/llms-full.txt
 source_type: llms_txt
 upstream_version: v3
-crawled_at: 2026-08-31T00:17:40.854Z
+crawled_at: 2026-11-30T18:17:11.852Z
 ---
 # Leagues
 
@@ -24,7 +24,7 @@ There are 6 league endpoints available, each serving specific use cases:
 * [**GET Leagues by Country ID**](https://docs.sportmonks.com/football/endpoints-and-entities/endpoints/leagues/get-leagues-by-country-id): Returns all leagues from a specific country
 * [**GET Leagues Search by Name**](https://docs.sportmonks.com/football/endpoints-and-entities/endpoints/leagues/get-leagues-search-by-name): Returns leagues matching your search query
 
-<figure><img src="/files/MrRwTCH4Jp5tPBZVko8Y" alt=""><figcaption></figcaption></figure>
+<figure><img src="https://3469464275-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2F9zsNGu3HAzSnl5DWBD3Y%2Fuploads%2FzVObrx9SRjkmKIPCr7Cj%2F11-05-26-01-leagues-v1.webp?alt=media&amp;token=f8b12d51-03ff-42b8-a93a-ebd37ad7c9e0" alt=""><figcaption></figcaption></figure>
 
 ### Understanding league structures
 

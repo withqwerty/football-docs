@@ -1,15 +1,15 @@
 ---
 source_url: https://docs.sportmonks.com/football/llms-full.txt
-archived_url: https://web.archive.org/web/20261125124744/https://docs.sportmonks.com/v3/llms-full.txt
+archived_url: https://web.archive.org/web/20261130182242/https://docs.sportmonks.com/v3/llms-full.txt
 source_type: llms_txt
 upstream_version: v3
-crawled_at: 2026-08-31T00:17:40.845Z
+crawled_at: 2026-11-30T18:17:11.840Z
 ---
 # Syntax and filters
 
 ## Syntax
 
-The syntax for filtering and including works differently from API V2. The syntax is used across all endpoints: the documentation for each endpoint describes the exceptions regarding exclusions of some fields/relations. Find out everything about the new [syntax](/v3/api/syntax).
+The syntax for filtering and including works differently from API V2. The syntax is used across all endpoints: the documentation for each endpoint describes the exceptions regarding exclusions of some fields/relations. Find out everything about the new [syntax](https://docs.sportmonks.com/v3/api/syntax).
 
 ### Filters&#x20;
 
@@ -374,11 +374,11 @@ https://api.sportmonks.com/v3/football/fixtures/18842556?api_token=YOUR_TOKEN&in
 
 </details>
 
-More information and a more detailed explanation are covered on our [request options page.](/v3/api/request-options)
+More information and a more detailed explanation are covered on our [request options page.](https://docs.sportmonks.com/v3/api/request-options)
 
 ### Select the fields you need
 
-You can request only the fields you need by using the new [syntax](/v3/api/syntax). Filters can filter the data based on the fields you would like to display in your application.
+You can request only the fields you need by using the new [syntax](https://docs.sportmonks.com/v3/api/syntax). Filters can filter the data based on the fields you would like to display in your application.
 
 `:` can be used for filtering the fields you want to see in the response. For example, you only want the name of a certain team. In this case you need to use `participants:name`.
 
@@ -423,4 +423,4 @@ Sorting on the `name` field currently works for all entities with a `"name"` fie
 If an unsupported field is passed to sort on, an error is thrown, and the request returns a 400 Bad Request HTTP code.
 {% endhint %}
 
-A more detailed explanation is covered on our [request options page](/v3/api/request-options)
+A more detailed explanation is covered on our [request options page](https://docs.sportmonks.com/v3/api/request-options)

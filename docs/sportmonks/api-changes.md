@@ -1,9 +1,9 @@
 ---
 source_url: https://docs.sportmonks.com/football/llms-full.txt
-archived_url: https://web.archive.org/web/20261125124744/https://docs.sportmonks.com/v3/llms-full.txt
+archived_url: https://web.archive.org/web/20261130182242/https://docs.sportmonks.com/v3/llms-full.txt
 source_type: llms_txt
 upstream_version: v3
-crawled_at: 2026-08-31T00:17:40.845Z
+crawled_at: 2026-11-30T18:17:11.840Z
 ---
 # API Changes
 
@@ -13,7 +13,7 @@ We introduced states and types to ensure data quality and consistency for specif
 
 ### States
 
-A fixture moves between several statuses. It has an initial status (NS), can be delayed (DELA), has been finished (FT) or any of the statuses described on the [states page](/v3/definitions/states). You could also use the [states endpoint](/v3/endpoints-and-entities/endpoints/states) to retrieve all possible states.&#x20;
+A fixture moves between several statuses. It has an initial status (NS), can be delayed (DELA), has been finished (FT) or any of the statuses described on the [states page](https://docs.sportmonks.com/v3/definitions/states). You could also use the [states endpoint](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/states) to retrieve all possible states.&#x20;
 
 ### Types
 
@@ -213,7 +213,7 @@ Both teams that play in the fixture are present in the participants array and th
 
 ## Rate limit per entity
 
-The rate limit will now be based on requests per entity instead of being based on a single endpoint. For example, the Team entity is used in Teams endpoints. You can find out more about the rate limit [here](/v3/api/rate-limit).
+The rate limit will now be based on requests per entity instead of being based on a single endpoint. For example, the Team entity is used in Teams endpoints. You can find out more about the rate limit [here](https://docs.sportmonks.com/v3/api/rate-limit).
 
 ### Pagination
 
@@ -221,7 +221,7 @@ A new pagination system has been implemented. In API 3.0, we will no longer prov
 
 In addition to that it is now possible to add the *filters=populate* to your query parameter. This parameter allows for a higher pagination limit (max 1000), so you can populate your database more conveniently instead of using the default pagination limit of 50. To prevent our services from overloading, using includes is disabled when this filter is added to the request.&#x20;
 
-Please check our [pagination tutorial ](/v3/tutorials-and-guides/tutorials/introduction/pagination)for more info.
+Please check our [pagination tutorial ](https://docs.sportmonks.com/v3/tutorials-and-guides/tutorials/introduction/pagination)for more info.
 
 ### Livescores endpoints
 
@@ -243,7 +243,7 @@ When you need the fixtures that will take place on a specific date, you can use 
 
 [Core](https://docs.sportmonks.com/football2/v/core/) and [odds](https://docs.sportmonks.com/football2/v/odds/getting-started/welcome) are no longer sport specific. Both have their own documentation related to all sports released on API 3.0. Odds contain bookmakers and markets which are not sport specific but Odds are still available on a per sport basis.
 
-Bookmakers in API 3.0 have a different ID compared to API 2.0. To make migration easier, bookmakers that were also available in API 2.0 have a legacy\_id field, which contains the ID of this bookmaker in API 2.0. Please check our [tutorial on bookmakers](/v3/tutorials-and-guides/tutorials/odds-and-predictions/bookmakers#get-all-bookmakers) for more info.
+Bookmakers in API 3.0 have a different ID compared to API 2.0. To make migration easier, bookmakers that were also available in API 2.0 have a legacy\_id field, which contains the ID of this bookmaker in API 2.0. Please check our [tutorial on bookmakers](https://docs.sportmonks.com/v3/tutorials-and-guides/tutorials/odds-and-predictions/bookmakers#get-all-bookmakers) for more info.
 
 ## Statistics
 
@@ -265,4 +265,4 @@ In API version 2, values in trends were for each team identifiable using only th
 
 This update is aimed at improving clarity and consistency through the API. Separation of the periods also prevents overlapping of values, which could show abnormal lines when showing trend graphs using version 2 data directly.
 
-For a deeper, tutorial-style explanation and examples of how to work with trend data in your integration, see the [Trends](/v3/tutorials-and-guides/tutorials/trends) page.
+For a deeper, tutorial-style explanation and examples of how to work with trend data in your integration, see the [Trends](https://docs.sportmonks.com/v3/tutorials-and-guides/tutorials/trends) page.

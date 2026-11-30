@@ -1,9 +1,9 @@
 ---
 source_url: https://developer.sportradar.com/soccer/docs/soccer-ig-id-handling
-archived_url: https://web.archive.org/web/20261125134505/https://developer.sportradar.com/soccer/docs/soccer-ig-id-handling
+archived_url: https://web.archive.org/web/20261126103722/https://developer.sportradar.com/soccer/docs/soccer-ig-id-handling
 source_type: llms_txt
 upstream_version: Soccer v4 / Soccer Extended v4
-crawled_at: 2026-09-24T09:30:51.192Z
+crawled_at: 2026-11-30T18:16:45.733Z
 ---
 # ID Handling
 
@@ -981,7 +981,7 @@ Venue IDs will not change once created.
 }
 ```
 
-**Note:** [Sportradar IDs](https://developer.sportradar.com/football/docs/nfl-ig-id-handling#sr-ids) will be consistent across sports and leagues, where available. Meaning those venue IDs would be consistent across APIs.
+**Note:** [Sportradar IDs](https://developer.sportradar.com/getting-started/docs/id-types#sr-ids) will be consistent across sports and leagues, where available. Meaning those venue IDs would be consistent across APIs.
 
 <br />
 

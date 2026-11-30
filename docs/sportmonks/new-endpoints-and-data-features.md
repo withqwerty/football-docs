@@ -1,9 +1,9 @@
 ---
 source_url: https://docs.sportmonks.com/football/llms-full.txt
-archived_url: https://web.archive.org/web/20261125124744/https://docs.sportmonks.com/v3/llms-full.txt
+archived_url: https://web.archive.org/web/20261130182242/https://docs.sportmonks.com/v3/llms-full.txt
 source_type: llms_txt
 upstream_version: v3
-crawled_at: 2026-08-31T00:17:40.845Z
+crawled_at: 2026-11-30T18:17:11.840Z
 ---
 # New endpoints and data features
 
@@ -11,20 +11,20 @@ Thanks to our new back-end structure, we can offer more data features and new en
 
 ### New Endpoints
 
-* [Transfer endpoints](/v3/endpoints-and-entities/endpoints/transfers)
-  * [All Transfers](/v3/endpoints-and-entities/endpoints/transfers/get-all-transfers)
-  * [Latest Transfers](/v3/endpoints-and-entities/endpoints/transfers/get-latest-transfers)
-  * [Transfer By ID](/v3/endpoints-and-entities/endpoints/transfers/get-transfer-by-id)
-  * [Transfers By Team ID](/v3/endpoints-and-entities/endpoints/transfers/get-transfers-by-team-id)
-  * [Transfers By Player ID](/v3/endpoints-and-entities/endpoints/transfers/get-transfers-by-player-id)
-* [Referees endpoints](/v3/endpoints-and-entities/endpoints/referees)
-  * [All Referees](/v3/endpoints-and-entities/endpoints/referees/get-all-referees)
-  * [Referee By ID](/v3/endpoints-and-entities/endpoints/referees/get-referee-by-id)
-  * [Referees By Country ID](/v3/endpoints-and-entities/endpoints/referees/get-referees-by-country-id)
-  * [Search Referee By Name](/v3/endpoints-and-entities/endpoints/referees/get-referees-search-by-name)
-* [Schedules endpoints](/v3/endpoints-and-entities/endpoints/schedules)
-  * [Schedules By Season ID](/v3/endpoints-and-entities/endpoints/schedules/get-schedules-by-season-id)
-  * [Schedules By Season and Team ID](/v3/endpoints-and-entities/endpoints/schedules/get-schedules-by-season-id-and-team-id)
+* [Transfer endpoints](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/transfers)
+  * [All Transfers](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/transfers/get-all-transfers)
+  * [Latest Transfers](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/transfers/get-latest-transfers)
+  * [Transfer By ID](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/transfers/get-transfer-by-id)
+  * [Transfers By Team ID](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/transfers/get-transfers-by-team-id)
+  * [Transfers By Player ID](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/transfers/get-transfers-by-player-id)
+* [Referees endpoints](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/referees)
+  * [All Referees](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/referees/get-all-referees)
+  * [Referee By ID](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/referees/get-referee-by-id)
+  * [Referees By Country ID](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/referees/get-referees-by-country-id)
+  * [Search Referee By Name](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/referees/get-referees-search-by-name)
+* [Schedules endpoints](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/schedules)
+  * [Schedules By Season ID](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/schedules/get-schedules-by-season-id)
+  * [Schedules By Season and Team ID](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/schedules/get-schedules-by-season-id-and-team-id)
 * Search endpoints for all entities with a name field
 * Extra endpoints for each entity
   * All endpoints for most entities

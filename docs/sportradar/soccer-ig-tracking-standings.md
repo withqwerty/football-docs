@@ -1,9 +1,9 @@
 ---
 source_url: https://developer.sportradar.com/soccer/docs/soccer-ig-tracking-standings
-archived_url: https://web.archive.org/web/20261125135250/https://developer.sportradar.com/soccer/docs/soccer-ig-tracking-standings
+archived_url: https://web.archive.org/web/20261129014233/https://developer.sportradar.com/soccer/docs/soccer-ig-tracking-standings
 source_type: llms_txt
 upstream_version: Soccer v4 / Soccer Extended v4
-crawled_at: 2026-09-24T09:30:51.194Z
+crawled_at: 2026-11-30T18:16:45.736Z
 ---
 # Tracking Standings
 

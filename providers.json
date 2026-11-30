@@ -123,6 +123,7 @@
         { "type": "curated", "note": "Event type mappings and field descriptions" }
       ],
       "exclude_categories": [
+        "agent-instructions",
         "ai-developer-hub",
         "api-coach",
         "api-quick-nav",
@@ -150,6 +151,7 @@
         "standings-seasons-top-scorers",
         "tools",
         "vibe-coding",
+        "welcome",
         "windsurf"
       ],
       "last_crawled": null

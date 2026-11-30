@@ -1,9 +1,9 @@
 ---
 source_url: https://docs.sportmonks.com/football/llms-full.txt
-archived_url: https://web.archive.org/web/20261125124744/https://docs.sportmonks.com/v3/llms-full.txt
+archived_url: https://web.archive.org/web/20261130182242/https://docs.sportmonks.com/v3/llms-full.txt
 source_type: llms_txt
 upstream_version: v3
-crawled_at: 2026-08-31T00:17:40.847Z
+crawled_at: 2026-11-30T18:17:11.844Z
 ---
 # Selecting fields
 
@@ -53,7 +53,7 @@ https://api.sportmonks.com/v3/football/fixtures/18535517?api_token=YOUR_TOKEN
 
 As you can see, the API response is rather large if you're only interested in the fixture's name. Let's select that API field to reduce the response length and size.&#x20;
 
-We're using the [fixtures endpoint](/v3/endpoints-and-entities/endpoints/fixtures). This means we can select on all the fields of the [fixtures entity.](/v3/endpoints-and-entities/entities/fixture#fixture) You can do this by adding `&select=`{specific fields on the base [entity](/v3/endpoints-and-entities/entities)}.&#x20;
+We're using the [fixtures endpoint](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/fixtures). This means we can select on all the fields of the [fixtures entity.](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/fixture#fixture) You can do this by adding `&select=`{specific fields on the base [entity](https://docs.sportmonks.com/v3/endpoints-and-entities/entities)}.&#x20;
 
 In our example, this would result in the below API request and response:
 
@@ -196,7 +196,7 @@ https://api.sportmonks.com/v3/football/fixtures/18535517?api_token=YOUR_TOKEN&in
 
 Now, let's select specific fields on the base entities used.&#x20;
 
-Since we're using the `lineups.player` include, the first base entity is [players](/v3/endpoints-and-entities/entities/team-player-squad-coach-and-referee#players). We can select on all the fields of that entity. In our example, you need to select `display_name` and `image_path.`
+Since we're using the `lineups.player` include, the first base entity is [players](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/team-player-squad-coach-and-referee#players). We can select on all the fields of that entity. In our example, you need to select `display_name` and `image_path.`
 
 The second base entity is [countries](https://docs.sportmonks.com/v3/core-api/). Just like on the player entity, we can select on all the fields of the [countries](https://docs.sportmonks.com/v3/core-api/) entity. In our example, you need to select `name` and `image_path.`
 

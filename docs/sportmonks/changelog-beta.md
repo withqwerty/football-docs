@@ -1,14 +1,14 @@
 ---
 source_url: https://docs.sportmonks.com/football/llms-full.txt
-archived_url: https://web.archive.org/web/20261125124744/https://docs.sportmonks.com/v3/llms-full.txt
+archived_url: https://web.archive.org/web/20261130182242/https://docs.sportmonks.com/v3/llms-full.txt
 source_type: llms_txt
 upstream_version: v3
-crawled_at: 2026-08-31T00:17:40.846Z
+crawled_at: 2026-11-30T18:17:11.842Z
 ---
 # Changelog (BETA)
 
 {% hint style="info" %}
-This changelog was used during the Beta version of API3. Since API3 has been released by now, this Beta changelog will no longer be updated. You should refer to the [live changelog ](/v3/changelog/changelog-1)instead.
+This changelog was used during the Beta version of API3. Since API3 has been released by now, this Beta changelog will no longer be updated. You should refer to the [live changelog ](https://docs.sportmonks.com/v3/changelog/changelog-1)instead.
 {% endhint %}
 
 From the 25th of October and onwards, we will list any additions and changes made in the API (Beta) on this page, in chronological order (**YYYY-MM-DD format)**.
@@ -45,18 +45,18 @@ From the 25th of October and onwards, we will list any additions and changes mad
 
 ### **2023-01-31**
 
-* When using the *participants* include on a [Fixture](/v3/endpoints-and-entities/entities/fixture). The meta now shows the *winner* and *position* field, respectively indicating whether a participant has won the fixture, and the position of the participant in the league's standings prior to the match.
+* When using the *participants* include on a [Fixture](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/fixture). The meta now shows the *winner* and *position* field, respectively indicating whether a participant has won the fixture, and the position of the participant in the league's standings prior to the match.
 
 ### **2023-01-18**
 
-* Since we have drastically changed our pre-match odds processing for API3, pre-match odds are now updating more frequently, causing any changes in odds values to be available a lot quicker than before. Therefore, we have changed the threshold of [Latest Updated Pre-Match](/v3/endpoints-and-entities/endpoints/standard-odds-feed/pre-match-odds/get-last-updated-odds) odds endpoint from 5 minutes to 10 seconds, since using the 5 minute threshold could cause memory issues because of the amount of updated odds returned.
+* Since we have drastically changed our pre-match odds processing for API3, pre-match odds are now updating more frequently, causing any changes in odds values to be available a lot quicker than before. Therefore, we have changed the threshold of [Latest Updated Pre-Match](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/standard-odds-feed/pre-match-odds/get-last-updated-odds) odds endpoint from 5 minutes to 10 seconds, since using the 5 minute threshold could cause memory issues because of the amount of updated odds returned.
 
 ### **2023-01-13**
 
-* The *statistics* include is now available on [Rounds](/v3/endpoints-and-entities/endpoints/rounds), [Stages](/v3/endpoints-and-entities/endpoints/stages), and [Periods](/v3/endpoints-and-entities/entities/fixture).
+* The *statistics* include is now available on [Rounds](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/rounds), [Stages](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/stages), and [Periods](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/fixture).
 * A *Socials* include has been added to retrieve the Social Media platforms a team / player etc. is active on. In addition a *Channels* include has been added to retrieve extended information about the social media platform. We hope to expand our coverage of these socials over time.
 
-![](/files/ETBLr7h2pO7Bf9XMkrIu)
+![](https://3469464275-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2F9zsNGu3HAzSnl5DWBD3Y%2Fuploads%2F4r9MQJbvJtixghOZEGhk%2Fimage.png?alt=media\&token=6f5c1228-3599-4a96-9a4b-44d9424abaf0)
 
 ### **2023-01-11**
 
@@ -67,7 +67,7 @@ From the 25th of October and onwards, we will list any additions and changes mad
 * We will be reloading the (historical) pre-match odds for API3. Until the process is done the coverage of the odds for API3 may vary. *Updat&#x65;**:** this process is now completed.*
 * A *subType* include has been added, this include gives additional information about a certain entity which also belongs to a type. For example on Events, the *type\_id* can be of *GOAL* (id: 14), the *sub\_type* can give more information about this event, for example that the goal was with a *RIGHT\_FOOT\_SHOT* (id: 1522).
 
-![](/files/6eb0p6tzIIQdVSeGaNkX)
+![](https://3469464275-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2F9zsNGu3HAzSnl5DWBD3Y%2Fuploads%2F4bdnHd9sEb8nlw49TvH6%2Fimage.png?alt=media\&token=0c51d4d2-0ce5-4029-9792-12f99031b23e)
 
 * The *home\_score* and *away\_score* on Fixtures and Periods have now been removed from the API, they were deprecated as stated in the changelog entry from **2022-12-23**.
 
@@ -87,22 +87,22 @@ We are currently load testing the API. The availability and performance of the A
 ### **2022-12-06**
 
 * The [Live Leagues](https://docs.sportmonks.com/football/endpoints-and-entities/endpoints/leagues/get-leagues-by-live) and [Leagues by Fixture Date](https://docs.sportmonks.com/football/endpoints-and-entities/endpoints/leagues/get-leagues-by-fixture-date) endpoints now use league priority.
-* A *metadata* include has been added to [Player](/v3/endpoints-and-entities/endpoints/players) entities, it gives additional information about a player, for example their preferred foot.
-* A *position* include has been added to [PlayerStatistic](/v3/endpoints-and-entities/entities/statistic) entities.
+* A *metadata* include has been added to [Player](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/players) entities, it gives additional information about a player, for example their preferred foot.
+* A *position* include has been added to [PlayerStatistic](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/statistic) entities.
 * We will be reloading the pre-match odds for API3. Fixtures can return empty lists for pre-match orders until the reload is complete. Once the reload is completed, it will be stated here.&#x20;
 
 ### **2022-12-02**
 
-* Forms are now available via an include, you can use the *form* include on [Standing](/v3/endpoints-and-entities/entities/standing-and-topscorer) entities to get the (historical) form of a participant per fixture. You can use the sort\_order field to display the form, the latest fixtures have the highest sort\_order.
+* Forms are now available via an include, you can use the *form* include on [Standing](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/standing-and-topscorer) entities to get the (historical) form of a participant per fixture. You can use the sort\_order field to display the form, the latest fixtures have the highest sort\_order.
 
 ### **2022-12-01**
 
-* An [endpoint](/v3/core-api/endpoints/filters/get-all-entity-filters) to keep track of the available filters per entity has been implemented.
+* An [endpoint](https://docs.sportmonks.com/v3/core-api/endpoints/filters/get-all-entity-filters) to keep track of the available filters per entity has been implemented.
 
 ### **2022-11-28**
 
-* A dynamic filter for [Stages](/v3/endpoints-and-entities/endpoints/stages) has been added. It is available on every entity that has a relation to a stage, for example on a fixture, you can apply it like so *\&filters=fixtureStages:11*
-* We have implemented a *sidelined* include on [Fixture](/v3/endpoints-and-entities/entities/fixture) entities. It will return the sidelined players for the given fixture.&#x20;
+* A dynamic filter for [Stages](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/stages) has been added. It is available on every entity that has a relation to a stage, for example on a fixture, you can apply it like so *\&filters=fixtureStages:11*
+* We have implemented a *sidelined* include on [Fixture](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/fixture) entities. It will return the sidelined players for the given fixture.&#x20;
 * It is now possible to add the *filters=populate* to your query parameter. This parameter allows for a higher pagination limit (max 1000), so you can populate your database in a more convenient way instead of using the default pagination limit of 50. To prevent our services from being overloaded, using includes is disabled when this filter is added to the request.
 
 ### **2022-11-25**
@@ -123,14 +123,14 @@ We are currently load testing the API. The availability and performance of the A
 
 ### **2022-11-04**
 
-* A filter called *deleted* has been implemented. The filter can be passed on [Fixtures](/v3/endpoints-and-entities/endpoints/fixtures) entities to only request fixtures that have a *is\_deleted* [State](/v3/endpoints-and-entities/endpoints/states). This is handy to keep your database in Sync with ours, since fixtures with a deleted state are excluded from default responses.
+* A filter called *deleted* has been implemented. The filter can be passed on [Fixtures](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/fixtures) entities to only request fixtures that have a *is\_deleted* [State](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/states). This is handy to keep your database in Sync with ours, since fixtures with a deleted state are excluded from default responses.
 * An endpoint to retrieve jerseys has been implemented. You can request the current seasons jerseys via league id.
 
 ### **2022-11-03**
 
-* The Aggregated Topscorers by Season Id endpoint has been removed. It became obsolete since we have now separated *Stage Topscorers* and *Season Topscorers*. Requesting [Season Topscorers](/v3/endpoints-and-entities/endpoints/topscorers/get-topscorers-by-season-id) now returns the same result as an "aggregated" call would return beforehand.
-* We have added a *formations* include, which is now available under the [Fixture](/v3/endpoints-and-entities/endpoints/fixtures) entity. This provides a more convenient to request the formations for the given fixtures participants. In before implementing this include, it was available as a value when requesting the *metadata* include. Requesting formations via the metadata is now deprecated and will be removed before API V3 will go out of Beta.
-* We have added a *ballCoordinates* include, which is now available under the [Fixture](/v3/endpoints-and-entities/endpoints/fixtures) entity. This provides a more convenient to request ball coordinates for the given fixture. In before implementing this include, it was available as a value when requesting the *metadata* include. Requesting ball coordinates via the metadata is now deprecated and will be removed before API V3 will go out of Beta.
+* The Aggregated Topscorers by Season Id endpoint has been removed. It became obsolete since we have now separated *Stage Topscorers* and *Season Topscorers*. Requesting [Season Topscorers](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/topscorers/get-topscorers-by-season-id) now returns the same result as an "aggregated" call would return beforehand.
+* We have added a *formations* include, which is now available under the [Fixture](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/fixtures) entity. This provides a more convenient to request the formations for the given fixtures participants. In before implementing this include, it was available as a value when requesting the *metadata* include. Requesting formations via the metadata is now deprecated and will be removed before API V3 will go out of Beta.
+* We have added a *ballCoordinates* include, which is now available under the [Fixture](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/fixtures) entity. This provides a more convenient to request ball coordinates for the given fixture. In before implementing this include, it was available as a value when requesting the *metadata* include. Requesting ball coordinates via the metadata is now deprecated and will be removed before API V3 will go out of Beta.
 
 ### **2022-11-01**
 
@@ -139,7 +139,7 @@ We are currently load testing the API. The availability and performance of the A
 ### **2022-10-26**
 
 * A new pagination system has been implemented. From now on, we will no longer provide a `count` and `total_pages` property in the meta of the response. Instead, you can paginate using the `has_more` parameter to determine if you can still propagate through results. This change decreases the load on our databases and massively increases API response speed and reliability.
-* A new filter called `idAfter` has been implemented on endpoints returning all entities, for example the [All Leagues endpoint ](/v3/endpoints-and-entities/endpoints/leagues/get-all-leagues)or [All Fixtures endpoint.](/v3/endpoints-and-entities/endpoints/fixtures/get-all-fixtures) This is especially useful for pagination, e.g to easily determine which entities have been newly created in our databases compared to yours. You can use it like so: &#x20;
+* A new filter called `idAfter` has been implemented on endpoints returning all entities, for example the [All Leagues endpoint ](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/leagues/get-all-leagues)or [All Fixtures endpoint.](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/fixtures/get-all-fixtures) This is especially useful for pagination, e.g to easily determine which entities have been newly created in our databases compared to yours. You can use it like so: &#x20;
 
 {% code overflow="wrap" %}
 

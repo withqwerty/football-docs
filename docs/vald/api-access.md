@@ -110,8 +110,10 @@ names, such as `Microsoft.AspNetCore.Mvc.ProblemDetails`.
 The ForceDecks and ForceFrame specs fetched on 2026-11-16 list `429` Too Many
 Requests (body `string`) on every endpoint, and `401`, `500`, `502` and `504` with a
 `ProblemDetails` body on every data endpoint. They serve error bodies as
-`application/problem+json`. They still give no limit value. The other six specs
-list no `429`.
+`application/problem+json`. The NordBord spec fetched on 2026-11-30 lists `429` on
+every endpoint too. All three specs give the `429` a `Retry-After` header: "Seconds
+to wait before the next request is accepted". They still give no limit value. The
+other five specs list no `429`.
 
 ## Deprecated ForceDecks endpoints
 

@@ -1,9 +1,9 @@
 ---
 source_url: https://docs.sportmonks.com/football/llms-full.txt
-archived_url: https://web.archive.org/web/20261125124744/https://docs.sportmonks.com/v3/llms-full.txt
+archived_url: https://web.archive.org/web/20261130182242/https://docs.sportmonks.com/v3/llms-full.txt
 source_type: llms_txt
 upstream_version: v3
-crawled_at: 2026-08-31T00:17:40.847Z
+crawled_at: 2026-11-30T18:17:11.844Z
 ---
 # Selecting and filtering
 
@@ -20,7 +20,7 @@ https://api.sportmonks.com/v3/football/fixtures/18535517?api_token=YOUR_TOKEN&in
 {% endcode %}
 
 {% hint style="info" %}
-This time we’ve used the include events.type to have the name of the event type included in the response. More information about this can be found in our [nested include tutorial.](/v3/tutorials-and-guides/tutorials/enrich-your-response/nested-includes)
+This time we’ve used the include events.type to have the name of the event type included in the response. More information about this can be found in our [nested include tutorial.](https://docs.sportmonks.com/v3/tutorials-and-guides/tutorials/enrich-your-response/nested-includes)
 {% endhint %}
 
 Now, the events include contains a lot of information we’re not interested in. Frankly, we’re only interested in the name of the players related to the event and the minute the event occurred. As you’ve learnt, we can select all the fields on the base entity.&#x20;

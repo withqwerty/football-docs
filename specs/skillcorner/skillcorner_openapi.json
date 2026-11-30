@@ -3525,6 +3525,85 @@
                 }
             }
         },
+        "/match/{match_id}/physical/": {
+            "get": {
+                "operationId": "match_physical_retrieve",
+                "description": "The physical data of one match, every player at once. Returns physical data with human-readable column names. Use response_format=csv (default for this endpoint) for CSV, or response_format=json for a JSON records array, whose field names are the snake_case ones /api/physical/ serves. With data_version=4.0: Physical v4, every player performance of the match with every breakdown (periods, subperiods, possessions and phases) at once and no normalisation (response_format csv, json or nested_json). It requires a match or competition edition physical permission: a team permission is not enough, as the response holds both teams.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "match_id",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^\\d+$"
+                        },
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "response_format",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "csv",
+                                "json",
+                                "nested_json"
+                            ],
+                            "default": "csv"
+                        },
+                        "description": "Format of the response. nested_json: data_version=4.0 only."
+                    },
+                    {
+                        "in": "query",
+                        "name": "data_version",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "3.0.2",
+                                "3.0.3",
+                                "4.0"
+                            ],
+                            "default": "3.0.3"
+                        },
+                        "description": "Physical data version."
+                    }
+                ],
+                "tags": [
+                    "match"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "Basic": []
+                    },
+                    {
+                        "api_key": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "No response body"
+                    },
+                    "400": {
+                        "description": "Bad Request"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    },
+                    "429": {
+                        "description": "Too Many Requests"
+                    },
+                    "500": {
+                        "description": "Internal Server Error"
+                    }
+                }
+            }
+        },
         "/match/{match_id}/physical_events/": {
             "get": {
                 "operationId": "match_physical_events_retrieve",

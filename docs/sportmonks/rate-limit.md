@@ -1,9 +1,9 @@
 ---
 source_url: https://docs.sportmonks.com/football/llms-full.txt
-archived_url: https://web.archive.org/web/20261125124744/https://docs.sportmonks.com/v3/llms-full.txt
+archived_url: https://web.archive.org/web/20261130182242/https://docs.sportmonks.com/v3/llms-full.txt
 source_type: llms_txt
 upstream_version: v3
-crawled_at: 2026-08-31T00:17:40.848Z
+crawled_at: 2026-11-30T18:17:11.844Z
 ---
 # Rate limit
 
@@ -32,16 +32,16 @@ Understanding and optimising your API usage is critical for building reliable ap
 **Default limits:**
 
 * Limits are per entity, not per endpoint
-* Resets after 1 hour from first request
-* Track usage in real-time via response headers
+* Treat each entity as a separate hourly budget
+* Read the response snapshot to monitor the requested entity
 
 **When you hit the limit:**
 
 * You receive a `429 Too Many Requests` error
 * You can still call other entities
-* Wait for reset or upgrade your plan
+* Use available reset metadata before scheduling another attempt
 
-**Pro tip:** Use includes, cache reference data, and implement smart polling to reduce API calls by 50-80%.
+Use includes, caching, batching, pagination, and polling only where each suits the data.
 
 #### 1. How rate limits work
 
@@ -52,13 +52,13 @@ Understanding and optimising your API usage is critical for building reliable ap
 * After 1 hour from the first request, your limit **resets**
 * Different entities have **separate limits**
 
-**Example timeline**
+**Illustrative timeline**
 
 ```
-18:18 UTC - First Fixture request → Counter starts at 2,999 remaining
+18:18 UTC - First Fixture request → 2,999 remaining from an illustrative 3,000 allowance
 18:30 UTC - 50 more Fixture requests → 2,949 remaining
 19:00 UTC - 200 more Fixture requests → 2,749 remaining
-19:18 UTC - Limit resets to 3,000 → Full limit restored
+19:18 UTC - The Fixture allowance resets
 ```
 
 **What counts as a request?**
@@ -66,7 +66,7 @@ Understanding and optimising your API usage is critical for building reliable ap
 **Each of these counts as ONE request:**
 
 * `GET /fixtures/123`
-* `GET /fixtures?date=2026-03-02`
+* `GET /fixtures/date/2026-03-02`
 * `GET /fixtures/123?include=participants;events;statistics`
 * Each page in paginated results
 * A request that returns no results (a valid query with an empty result set still consumes one request against the relevant entity)
@@ -78,10 +78,10 @@ Understanding and optimising your API usage is critical for building reliable ap
 * Different entities = different rate limit buckets
 
 {% hint style="info" %}
-**Validation errors don't expose rate limit info.** Requests that fail validation before reaching your data, for example requesting a non-existent include (`code: 5001`), return an error response with no `rate_limit` object at all. This means you can't confirm from the error response itself whether the attempt counted against your quota, unlike successful or empty-result responses, which always include the full `rate_limit` block.
+Validation errors can omit `rate_limit` metadata. Do not infer whether an invalid request counted from a missing object. Validate request options before deployment.
 {% endhint %}
 
-#### 2. Understanding entities vs endpoints {#entities-vs-endpoints}
+#### 2. Understanding entities vs endpoints <a href="#entities-vs-endpoints" id="entities-vs-endpoints"></a>
 
 This is crucial: **Rate limits are per entity, not per endpoint.**
 
@@ -91,51 +91,28 @@ This is crucial: **Rate limits are per entity, not per endpoint.**
 
 **Example Scenario**
 
-```javascript
-// These ALL count toward the SAME Fixture entity limit
-await fetch('/fixtures/123');                    // Fixture request #1
-await fetch('/fixtures/date/2026-03-02');        // Fixture request #2
-await fetch('/fixtures/multi/123,456,789');      // Fixture request #3
-await fetch('/livescores/inplay');               // Fixture request #4 
-                                                 // (livescores use Fixture entity)
-
-// Current Fixture limit usage: 4/3000
-
-// This uses a DIFFERENT limit (Team entity)
-await fetch('/teams/53');                        // Team request #1
-// Fixture: 4/3000, Team: 1/3000
-```
+These HTTP paths use the **Fixture** bucket: `/fixtures/123`, `/fixtures/date/2026-03-02`, `/fixtures/multi/123,456,789`, and `/livescores/inplay`. Fixtures and livescores share this bucket.
 
 **Why this matters**
 
-On the Growth Plan could theoretically make:
+On Growth, four separate buckets can each allow 2,500 calls:
 
-* 3,000 Fixture requests
-* 3,000 Team requests
-* 3,000 Player requests
-* 3,000 League requests
+* 2,500 Fixture requests
+* 2,500 Team requests
+* 2,500 Player requests
+* 2,500 League requests
 
-**= 12,000+ total requests per hour** (if you use multiple entities)
+**= 10,000 requests per hour** across those four buckets. This is not a shared allowance.
 
 #### 2a. My Sportmonks endpoints and entity buckets
 
-`/my/*` endpoints don't have a separate rate limit bucket of their own, they count against the entity bucket that matches the data they return:
-
-| `/my/*` endpoint | Rate limit bucket used |
-| ---------------- | ---------------------- |
-| `/my/leagues`    | **League**             |
-| `/my/usage`      | **Resource**           |
-| `/my/resources`  | **Resource**           |
-
-{% hint style="info" %}
-Calling `/my/leagues` or `/my/usage` to check your own account status still consumes a request from the relevant entity's hourly quota, just like any other call.
-{% endhint %}
+`/my/*` routes may report their effective entity in the response snapshot. Inspect `rate_limit.requested_entity` when it is present. Do not assume a fixed bucket mapping from the URL.
 
 #### 3. Monitoring your usage
 
-**Check response headers**
+**Read the response snapshot**
 
-Every successful API response includes a `rate_limit` object in the JSON body:
+A successful response can contain a `rate_limit` object:
 
 ```json
 {
@@ -154,9 +131,7 @@ Every successful API response includes a `rate_limit` object in the JSON body:
 * `remaining` - Requests left for this entity
 * `requested_entity` - Which entity this applies to
 
-{% hint style="info" %}
-The same information is also available as HTTP response headers on every successful request: `x-ratelimit-limit` (your total hourly limit for that entity) and `x-ratelimit-remaining` (requests left). Use whichever is more convenient for your setup, the header and the JSON body always match.
-{% endhint %}
+`x-ratelimit-limit` and `x-ratelimit-remaining` can also be available in response headers. Do not assume every error includes a `rate_limit` object. Cached responses need not expose matching header values.
 
 **Track in your code**
 
@@ -164,17 +139,17 @@ The same information is also available as HTTP response headers on every success
 async function makeRequest(url) {
   const response = await fetch(url);
   const data = await response.json();
-  
-  // Log usage
-  const { remaining, resets_in_seconds, requested_entity } = data.rate_limit;
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+  const { remaining, resets_in_seconds, requested_entity } = data.rate_limit ?? {};
+  if (remaining === undefined) return data;
+
   console.log(`${requested_entity}: ${remaining} requests remaining`);
   console.log(`Resets in: ${Math.floor(resets_in_seconds / 60)} minutes`);
-  
-  // Warn when low
+
   if (remaining < 100) {
-    console.warn(`⚠️ Low on ${requested_entity} requests! Optimise your calls.`);
+    console.warn(`Low on ${requested_entity} requests.`);
   }
-  
   return data;
 }
 ```
@@ -184,54 +159,26 @@ async function makeRequest(url) {
 Check real-time usage at:
 
 * **MySportmonks dashboard:** [my.sportmonks.com](https://my.sportmonks.com/)
-* **API endpoint:** `GET /my/usage` - Programmatic usage data
+* **API endpoint:** [`GET /my/usage`](https://docs.sportmonks.com/v3/core-api/my-sportmonks/get-my-usage) — programmatic usage data aggregated every five minutes.
 
-**Example response:**
+Use an authenticated server-side request:
 
-```json
-{
-  "data": [
-    {
-      "entity": "Fixture",
-      "requests_made": 251,
-      "remaining_requests": 2749,
-      "period_start": "2026-03-02 18:18:00",
-      "period_end": "2026-03-02 19:18:00"
-    },
-    {
-      "entity": "Team",
-      "requests_made": 45,
-      "remaining_requests": 2955,
-      "period_start": "2026-03-02 18:25:00",
-      "period_end": "2026-03-02 19:25:00"
-    }
-  ]
-}
+```bash
+curl -H "Authorization: $SPORTMONKS_TOKEN" \
+  "https://api.sportmonks.com/v3/my/usage"
 ```
+
+My Usage is paginated. The supplied response returns `count: 25`, `per_page: 25`, `has_more: true`, `current_page: 1`, `next_page: https://api.sportmonks.com/v3/my/usage?page=2`, and `next_cursor`.
+
+Each data record represents a five-minute period. Records include `id`, `endpoint`, `count`, `entity`, `remaining_requests`, `period_start`, and `period_end`. The period timestamps are numeric Unix values.
+
+Inspect `pagination.has_more` after every response. When it is `true`, follow the returned `next_page` or `next_cursor`. Stop when it is `false`. Treat the cursor as opaque.
 
 #### 4. Optimisation strategies
 
 **Strategy 1: Use includes**
 
-**The problem:**
-
-```javascript
-// ❌ Bad: 3 separate requests
-const fixture = await fetch('/fixtures/123');
-const homeTeam = await fetch('/teams/53');
-const awayTeam = await fetch('/teams/62');
-// = 1 Fixture + 2 Team requests
-```
-
-**The Solution:**
-
-```javascript
-// ✅ Good: 1 request with includes
-const fixture = await fetch('/fixtures/123?include=participants');
-// = 1 Fixture request (teams included in response)
-```
-
-**Impact:** Reduced from 3 requests to 1 = **67% savings**
+Use `include=participants` on a Fixture request when the included participant data meets the need. This can replace a Fixture request plus two Team requests. The arithmetic is **three requests to one** for that specific workflow.
 
 **Strategy 2: Cache reference data**
 
@@ -247,207 +194,106 @@ const fixture = await fetch('/fixtures/123?include=participants');
 
 **How long to cache:**
 
-* Types & States: **1 week** (rarely change)
-* Leagues: **1 day** (occasionally update)
-* Venues: **1 week** (stable data)
-* Teams/Players: **1 hour** (injuries/transfers happen)
+Choose a TTL based on the data and your freshness need. Reference catalogues can have longer TTLs. Live injuries and statistics need a shorter TTL or a fresh request.
 
 **Example implementation:**
 
 ```javascript
-class CachedAPI {
-  constructor(apiToken) {
-    this.token = apiToken;
-    this.cache = new Map();
+// Server-side example. `fetchPage` adds the raw token from server configuration.
+async function loadTypes(fetchPage, cache, tokenScope) {
+  const cached = cache.get(`types:${tokenScope}`);
+  if (cached && Date.now() - cached.at < 24 * 60 * 60 * 1000) return cached.data;
+
+  const all = [];
+  let page = 1;
+  for (;;) {
+    const response = await fetchPage('/v3/core/types', { page });
+    if (!response.ok) throw new Error(`Type catalogue failed: ${response.status}`);
+    const payload = await response.json();
+    if (!Array.isArray(payload.data)) throw new Error('Invalid type catalogue response');
+    all.push(...payload.data);
+    if (!payload.pagination?.has_more) break;
+    page += 1;
   }
-  
-  async getTypes() {
-    const cacheKey = 'types';
-    const cacheTime = 7 * 24 * 60 * 60 * 1000; // 1 week
-    
-    if (this.cache.has(cacheKey)) {
-      const { data, timestamp } = this.cache.get(cacheKey);
-      if (Date.now() - timestamp < cacheTime) {
-        console.log('✅ Using cached types');
-        return data;
-      }
-    }
-    
-    console.log('📡 Fetching fresh types');
-    const response = await fetch(`/core/types?api_token=${this.token}`);
-    const data = await response.json();
-    
-    this.cache.set(cacheKey, {
-      data: data.data,
-      timestamp: Date.now()
-    });
-    
-    return data.data;
-  }
-  
-  // Create a quick lookup map
-  async getTypeById(typeId) {
-    const types = await this.getTypes();
-    return types.find(t => t.id === typeId);
-  }
+  cache.set(`types:${tokenScope}`, { data: all, at: Date.now() });
+  return all;
 }
-
-// Usage
-const api = new CachedAPI('YOUR_TOKEN');
-
-// First call - fetches from API
-const type1 = await api.getTypeById(86); // "Shots On Target"
-
-// Next 1000 lookups - all from cache (0 API calls!)
-const type2 = await api.getTypeById(52); // "Goals"
-const type3 = await api.getTypeById(78); // "Tackles"
 ```
 
-**Impact:** Instead of 1000+ Type requests, you make 1 = **99.9% savings**
+Cache only a successful, complete catalogue. Refresh an unknown ID or expired entry. Never cache errors or partial data. Scope cache keys to the token or subscription.
 
 **Strategy 3: Batch operations**
 
 **Use Multi-ID endpoints:**
 
-```javascript
-// ❌ Bad: 10 separate requests
-for (const id of [123, 456, 789, 101, 102, 103, 104, 105, 106, 107]) {
-  await fetch(`/fixtures/${id}`);
-}
-// = 10 Fixture requests
-
-// ✅ Good: 1 batched request
-const ids = [123, 456, 789, 101, 102, 103, 104, 105, 106, 107];
-await fetch(`/fixtures/multi/${ids.join(',')}`);
-// = 1 Fixture request
-```
-
-**Impact:** Reduced from 10 requests to 1 = **90% savings**
+The multiple-fixture endpoint can request several fixture IDs together. Ten individual calls versus one collection call is **10 versus 1** when that endpoint supplies the data you need.
 
 **Strategy 4: Smart polling for livescores**
 
-**Don't poll everything constantly:**
+[`GET Latest Updated Livescores`](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/livescores/get-latest-updated-livescores) uses a fixed ten-second lookback. It tracks `state_id`, `venue_id`, `name`, `starting_at`, `starting_at_timestamp`, `result_info`, `leg`, and `length`. Included event or statistic changes alone do not list a fixture.
 
-```javascript
-// ❌ Bad: Poll all matches every 5 seconds
-setInterval(async () => {
-  await fetch('/livescores'); // Even pre-match and finished games!
-}, 5000);
+Use five to eight seconds as an application starting interval. It is below the window, not an SLA or a guarantee against misses. Recover from latency, outages, or delays with a snapshot resync. Refresh included data independently when it needs separate freshness.
 
-// ✅ Good: Poll only what's needed
-async function smartLivescorePolling() {
-  // Get only matches that updated in last 10 seconds
-  const updates = await fetch('/livescores/latest?api_token=YOUR_TOKEN');
-  
-  // Only update UI for changed matches
-  updateOnlyChangedMatches(updates.data);
-}
+Share one upstream poll among users. One collection response is one request. Individual fixture fetches are separate calls.
 
-// Poll every 10 seconds (not 5)
-setInterval(smartLivescorePolling, 10000);
+| Interval   | Collection polls/hour | Latest-endpoint note      |
+| ---------- | --------------------: | ------------------------- |
+| 5 seconds  |                   720 | Below the lookback window |
+| 8 seconds  |                   450 | Below the lookback window |
+| 10 seconds |                   360 | No overlap margin         |
+| 30 seconds |                   120 | Gaps for latest polling   |
 
-// Or even better - only poll during live matches
-function adaptivePolling() {
-  const hasLiveMatches = checkIfAnyLiveMatches();
-  
-  if (hasLiveMatches) {
-    // Poll every 10 seconds during live matches
-    return setInterval(smartLivescorePolling, 10000);
-  } else {
-    // Poll every 5 minutes when no live matches
-    return setInterval(smartLivescorePolling, 300000);
-  }
-}
-```
-
-**Impact:** Reduced polling frequency
+Ten individual Fixture requests every five seconds cost `3600 / 5 × 10 = 7,200` requests/hour. One collection request costs `720`/hour when the endpoint covers the required data. Pagination, details, retries, and refreshes add cost.
 
 **Strategy 5: Pagination optimisation**
 
-**Use `filters=populate` for database population:**
+**Follow the pagination returned by the endpoint:**
 
 ```javascript
-// ❌ Slow: Many requests with includes disabled
-// Default: 25 per page = 40 requests for 1000 items
-for (let page = 1; page <= 40; page++) {
-  await fetch(`/fixtures?page=${page}`);
-}
-
-// ✅ Fast: Fewer requests, more items per page
-// With populate: 1000 per page = 1 request for 1000 items
-await fetch('/fixtures?filters=populate&per_page=1000');
-// Note: includes are disabled with populate filter
+// `page` and `cursor` are request parameters, not filters.
+// Follow `has_more` and the supplied `next_page` or `next_cursor`.
+// Each fetched page costs one request.
 ```
 
-**Impact:** Reduced from 40 requests to 1 = **97.5% savings**
-
-**Summary: Combined impact**
-
-**Before optimisation:**
-
-```
-Daily API Calls for a typical livescore app:
-- 10,000 fixture requests
-- 5,000 team requests  
-- 3,000 type lookups
-- 2,000 state lookups
-= 20,000 total requests/day
-```
-
-**After Optimisation:**
-
-```
-Daily API Calls with all strategies:
-- 2,000 fixture requests (includes, batching, smart polling)
-- 500 team requests (includes)
-- 1 type lookup (cached for 1 week)
-- 1 state lookup (cached for 1 week)
-= 2,502 total requests/day
-```
+Use the documented `populate` option only where the selected endpoint supports it. Do not assume a universal page size. [Pagination](https://docs.sportmonks.com/v3/tutorials-and-guides/tutorials/introduction/pagination) documents continuation values.
 
 #### 5. Handling rate limit errors
 
 **What happens when you hit the limit?**
 
-**You receive a `429 Too Many Requests` response:**
+**You receive an HTTP `429 Too Many Requests` response.**
 
-```json
-{
-  "error": "Too Many Requests",
-  "message": "Rate limit of 3000 requests per hour exceeded.",
-  "retry_after": 1847,
-  "rate_limit": {
-    "remaining": 0,
-    "total": 3000,
-    "resets_in_seconds": 1847,
-    "requested_entity": "Fixture"
-  }
-}
+```http
+HTTP/1.1 429 Too Many Requests
 ```
 
-**Implement retry logic**
+This is intentionally a minimal schematic, not a wire-payload example. Inspect the actual error JSON and available reset metadata. Do not exhaust a quota to test this.
 
 ```javascript
-async function fetchWithRetry(url, maxRetries = 3) {
-  for (let attempt = 0; attempt < maxRetries; attempt++) {
-    try {
-      const response = await fetch(url);
-      
-      if (response.status === 429) {
-        const data = await response.json();
-        const retryAfter = data.retry_after || Math.pow(2, attempt) * 1000;
-        
-        console.log(`Rate limited. Retrying after ${retryAfter}ms...`);
-        await sleep(retryAfter);
-        continue;
-      }
-      
-      return response;
-    } catch (error) {
-      if (attempt === maxRetries - 1) throw error;
-      await sleep(Math.pow(2, attempt) * 1000);
+async function fetchWithRetry(request, maxAttempts = 2, maxWaitMs = 60 * 60 * 1000) {
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    const response = await request(); // The request passes through the local limiter.
+    if (response.status !== 429) return response;
+
+    let payload = {};
+    try { payload = await response.json(); } catch {}
+    const resetSeconds = payload.rate_limit?.resets_in_seconds;
+    const retryAfterHeader = response.headers.get('retry-after');
+    const retryAfterSeconds = retryAfterHeader?.trim()
+      ? Number(retryAfterHeader)
+      : NaN;
+    const seconds = Number.isFinite(resetSeconds) ? resetSeconds : retryAfterSeconds;
+
+    if (!Number.isFinite(seconds) || seconds < 0 || attempt === maxAttempts) {
+      throw new Error('Rate limited: defer work for scheduler or manual review.');
     }
+    const waitMs = seconds * 1000;
+    if (waitMs > maxWaitMs) {
+      throw new Error('Rate limited: reset exceeds this application wait limit.');
+    }
+    await sleep(waitMs);
   }
+  throw new Error('Rate limited: maximum attempts reached.');
 }
 
 function sleep(ms) {
@@ -461,47 +307,36 @@ function sleep(ms) {
 
 ```javascript
 class RateLimiter {
-  constructor(maxRequests = 3000, windowMs = 3600000) {
+  constructor(maxRequests, windowMs = 3600000) {
+    if (!Number.isInteger(maxRequests) || maxRequests <= 0) {
+      throw new Error('maxRequests must be a positive integer.');
+    }
     this.maxRequests = maxRequests;
     this.windowMs = windowMs;
     this.requests = new Map(); // entity -> [timestamps]
   }
   
-  async throttle(entity = 'default') {
-    const now = Date.now();
-    
-    // Get request history for this entity
-    if (!this.requests.has(entity)) {
-      this.requests.set(entity, []);
+  async throttle(entity) {
+    for (;;) {
+      const now = Date.now();
+      const history = (this.requests.get(entity) ?? []).filter(
+        time => now - time < this.windowMs
+      );
+      if (history.length < this.maxRequests) {
+        history.push(now);
+        this.requests.set(entity, history);
+        return;
+      }
+      await sleep(this.windowMs - (now - history[0]));
     }
-    
-    const entityRequests = this.requests.get(entity);
-    
-    // Remove old requests outside the window
-    const validRequests = entityRequests.filter(
-      time => now - time < this.windowMs
-    );
-    
-    // Check if we're at the limit
-    if (validRequests.length >= this.maxRequests) {
-      const oldestRequest = validRequests[0];
-      const waitTime = this.windowMs - (now - oldestRequest);
-      
-      console.log(`Throttling ${entity}: waiting ${waitTime}ms`);
-      await sleep(waitTime);
-      
-      // Recursively try again
-      return this.throttle(entity);
-    }
-    
-    // Add this request to history
-    validRequests.push(now);
-    this.requests.set(entity, validRequests);
   }
 }
 
-// Usage
-const limiter = new RateLimiter(3000, 3600000); // 3000/hour
+// Configure below your actual entity allowance with intentional headroom.
+const limiter = new RateLimiter(
+  Number(process.env.SPORTMONKS_ENTITY_BUDGET),
+  3600000
+);
 
 async function makeRequest(url, entity) {
   await limiter.throttle(entity);
@@ -509,11 +344,15 @@ async function makeRequest(url, entity) {
 }
 
 // These will be automatically throttled
-await makeRequest('/fixtures/123', 'Fixture');
-await makeRequest('/teams/456', 'Team');
+await makeRequest('https://api.sportmonks.com/v3/football/fixtures/123', 'Fixture');
+await makeRequest('https://api.sportmonks.com/v3/football/teams/456', 'Team');
 ```
 
+This is a conservative, single-process guard. It is not the provider's exact window or a global account limit. Concurrent processes need a shared queue or counter. Other traffic uses the same quota. Every retry must pass through this limiter.
+
 #### 6. Code examples
+
+These examples require Node.js with `fetch` and `.mjs` or top-level `await`, Python with `requests`, or PHP 8+ with cURL. The earlier retry section provides `sleep`.
 
 {% tabs %}
 {% tab title="Javascript" %}
@@ -521,22 +360,23 @@ await makeRequest('/teams/456', 'Team');
 ```javascript
 class SportmonksAPI {
   constructor(apiToken, options = {}) {
+    if (!Number.isInteger(options.maxRequests) || options.maxRequests <= 0) {
+      throw new Error('options.maxRequests must be a positive integer.');
+    }
     this.token = apiToken;
     this.baseURL = 'https://api.sportmonks.com/v3/football';
     this.cache = new Map();
     this.rateLimiter = new RateLimiter(
-      options.maxRequests || 2800, // Leave buffer
+      options.maxRequests, // Set below the actual allowance with headroom
       options.windowMs || 3600000
     );
   }
   
   async request(endpoint, params = {}, entity = 'default') {
-    // Throttle request
-    await this.rateLimiter.throttle(entity);
-    
     // Build URL
-    const url = new URL(`${this.baseURL}${endpoint}`);
-    url.searchParams.append('api_token', this.token);
+    const url = endpoint.startsWith('http')
+      ? new URL(endpoint)
+      : new URL(`${this.baseURL}${endpoint}`);
     
     Object.entries(params).forEach(([key, value]) => {
       url.searchParams.append(key, value);
@@ -544,7 +384,8 @@ class SportmonksAPI {
     
     // Make request with retry
     try {
-      const response = await this.fetchWithRetry(url.toString());
+      const response = await this.fetchWithRetry(url.toString(), entity);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const data = await response.json();
       
       // Log rate limit info
@@ -557,20 +398,24 @@ class SportmonksAPI {
     }
   }
   
-  async fetchWithRetry(url, maxRetries = 3) {
-    for (let i = 0; i < maxRetries; i++) {
-      const response = await fetch(url);
-      
-      if (response.status === 429 && i < maxRetries - 1) {
-        const data = await response.json();
-        const retryAfter = data.retry_after || Math.pow(2, i) * 1000;
-        console.log(`Retry after ${retryAfter}ms`);
-        await sleep(retryAfter);
-        continue;
+  async fetchWithRetry(url, entity, maxAttempts = 2, maxWaitMs = 3600000) {
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      await this.rateLimiter.throttle(entity);
+      const response = await fetch(url, { headers: { Authorization: this.token } });
+      if (response.status !== 429) return response;
+      let body = {};
+      try { body = await response.clone().json(); } catch {}
+      const reset = body.rate_limit?.resets_in_seconds;
+      const retryAfterHeader = response.headers.get('retry-after');
+      const retryAfter = retryAfterHeader?.trim() ? Number(retryAfterHeader) : NaN;
+      const seconds = Number.isFinite(reset) ? reset : retryAfter;
+      if (!Number.isFinite(seconds) || seconds < 0 || attempt === maxAttempts) {
+        throw new Error('Rate limited: defer work for scheduler or manual review.');
       }
-      
-      return response;
+      if (seconds * 1000 > maxWaitMs) throw new Error('Rate-limit reset exceeds application wait limit.');
+      await sleep(seconds * 1000);
     }
+    throw new Error('Rate limited: maximum attempts reached.');
   }
   
   logRateLimit(rateLimit) {
@@ -586,7 +431,7 @@ class SportmonksAPI {
   
   // Cached method for types
   async getTypes() {
-    const cacheKey = 'types';
+    const cacheKey = `types:${this.token}`;
     
     if (this.cache.has(cacheKey)) {
       const { data, timestamp } = this.cache.get(cacheKey);
@@ -595,18 +440,30 @@ class SportmonksAPI {
       }
     }
     
-    const response = await this.request('/core/types', {}, 'Type');
+    const all = [];
+    let page = 1;
+    for (;;) {
+      const response = await this.request(
+        'https://api.sportmonks.com/v3/core/types', { page }, 'Type'
+      );
+      if (!Array.isArray(response.data)) throw new Error('Invalid type catalogue response.');
+      all.push(...response.data);
+      if (!response.pagination?.has_more) break;
+      page += 1;
+    }
     this.cache.set(cacheKey, {
-      data: response.data,
+      data: all,
       timestamp: Date.now()
     });
     
-    return response.data;
+    return all;
   }
 }
 
 // Usage
-const api = new SportmonksAPI('YOUR_TOKEN');
+const api = new SportmonksAPI(process.env.SPORTMONKS_TOKEN, {
+  maxRequests: Number(process.env.SPORTMONKS_ENTITY_BUDGET)
+});
 
 // Automatically throttled and cached
 const fixtures = await api.request('/fixtures', {
@@ -622,66 +479,70 @@ const types = await api.getTypes(); // Cached for 1 week
 {% tab title="Python" %}
 
 ```python
+import os
+import math
 import time
 import requests
 from datetime import datetime, timedelta
 from typing import Dict, List, Optional
 
 class RateLimiter:
-    def __init__(self, max_requests: int = 3000, window_seconds: int = 3600):
+    def __init__(self, max_requests: int, window_seconds: int = 3600):
+        if not isinstance(max_requests, int) or max_requests <= 0:
+            raise ValueError("max_requests must be a positive integer")
         self.max_requests = max_requests
         self.window_seconds = window_seconds
         self.requests: Dict[str, List[float]] = {}
     
     def throttle(self, entity: str = 'default'):
-        now = time.time()
-        
-        if entity not in self.requests:
-            self.requests[entity] = []
-        
-        # Remove old requests
-        self.requests[entity] = [
-            req_time for req_time in self.requests[entity]
-            if now - req_time < self.window_seconds
-        ]
-        
-        # Check if at limit
-        if len(self.requests[entity]) >= self.max_requests:
-            oldest = self.requests[entity][0]
-            wait_time = self.window_seconds - (now - oldest)
-            print(f"Throttling {entity}: waiting {wait_time:.2f}s")
-            time.sleep(wait_time)
-            return self.throttle(entity)
-        
-        # Add this request
-        self.requests[entity].append(now)
+        while True:
+            now = time.time()
+            history = [
+                stamp for stamp in self.requests.get(entity, [])
+                if now - stamp < self.window_seconds
+            ]
+            if len(history) < self.max_requests:
+                history.append(now)
+                self.requests[entity] = history
+                return
+            time.sleep(max(0, self.window_seconds - (now - history[0])))
 
 class SportmonksAPI:
     def __init__(self, api_token: str):
         self.token = api_token
         self.base_url = 'https://api.sportmonks.com/v3/football'
         self.cache = {}
-        self.limiter = RateLimiter(max_requests=2800)  # Leave buffer
+        self.limiter = RateLimiter(max_requests=int(os.environ["SPORTMONKS_ENTITY_BUDGET"]))
     
     def request(self, endpoint: str, params: Optional[Dict] = None, entity: str = 'default'):
-        # Throttle
-        self.limiter.throttle(entity)
-        
         # Build request
-        url = f"{self.base_url}{endpoint}"
+        url = endpoint if endpoint.startswith("http") else f"{self.base_url}{endpoint}"
         if params is None:
             params = {}
-        params['api_token'] = self.token
-        
         # Make request with retry
-        for attempt in range(3):
+        for attempt in range(2):
             try:
-                response = requests.get(url, params=params, timeout=30)
+                self.limiter.throttle(entity)  # Every retry is counted locally.
+                response = requests.get(
+                    url, params=params, headers={"Authorization": self.token}, timeout=30
+                )
                 
                 if response.status_code == 429:
-                    retry_after = response.json().get('retry_after', 2 ** attempt)
-                    print(f"Rate limited. Retrying after {retry_after}s")
-                    time.sleep(retry_after)
+                    try:
+                        reset = response.json().get("rate_limit", {}).get("resets_in_seconds")
+                    except ValueError:
+                        reset = None
+                    retry_after = response.headers.get("Retry-After")
+                    try:
+                        header_delay = float(retry_after) if retry_after and retry_after.strip() else None
+                    except ValueError:
+                        header_delay = None
+                    delay = reset if isinstance(reset, (int, float)) else header_delay
+                    if delay is None or not math.isfinite(delay) or delay < 0 or attempt == 1:
+                        raise RuntimeError("Rate limited: defer work for scheduler or manual review.")
+                    if delay > 3600:
+                        raise RuntimeError("Rate-limit reset exceeds application wait limit.")
+                    time.sleep(delay)
                     continue
                 
                 response.raise_for_status()
@@ -694,13 +555,12 @@ class SportmonksAPI:
                 
                 return data
             
-            except requests.exceptions.RequestException as e:
-                if attempt == 2:
-                    raise
-                time.sleep(2 ** attempt)
+            except requests.exceptions.RequestException:
+                raise
+        raise RuntimeError("Rate limited: maximum attempts reached.")
     
     def get_types(self):
-        cache_key = 'types'
+        cache_key = f'types:{self.token}'
         cache_duration = timedelta(weeks=1)
         
         if cache_key in self.cache:
@@ -709,12 +569,25 @@ class SportmonksAPI:
                 print("Using cached types")
                 return data
         
-        response = self.request('/core/types', entity='Type')
-        self.cache[cache_key] = (response['data'], datetime.now())
-        return response['data']
+        all_types = []
+        page = 1
+        while True:
+            response = self.request(
+                'https://api.sportmonks.com/v3/core/types',
+                {'page': page},
+                'Type'
+            )
+            if not isinstance(response.get('data'), list):
+                raise ValueError('Invalid type catalogue response')
+            all_types.extend(response['data'])
+            if not response.get('pagination', {}).get('has_more'):
+                break
+            page += 1
+        self.cache[cache_key] = (all_types, datetime.now())
+        return all_types
 
 # Usage
-api = SportmonksAPI('YOUR_TOKEN')
+api = SportmonksAPI(os.environ["SPORTMONKS_TOKEN"])
 
 fixtures = api.request('/fixtures', {
     'filters': 'fixtureLeagues:501',
@@ -736,7 +609,10 @@ class RateLimiter {
     private $windowSeconds;
     private $requests = [];
     
-    public function __construct($maxRequests = 3000, $windowSeconds = 3600) {
+    public function __construct($maxRequests, $windowSeconds = 3600) {
+        if (filter_var($maxRequests, FILTER_VALIDATE_INT) === false || $maxRequests <= 0) {
+            throw new InvalidArgumentException('maxRequests must be a positive integer.');
+        }
         $this->maxRequests = $maxRequests;
         $this->windowSeconds = $windowSeconds;
     }
@@ -758,15 +634,19 @@ class RateLimiter {
         );
         
         // Check if at limit
-        if (count($this->requests[$entity]) >= $this->maxRequests) {
+        while (count($this->requests[$entity]) >= $this->maxRequests) {
             $oldestRequest = min($this->requests[$entity]);
             $waitTime = $this->windowSeconds - ($now - $oldestRequest);
             
             echo "Throttling {$entity}: waiting {$waitTime}s\n";
-            sleep($waitTime);
-            
-            // Try again recursively
-            return $this->throttle($entity);
+            sleep(max(1, $waitTime));
+            $now = time();
+            $this->requests[$entity] = array_values(array_filter(
+                $this->requests[$entity],
+                function($timestamp) use ($now) {
+                    return ($now - $timestamp) < $this->windowSeconds;
+                }
+            ));
         }
         
         // Add this request to history
@@ -780,68 +660,50 @@ class SportmonksAPI {
     private $cache = [];
     private $limiter;
     
-    public function __construct($apiToken, $maxRequests = 2800) {
+    public function __construct($apiToken, $maxRequests) {
         $this->token = $apiToken;
         $this->limiter = new RateLimiter($maxRequests);
     }
     
-    public function request($endpoint, $params = [], $entity = 'default', $maxRetries = 3) {
-        // Throttle request
-        $this->limiter->throttle($entity);
-        
+    public function request($endpoint, $params = [], $entity = 'default') {
         // Build URL
-        $params['api_token'] = $this->token;
-        $url = $this->baseUrl . $endpoint . '?' . http_build_query($params);
+        $base = str_starts_with($endpoint, 'http') ? $endpoint : $this->baseUrl . $endpoint;
+        $url = $base . '?' . http_build_query($params);
         
-        // Make request with retry logic
-        for ($attempt = 0; $attempt < $maxRetries; $attempt++) {
-            try {
-                $response = $this->fetchWithRetry($url, $attempt);
-                $data = json_decode($response, true);
-                
-                // Log rate limit info
-                if (isset($data['rate_limit'])) {
-                    $this->logRateLimit($data['rate_limit']);
-                }
-                
-                return $data;
-                
-            } catch (Exception $e) {
-                if ($attempt === $maxRetries - 1) {
-                    throw $e;
-                }
-                
-                // Exponential backoff
-                $waitTime = pow(2, $attempt);
-                echo "Request failed. Retrying after {$waitTime}s...\n";
-                sleep($waitTime);
-            }
+        $response = $this->fetchWithRetry($url, $entity);
+        $data = json_decode($response, true);
+        if (!is_array($data)) {
+            throw new UnexpectedValueException('Invalid JSON response.');
         }
+        if (isset($data['rate_limit'])) {
+            $this->logRateLimit($data['rate_limit']);
+        }
+        return $data;
     }
     
-    private function fetchWithRetry($url, $attempt) {
+    private function fetchWithRetry($url, $entity) {
+        $this->limiter->throttle($entity);
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_URL, $url);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_TIMEOUT, 30);
+        curl_setopt($ch, CURLOPT_HTTPHEADER, ["Authorization: {$this->token}"]);
         
         $response = curl_exec($ch);
+        if ($response === false) {
+            $error = curl_error($ch);
+            curl_close($ch);
+            throw new RuntimeException("cURL request failed: {$error}");
+        }
         $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         curl_close($ch);
         
         if ($httpCode === 429) {
-            $data = json_decode($response, true);
-            $retryAfter = $data['retry_after'] ?? pow(2, $attempt);
-            
-            echo "Rate limited. Retrying after {$retryAfter}s...\n";
-            sleep($retryAfter);
-            
-            // Retry recursively
-            return $this->fetchWithRetry($url, $attempt);
+            throw new RuntimeException("Rate limited: defer work for scheduler or manual review.");
         }
         
         if ($httpCode !== 200) {
-            throw new Exception("HTTP {$httpCode}: {$response}");
+            throw new RuntimeException("HTTP {$httpCode}");
         }
         
         return $response;
@@ -860,7 +722,7 @@ class SportmonksAPI {
     
     // Cached method for types
     public function getTypes() {
-        $cacheKey = 'types';
+        $cacheKey = 'types:' . hash('sha256', $this->token);
         $cacheDuration = 7 * 24 * 60 * 60; // 1 week
         
         if (isset($this->cache[$cacheKey])) {
@@ -871,15 +733,27 @@ class SportmonksAPI {
             }
         }
         
-        echo "Fetching fresh types\n";
-        $response = $this->request('/core/types', [], 'Type');
-        
+        $all = [];
+        for ($page = 1; ; $page++) {
+            $response = $this->request(
+                'https://api.sportmonks.com/v3/core/types',
+                ['page' => $page],
+                'Type'
+            );
+            if (!isset($response['data']) || !is_array($response['data'])) {
+                throw new UnexpectedValueException('Invalid Type catalogue response.');
+            }
+            $all = array_merge($all, $response['data']);
+            if (empty($response['pagination']['has_more'])) {
+                break;
+            }
+        }
         $this->cache[$cacheKey] = [
-            'data' => $response['data'],
+            'data' => $all,
             'timestamp' => time()
         ];
         
-        return $response['data'];
+        return $all;
     }
     
     // Helper method for batched requests
@@ -895,7 +769,10 @@ class SportmonksAPI {
 
 // Usage Example
 try {
-    $api = new SportmonksAPI('YOUR_TOKEN_HERE');
+    $api = new SportmonksAPI(
+        getenv('SPORTMONKS_TOKEN'),
+        (int) getenv('SPORTMONKS_ENTITY_BUDGET')
+    );
     
     // Single fixture with includes
     $fixture = $api->request('/fixtures/123', [
@@ -933,30 +810,27 @@ try {
 **Solution:**
 
 ```javascript
-// Poll smartly - only active matches
+// Application pseudocode. Do not overlap requests.
 async function updateLivescores() {
-  // Use /livescores/latest - only matches updated in last 10s
   const response = await api.request('/livescores/latest', {
     include: 'scores;events'
   }, 'Fixture');
-  
-  // Only update changed matches
   updateChangedMatches(response.data);
 }
 
-// Adaptive polling
-let pollInterval = null;
-
-function startPolling() {
-  const hasLiveMatches = checkLiveMatches();
-  const interval = hasLiveMatches ? 10000 : 60000; // 10s or 1min
-  
-  if (pollInterval) clearInterval(pollInterval);
-  pollInterval = setInterval(updateLivescores, interval);
+async function startPolling() {
+  for (;;) {
+    try {
+      await updateLivescores();
+    } catch (error) {
+      await resyncSnapshot(error);
+    }
+    await sleep(5000); // Starting choice, not a delivery guarantee.
+  }
 }
 ```
 
-**API Calls:** \~360/hour during live matches, \~60/hour otherwise
+**API calls:** `720 × pages` per hour before detail requests, retries, and refreshes.
 
 **Scenario 2: Populating database**
 
@@ -965,31 +839,28 @@ function startPolling() {
 **Solution:**
 
 ```javascript
-// Use filters=populate for bulk operations
+// Use documented populate support only for this endpoint.
 async function populateFixtures(seasonId) {
   let hasMore = true;
   let page = 1;
   
   while (hasMore) {
     const response = await api.request('/fixtures', {
-      filters: `populate;fixtureSeason:${seasonId}`,
-      per_page: 1000,
-      page: page
+      filters: `populate;fixtureSeasons:${seasonId}`,
+      page
     }, 'Fixture');
     
     // Save to database
     await saveToDB(response.data);
     
     hasMore = response.pagination.has_more;
-    page++;
-    
-    // Be nice - small delay between pages
-    await sleep(100);
+    page = response.pagination.next_page;
+    if (hasMore && !page) throw new Error('Missing next_page');
   }
 }
 ```
 
-**API Calls:** \~2-5 requests for entire season (vs 100+ without populate)
+**API calls:** One request per returned page. Do not assume a fixed count or page size.
 
 **Scenario 3: Statistics dashboard**
 
@@ -1007,13 +878,13 @@ const fixture = await api.request('/fixtures/123', {
   include: 'statistics;participants;scores'
 }, 'Fixture');
 
-// Decode types from cache (no API calls)
-fixture.statistics.forEach(stat => {
-  stat.typeName = typesMap.get(stat.type_id).name;
+// Decode the included statistic array with a safe fallback.
+(fixture.data.statistics ?? []).forEach(stat => {
+  stat.typeName = typesMap.get(stat.type_id)?.name ?? 'Unknown type';
 });
 ```
 
-**API Calls:** 1 for data + 1 for types (cached forever)
+**API calls:** One Fixture request plus a Type catalogue refresh when required.
 
 #### Best practices summary
 
@@ -1047,7 +918,7 @@ Use this to optimise your implementation:
 □ Implemented rate limit monitoring
 □ Handling 429 errors with retry logic
 □ Using /livescores/latest instead of /livescores
-□ Polling at reasonable intervals (10-30s, not 1s)
+□ Latest polling starts at 5–8 seconds, with snapshot recovery
 □ Using filters=populate for database population
 □ Batching requests with multi-ID endpoints
 □ Logging rate limit info for debugging
@@ -1068,12 +939,4 @@ Use this to optimise your implementation:
 
 **For Enterprise plans**
 
-Enterprise plans include a temporary burst buffer on top of the standard hourly limit.
-
-* The buffer allows short-term spikes (for example, during match days or major tournaments).
-* Once the standard limit is reached:
-  * Requests continue until the buffer threshold is exceeded.
-* After the buffer is exceeded:
-  * Requests may be temporarily throttled
-  * Notifications are sent
-  * The account may be flagged for review
+Plan around the returned allowance and any written agreement. Confirm burst arrangements with your account manager; do not assume extra capacity, notifications, or a review policy.

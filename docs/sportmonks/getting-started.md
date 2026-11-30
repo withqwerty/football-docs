@@ -1,9 +1,9 @@
 ---
 source_url: https://docs.sportmonks.com/football/llms-full.txt
-archived_url: https://web.archive.org/web/20261125124744/https://docs.sportmonks.com/v3/llms-full.txt
+archived_url: https://web.archive.org/web/20261130182242/https://docs.sportmonks.com/v3/llms-full.txt
 source_type: llms_txt
 upstream_version: v3
-crawled_at: 2026-08-31T00:17:40.844Z
+crawled_at: 2026-11-30T18:17:11.839Z
 ---
 # Getting Started
 
@@ -20,21 +20,21 @@ We also offer detailed postman documentation with examples and a complete up-to-
 
 Short introduction to Sportmonks:
 
-Now you know who we are, what we do, what we offer, and how we can help you: We suppose you want to get started right away. Head over to our [Getting Started section](/v3/welcome/making-your-first-request), where you'll create your own API token and create your first request
+Now you know who we are, what we do, what we offer, and how we can help you: We suppose you want to get started right away. Head over to our [Getting Started section](https://docs.sportmonks.com/v3/welcome/making-your-first-request), where you'll create your own API token and create your first request
 
 What else do we cover in the documentation?&#x20;
 
-* [Getting started ](/v3)
-* [API section](/v3/api/syntax)
-* [Endpoint overview](/v3/endpoints-and-entities/endpoints)
-* [Entities explained ](/v3/endpoints-and-entities/entities)
-* [Tutorials](/v3/tutorials-and-guides/tutorials)&#x20;
-* [How-to guides](/v3/tutorials-and-guides/guides)
-* [Definitions](/v3/definitions/response-codes)&#x20;
+* [Getting started ](https://docs.sportmonks.com/v3)
+* [API section](https://docs.sportmonks.com/v3/api/syntax)
+* [Endpoint overview](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints)
+* [Entities explained ](https://docs.sportmonks.com/v3/endpoints-and-entities/entities)
+* [Tutorials](https://docs.sportmonks.com/v3/tutorials-and-guides/tutorials)&#x20;
+* [How-to guides](https://docs.sportmonks.com/v3/tutorials-and-guides/guides)
+* [Definitions](https://docs.sportmonks.com/v3/definitions/response-codes)&#x20;
 
 **API structure**
 
-<figure><img src="/files/OcXSkC1Hrxx1dWtYAVfb" alt=""><figcaption></figcaption></figure>
+<figure><img src="https://3469464275-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2F9zsNGu3HAzSnl5DWBD3Y%2Fuploads%2FbZNf8RKajQMhw7nGHMaA%2FAPI%20Structure.png?alt=media&amp;token=19010526-bbe7-475c-b2b8-c96c31c07301" alt=""><figcaption></figcaption></figure>
 
 ### Persona-based getting started paths
 

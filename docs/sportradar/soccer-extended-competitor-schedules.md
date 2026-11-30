@@ -3,7 +3,7 @@ source_url: https://developer.sportradar.com/soccer/reference/soccer-extended-co
 archived_url: https://web.archive.org/web/20261125125701/https://developer.sportradar.com/soccer/reference/soccer-extended-competitor-schedules
 source_type: llms_txt
 upstream_version: Soccer v4 / Soccer Extended v4
-crawled_at: 2026-09-24T09:30:51.194Z
+crawled_at: 2026-11-30T18:16:45.738Z
 ---
 # Competitor Schedules
 
@@ -79,7 +79,7 @@ crawled_at: 2026-09-24T09:30:51.194Z
 | --------- | -------------- | ---- | ----------- |
 | `end_date` | `sport_event_context` - `stage` | Date | End date of a sport event's stage<br /><br />ex. `2024-05-19` |
 | `order` | `sport_event_context` - `stage` | Integer | Order of a stage within a season |
-| `phase` | `sport_event_context` - `stage` | String | Name of a sport event's stage<br /><br />ex. `regular season`, `preliminary_round`, `qualification` |
+| `phase` | `sport_event_context` - `stage` | String | General phase of a stage within a season.<br /><br />ex. `regular season`, `preliminary_round`, `qualification` |
 | `start_date` | `sport_event_context` - `stage` | Date | Start date of a sport event's stage<br /><br />ex. `2023-08-11` |
 | `type` | `sport_event_context` - `stage` | String | Type of a sport event's stage<br /><br />`cup`, `league` |
 | `year` | `sport_event_context` - `stage` | String | Year of a sport event's stage<br /><br />ex. `23/24` |

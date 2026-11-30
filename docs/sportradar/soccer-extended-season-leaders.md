@@ -1,9 +1,9 @@
 ---
 source_url: https://developer.sportradar.com/soccer/reference/soccer-extended-season-leaders
-archived_url: https://web.archive.org/web/20261125131821/https://developer.sportradar.com/soccer/reference/soccer-extended-season-leaders
+archived_url: https://web.archive.org/web/20261126184927/https://developer.sportradar.com/soccer/reference/soccer-extended-season-leaders
 source_type: llms_txt
 upstream_version: Soccer v4 / Soccer Extended v4
-crawled_at: 2026-09-24T09:30:51.196Z
+crawled_at: 2026-11-30T18:16:45.742Z
 ---
 # Season Leaders
 

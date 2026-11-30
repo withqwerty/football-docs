@@ -1,5 +1,6 @@
 ---
 source_url: https://docs.sportmonks.com/football/llms-full.txt
+archived_url: https://web.archive.org/web/20261130182242/https://docs.sportmonks.com/v3/llms-full.txt
 source_type: curated
 ---
 

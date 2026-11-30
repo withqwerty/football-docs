@@ -1,9 +1,9 @@
 ---
 source_url: https://docs.sportmonks.com/football/llms-full.txt
-archived_url: https://web.archive.org/web/20261125124744/https://docs.sportmonks.com/v3/llms-full.txt
+archived_url: https://web.archive.org/web/20261130182242/https://docs.sportmonks.com/v3/llms-full.txt
 source_type: llms_txt
 upstream_version: v3
-crawled_at: 2026-08-31T00:17:40.856Z
+crawled_at: 2026-11-30T18:17:11.855Z
 ---
 # GET Brackets by Season ID
 
@@ -62,7 +62,7 @@ The response contains two main components: `stages` (fixtures organised by knock
     "stages": [
       {
         "stage_id": 77479086,
-        "stage_name": "16th Finals",
+        "stage_name": "Round of 32",
         "fixtures": [
           {
             "id": 19606960,
@@ -230,7 +230,7 @@ For example, the Final receives the **winners** of both Semi-finals, whilst the 
 Stages are returned in the order they appear in the response (not sorted by chronological order):
 
 ```
-16th Finals      → Round of 32 (16 matches)
+Round of 32      → Round of 32 (16 matches)
 8th Finals       → Round of 16 (8 matches)
 Quarter-finals   → Quarter-finals (4 matches)
 Semi-finals      → Semi-finals (2 matches)
@@ -308,15 +308,17 @@ Edges define how teams move through the bracket:
 
 Add includes to get complete fixture data with participants, scores, and match details:
 
+Includes apply to each fixture directly. `stages` and `edges` are always returned and cannot be included.
+
 ```
 GET /v3/football/seasons/{season_id}/brackets
   ?api_token=YOUR_TOKEN
-  &include=stages.fixtures.participants;stages.fixtures.state;stages.fixtures.scores
+  &include=participants;state;scores
 ```
 
 #### Available Includes
 
-[`sport`](https://docs.sportmonks.com/v3/core-api/) [`round`](/v3/endpoints-and-entities/entities/league-season-schedule-stage-and-round#round) [`stage`](/v3/endpoints-and-entities/entities/league-season-schedule-stage-and-round#stage) [`group`](/v3/endpoints-and-entities/entities/league-season-schedule-stage-and-round#group) [`aggregate`](/v3/endpoints-and-entities/entities/fixture#aggregate) [`league`](/v3/endpoints-and-entities/entities/league-season-schedule-stage-and-round#league) [`season`](/v3/endpoints-and-entities/entities/league-season-schedule-stage-and-round#season)[`coaches`](/v3/endpoints-and-entities/entities/team-player-squad-coach-and-referee#coach) [`tvStations`](/v3/endpoints-and-entities/entities/other#tvstation) [`venue`](/v3/endpoints-and-entities/entities/other#venue) [`state`](/v3/endpoints-and-entities/entities/other#state)  [`weatherReport`](/v3/endpoints-and-entities/entities/other#weatherreport) [`lineups`](/v3/endpoints-and-entities/entities/fixture#lineup) [`events`](/v3/endpoints-and-entities/entities/fixture#event) [`timeline`](/v3/endpoints-and-entities/entities/fixture#event) [`comments`](/v3/endpoints-and-entities/entities/other#commentary) [`trends`](/v3/endpoints-and-entities/entities/statistic#trend) [`statistics`](/v3/endpoints-and-entities/entities/statistic#fixturestatistic) [`periods`](/v3/endpoints-and-entities/entities/fixture#period) [`participants`  ](/v3/endpoints-and-entities/entities/team-player-squad-coach-and-referee#team)[`odds`](/v3/endpoints-and-entities/entities/odd-and-prediction#odd)[`premiumOdds`](https://docs.sportmonks.com/football/endpoints-and-entities/entities/odd-and-prediction#premium-odd) [`inplayOdds`](/v3/endpoints-and-entities/entities/odd-and-prediction#inplayodd) [`prematchNews`](/v3/endpoints-and-entities/entities/other#news) [`postmatchNews`](/v3/endpoints-and-entities/entities/other#news)  [`metadata`](/v3/endpoints-and-entities/entities/other#metadata) [`sidelined`](/v3/endpoints-and-entities/entities/team-player-squad-coach-and-referee#sidelined)[`predictions`](/v3/endpoints-and-entities/entities/odd-and-prediction#prediction-valuebet) [`referees`](/v3/endpoints-and-entities/entities/team-player-squad-coach-and-referee#referees) [`formations`](/v3/endpoints-and-entities/entities/fixture#formation) [`ballCoordinates`](/v3/endpoints-and-entities/entities/fixture#ballcoordinate) [`scores`](/v3/endpoints-and-entities/entities/fixture#score)  [`xGFixture`](/v3/endpoints-and-entities/entities/expected) [`pressure`](/v3/tutorials-and-guides/tutorials/includes/pressure-index) `expectedLineups`
+[`sport`](https://docs.sportmonks.com/v3/core-api/) [`round`](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/league-season-schedule-stage-and-round#round) [`stage`](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/league-season-schedule-stage-and-round#stage) [`group`](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/league-season-schedule-stage-and-round#group) [`aggregate`](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/fixture#aggregate) [`league`](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/league-season-schedule-stage-and-round#league) [`season`](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/league-season-schedule-stage-and-round#season)[`coaches`](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/team-player-squad-coach-and-referee#coach) [`tvStations`](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/other#tvstation) [`venue`](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/other#venue) [`state`](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/other#state) [`weatherReport`](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/other#weatherreport) [`lineups`](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/fixture#lineup) [`events`](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/fixture#event) [`timeline`](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/fixture#event) [`comments`](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/other#commentary) [`trends`](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/statistic#trend) [`statistics`](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/statistic#fixturestatistic) [`periods`](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/fixture#period) [`participants` ](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/team-player-squad-coach-and-referee#team)[`odds`](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/odd-and-prediction#odd)[`premiumOdds`](https://docs.sportmonks.com/football/endpoints-and-entities/entities/odd-and-prediction#premium-odd) [`inplayOdds`](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/odd-and-prediction#inplayodd) [`prematchNews`](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/other#news) [`postmatchNews`](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/other#news) [`metadata`](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/other#metadata) [`sidelined`](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/team-player-squad-coach-and-referee#sidelined)[`predictions`](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/odd-and-prediction#prediction-valuebet) [`referees`](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/team-player-squad-coach-and-referee#referees) [`formations`](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/fixture#formation) [`ballCoordinates`](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/fixture#ballcoordinate) [`scores`](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/fixture#score) [`xGFixture`](https://docs.sportmonks.com/v3/endpoints-and-entities/entities/expected) [`pressure`](https://docs.sportmonks.com/v3/tutorials-and-guides/tutorials/includes/pressure-index) `expectedLineups`
 
 #### Example with full includes
 
@@ -330,7 +332,7 @@ GET https://api.sportmonks.com/v3/football/seasons/26618/brackets
 
 The brackets endpoint returns data that can be visualised as a tournament tree:
 
-<figure><img src="/files/B4JpAnfB18ZitJLfnlrb" alt=""><figcaption></figcaption></figure>
+<figure><img src="https://3469464275-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2F9zsNGu3HAzSnl5DWBD3Y%2Fuploads%2FK7tvWhDp7TZYySXLOYb0%2F7000eb68-7a8a-4c09-8b47-a7c13a8458c0.jpg?alt=media&amp;token=1ee196c3-6f86-4d91-96bd-7fd12a5b7f99" alt=""><figcaption></figcaption></figure>
 
 ### Frontend Examples
 
@@ -814,7 +816,7 @@ Always verify `fixture.placeholder` before displaying team names. Placeholder fi
 
 **Optimise includes**
 
-Only request includes you'll display. For a simple bracket view, `stages.fixtures.participants` and `stages.fixtures.state` are sufficient. Add `stages.fixtures.scores` for live updates. {% endhint %}
+Only request includes you'll display. For a simple bracket view, `participants` and `state` are sufficient. Add `scores` for live updates. {% endhint %}
 
 #### Recommended includes
 
@@ -827,7 +829,7 @@ Only request includes you'll display. For a simple bracket view, `stages.fixture
 **Full match details:**
 
 ```
-&include=participants;state;venus;lineups
+&include=participants;state;venue;lineups
 ```
 
 **Live updates:**

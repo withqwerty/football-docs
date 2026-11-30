@@ -1,9 +1,9 @@
 ---
 source_url: https://developer.sportradar.com/soccer/reference/soccer-extended-season-links
-archived_url: https://web.archive.org/web/20261125132020/https://developer.sportradar.com/soccer/reference/soccer-extended-season-links
+archived_url: https://web.archive.org/web/20261126014134/https://developer.sportradar.com/soccer/reference/soccer-extended-season-links
 source_type: llms_txt
 upstream_version: Soccer v4 / Soccer Extended v4
-crawled_at: 2026-09-24T09:30:51.196Z
+crawled_at: 2026-11-30T18:16:45.743Z
 ---
 # Season Links
 
@@ -29,7 +29,7 @@ crawled_at: 2026-09-24T09:30:51.196Z
 |-----------|----------------|------|-------------|
 | `end_date` | `season_stages_groups_cup_rounds` - `stage` | Date | End date of a season's stage<br /><br />ex. `2024-05-19` |
 | `order` | `season_stages_groups_cup_rounds` - `stage` | Integer | Order of a stage within a season |
-| `phase` | `season_stages_groups_cup_rounds` - `stage` | String | Name of a season's stage<br /><br />ex. `regular season`, `preliminary_round`, `qualification`, `playoffs`<br /><br />See our [FAQ](https://developer.sportradar.com/soccer/reference/soccer-faq#what-are-the-possible-values-for-stage---phase) for a complete list of phases |
+| `phase` | `season_stages_groups_cup_rounds` - `stage` | String | General phase of a stage within a season.<br /><br />ex. `regular season`, `preliminary_round`, `qualification`, `playoffs`<br /><br />See our [FAQ](https://developer.sportradar.com/soccer/reference/soccer-faq#what-are-the-possible-values-for-stage--phase) for a complete list of phases |
 | `start_date` | `season_stages_groups_cup_rounds` - `stage` | Date | Start date of a season's stage<br /><br />ex. `2023-08-11` |
 | `type` | `season_stages_groups_cup_rounds` - `stage` | String | Type of a season's stage<br /><br />`cup`, `league` |
 | `year` | `season_stages_groups_cup_rounds` - `stage` | String | Year of a season's stage<br /><br />ex. `23/24` |
