@@ -528,6 +528,16 @@ describe("golden retrieval evals", () => {
       expected: ["**Provider:** soccerdata", "sd.ESPN", "read_matchsheet"],
     },
     {
+      id: "fpl-player-identity",
+      args: {
+        query: "FPL player id code opta_code photo across seasons",
+        provider: "FPL",
+        max_results: 5,
+      },
+      expectedProvider: "fantasy-premier-league",
+      expected: ["elements[].code", "opta_code", "history_past[].element_code"],
+    },
+    {
       id: "metrica-databallpy-alias",
       args: {
         query: "Metrica tracking events open data game provider coordinates",

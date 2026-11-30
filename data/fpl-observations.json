@@ -1,0 +1,3280 @@
+{
+  "provider": "fantasy-premier-league",
+  "kind": "public-endpoint-observations",
+  "scope": "Dated response structure only; FPL publishes no schema and no stability guarantee.",
+  "observations": [
+    {
+      "name": "bootstrap-static",
+      "family": "bootstrap",
+      "endpoint": "/api/bootstrap-static/",
+      "url": "https://fantasy.premierleague.com/api/bootstrap-static/",
+      "observed_at": "2026-11-30T23:48:18.502340+00:00",
+      "http_status": 200,
+      "top_level_type": "object",
+      "top_level_fields": [
+        "chips",
+        "contests",
+        "element_stats",
+        "element_types",
+        "elements",
+        "events",
+        "game_config",
+        "game_settings",
+        "phases",
+        "teams",
+        "total_players"
+      ],
+      "fields": {
+        "chips": [
+          "array"
+        ],
+        "chips[]": [
+          "object"
+        ],
+        "chips[].chip_type": [
+          "string"
+        ],
+        "chips[].id": [
+          "number"
+        ],
+        "chips[].name": [
+          "string"
+        ],
+        "chips[].number": [
+          "number"
+        ],
+        "chips[].overrides": [
+          "object"
+        ],
+        "chips[].overrides.element_types": [
+          "array"
+        ],
+        "chips[].overrides.pick_multiplier": [
+          "null"
+        ],
+        "chips[].overrides.rules": [
+          "object"
+        ],
+        "chips[].overrides.scoring": [
+          "object"
+        ],
+        "chips[].start_event": [
+          "number"
+        ],
+        "chips[].stop_event": [
+          "number"
+        ],
+        "contests": [
+          "array"
+        ],
+        "element_stats": [
+          "array"
+        ],
+        "element_stats[]": [
+          "object"
+        ],
+        "element_stats[].label": [
+          "string"
+        ],
+        "element_stats[].name": [
+          "string"
+        ],
+        "element_types": [
+          "array"
+        ],
+        "element_types[]": [
+          "object"
+        ],
+        "element_types[].element_count": [
+          "number"
+        ],
+        "element_types[].id": [
+          "number"
+        ],
+        "element_types[].plural_name": [
+          "string"
+        ],
+        "element_types[].plural_name_short": [
+          "string"
+        ],
+        "element_types[].singular_name": [
+          "string"
+        ],
+        "element_types[].singular_name_short": [
+          "string"
+        ],
+        "element_types[].squad_max_play": [
+          "number"
+        ],
+        "element_types[].squad_max_select": [
+          "null"
+        ],
+        "element_types[].squad_min_play": [
+          "number"
+        ],
+        "element_types[].squad_min_select": [
+          "null"
+        ],
+        "element_types[].squad_select": [
+          "number"
+        ],
+        "element_types[].sub_positions_locked": [
+          "array"
+        ],
+        "element_types[].sub_positions_locked[]": [
+          "number"
+        ],
+        "element_types[].ui_shirt_specific": [
+          "boolean"
+        ],
+        "elements": [
+          "array"
+        ],
+        "elements[]": [
+          "object"
+        ],
+        "elements[].assists": [
+          "number"
+        ],
+        "elements[].birth_date": [
+          "null",
+          "string"
+        ],
+        "elements[].bonus": [
+          "number"
+        ],
+        "elements[].bps": [
+          "number"
+        ],
+        "elements[].can_select": [
+          "boolean"
+        ],
+        "elements[].can_transact": [
+          "boolean"
+        ],
+        "elements[].chance_of_playing_next_round": [
+          "null",
+          "number"
+        ],
+        "elements[].chance_of_playing_this_round": [
+          "null",
+          "number"
+        ],
+        "elements[].clean_sheets": [
+          "number"
+        ],
+        "elements[].clean_sheets_per_90": [
+          "number"
+        ],
+        "elements[].clearances_blocks_interceptions": [
+          "number"
+        ],
+        "elements[].code": [
+          "number"
+        ],
+        "elements[].corners_and_indirect_freekicks_order": [
+          "null",
+          "number"
+        ],
+        "elements[].corners_and_indirect_freekicks_text": [
+          "string"
+        ],
+        "elements[].cost_change_event": [
+          "number"
+        ],
+        "elements[].cost_change_event_fall": [
+          "number"
+        ],
+        "elements[].cost_change_start": [
+          "number"
+        ],
+        "elements[].cost_change_start_fall": [
+          "number"
+        ],
+        "elements[].creativity": [
+          "string"
+        ],
+        "elements[].creativity_rank": [
+          "number"
+        ],
+        "elements[].creativity_rank_type": [
+          "number"
+        ],
+        "elements[].defensive_contribution": [
+          "number"
+        ],
+        "elements[].defensive_contribution_per_90": [
+          "number"
+        ],
+        "elements[].direct_freekicks_order": [
+          "null",
+          "number"
+        ],
+        "elements[].direct_freekicks_text": [
+          "string"
+        ],
+        "elements[].dreamteam_count": [
+          "number"
+        ],
+        "elements[].element_type": [
+          "number"
+        ],
+        "elements[].ep_next": [
+          "string"
+        ],
+        "elements[].ep_this": [
+          "string"
+        ],
+        "elements[].event_points": [
+          "number"
+        ],
+        "elements[].expected_assists": [
+          "string"
+        ],
+        "elements[].expected_assists_per_90": [
+          "number"
+        ],
+        "elements[].expected_goal_involvements": [
+          "string"
+        ],
+        "elements[].expected_goal_involvements_per_90": [
+          "number"
+        ],
+        "elements[].expected_goals": [
+          "string"
+        ],
+        "elements[].expected_goals_conceded": [
+          "string"
+        ],
+        "elements[].expected_goals_conceded_per_90": [
+          "number"
+        ],
+        "elements[].expected_goals_per_90": [
+          "number"
+        ],
+        "elements[].first_name": [
+          "string"
+        ],
+        "elements[].form": [
+          "string"
+        ],
+        "elements[].form_rank": [
+          "number"
+        ],
+        "elements[].form_rank_type": [
+          "number"
+        ],
+        "elements[].goals_conceded": [
+          "number"
+        ],
+        "elements[].goals_conceded_per_90": [
+          "number"
+        ],
+        "elements[].goals_scored": [
+          "number"
+        ],
+        "elements[].has_temporary_code": [
+          "boolean"
+        ],
+        "elements[].ict_index": [
+          "string"
+        ],
+        "elements[].ict_index_rank": [
+          "number"
+        ],
+        "elements[].ict_index_rank_type": [
+          "number"
+        ],
+        "elements[].id": [
+          "number"
+        ],
+        "elements[].in_dreamteam": [
+          "boolean"
+        ],
+        "elements[].influence": [
+          "string"
+        ],
+        "elements[].influence_rank": [
+          "number"
+        ],
+        "elements[].influence_rank_type": [
+          "number"
+        ],
+        "elements[].known_name": [
+          "string"
+        ],
+        "elements[].minutes": [
+          "number"
+        ],
+        "elements[].news": [
+          "string"
+        ],
+        "elements[].news_added": [
+          "null",
+          "string"
+        ],
+        "elements[].now_cost": [
+          "number"
+        ],
+        "elements[].now_cost_rank": [
+          "number"
+        ],
+        "elements[].now_cost_rank_type": [
+          "number"
+        ],
+        "elements[].opta_code": [
+          "string"
+        ],
+        "elements[].own_goals": [
+          "number"
+        ],
+        "elements[].penalties_missed": [
+          "number"
+        ],
+        "elements[].penalties_order": [
+          "null",
+          "number"
+        ],
+        "elements[].penalties_saved": [
+          "number"
+        ],
+        "elements[].penalties_text": [
+          "string"
+        ],
+        "elements[].photo": [
+          "string"
+        ],
+        "elements[].points_per_game": [
+          "string"
+        ],
+        "elements[].points_per_game_rank": [
+          "number"
+        ],
+        "elements[].points_per_game_rank_type": [
+          "number"
+        ],
+        "elements[].price_change_calibrating": [
+          "boolean"
+        ],
+        "elements[].price_change_hourly_rate": [
+          "number"
+        ],
+        "elements[].price_change_locked_until": [
+          "null",
+          "string"
+        ],
+        "elements[].price_change_percent": [
+          "string"
+        ],
+        "elements[].price_change_projections": [
+          "array"
+        ],
+        "elements[].price_change_projections[]": [
+          "object"
+        ],
+        "elements[].price_change_projections[].likelihood": [
+          "number"
+        ],
+        "elements[].price_change_projections[].offset": [
+          "number"
+        ],
+        "elements[].price_change_projections[].projected_percent": [
+          "string"
+        ],
+        "elements[].recoveries": [
+          "number"
+        ],
+        "elements[].red_cards": [
+          "number"
+        ],
+        "elements[].region": [
+          "null",
+          "number"
+        ],
+        "elements[].removed": [
+          "boolean"
+        ],
+        "elements[].saves": [
+          "number"
+        ],
+        "elements[].saves_per_90": [
+          "number"
+        ],
+        "elements[].scout_news_link": [
+          "string"
+        ],
+        "elements[].scout_risks": [
+          "array"
+        ],
+        "elements[].scout_risks[]": [
+          "object"
+        ],
+        "elements[].scout_risks[].gameweek": [
+          "null",
+          "number"
+        ],
+        "elements[].scout_risks[].notes": [
+          "string"
+        ],
+        "elements[].scout_risks[].property": [
+          "string"
+        ],
+        "elements[].scout_risks[].url": [
+          "null"
+        ],
+        "elements[].second_name": [
+          "string"
+        ],
+        "elements[].selected_by_percent": [
+          "string"
+        ],
+        "elements[].selected_rank": [
+          "number"
+        ],
+        "elements[].selected_rank_type": [
+          "number"
+        ],
+        "elements[].special": [
+          "boolean"
+        ],
+        "elements[].squad_number": [
+          "null"
+        ],
+        "elements[].starts": [
+          "number"
+        ],
+        "elements[].starts_per_90": [
+          "number"
+        ],
+        "elements[].status": [
+          "string"
+        ],
+        "elements[].tackles": [
+          "number"
+        ],
+        "elements[].team": [
+          "number"
+        ],
+        "elements[].team_code": [
+          "number"
+        ],
+        "elements[].team_join_date": [
+          "null",
+          "string"
+        ],
+        "elements[].threat": [
+          "string"
+        ],
+        "elements[].threat_rank": [
+          "number"
+        ],
+        "elements[].threat_rank_type": [
+          "number"
+        ],
+        "elements[].total_points": [
+          "number"
+        ],
+        "elements[].transfers_in": [
+          "number"
+        ],
+        "elements[].transfers_in_event": [
+          "number"
+        ],
+        "elements[].transfers_out": [
+          "number"
+        ],
+        "elements[].transfers_out_event": [
+          "number"
+        ],
+        "elements[].value_form": [
+          "string"
+        ],
+        "elements[].value_season": [
+          "string"
+        ],
+        "elements[].web_name": [
+          "string"
+        ],
+        "elements[].yellow_cards": [
+          "number"
+        ],
+        "events": [
+          "array"
+        ],
+        "events[]": [
+          "object"
+        ],
+        "events[].average_entry_score": [
+          "number"
+        ],
+        "events[].can_enter": [
+          "boolean"
+        ],
+        "events[].can_manage": [
+          "boolean"
+        ],
+        "events[].chip_plays": [
+          "array"
+        ],
+        "events[].chip_plays[]": [
+          "object"
+        ],
+        "events[].chip_plays[].chip_name": [
+          "string"
+        ],
+        "events[].chip_plays[].num_played": [
+          "number"
+        ],
+        "events[].cup_leagues_created": [
+          "boolean"
+        ],
+        "events[].data_checked": [
+          "boolean"
+        ],
+        "events[].deadline_time": [
+          "string"
+        ],
+        "events[].deadline_time_epoch": [
+          "number"
+        ],
+        "events[].deadline_time_game_offset": [
+          "number"
+        ],
+        "events[].finished": [
+          "boolean"
+        ],
+        "events[].h2h_ko_matches_created": [
+          "boolean"
+        ],
+        "events[].highest_score": [
+          "null",
+          "number"
+        ],
+        "events[].highest_scoring_entry": [
+          "null",
+          "number"
+        ],
+        "events[].id": [
+          "number"
+        ],
+        "events[].is_current": [
+          "boolean"
+        ],
+        "events[].is_next": [
+          "boolean"
+        ],
+        "events[].is_previous": [
+          "boolean"
+        ],
+        "events[].most_captained": [
+          "null",
+          "number"
+        ],
+        "events[].most_selected": [
+          "null",
+          "number"
+        ],
+        "events[].most_transferred_in": [
+          "null",
+          "number"
+        ],
+        "events[].most_vice_captained": [
+          "null",
+          "number"
+        ],
+        "events[].name": [
+          "string"
+        ],
+        "events[].overrides": [
+          "object"
+        ],
+        "events[].overrides.element_types": [
+          "array"
+        ],
+        "events[].overrides.pick_multiplier": [
+          "null"
+        ],
+        "events[].overrides.rules": [
+          "object"
+        ],
+        "events[].overrides.scoring": [
+          "object"
+        ],
+        "events[].ranked_count": [
+          "number"
+        ],
+        "events[].release_time": [
+          "null"
+        ],
+        "events[].released": [
+          "boolean"
+        ],
+        "events[].top_element": [
+          "null",
+          "number"
+        ],
+        "events[].top_element_info": [
+          "null",
+          "object"
+        ],
+        "events[].top_element_info.id": [
+          "number"
+        ],
+        "events[].top_element_info.points": [
+          "number"
+        ],
+        "events[].transfers_made": [
+          "number"
+        ],
+        "game_config": [
+          "object"
+        ],
+        "game_config.rules": [
+          "object"
+        ],
+        "game_config.rules.cup_qualifying_method": [
+          "null"
+        ],
+        "game_config.rules.cup_start_event_id": [
+          "null"
+        ],
+        "game_config.rules.cup_stop_event_id": [
+          "null"
+        ],
+        "game_config.rules.cup_type": [
+          "null"
+        ],
+        "game_config.rules.element_sell_at_purchase_price": [
+          "boolean"
+        ],
+        "game_config.rules.featured_entries": [
+          "array"
+        ],
+        "game_config.rules.league_h2h_tiebreak_stats": [
+          "array"
+        ],
+        "game_config.rules.league_h2h_tiebreak_stats[]": [
+          "string"
+        ],
+        "game_config.rules.league_join_private_max": [
+          "number"
+        ],
+        "game_config.rules.league_join_public_max": [
+          "number"
+        ],
+        "game_config.rules.league_ko_first_instead_of_random": [
+          "boolean"
+        ],
+        "game_config.rules.league_max_ko_rounds_private_h2h": [
+          "number"
+        ],
+        "game_config.rules.league_max_size_private_h2h": [
+          "number"
+        ],
+        "game_config.rules.league_max_size_public_classic": [
+          "number"
+        ],
+        "game_config.rules.league_max_size_public_h2h": [
+          "number"
+        ],
+        "game_config.rules.league_points_h2h_draw": [
+          "number"
+        ],
+        "game_config.rules.league_points_h2h_lose": [
+          "number"
+        ],
+        "game_config.rules.league_points_h2h_win": [
+          "number"
+        ],
+        "game_config.rules.league_prefix_public": [
+          "string"
+        ],
+        "game_config.rules.max_extra_free_transfers": [
+          "number"
+        ],
+        "game_config.rules.percentile_ranks": [
+          "array"
+        ],
+        "game_config.rules.percentile_ranks[]": [
+          "number"
+        ],
+        "game_config.rules.squad_special_max": [
+          "null"
+        ],
+        "game_config.rules.squad_special_min": [
+          "null"
+        ],
+        "game_config.rules.squad_squadplay": [
+          "number"
+        ],
+        "game_config.rules.squad_squadsize": [
+          "number"
+        ],
+        "game_config.rules.squad_team_limit": [
+          "number"
+        ],
+        "game_config.rules.squad_total_spend": [
+          "number"
+        ],
+        "game_config.rules.stats_form_days": [
+          "number"
+        ],
+        "game_config.rules.sys_vice_captain_enabled": [
+          "boolean"
+        ],
+        "game_config.rules.transfers_cap": [
+          "number"
+        ],
+        "game_config.rules.transfers_sell_on_fee": [
+          "number"
+        ],
+        "game_config.rules.ui_currency_multiplier": [
+          "number"
+        ],
+        "game_config.rules.ui_special_shirt_exclusions": [
+          "array"
+        ],
+        "game_config.rules.ui_use_special_shirts": [
+          "boolean"
+        ],
+        "game_config.rules.underdog_differential": [
+          "number"
+        ],
+        "game_config.scoring": [
+          "object"
+        ],
+        "game_config.scoring.assists": [
+          "number"
+        ],
+        "game_config.scoring.bonus": [
+          "number"
+        ],
+        "game_config.scoring.bps": [
+          "number"
+        ],
+        "game_config.scoring.clean_sheets": [
+          "object"
+        ],
+        "game_config.scoring.clean_sheets.DEF": [
+          "number"
+        ],
+        "game_config.scoring.clean_sheets.FWD": [
+          "number"
+        ],
+        "game_config.scoring.clean_sheets.GKP": [
+          "number"
+        ],
+        "game_config.scoring.clean_sheets.MID": [
+          "number"
+        ],
+        "game_config.scoring.clearances_blocks_interceptions": [
+          "number"
+        ],
+        "game_config.scoring.creativity": [
+          "number"
+        ],
+        "game_config.scoring.defensive_contribution": [
+          "object"
+        ],
+        "game_config.scoring.defensive_contribution.DEF": [
+          "number"
+        ],
+        "game_config.scoring.defensive_contribution.FWD": [
+          "number"
+        ],
+        "game_config.scoring.defensive_contribution.GKP": [
+          "number"
+        ],
+        "game_config.scoring.defensive_contribution.MID": [
+          "number"
+        ],
+        "game_config.scoring.expected_assists": [
+          "number"
+        ],
+        "game_config.scoring.expected_goal_involvements": [
+          "number"
+        ],
+        "game_config.scoring.expected_goals": [
+          "number"
+        ],
+        "game_config.scoring.expected_goals_conceded": [
+          "number"
+        ],
+        "game_config.scoring.goals_conceded": [
+          "object"
+        ],
+        "game_config.scoring.goals_conceded.DEF": [
+          "number"
+        ],
+        "game_config.scoring.goals_conceded.FWD": [
+          "number"
+        ],
+        "game_config.scoring.goals_conceded.GKP": [
+          "number"
+        ],
+        "game_config.scoring.goals_conceded.MID": [
+          "number"
+        ],
+        "game_config.scoring.goals_scored": [
+          "object"
+        ],
+        "game_config.scoring.goals_scored.DEF": [
+          "number"
+        ],
+        "game_config.scoring.goals_scored.FWD": [
+          "number"
+        ],
+        "game_config.scoring.goals_scored.GKP": [
+          "number"
+        ],
+        "game_config.scoring.goals_scored.MID": [
+          "number"
+        ],
+        "game_config.scoring.ict_index": [
+          "number"
+        ],
+        "game_config.scoring.influence": [
+          "number"
+        ],
+        "game_config.scoring.long_play": [
+          "number"
+        ],
+        "game_config.scoring.mng_clean_sheets": [
+          "object"
+        ],
+        "game_config.scoring.mng_clean_sheets.DEF": [
+          "number"
+        ],
+        "game_config.scoring.mng_clean_sheets.FWD": [
+          "number"
+        ],
+        "game_config.scoring.mng_clean_sheets.GKP": [
+          "number"
+        ],
+        "game_config.scoring.mng_clean_sheets.MID": [
+          "number"
+        ],
+        "game_config.scoring.mng_draw": [
+          "object"
+        ],
+        "game_config.scoring.mng_draw.DEF": [
+          "number"
+        ],
+        "game_config.scoring.mng_draw.FWD": [
+          "number"
+        ],
+        "game_config.scoring.mng_draw.GKP": [
+          "number"
+        ],
+        "game_config.scoring.mng_draw.MID": [
+          "number"
+        ],
+        "game_config.scoring.mng_goals_scored": [
+          "object"
+        ],
+        "game_config.scoring.mng_goals_scored.DEF": [
+          "number"
+        ],
+        "game_config.scoring.mng_goals_scored.FWD": [
+          "number"
+        ],
+        "game_config.scoring.mng_goals_scored.GKP": [
+          "number"
+        ],
+        "game_config.scoring.mng_goals_scored.MID": [
+          "number"
+        ],
+        "game_config.scoring.mng_loss": [
+          "number"
+        ],
+        "game_config.scoring.mng_underdog_draw": [
+          "object"
+        ],
+        "game_config.scoring.mng_underdog_draw.DEF": [
+          "number"
+        ],
+        "game_config.scoring.mng_underdog_draw.FWD": [
+          "number"
+        ],
+        "game_config.scoring.mng_underdog_draw.GKP": [
+          "number"
+        ],
+        "game_config.scoring.mng_underdog_draw.MID": [
+          "number"
+        ],
+        "game_config.scoring.mng_underdog_win": [
+          "object"
+        ],
+        "game_config.scoring.mng_underdog_win.DEF": [
+          "number"
+        ],
+        "game_config.scoring.mng_underdog_win.FWD": [
+          "number"
+        ],
+        "game_config.scoring.mng_underdog_win.GKP": [
+          "number"
+        ],
+        "game_config.scoring.mng_underdog_win.MID": [
+          "number"
+        ],
+        "game_config.scoring.mng_win": [
+          "object"
+        ],
+        "game_config.scoring.mng_win.DEF": [
+          "number"
+        ],
+        "game_config.scoring.mng_win.FWD": [
+          "number"
+        ],
+        "game_config.scoring.mng_win.GKP": [
+          "number"
+        ],
+        "game_config.scoring.mng_win.MID": [
+          "number"
+        ],
+        "game_config.scoring.own_goals": [
+          "number"
+        ],
+        "game_config.scoring.penalties_missed": [
+          "number"
+        ],
+        "game_config.scoring.penalties_saved": [
+          "number"
+        ],
+        "game_config.scoring.recoveries": [
+          "number"
+        ],
+        "game_config.scoring.red_cards": [
+          "number"
+        ],
+        "game_config.scoring.saves": [
+          "number"
+        ],
+        "game_config.scoring.short_play": [
+          "number"
+        ],
+        "game_config.scoring.special_multiplier": [
+          "number"
+        ],
+        "game_config.scoring.starts": [
+          "number"
+        ],
+        "game_config.scoring.tackles": [
+          "number"
+        ],
+        "game_config.scoring.threat": [
+          "number"
+        ],
+        "game_config.scoring.yellow_cards": [
+          "number"
+        ],
+        "game_config.settings": [
+          "object"
+        ],
+        "game_config.settings.entry_per_event": [
+          "boolean"
+        ],
+        "game_config.settings.price_change_deadlines": [
+          "array"
+        ],
+        "game_config.settings.price_change_deadlines[]": [
+          "string"
+        ],
+        "game_config.settings.static_content_url": [
+          "string"
+        ],
+        "game_config.settings.timezone": [
+          "string"
+        ],
+        "game_config.status": [
+          "object"
+        ],
+        "game_config.status.price_change_last_updated": [
+          "string"
+        ],
+        "game_settings": [
+          "object"
+        ],
+        "game_settings.cup_qualifying_method": [
+          "null"
+        ],
+        "game_settings.cup_start_event_id": [
+          "null"
+        ],
+        "game_settings.cup_stop_event_id": [
+          "null"
+        ],
+        "game_settings.cup_type": [
+          "null"
+        ],
+        "game_settings.element_sell_at_purchase_price": [
+          "boolean"
+        ],
+        "game_settings.featured_entries": [
+          "array"
+        ],
+        "game_settings.league_h2h_tiebreak_stats": [
+          "array"
+        ],
+        "game_settings.league_h2h_tiebreak_stats[]": [
+          "string"
+        ],
+        "game_settings.league_join_private_max": [
+          "number"
+        ],
+        "game_settings.league_join_public_max": [
+          "number"
+        ],
+        "game_settings.league_ko_first_instead_of_random": [
+          "boolean"
+        ],
+        "game_settings.league_max_ko_rounds_private_h2h": [
+          "number"
+        ],
+        "game_settings.league_max_size_private_h2h": [
+          "number"
+        ],
+        "game_settings.league_max_size_public_classic": [
+          "number"
+        ],
+        "game_settings.league_max_size_public_h2h": [
+          "number"
+        ],
+        "game_settings.league_points_h2h_draw": [
+          "number"
+        ],
+        "game_settings.league_points_h2h_lose": [
+          "number"
+        ],
+        "game_settings.league_points_h2h_win": [
+          "number"
+        ],
+        "game_settings.league_prefix_public": [
+          "string"
+        ],
+        "game_settings.max_extra_free_transfers": [
+          "number"
+        ],
+        "game_settings.percentile_ranks": [
+          "array"
+        ],
+        "game_settings.percentile_ranks[]": [
+          "number"
+        ],
+        "game_settings.squad_special_max": [
+          "null"
+        ],
+        "game_settings.squad_special_min": [
+          "null"
+        ],
+        "game_settings.squad_squadplay": [
+          "number"
+        ],
+        "game_settings.squad_squadsize": [
+          "number"
+        ],
+        "game_settings.squad_team_limit": [
+          "number"
+        ],
+        "game_settings.squad_total_spend": [
+          "number"
+        ],
+        "game_settings.stats_form_days": [
+          "number"
+        ],
+        "game_settings.sys_vice_captain_enabled": [
+          "boolean"
+        ],
+        "game_settings.timezone": [
+          "string"
+        ],
+        "game_settings.transfers_cap": [
+          "number"
+        ],
+        "game_settings.transfers_sell_on_fee": [
+          "number"
+        ],
+        "game_settings.ui_currency_multiplier": [
+          "number"
+        ],
+        "game_settings.ui_special_shirt_exclusions": [
+          "array"
+        ],
+        "game_settings.ui_use_special_shirts": [
+          "boolean"
+        ],
+        "game_settings.underdog_differential": [
+          "number"
+        ],
+        "phases": [
+          "array"
+        ],
+        "phases[]": [
+          "object"
+        ],
+        "phases[].highest_score": [
+          "null",
+          "number"
+        ],
+        "phases[].id": [
+          "number"
+        ],
+        "phases[].name": [
+          "string"
+        ],
+        "phases[].start_event": [
+          "number"
+        ],
+        "phases[].stop_event": [
+          "number"
+        ],
+        "teams": [
+          "array"
+        ],
+        "teams[]": [
+          "object"
+        ],
+        "teams[].code": [
+          "number"
+        ],
+        "teams[].draw": [
+          "number"
+        ],
+        "teams[].form": [
+          "null"
+        ],
+        "teams[].id": [
+          "number"
+        ],
+        "teams[].link_url": [
+          "string"
+        ],
+        "teams[].loss": [
+          "number"
+        ],
+        "teams[].name": [
+          "string"
+        ],
+        "teams[].played": [
+          "number"
+        ],
+        "teams[].points": [
+          "number"
+        ],
+        "teams[].position": [
+          "number"
+        ],
+        "teams[].pulse_id": [
+          "number"
+        ],
+        "teams[].short_name": [
+          "string"
+        ],
+        "teams[].strength": [
+          "null"
+        ],
+        "teams[].strength_attack_away": [
+          "number"
+        ],
+        "teams[].strength_attack_home": [
+          "number"
+        ],
+        "teams[].strength_defence_away": [
+          "number"
+        ],
+        "teams[].strength_defence_home": [
+          "number"
+        ],
+        "teams[].strength_overall_away": [
+          "number"
+        ],
+        "teams[].strength_overall_home": [
+          "number"
+        ],
+        "teams[].team_division": [
+          "null"
+        ],
+        "teams[].unavailable": [
+          "boolean"
+        ],
+        "teams[].win": [
+          "number"
+        ],
+        "total_players": [
+          "number"
+        ]
+      },
+      "facts": {
+        "element_types": [
+          {
+            "id": 1,
+            "singular_name": "Goalkeeper",
+            "singular_name_short": "GKP",
+            "plural_name": "Goalkeepers",
+            "squad_select": 2,
+            "squad_min_play": 1,
+            "squad_max_play": 1
+          },
+          {
+            "id": 2,
+            "singular_name": "Defender",
+            "singular_name_short": "DEF",
+            "plural_name": "Defenders",
+            "squad_select": 5,
+            "squad_min_play": 3,
+            "squad_max_play": 5
+          },
+          {
+            "id": 3,
+            "singular_name": "Midfielder",
+            "singular_name_short": "MID",
+            "plural_name": "Midfielders",
+            "squad_select": 5,
+            "squad_min_play": 2,
+            "squad_max_play": 5
+          },
+          {
+            "id": 4,
+            "singular_name": "Forward",
+            "singular_name_short": "FWD",
+            "plural_name": "Forwards",
+            "squad_select": 3,
+            "squad_min_play": 1,
+            "squad_max_play": 3
+          }
+        ],
+        "chips": [
+          {
+            "id": 1,
+            "name": "wildcard",
+            "number": 1,
+            "start_event": 2,
+            "stop_event": 19,
+            "chip_type": "transfer"
+          },
+          {
+            "id": 2,
+            "name": "wildcard",
+            "number": 1,
+            "start_event": 20,
+            "stop_event": 38,
+            "chip_type": "transfer"
+          },
+          {
+            "id": 3,
+            "name": "freehit",
+            "number": 1,
+            "start_event": 2,
+            "stop_event": 19,
+            "chip_type": "transfer"
+          },
+          {
+            "id": 4,
+            "name": "bboost",
+            "number": 1,
+            "start_event": 1,
+            "stop_event": 19,
+            "chip_type": "team"
+          },
+          {
+            "id": 5,
+            "name": "3xc",
+            "number": 1,
+            "start_event": 1,
+            "stop_event": 19,
+            "chip_type": "team"
+          },
+          {
+            "id": 6,
+            "name": "freehit",
+            "number": 1,
+            "start_event": 20,
+            "stop_event": 38,
+            "chip_type": "transfer"
+          },
+          {
+            "id": 7,
+            "name": "bboost",
+            "number": 1,
+            "start_event": 20,
+            "stop_event": 38,
+            "chip_type": "team"
+          },
+          {
+            "id": 8,
+            "name": "3xc",
+            "number": 1,
+            "start_event": 20,
+            "stop_event": 38,
+            "chip_type": "team"
+          }
+        ],
+        "element_stats": [
+          "minutes",
+          "goals_scored",
+          "assists",
+          "clean_sheets",
+          "goals_conceded",
+          "own_goals",
+          "penalties_saved",
+          "penalties_missed",
+          "yellow_cards",
+          "red_cards",
+          "saves",
+          "bonus",
+          "bps",
+          "influence",
+          "creativity",
+          "threat",
+          "ict_index",
+          "clearances_blocks_interceptions",
+          "recoveries",
+          "tackles",
+          "defensive_contribution",
+          "starts",
+          "expected_goals",
+          "expected_assists",
+          "expected_goal_involvements",
+          "expected_goals_conceded"
+        ],
+        "game_settings": {
+          "squad_squadsize": 15,
+          "squad_squadplay": 11,
+          "squad_team_limit": 3,
+          "squad_total_spend": 1000,
+          "ui_currency_multiplier": 10,
+          "timezone": "UTC"
+        },
+        "phase_count": 11,
+        "event_count": 38,
+        "current_event": 12,
+        "team_count": 20,
+        "element_count": 675,
+        "element_id_range": [
+          1,
+          675
+        ],
+        "status_counts": {
+          "a": 477,
+          "d": 20,
+          "i": 64,
+          "n": 1,
+          "s": 7,
+          "u": 106
+        },
+        "status_chance_next_round": {
+          "a": [
+            null,
+            100
+          ],
+          "d": [
+            25,
+            50,
+            75
+          ],
+          "i": [
+            0
+          ],
+          "n": [
+            0
+          ],
+          "s": [
+            0
+          ],
+          "u": [
+            0
+          ]
+        },
+        "status_can_select": {
+          "a": [
+            true
+          ],
+          "d": [
+            true
+          ],
+          "i": [
+            true
+          ],
+          "n": [
+            true
+          ],
+          "s": [
+            true
+          ],
+          "u": [
+            false
+          ]
+        },
+        "status_has_news": {
+          "a": [
+            false
+          ],
+          "d": [
+            true
+          ],
+          "i": [
+            true
+          ],
+          "n": [
+            true
+          ],
+          "s": [
+            true
+          ],
+          "u": [
+            true
+          ]
+        },
+        "checks": {
+          "team_ids_follow_name_order": true,
+          "element_team_code_matches_team": true,
+          "opta_code_is_p_plus_code": true,
+          "photo_is_code_jpg": true,
+          "codes_unique": true
+        }
+      }
+    },
+    {
+      "name": "fixtures",
+      "family": "fixtures",
+      "endpoint": "/api/fixtures/",
+      "url": "https://fantasy.premierleague.com/api/fixtures/",
+      "observed_at": "2026-11-30T23:48:18.534360+00:00",
+      "http_status": 200,
+      "top_level_type": "array",
+      "top_level_fields": [],
+      "fields": {
+        "[]": [
+          "object"
+        ],
+        "[].code": [
+          "number"
+        ],
+        "[].event": [
+          "number"
+        ],
+        "[].finished": [
+          "boolean"
+        ],
+        "[].finished_provisional": [
+          "boolean"
+        ],
+        "[].id": [
+          "number"
+        ],
+        "[].kickoff_time": [
+          "string"
+        ],
+        "[].minutes": [
+          "number"
+        ],
+        "[].provisional_start_time": [
+          "boolean"
+        ],
+        "[].pulse_id": [
+          "number"
+        ],
+        "[].started": [
+          "boolean"
+        ],
+        "[].stats": [
+          "array"
+        ],
+        "[].stats[]": [
+          "object"
+        ],
+        "[].stats[].a": [
+          "array"
+        ],
+        "[].stats[].a[]": [
+          "object"
+        ],
+        "[].stats[].a[].element": [
+          "number"
+        ],
+        "[].stats[].a[].value": [
+          "number"
+        ],
+        "[].stats[].h": [
+          "array"
+        ],
+        "[].stats[].h[]": [
+          "object"
+        ],
+        "[].stats[].h[].element": [
+          "number"
+        ],
+        "[].stats[].h[].value": [
+          "number"
+        ],
+        "[].stats[].identifier": [
+          "string"
+        ],
+        "[].team_a": [
+          "number"
+        ],
+        "[].team_a_difficulty": [
+          "number"
+        ],
+        "[].team_a_score": [
+          "null",
+          "number"
+        ],
+        "[].team_h": [
+          "number"
+        ],
+        "[].team_h_difficulty": [
+          "number"
+        ],
+        "[].team_h_score": [
+          "null",
+          "number"
+        ]
+      },
+      "facts": {
+        "fixture_count": 380,
+        "fixtures_per_event": {
+          "1": 10,
+          "2": 10,
+          "3": 10,
+          "4": 10,
+          "5": 10,
+          "6": 10,
+          "7": 10,
+          "8": 10,
+          "9": 10,
+          "10": 10,
+          "11": 10,
+          "12": 10,
+          "13": 10,
+          "14": 10,
+          "15": 10,
+          "16": 10,
+          "17": 10,
+          "18": 10,
+          "19": 10,
+          "20": 10,
+          "21": 10,
+          "22": 10,
+          "23": 10,
+          "24": 10,
+          "25": 10,
+          "26": 10,
+          "27": 10,
+          "28": 10,
+          "29": 10,
+          "30": 10,
+          "31": 10,
+          "32": 10,
+          "33": 10,
+          "34": 10,
+          "35": 10,
+          "36": 10,
+          "37": 10,
+          "38": 10
+        },
+        "stat_identifiers": [
+          "assists",
+          "bonus",
+          "bps",
+          "defensive_contribution",
+          "goals_scored",
+          "own_goals",
+          "penalties_missed",
+          "penalties_saved",
+          "red_cards",
+          "saves",
+          "yellow_cards"
+        ]
+      }
+    },
+    {
+      "name": "fixtures-event-12",
+      "family": "fixtures",
+      "endpoint": "/api/fixtures/",
+      "url": "https://fantasy.premierleague.com/api/fixtures/?event=12",
+      "observed_at": "2026-11-30T23:48:18.546107+00:00",
+      "http_status": 200,
+      "top_level_type": "array",
+      "top_level_fields": [],
+      "fields": {
+        "[]": [
+          "object"
+        ],
+        "[].code": [
+          "number"
+        ],
+        "[].event": [
+          "number"
+        ],
+        "[].finished": [
+          "boolean"
+        ],
+        "[].finished_provisional": [
+          "boolean"
+        ],
+        "[].id": [
+          "number"
+        ],
+        "[].kickoff_time": [
+          "string"
+        ],
+        "[].minutes": [
+          "number"
+        ],
+        "[].provisional_start_time": [
+          "boolean"
+        ],
+        "[].pulse_id": [
+          "number"
+        ],
+        "[].started": [
+          "boolean"
+        ],
+        "[].stats": [
+          "array"
+        ],
+        "[].stats[]": [
+          "object"
+        ],
+        "[].stats[].a": [
+          "array"
+        ],
+        "[].stats[].a[]": [
+          "object"
+        ],
+        "[].stats[].a[].element": [
+          "number"
+        ],
+        "[].stats[].a[].value": [
+          "number"
+        ],
+        "[].stats[].h": [
+          "array"
+        ],
+        "[].stats[].h[]": [
+          "object"
+        ],
+        "[].stats[].h[].element": [
+          "number"
+        ],
+        "[].stats[].h[].value": [
+          "number"
+        ],
+        "[].stats[].identifier": [
+          "string"
+        ],
+        "[].team_a": [
+          "number"
+        ],
+        "[].team_a_difficulty": [
+          "number"
+        ],
+        "[].team_a_score": [
+          "number"
+        ],
+        "[].team_h": [
+          "number"
+        ],
+        "[].team_h_difficulty": [
+          "number"
+        ],
+        "[].team_h_score": [
+          "number"
+        ]
+      },
+      "facts": {
+        "fixture_count": 10,
+        "events": [
+          12
+        ]
+      }
+    },
+    {
+      "name": "fixtures-future",
+      "family": "fixtures",
+      "endpoint": "/api/fixtures/",
+      "url": "https://fantasy.premierleague.com/api/fixtures/?future=1",
+      "observed_at": "2026-11-30T23:48:18.548442+00:00",
+      "http_status": 200,
+      "top_level_type": "array",
+      "top_level_fields": [],
+      "fields": {
+        "[]": [
+          "object"
+        ],
+        "[].code": [
+          "number"
+        ],
+        "[].event": [
+          "number"
+        ],
+        "[].finished": [
+          "boolean"
+        ],
+        "[].finished_provisional": [
+          "boolean"
+        ],
+        "[].id": [
+          "number"
+        ],
+        "[].kickoff_time": [
+          "string"
+        ],
+        "[].minutes": [
+          "number"
+        ],
+        "[].provisional_start_time": [
+          "boolean"
+        ],
+        "[].pulse_id": [
+          "number"
+        ],
+        "[].started": [
+          "boolean"
+        ],
+        "[].stats": [
+          "array"
+        ],
+        "[].team_a": [
+          "number"
+        ],
+        "[].team_a_difficulty": [
+          "number"
+        ],
+        "[].team_a_score": [
+          "null"
+        ],
+        "[].team_h": [
+          "number"
+        ],
+        "[].team_h_difficulty": [
+          "number"
+        ],
+        "[].team_h_score": [
+          "null"
+        ]
+      },
+      "facts": {
+        "fixture_count": 260,
+        "finished_values": [
+          false
+        ]
+      }
+    },
+    {
+      "name": "element-summary",
+      "family": "element-summary",
+      "endpoint": "/api/element-summary/{element_id}/",
+      "url": "https://fantasy.premierleague.com/api/element-summary/1/",
+      "observed_at": "2026-11-30T23:48:18.549964+00:00",
+      "http_status": 200,
+      "top_level_type": "object",
+      "top_level_fields": [
+        "fixtures",
+        "history",
+        "history_past"
+      ],
+      "fields": {
+        "fixtures": [
+          "array"
+        ],
+        "fixtures[]": [
+          "object"
+        ],
+        "fixtures[].code": [
+          "number"
+        ],
+        "fixtures[].difficulty": [
+          "number"
+        ],
+        "fixtures[].event": [
+          "number"
+        ],
+        "fixtures[].event_name": [
+          "string"
+        ],
+        "fixtures[].finished": [
+          "boolean"
+        ],
+        "fixtures[].id": [
+          "number"
+        ],
+        "fixtures[].is_home": [
+          "boolean"
+        ],
+        "fixtures[].kickoff_time": [
+          "string"
+        ],
+        "fixtures[].minutes": [
+          "number"
+        ],
+        "fixtures[].provisional_start_time": [
+          "boolean"
+        ],
+        "fixtures[].team_a": [
+          "number"
+        ],
+        "fixtures[].team_a_score": [
+          "null"
+        ],
+        "fixtures[].team_h": [
+          "number"
+        ],
+        "fixtures[].team_h_score": [
+          "null"
+        ],
+        "history": [
+          "array"
+        ],
+        "history[]": [
+          "object"
+        ],
+        "history[].assists": [
+          "number"
+        ],
+        "history[].bonus": [
+          "number"
+        ],
+        "history[].bps": [
+          "number"
+        ],
+        "history[].clean_sheets": [
+          "number"
+        ],
+        "history[].clearances_blocks_interceptions": [
+          "number"
+        ],
+        "history[].creativity": [
+          "string"
+        ],
+        "history[].defensive_contribution": [
+          "number"
+        ],
+        "history[].element": [
+          "number"
+        ],
+        "history[].expected_assists": [
+          "string"
+        ],
+        "history[].expected_goal_involvements": [
+          "string"
+        ],
+        "history[].expected_goals": [
+          "string"
+        ],
+        "history[].expected_goals_conceded": [
+          "string"
+        ],
+        "history[].fixture": [
+          "number"
+        ],
+        "history[].goals_conceded": [
+          "number"
+        ],
+        "history[].goals_scored": [
+          "number"
+        ],
+        "history[].ict_index": [
+          "string"
+        ],
+        "history[].influence": [
+          "string"
+        ],
+        "history[].kickoff_time": [
+          "string"
+        ],
+        "history[].minutes": [
+          "number"
+        ],
+        "history[].modified": [
+          "boolean"
+        ],
+        "history[].opponent_team": [
+          "number"
+        ],
+        "history[].own_goals": [
+          "number"
+        ],
+        "history[].penalties_missed": [
+          "number"
+        ],
+        "history[].penalties_saved": [
+          "number"
+        ],
+        "history[].recoveries": [
+          "number"
+        ],
+        "history[].red_cards": [
+          "number"
+        ],
+        "history[].round": [
+          "number"
+        ],
+        "history[].saves": [
+          "number"
+        ],
+        "history[].selected": [
+          "number"
+        ],
+        "history[].starts": [
+          "number"
+        ],
+        "history[].tackles": [
+          "number"
+        ],
+        "history[].team_a_score": [
+          "number"
+        ],
+        "history[].team_h_score": [
+          "number"
+        ],
+        "history[].threat": [
+          "string"
+        ],
+        "history[].total_points": [
+          "number"
+        ],
+        "history[].transfers_balance": [
+          "number"
+        ],
+        "history[].transfers_in": [
+          "number"
+        ],
+        "history[].transfers_out": [
+          "number"
+        ],
+        "history[].value": [
+          "number"
+        ],
+        "history[].was_home": [
+          "boolean"
+        ],
+        "history[].yellow_cards": [
+          "number"
+        ],
+        "history_past": [
+          "array"
+        ],
+        "history_past[]": [
+          "object"
+        ],
+        "history_past[].assists": [
+          "number"
+        ],
+        "history_past[].bonus": [
+          "number"
+        ],
+        "history_past[].bps": [
+          "number"
+        ],
+        "history_past[].clean_sheets": [
+          "number"
+        ],
+        "history_past[].clearances_blocks_interceptions": [
+          "number"
+        ],
+        "history_past[].creativity": [
+          "string"
+        ],
+        "history_past[].defensive_contribution": [
+          "number"
+        ],
+        "history_past[].element_code": [
+          "number"
+        ],
+        "history_past[].end_cost": [
+          "number"
+        ],
+        "history_past[].expected_assists": [
+          "string"
+        ],
+        "history_past[].expected_goal_involvements": [
+          "string"
+        ],
+        "history_past[].expected_goals": [
+          "string"
+        ],
+        "history_past[].expected_goals_conceded": [
+          "string"
+        ],
+        "history_past[].goals_conceded": [
+          "number"
+        ],
+        "history_past[].goals_scored": [
+          "number"
+        ],
+        "history_past[].ict_index": [
+          "string"
+        ],
+        "history_past[].influence": [
+          "string"
+        ],
+        "history_past[].minutes": [
+          "number"
+        ],
+        "history_past[].own_goals": [
+          "number"
+        ],
+        "history_past[].penalties_missed": [
+          "number"
+        ],
+        "history_past[].penalties_saved": [
+          "number"
+        ],
+        "history_past[].recoveries": [
+          "number"
+        ],
+        "history_past[].red_cards": [
+          "number"
+        ],
+        "history_past[].saves": [
+          "number"
+        ],
+        "history_past[].season_name": [
+          "string"
+        ],
+        "history_past[].start_cost": [
+          "number"
+        ],
+        "history_past[].starts": [
+          "number"
+        ],
+        "history_past[].tackles": [
+          "number"
+        ],
+        "history_past[].threat": [
+          "string"
+        ],
+        "history_past[].total_points": [
+          "number"
+        ],
+        "history_past[].yellow_cards": [
+          "number"
+        ]
+      },
+      "facts": {
+        "history_past_element_code_is_code": true,
+        "history_past_seasons": 5,
+        "history_round_is_event": true
+      }
+    },
+    {
+      "name": "event-12-live",
+      "family": "event-live",
+      "endpoint": "/api/event/{event_id}/live/",
+      "url": "https://fantasy.premierleague.com/api/event/12/live/",
+      "observed_at": "2026-11-30T23:48:18.553348+00:00",
+      "http_status": 200,
+      "top_level_type": "object",
+      "top_level_fields": [
+        "elements"
+      ],
+      "fields": {
+        "elements": [
+          "array"
+        ],
+        "elements[]": [
+          "object"
+        ],
+        "elements[].explain": [
+          "array"
+        ],
+        "elements[].explain[]": [
+          "object"
+        ],
+        "elements[].explain[].fixture": [
+          "number"
+        ],
+        "elements[].explain[].stats": [
+          "array"
+        ],
+        "elements[].explain[].stats[]": [
+          "object"
+        ],
+        "elements[].explain[].stats[].identifier": [
+          "string"
+        ],
+        "elements[].explain[].stats[].points": [
+          "number"
+        ],
+        "elements[].explain[].stats[].points_modification": [
+          "number"
+        ],
+        "elements[].explain[].stats[].value": [
+          "number"
+        ],
+        "elements[].id": [
+          "number"
+        ],
+        "elements[].modified": [
+          "boolean"
+        ],
+        "elements[].stats": [
+          "object"
+        ],
+        "elements[].stats.assists": [
+          "number"
+        ],
+        "elements[].stats.bonus": [
+          "number"
+        ],
+        "elements[].stats.bps": [
+          "number"
+        ],
+        "elements[].stats.can_auto_sub_in": [
+          "boolean"
+        ],
+        "elements[].stats.can_auto_sub_out": [
+          "boolean"
+        ],
+        "elements[].stats.clean_sheets": [
+          "number"
+        ],
+        "elements[].stats.clearances_blocks_interceptions": [
+          "number"
+        ],
+        "elements[].stats.creativity": [
+          "string"
+        ],
+        "elements[].stats.defensive_contribution": [
+          "number"
+        ],
+        "elements[].stats.expected_assists": [
+          "string"
+        ],
+        "elements[].stats.expected_goal_involvements": [
+          "string"
+        ],
+        "elements[].stats.expected_goals": [
+          "string"
+        ],
+        "elements[].stats.expected_goals_conceded": [
+          "string"
+        ],
+        "elements[].stats.goals_conceded": [
+          "number"
+        ],
+        "elements[].stats.goals_scored": [
+          "number"
+        ],
+        "elements[].stats.ict_index": [
+          "string"
+        ],
+        "elements[].stats.in_dreamteam": [
+          "boolean"
+        ],
+        "elements[].stats.influence": [
+          "string"
+        ],
+        "elements[].stats.minutes": [
+          "number"
+        ],
+        "elements[].stats.own_goals": [
+          "number"
+        ],
+        "elements[].stats.penalties_missed": [
+          "number"
+        ],
+        "elements[].stats.penalties_saved": [
+          "number"
+        ],
+        "elements[].stats.played": [
+          "boolean"
+        ],
+        "elements[].stats.recoveries": [
+          "number"
+        ],
+        "elements[].stats.red_cards": [
+          "number"
+        ],
+        "elements[].stats.saves": [
+          "number"
+        ],
+        "elements[].stats.starts": [
+          "number"
+        ],
+        "elements[].stats.tackles": [
+          "number"
+        ],
+        "elements[].stats.threat": [
+          "string"
+        ],
+        "elements[].stats.total_points": [
+          "number"
+        ],
+        "elements[].stats.yellow_cards": [
+          "number"
+        ]
+      },
+      "facts": {
+        "element_count": 675,
+        "explain_identifiers": [
+          "assists",
+          "bonus",
+          "clean_sheets",
+          "defensive_contribution",
+          "goals_conceded",
+          "goals_scored",
+          "minutes",
+          "own_goals",
+          "red_cards",
+          "saves",
+          "yellow_cards"
+        ]
+      }
+    },
+    {
+      "name": "event-status",
+      "family": "event-status",
+      "endpoint": "/api/event-status/",
+      "url": "https://fantasy.premierleague.com/api/event-status/",
+      "observed_at": "2026-11-30T23:48:18.563506+00:00",
+      "http_status": 200,
+      "top_level_type": "object",
+      "top_level_fields": [
+        "leagues",
+        "status"
+      ],
+      "fields": {
+        "leagues": [
+          "string"
+        ],
+        "status": [
+          "array"
+        ],
+        "status[]": [
+          "object"
+        ],
+        "status[].bonus_added": [
+          "boolean"
+        ],
+        "status[].date": [
+          "string"
+        ],
+        "status[].event": [
+          "number"
+        ],
+        "status[].points": [
+          "string"
+        ]
+      },
+      "facts": {
+        "points_values": [
+          "r"
+        ],
+        "leagues_values": [
+          "Updated"
+        ]
+      }
+    },
+    {
+      "name": "dream-team-12",
+      "family": "dream-team",
+      "endpoint": "/api/dream-team/{event_id}/",
+      "url": "https://fantasy.premierleague.com/api/dream-team/12/",
+      "observed_at": "2026-11-30T23:48:18.563674+00:00",
+      "http_status": 200,
+      "top_level_type": "object",
+      "top_level_fields": [
+        "team",
+        "top_player"
+      ],
+      "fields": {
+        "team": [
+          "array"
+        ],
+        "team[]": [
+          "object"
+        ],
+        "team[].element": [
+          "number"
+        ],
+        "team[].points": [
+          "number"
+        ],
+        "team[].position": [
+          "number"
+        ],
+        "top_player": [
+          "object"
+        ],
+        "top_player.id": [
+          "number"
+        ],
+        "top_player.points": [
+          "number"
+        ]
+      },
+      "facts": {
+        "team_size": 11,
+        "positions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      }
+    },
+    {
+      "name": "set-piece-notes",
+      "family": "set-piece-notes",
+      "endpoint": "/api/team/set-piece-notes/",
+      "url": "https://fantasy.premierleague.com/api/team/set-piece-notes/",
+      "observed_at": "2026-11-30T23:48:18.563897+00:00",
+      "http_status": 200,
+      "top_level_type": "object",
+      "top_level_fields": [
+        "last_updated",
+        "teams"
+      ],
+      "fields": {
+        "last_updated": [
+          "string"
+        ],
+        "teams": [
+          "array"
+        ],
+        "teams[]": [
+          "object"
+        ],
+        "teams[].id": [
+          "number"
+        ],
+        "teams[].notes": [
+          "array"
+        ],
+        "teams[].notes[]": [
+          "object"
+        ],
+        "teams[].notes[].external_link": [
+          "boolean"
+        ],
+        "teams[].notes[].info_message": [
+          "string"
+        ],
+        "teams[].notes[].source_link": [
+          "string"
+        ]
+      },
+      "facts": {
+        "team_count": 20
+      }
+    },
+    {
+      "name": "regions",
+      "family": "regions",
+      "endpoint": "/api/regions/",
+      "url": "https://fantasy.premierleague.com/api/regions/",
+      "observed_at": "2026-11-30T23:48:18.564287+00:00",
+      "http_status": 200,
+      "top_level_type": "array",
+      "top_level_fields": [],
+      "fields": {
+        "[]": [
+          "object"
+        ],
+        "[].code": [
+          "number"
+        ],
+        "[].id": [
+          "number"
+        ],
+        "[].iso_code_long": [
+          "string"
+        ],
+        "[].iso_code_short": [
+          "string"
+        ],
+        "[].name": [
+          "string"
+        ]
+      },
+      "facts": {
+        "region_count": 255
+      }
+    },
+    {
+      "name": "entry",
+      "family": "entry",
+      "endpoint": "/api/entry/{entry_id}/",
+      "url": "https://fantasy.premierleague.com/api/entry/1/",
+      "observed_at": "2026-11-30T23:48:18.564904+00:00",
+      "http_status": 200,
+      "top_level_type": "object",
+      "top_level_fields": [
+        "club_badge_src",
+        "current_event",
+        "entered_events",
+        "favourite_team",
+        "id",
+        "joined_time",
+        "kit",
+        "last_deadline_bank",
+        "last_deadline_total_transfers",
+        "last_deadline_value",
+        "leagues",
+        "name",
+        "name_change_blocked",
+        "player_first_name",
+        "player_last_name",
+        "player_region_id",
+        "player_region_iso_code_long",
+        "player_region_iso_code_short",
+        "player_region_name",
+        "started_event",
+        "summary_event_points",
+        "summary_event_rank",
+        "summary_overall_points",
+        "summary_overall_rank",
+        "years_active"
+      ],
+      "fields": {
+        "club_badge_src": [
+          "null"
+        ],
+        "current_event": [
+          "number"
+        ],
+        "entered_events": [
+          "array"
+        ],
+        "entered_events[]": [
+          "number"
+        ],
+        "favourite_team": [
+          "number"
+        ],
+        "id": [
+          "number"
+        ],
+        "joined_time": [
+          "string"
+        ],
+        "kit": [
+          "null"
+        ],
+        "last_deadline_bank": [
+          "number"
+        ],
+        "last_deadline_total_transfers": [
+          "number"
+        ],
+        "last_deadline_value": [
+          "number"
+        ],
+        "leagues": [
+          "object"
+        ],
+        "leagues.classic": [
+          "array"
+        ],
+        "leagues.classic[]": [
+          "object"
+        ],
+        "leagues.classic[].active_phases": [
+          "array"
+        ],
+        "leagues.classic[].active_phases[]": [
+          "object"
+        ],
+        "leagues.classic[].active_phases[].contest": [
+          "null"
+        ],
+        "leagues.classic[].active_phases[].entry_percentile_rank": [
+          "number"
+        ],
+        "leagues.classic[].active_phases[].last_rank": [
+          "number"
+        ],
+        "leagues.classic[].active_phases[].league_id": [
+          "number"
+        ],
+        "leagues.classic[].active_phases[].phase": [
+          "number"
+        ],
+        "leagues.classic[].active_phases[].rank": [
+          "number"
+        ],
+        "leagues.classic[].active_phases[].rank_count": [
+          "number"
+        ],
+        "leagues.classic[].active_phases[].rank_sort": [
+          "number"
+        ],
+        "leagues.classic[].active_phases[].total": [
+          "number"
+        ],
+        "leagues.classic[].admin_entry": [
+          "null",
+          "number"
+        ],
+        "leagues.classic[].closed": [
+          "boolean"
+        ],
+        "leagues.classic[].created": [
+          "string"
+        ],
+        "leagues.classic[].cup_league": [
+          "null"
+        ],
+        "leagues.classic[].cup_qualified": [
+          "null"
+        ],
+        "leagues.classic[].entry_can_admin": [
+          "boolean"
+        ],
+        "leagues.classic[].entry_can_invite": [
+          "boolean"
+        ],
+        "leagues.classic[].entry_can_leave": [
+          "boolean"
+        ],
+        "leagues.classic[].entry_last_rank": [
+          "number"
+        ],
+        "leagues.classic[].entry_percentile_rank": [
+          "number"
+        ],
+        "leagues.classic[].entry_rank": [
+          "number"
+        ],
+        "leagues.classic[].featured_entry_ids": [
+          "array"
+        ],
+        "leagues.classic[].has_cup": [
+          "boolean"
+        ],
+        "leagues.classic[].id": [
+          "number"
+        ],
+        "leagues.classic[].league_type": [
+          "string"
+        ],
+        "leagues.classic[].max_entries": [
+          "null"
+        ],
+        "leagues.classic[].name": [
+          "string"
+        ],
+        "leagues.classic[].rank": [
+          "null"
+        ],
+        "leagues.classic[].rank_count": [
+          "number"
+        ],
+        "leagues.classic[].scoring": [
+          "string"
+        ],
+        "leagues.classic[].short_name": [
+          "null",
+          "string"
+        ],
+        "leagues.classic[].start_event": [
+          "number"
+        ],
+        "leagues.cup": [
+          "object"
+        ],
+        "leagues.cup.cup_league": [
+          "null"
+        ],
+        "leagues.cup.matches": [
+          "array"
+        ],
+        "leagues.cup.status": [
+          "object"
+        ],
+        "leagues.cup.status.qualification_event": [
+          "null"
+        ],
+        "leagues.cup.status.qualification_numbers": [
+          "null"
+        ],
+        "leagues.cup.status.qualification_rank": [
+          "null"
+        ],
+        "leagues.cup.status.qualification_state": [
+          "null"
+        ],
+        "leagues.cup_matches": [
+          "array"
+        ],
+        "leagues.event": [
+          "array"
+        ],
+        "leagues.h2h": [
+          "array"
+        ],
+        "name": [
+          "string"
+        ],
+        "name_change_blocked": [
+          "boolean"
+        ],
+        "player_first_name": [
+          "string"
+        ],
+        "player_last_name": [
+          "string"
+        ],
+        "player_region_id": [
+          "number"
+        ],
+        "player_region_iso_code_long": [
+          "string"
+        ],
+        "player_region_iso_code_short": [
+          "string"
+        ],
+        "player_region_name": [
+          "string"
+        ],
+        "started_event": [
+          "number"
+        ],
+        "summary_event_points": [
+          "number"
+        ],
+        "summary_event_rank": [
+          "number"
+        ],
+        "summary_overall_points": [
+          "number"
+        ],
+        "summary_overall_rank": [
+          "number"
+        ],
+        "years_active": [
+          "number"
+        ]
+      }
+    },
+    {
+      "name": "entry-history",
+      "family": "entry",
+      "endpoint": "/api/entry/{entry_id}/history/",
+      "url": "https://fantasy.premierleague.com/api/entry/1/history/",
+      "observed_at": "2026-11-30T23:48:18.565514+00:00",
+      "http_status": 200,
+      "top_level_type": "object",
+      "top_level_fields": [
+        "chips",
+        "current",
+        "past"
+      ],
+      "fields": {
+        "chips": [
+          "array"
+        ],
+        "chips[]": [
+          "object"
+        ],
+        "chips[].event": [
+          "number"
+        ],
+        "chips[].name": [
+          "string"
+        ],
+        "chips[].time": [
+          "string"
+        ],
+        "current": [
+          "array"
+        ],
+        "current[]": [
+          "object"
+        ],
+        "current[].bank": [
+          "number"
+        ],
+        "current[].event": [
+          "number"
+        ],
+        "current[].event_transfers": [
+          "number"
+        ],
+        "current[].event_transfers_cost": [
+          "number"
+        ],
+        "current[].overall_rank": [
+          "number"
+        ],
+        "current[].overall_rank_percentage": [
+          "string"
+        ],
+        "current[].percentile_rank": [
+          "number"
+        ],
+        "current[].points": [
+          "number"
+        ],
+        "current[].points_on_bench": [
+          "number"
+        ],
+        "current[].rank": [
+          "number"
+        ],
+        "current[].rank_sort": [
+          "number"
+        ],
+        "current[].total_points": [
+          "number"
+        ],
+        "current[].value": [
+          "number"
+        ],
+        "past": [
+          "array"
+        ],
+        "past[]": [
+          "object"
+        ],
+        "past[].rank": [
+          "number"
+        ],
+        "past[].rank_percentage": [
+          "string"
+        ],
+        "past[].season_name": [
+          "string"
+        ],
+        "past[].total_points": [
+          "number"
+        ]
+      },
+      "facts": {
+        "chip_names": [
+          "bboost",
+          "freehit",
+          "wildcard"
+        ]
+      }
+    },
+    {
+      "name": "entry-picks-12",
+      "family": "entry",
+      "endpoint": "/api/entry/{entry_id}/event/{event_id}/picks/",
+      "url": "https://fantasy.premierleague.com/api/entry/1/event/12/picks/",
+      "observed_at": "2026-11-30T23:48:18.565660+00:00",
+      "http_status": 200,
+      "top_level_type": "object",
+      "top_level_fields": [
+        "active_chip",
+        "automatic_subs",
+        "entry_history",
+        "picks"
+      ],
+      "fields": {
+        "active_chip": [
+          "null"
+        ],
+        "automatic_subs": [
+          "array"
+        ],
+        "entry_history": [
+          "object"
+        ],
+        "entry_history.bank": [
+          "number"
+        ],
+        "entry_history.event": [
+          "number"
+        ],
+        "entry_history.event_transfers": [
+          "number"
+        ],
+        "entry_history.event_transfers_cost": [
+          "number"
+        ],
+        "entry_history.overall_rank": [
+          "number"
+        ],
+        "entry_history.overall_rank_percentage": [
+          "string"
+        ],
+        "entry_history.percentile_rank": [
+          "number"
+        ],
+        "entry_history.points": [
+          "number"
+        ],
+        "entry_history.points_on_bench": [
+          "number"
+        ],
+        "entry_history.rank": [
+          "number"
+        ],
+        "entry_history.rank_sort": [
+          "number"
+        ],
+        "entry_history.total_points": [
+          "number"
+        ],
+        "entry_history.value": [
+          "number"
+        ],
+        "picks": [
+          "array"
+        ],
+        "picks[]": [
+          "object"
+        ],
+        "picks[].element": [
+          "number"
+        ],
+        "picks[].element_type": [
+          "number"
+        ],
+        "picks[].is_captain": [
+          "boolean"
+        ],
+        "picks[].is_vice_captain": [
+          "boolean"
+        ],
+        "picks[].multiplier": [
+          "number"
+        ],
+        "picks[].position": [
+          "number"
+        ]
+      },
+      "facts": {
+        "pick_count": 15,
+        "positions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "multipliers": [
+          0,
+          1,
+          2
+        ],
+        "captain_multipliers": [
+          2
+        ],
+        "starter_multipliers": [
+          1
+        ],
+        "bench_multipliers": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "entry-transfers",
+      "family": "entry",
+      "endpoint": "/api/entry/{entry_id}/transfers/",
+      "url": "https://fantasy.premierleague.com/api/entry/1/transfers/",
+      "observed_at": "2026-11-30T23:48:18.565963+00:00",
+      "http_status": 200,
+      "top_level_type": "array",
+      "top_level_fields": [],
+      "fields": {
+        "[]": [
+          "object"
+        ],
+        "[].element_in": [
+          "number"
+        ],
+        "[].element_in_cost": [
+          "number"
+        ],
+        "[].element_out": [
+          "number"
+        ],
+        "[].element_out_cost": [
+          "number"
+        ],
+        "[].entry": [
+          "number"
+        ],
+        "[].event": [
+          "number"
+        ],
+        "[].time": [
+          "string"
+        ]
+      }
+    },
+    {
+      "name": "league-classic-page-1",
+      "family": "league",
+      "endpoint": "/api/leagues-classic/{league_id}/standings/",
+      "url": "https://fantasy.premierleague.com/api/leagues-classic/314/standings/?page_standings=1",
+      "observed_at": "2026-11-30T23:48:18.566198+00:00",
+      "http_status": 200,
+      "top_level_type": "object",
+      "top_level_fields": [
+        "last_updated_data",
+        "league",
+        "new_entries",
+        "standings"
+      ],
+      "fields": {
+        "last_updated_data": [
+          "string"
+        ],
+        "league": [
+          "object"
+        ],
+        "league.admin_entry": [
+          "null"
+        ],
+        "league.closed": [
+          "boolean"
+        ],
+        "league.code_privacy": [
+          "string"
+        ],
+        "league.created": [
+          "string"
+        ],
+        "league.cup_league": [
+          "null"
+        ],
+        "league.has_cup": [
+          "boolean"
+        ],
+        "league.id": [
+          "number"
+        ],
+        "league.league_type": [
+          "string"
+        ],
+        "league.max_entries": [
+          "null"
+        ],
+        "league.name": [
+          "string"
+        ],
+        "league.rank": [
+          "null"
+        ],
+        "league.scoring": [
+          "string"
+        ],
+        "league.start_event": [
+          "number"
+        ],
+        "new_entries": [
+          "object"
+        ],
+        "new_entries.has_next": [
+          "boolean"
+        ],
+        "new_entries.page": [
+          "number"
+        ],
+        "new_entries.results": [
+          "array"
+        ],
+        "standings": [
+          "object"
+        ],
+        "standings.has_next": [
+          "boolean"
+        ],
+        "standings.page": [
+          "number"
+        ],
+        "standings.results": [
+          "array"
+        ],
+        "standings.results[]": [
+          "object"
+        ],
+        "standings.results[].club_badge_src": [
+          "null",
+          "string"
+        ],
+        "standings.results[].entry": [
+          "number"
+        ],
+        "standings.results[].entry_name": [
+          "string"
+        ],
+        "standings.results[].event_total": [
+          "number"
+        ],
+        "standings.results[].last_rank": [
+          "number"
+        ],
+        "standings.results[].player_name": [
+          "string"
+        ],
+        "standings.results[].rank": [
+          "number"
+        ],
+        "standings.results[].rank_sort": [
+          "number"
+        ],
+        "standings.results[].total": [
+          "number"
+        ]
+      },
+      "facts": {
+        "page": 1,
+        "has_next": true,
+        "result_count": 50,
+        "rank_range": [
+          1,
+          49
+        ],
+        "league_type": "s",
+        "scoring": "c",
+        "code_privacy": "p"
+      }
+    },
+    {
+      "name": "league-classic-page-2",
+      "family": "league",
+      "endpoint": "/api/leagues-classic/{league_id}/standings/",
+      "url": "https://fantasy.premierleague.com/api/leagues-classic/314/standings/?page_standings=2",
+      "observed_at": "2026-11-30T23:48:18.566618+00:00",
+      "http_status": 200,
+      "top_level_type": "object",
+      "top_level_fields": [
+        "last_updated_data",
+        "league",
+        "new_entries",
+        "standings"
+      ],
+      "fields": {
+        "last_updated_data": [
+          "string"
+        ],
+        "league": [
+          "object"
+        ],
+        "league.admin_entry": [
+          "null"
+        ],
+        "league.closed": [
+          "boolean"
+        ],
+        "league.code_privacy": [
+          "string"
+        ],
+        "league.created": [
+          "string"
+        ],
+        "league.cup_league": [
+          "null"
+        ],
+        "league.has_cup": [
+          "boolean"
+        ],
+        "league.id": [
+          "number"
+        ],
+        "league.league_type": [
+          "string"
+        ],
+        "league.max_entries": [
+          "null"
+        ],
+        "league.name": [
+          "string"
+        ],
+        "league.rank": [
+          "null"
+        ],
+        "league.scoring": [
+          "string"
+        ],
+        "league.start_event": [
+          "number"
+        ],
+        "new_entries": [
+          "object"
+        ],
+        "new_entries.has_next": [
+          "boolean"
+        ],
+        "new_entries.page": [
+          "number"
+        ],
+        "new_entries.results": [
+          "array"
+        ],
+        "standings": [
+          "object"
+        ],
+        "standings.has_next": [
+          "boolean"
+        ],
+        "standings.page": [
+          "number"
+        ],
+        "standings.results": [
+          "array"
+        ],
+        "standings.results[]": [
+          "object"
+        ],
+        "standings.results[].club_badge_src": [
+          "null",
+          "string"
+        ],
+        "standings.results[].entry": [
+          "number"
+        ],
+        "standings.results[].entry_name": [
+          "string"
+        ],
+        "standings.results[].event_total": [
+          "number"
+        ],
+        "standings.results[].last_rank": [
+          "number"
+        ],
+        "standings.results[].player_name": [
+          "string"
+        ],
+        "standings.results[].rank": [
+          "number"
+        ],
+        "standings.results[].rank_sort": [
+          "number"
+        ],
+        "standings.results[].total": [
+          "number"
+        ]
+      },
+      "facts": {
+        "page": 2,
+        "has_next": true,
+        "result_count": 50,
+        "rank_range": [
+          51,
+          96
+        ],
+        "league_type": "s",
+        "scoring": "c",
+        "code_privacy": "p"
+      }
+    },
+    {
+      "name": "most-valuable-teams",
+      "family": "stats",
+      "endpoint": "/api/stats/most-valuable-teams/",
+      "url": "https://fantasy.premierleague.com/api/stats/most-valuable-teams/",
+      "observed_at": "2026-11-30T23:48:18.566985+00:00",
+      "http_status": 200,
+      "top_level_type": "array",
+      "top_level_fields": [],
+      "fields": {
+        "[]": [
+          "object"
+        ],
+        "[].entry": [
+          "number"
+        ],
+        "[].name": [
+          "string"
+        ],
+        "[].player_name": [
+          "string"
+        ],
+        "[].total_transfers": [
+          "number"
+        ],
+        "[].value_with_bank": [
+          "number"
+        ]
+      },
+      "facts": {
+        "row_count": 10
+      }
+    },
+    {
+      "name": "best-classic-private-leagues",
+      "family": "stats",
+      "endpoint": "/api/stats/best-classic-private-leagues/",
+      "url": "https://fantasy.premierleague.com/api/stats/best-classic-private-leagues/",
+      "observed_at": "2026-11-30T23:48:18.567164+00:00",
+      "http_status": 200,
+      "top_level_type": "array",
+      "top_level_fields": [],
+      "fields": {
+        "[]": [
+          "object"
+        ],
+        "[].average_score": [
+          "string"
+        ],
+        "[].entries": [
+          "number"
+        ],
+        "[].league": [
+          "number"
+        ],
+        "[].name": [
+          "string"
+        ]
+      },
+      "facts": {
+        "row_count": 10
+      }
+    },
+    {
+      "name": "my-team",
+      "family": "login-required",
+      "endpoint": "/api/my-team/{entry_id}/",
+      "url": "https://fantasy.premierleague.com/api/my-team/1/",
+      "observed_at": "2026-11-30T23:48:18.567357+00:00",
+      "http_status": 403,
+      "top_level_type": "object",
+      "top_level_fields": [
+        "detail"
+      ],
+      "fields": {
+        "detail": [
+          "string"
+        ]
+      }
+    },
+    {
+      "name": "me",
+      "family": "login-required",
+      "endpoint": "/api/me/",
+      "url": "https://fantasy.premierleague.com/api/me/",
+      "observed_at": "2026-11-30T23:48:18.567505+00:00",
+      "http_status": 200,
+      "top_level_type": "object",
+      "top_level_fields": [
+        "player",
+        "watched"
+      ],
+      "fields": {
+        "player": [
+          "null"
+        ],
+        "watched": [
+          "array"
+        ]
+      }
+    }
+  ]
+}
