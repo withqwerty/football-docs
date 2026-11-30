@@ -582,6 +582,45 @@
         { "type": "curated", "note": "Access, endpoint, schema, identity and provenance docs from the specs; token request, region codes and paging behaviour from VALD's MIT-licensed valdr 4.0.0 R package (https://cran.r-project.org/package=valdr)" }
       ],
       "last_crawled": "2026-09-30"
+    },
+    "kitman-labs": {
+      "description": "Athlete management, medical and performance platform (iP: Intelligence Platform); customer API for athlete users, staff, squads, questionnaires, training variables, injuries and illnesses, sessions, third-party metrics, fixtures and competitions. Public endpoint list only: request and response schemas are given to customers",
+      "display_name": "Kitman Labs",
+      "aliases": [
+        "kitman",
+        "kitman-labs-ip",
+        "kitman-intelligence-platform",
+        "ip-intelligence-platform",
+        "api-for-ip",
+        "football-intelligence-platform"
+      ],
+      "access_level": "licensed",
+      "licence_status": "Partial public documentation. Kitman Labs publishes a PDF of endpoint paths and methods and a product page describing access, both public and readable without login (checked 2026-11-30). The full API documentation (schemas, parameters, authentication flow) goes only to customers once provisioned, so there is no complete public API contract; 'licensed' is the closest access level. The PDF states no licence for reuse. API access is a paid add-on to iP, tied to the Solutions an organisation has enabled.",
+      "public_safety_notes": "The API returns personal and health data (athlete profiles, injuries, illnesses, chronic issues, availability, questionnaire answers). Document endpoint paths, methods and path parameters only; never include athlete payloads or sample values. Do not infer field names from endpoint names: no response schema is public. The PDF is not mirrored in the repo; its hash is pinned in data/upstream-pins.json.",
+      "version": "KL_API_Endpoints_2.pdf (created 2026-06-12)",
+      "package": null,
+      "sources": [
+        {
+          "url": "https://www.kitmanlabs.com/wp-content/uploads/2025/05/KL_API_Endpoints_2.pdf",
+          "type": "curated",
+          "note": "Public five-page PDF listing every endpoint group, method and path; no schemas"
+        },
+        {
+          "url": "https://www.kitmanlabs.com/platform/sports-data-integration-api/",
+          "type": "curated",
+          "note": "Product page and FAQ: access model, tokens and role-based permissions, documentation after provisioning"
+        },
+        {
+          "url": "https://www.kitmanlabs.com/blog/api-intelligence-platform/",
+          "type": "curated",
+          "note": "Launch post 'Your Data, Your Way: Introducing API for iP: Intelligence Platform' (2 June 2025): Solutions and data covered"
+        },
+        {
+          "type": "curated",
+          "note": "Access, endpoint, identity and provenance docs written by hand from the three public sources above, read 2026-11-30. Not an automatic crawl: the sources are marketing pages and a PDF"
+        }
+      ],
+      "last_crawled": "2026-11-30"
     }
   },
   "not_indexed": {
@@ -594,13 +633,6 @@
         "catapult-openfield"
       ],
       "reason": "Catapult's OpenField Connect API docs are public but not licensed for republishing, and the docs site disallows crawling (checked 2026-09-30). Impect, which Catapult owns, is indexed."
-    },
-    "kitman-labs": {
-      "display_name": "Kitman Labs",
-      "aliases": [
-        "kitman"
-      ],
-      "reason": "Kitman Labs gives its API documentation to customers only (checked 2026-09-30)."
     },
     "inbody": {
       "display_name": "InBody",

@@ -199,6 +199,21 @@
       "by_hand": "answers HTTP 403 to this script (bot protection); open it in a browser"
     },
     {
+      "url": "https://www.kitmanlabs.com/blog/api-intelligence-platform/",
+      "kind": "html",
+      "sha256": "92d91cabc3a5e434367b4dc9a4fb27a781204334e8fe5d51ce1af6b4f8b28ffe"
+    },
+    {
+      "url": "https://www.kitmanlabs.com/platform/sports-data-integration-api/",
+      "kind": "html",
+      "sha256": "7d5d0989bd413c256b2672f684c389eeac23744bcf3c8fc1727b112efff8a53c"
+    },
+    {
+      "url": "https://www.kitmanlabs.com/wp-content/uploads/2025/05/KL_API_Endpoints_2.pdf",
+      "kind": "pdf",
+      "sha256": "4a0aab8aa588a19f9bbefad04c82b262be77dd8cd2f6f02f66d443ff1e8f8017"
+    },
+    {
       "url": "https://www.thesportsdb.com/docs_api_data",
       "kind": "html",
       "sha256": "026ffc0830e1cd6cb5045dd276c158c102aed0f52a261f0cce50b1384a22b292"
