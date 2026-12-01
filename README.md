@@ -4,7 +4,7 @@ Searchable football data provider and tooling documentation for AI coding agents
 
 **Who it's for:** Developers and analysts who use AI coding tools (Claude Code, Codex, Cursor, VS Code Copilot, OpenCode and others) to work with football data. Works with any tool that supports MCP.
 
-**What it does:** Gives your AI agent a searchable index of documentation for 36 football data providers and tools — event types, qualifier IDs, coordinate systems, API endpoints, data models, identity surfaces, and cross-provider comparisons for the data providers (StatsBomb, Opta, Wyscout, Impect, SkillCorner, Sportradar, TheSportsDB, FMDB Pro, TransferRoom, and more), the open-source libraries people build with (kloppy, mplsoccer, socceraction, soccerdata, floodlight, fast-forward, unravelsports, and more), and the APIs of wearable and sports-science vendors (STATSports, Firstbeat, Hawkin Dynamics, VALD, Polar Team Pro), and the public endpoint list of the Kitman Labs athlete management platform, the Teamworks AMS (Smartabase) API. Your agent looks up the real docs instead of guessing from training data.
+**What it does:** Gives your AI agent a searchable index of documentation for 37 football data providers and tools — event types, qualifier IDs, coordinate systems, API endpoints, data models, identity surfaces, and cross-provider comparisons for the data providers (StatsBomb, Opta, Wyscout, Impect, SkillCorner, Sportradar, TheSportsDB, FMDB Pro, TransferRoom, and more), the open-source libraries people build with (kloppy, mplsoccer, socceraction, soccerdata, floodlight, fast-forward, unravelsports, and more), and the APIs of wearable and sports-science vendors (STATSports, Firstbeat, Hawkin Dynamics, VALD, Polar Team Pro), and the public endpoint list of the Kitman Labs athlete management platform, the Teamworks AMS (Smartabase) API. Your agent looks up the real docs instead of guessing from training data.
 
 **Why not just let the AI figure it out?** LLMs get football data specifics wrong constantly — Opta qualifier IDs, StatsBomb coordinate ranges, API endpoint URLs, library method signatures. These are mutable facts that change across versions. football-docs gives the agent verified, sourced documentation with provenance tracking so you know where every answer came from.
 
@@ -371,6 +371,7 @@ metrics:sources` re-checks every card quote against its live source.
 | ESPN | 21 | api-access, scoreboard, match-summary, teams-and-standings, identity-and-coverage |
 | Fantasy Premier League | 42 | api-access, bootstrap-static, players, fixtures-and-gameweeks, managers-and-leagues, identity-and-ids, data-provenance |
 | Reep | 35 | overview, identity-and-ids, download-duckdb-csv, api, data-provenance |
+| FIFA Football Language | 105 | overview, in-possession, out-of-possession, in-contest, goalkeeping, possession-outcomes, efi-metrics, data-provenance |
 | TheSportsDB | 20 | api-access, api-endpoints, livescore, identity-surfaces, data-provenance |
 | FotMob | 5 | identity-surfaces, data-provenance |
 | Soccerdonna | 5 | identity-surfaces, data-provenance |
@@ -384,7 +385,7 @@ metrics:sources` re-checks every card quote against its live source.
 | Teamworks AMS | 87 | api-access (per-site URL, v1 Basic and v2/v3 session auth), api-endpoints (all 48 operations with request fields), data-model (event, profile and database forms, rows and pairs, date formats), identity-surfaces, data-provenance |
 | Metric cards | 101 | xg, npxg, xg_assisted, xa, ppda, progressive_passes, progressive_carries, xt, vaep, field_tilt, pass_completion; see [Metric cards](#metric-cards) |
 
-**3,917 searchable chunks** across 37 providers and tools (the metric cards count as one).
+**4,022 searchable chunks** across 38 providers and tools (the metric cards count as one).
 
 STATSports, Firstbeat, Hawkin Dynamics, VALD and Polar sell wearables and testing devices.
 Their APIs return a customer's own athlete data, which includes personal and health
