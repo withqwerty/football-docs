@@ -4,7 +4,7 @@ Searchable football data provider and tooling documentation for AI coding agents
 
 **Who it's for:** Developers and analysts who use AI coding tools (Claude Code, Codex, Cursor, VS Code Copilot, OpenCode and others) to work with football data. Works with any tool that supports MCP.
 
-**What it does:** Gives your AI agent a searchable index of documentation for 32 football data providers and tools — event types, qualifier IDs, coordinate systems, API endpoints, data models, identity surfaces, and cross-provider comparisons for the data providers (StatsBomb, Opta, Wyscout, Impect, SkillCorner, Sportradar, TheSportsDB, FMDB Pro, TransferRoom, and more), the open-source libraries people build with (kloppy, mplsoccer, socceraction, soccerdata, floodlight, fast-forward, unravelsports, and more), the APIs of wearable and sports-science vendors (STATSports, Firstbeat, Hawkin Dynamics, VALD), and the Sportscode XML format of Hudl Sportscode, the video coding software. Your agent looks up the real docs instead of guessing from training data.
+**What it does:** Gives your AI agent a searchable index of documentation for 36 football data providers and tools — event types, qualifier IDs, coordinate systems, API endpoints, data models, identity surfaces, and cross-provider comparisons for the data providers (StatsBomb, Opta, Wyscout, Impect, SkillCorner, Sportradar, TheSportsDB, FMDB Pro, TransferRoom, and more), the open-source libraries people build with (kloppy, mplsoccer, socceraction, soccerdata, floodlight, fast-forward, unravelsports, and more), and the APIs of wearable and sports-science vendors (STATSports, Firstbeat, Hawkin Dynamics, VALD, Polar Team Pro), and the public endpoint list of the Kitman Labs athlete management platform, the Teamworks AMS (Smartabase) API. Your agent looks up the real docs instead of guessing from training data.
 
 **Why not just let the AI figure it out?** LLMs get football data specifics wrong constantly — Opta qualifier IDs, StatsBomb coordinate ranges, API endpoint URLs, library method signatures. These are mutable facts that change across versions. football-docs gives the agent verified, sourced documentation with provenance tracking so you know where every answer came from.
 
@@ -166,7 +166,7 @@ reconnect football-docs).
 | `forget_paper` | Remove one paper from your library. |
 | `purge_cache` | Delete your whole paper library (needs `confirm: true`). |
 
-Provider filters use the indexed provider keys shown by `list_providers`, but common aliases are accepted. Examples: `fbref`, `understat`, `ClubElo`, `football-data.co.uk`, and `engsoccerdata` search `free-sources`; `Sofascore` searches `soccerdata`; `ESPN`, `ESPN FC`, and `espn-soccer` search `espn`; `FMDB` searches `fmdb-pro`; `Transfer Room` searches `transferroom`; `Hudl Wyscout` searches `wyscout`; `Stats Perform` / `Opta F24` / `WhoScored` search `opta`; `Metrica`, `Sportec` / `DFL`, and `TRACAB` search `databallpy`; `Second Spectrum` searches `kloppy`; `Hawk-Eye`, `SciSports`, `Signality`, `Respovision`, `GradientSports` and `OptaVision` search `fast-forward`; `unravel` searches `unravelsports`; `SportRadar API` / `Soccer Extended` search `sportradar`; `Sonra` / `Apex` search `statsports`; `Hawkin` searches `hawkin-dynamics`; `ForceDecks` / `NordBord` / `ForceFrame` search `vald`; `The Sports DB` / `TSDB` search `thesportsdb`; `StatsBomb Open Data` searches `statsbomb`; `Sportscode` / `Sportscode XML` search `hudl-sportscode`.
+Provider filters use the indexed provider keys shown by `list_providers`, but common aliases are accepted. Examples: `fbref`, `understat`, `ClubElo`, `football-data.co.uk`, and `engsoccerdata` search `free-sources`; `Sofascore` searches `soccerdata`; `ESPN`, `ESPN FC`, and `espn-soccer` search `espn`; `FPL` and `Fantasy Premier League` search `fantasy-premier-league`; `FMDB` searches `fmdb-pro`; `Transfer Room` searches `transferroom`; `Hudl Wyscout` searches `wyscout`; `Stats Perform` / `Opta F24` / `WhoScored` search `opta`; `Metrica`, `Sportec` / `DFL`, and `TRACAB` search `databallpy`; `Second Spectrum` searches `kloppy`; `Hawk-Eye`, `SciSports`, `Signality`, `Respovision`, `GradientSports` and `OptaVision` search `fast-forward`; `unravel` searches `unravelsports`; `SportRadar API` / `Soccer Extended` search `sportradar`; `Sonra` / `Apex` search `statsports`; `Hawkin` searches `hawkin-dynamics`; `ForceDecks` / `NordBord` / `ForceFrame` search `vald`; `Polar` / `TeamPro` search `polar-team-pro`; `Smartabase` searches `teamworks-ams`; `The Sports DB` / `TSDB` search `thesportsdb`; `StatsBomb Open Data` searches `statsbomb`; `Sportscode` / `Sportscode XML` search `hudl-sportscode`.
 
 ## How the index stays current
 
@@ -369,6 +369,7 @@ metrics:sources` re-checks every card quote against its live source.
 | Driblab | 34 | api-access, api-endpoints, data-model, data-provenance |
 | API-Football | 29 | api-access, data-model, identity-surfaces |
 | ESPN | 21 | api-access, scoreboard, match-summary, teams-and-standings, identity-and-coverage |
+| Fantasy Premier League | 42 | api-access, bootstrap-static, players, fixtures-and-gameweeks, managers-and-leagues, identity-and-ids, data-provenance |
 | Reep | 35 | overview, identity-and-ids, download-duckdb-csv, api, data-provenance |
 | TheSportsDB | 20 | api-access, api-endpoints, livescore, identity-surfaces, data-provenance |
 | FotMob | 5 | identity-surfaces, data-provenance |
@@ -377,22 +378,39 @@ metrics:sources` re-checks every card quote against its live source.
 | STATSports | 71 | api-access, api-endpoints, data-model, drill-kpi-metrics (all 319 DrillKpiV7 fields), identity-surfaces, data-provenance |
 | Firstbeat | 79 | api-access, api-endpoints, data-model, variables (100 scalars, 17 time series), identity-surfaces, data-provenance |
 | Hawkin Dynamics | 69 | api-access, api-endpoints, data-model, test-metrics (535 metrics across 13 test types), identity-surfaces, data-provenance |
+| Polar Team Pro | 58 | api-access, api-endpoints, data-model (25 schemas, units), identity-surfaces, data-provenance |
 | VALD | 321 | api-access, api-endpoints, per-product endpoints and schemas (tenants, profiles, forcedecks, nordbord, forceframe, smartspeed, dynamo, humantrak), identity-surfaces, data-provenance |
+| Kitman Labs | 34 | api-access, api-endpoints (every path in the public endpoint PDF; no schemas), identity-surfaces, data-provenance |
+| Teamworks AMS | 87 | api-access (per-site URL, v1 Basic and v2/v3 session auth), api-endpoints (all 48 operations with request fields), data-model (event, profile and database forms, rows and pairs, date formats), identity-surfaces, data-provenance |
 | Metric cards | 101 | xg, npxg, xg_assisted, xa, ppda, progressive_passes, progressive_carries, xt, vaep, field_tilt, pass_completion; see [Metric cards](#metric-cards) |
 
-**3,696 searchable chunks** across 33 providers and tools (the metric cards count as one).
+**3,917 searchable chunks** across 37 providers and tools (the metric cards count as one).
 
-STATSports, Firstbeat, Hawkin Dynamics and VALD sell wearables and testing devices.
+STATSports, Firstbeat, Hawkin Dynamics, VALD and Polar sell wearables and testing devices.
 Their APIs return a customer's own athlete data, which includes personal and health
 data. The docs describe the API surface only: endpoints, field names, types and
 units as each vendor's public spec or reference page states them. They contain no
 athlete data, and none of these vendors' IDs join to a football data provider's IDs.
+Teamworks AMS (formerly Smartabase) is an athlete management system: each club
+configures its own forms, so the docs describe the API and its data structures, not
+any club's form or field names.
+
+Kitman Labs gives its full API documentation to customers only. Its docs list the
+endpoint paths and methods from a public PDF and the access model from its product
+page; request and response schemas are not public, so the docs contain no field
+names.
 
 ESPN coverage consists of curated, dated observations of ESPN-hosted soccer
 endpoints, checked for eng.1 and esp.1. These observations are not an official API
 contract or an open-data licence. See [ESPN access notes](docs/espn/api-access.md)
 for source status and [coverage notes](docs/espn/identity-and-coverage.md) for the
 tested requests and limitations.
+
+Fantasy Premier League coverage consists of curated, dated observations of the
+public FPL JSON endpoints (season 2026/27), which FPL does not document. They are
+not an official API contract, and IDs are numbered per season. See
+[FPL access notes](docs/fantasy-premier-league/api-access.md) and
+[identity notes](docs/fantasy-premier-league/identity-and-ids.md).
 
 > **Impect** documentation is built solely from the public
 > [ImpectAPI/open-data](https://github.com/ImpectAPI/open-data) repository
@@ -424,6 +442,7 @@ trusting them.
 | SportMonks | Type and state IDs as SportMonks publishes them on its definitions pages and in the types spreadsheet linked from its Types page (`data/sportmonks-types-truth.json`, fetched 2026-09-30). Not the full list: the complete one needs an API key | `src/__tests__/sportmonks-truth.test.ts` |
 | Reep | The public OpenAPI spec (endpoint paths and methods), and one release's file list, manifest and table columns read from its CSV headers (CSV table list, columns used in the SQL examples, licence, entity types and dropped IDs; `resolve_entity` offers exactly the release's entity types) | `src/__tests__/provider-truth.test.ts`, `src/__tests__/reep.test.ts` |
 | STATSports, Firstbeat, Hawkin Dynamics, VALD | Each vendor's public OpenAPI spec (STATSports v5 to v7, Firstbeat's `openapi.json`, the document inline on Hawkin's API reference page, VALD's eight product specs) — endpoint paths and methods, and every field name in the docs' schema tables. The STATSports `DrillKpiV7` table and the Hawkin metric tables must list the spec's and `metrics.json`'s entries in full. Firstbeat's variable list has no machine-readable source and is copied by hand from its public variables page | `src/__tests__/provider-truth.test.ts`, `src/__tests__/wearable-vendors.test.ts` |
+| Polar Team Pro | Polar's public TeamPro API page, a Slate rendering of an OpenAPI document whose spec file Polar does not serve. `scripts/gen_slate_truth.py` derives the endpoint paths and methods, parameter, schema and field names and enum values from the page into `data/provider-truth/polar-team-pro.openapi.json` — endpoint paths and every field name in the data-model tables | `src/__tests__/provider-truth.test.ts`, `src/__tests__/wearable-vendors.test.ts` |
 
 ESPN has a separate observation check in `src/__tests__/espn.test.ts`. It validates
 documented endpoint paths, field-table names and types, and source URLs against
@@ -432,6 +451,13 @@ published specification. CI reads them offline and does not contact ESPN.
 Refresh manually with `python3 scripts/observe_espn.py --scheduled-date YYYYMMDD`,
 choosing a future fixture date and using permitted access. The script stores no
 raw responses. Review the diff, update the docs and dates, then rebuild the index.
+
+Fantasy Premier League has the same kind of check in `src/__tests__/fpl.test.ts`,
+against `data/fpl-observations.json`. It also holds the position, chip and
+availability-status tables to the observed values. Refresh with
+`python3 scripts/observe_fpl.py` (no values from manager or league responses are
+stored); `python3 scripts/check_fpl_live.py`, run by `pnpm check:upstream`,
+reports field drift against the saved observations.
 
 Reep's snapshots age with each download release, which is cut weekly or less often. Run
 `python3 scripts/check_reep_live.py` to check every download link and list what
