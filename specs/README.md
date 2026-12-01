@@ -36,6 +36,9 @@ anyone can re-fetch and diff.
 | `vald/extsmartspeed.json` | https://prd-euw-api-extsmartspeed.valdperformance.com/swagger/v1/swagger.json | 2026-09-30 | 2026-09-30 |
 | `vald/extdynamo.json` | https://prd-euw-api-extdynamo.valdperformance.com/swagger/v1/swagger.json | 2026-09-30 | 2026-09-30 |
 | `vald/externalhumantrakv2.json` | https://prd-euw-api-externalhumantrakv2.valdperformance.com/swagger/v2/swagger.json | 2026-09-30 | 2026-09-30 |
+| `fifa-connect-id/hashing.json` | https://fci-hashing-beta.azurewebsites.net/swagger/V6/swagger.json | 2026-11-30 | 2026-11-30 |
+| `fifa-connect-id/iddirectory.json` | https://fci-iddirectory-beta.azurewebsites.net/swagger/V6/swagger.json | 2026-11-30 | 2026-11-30 |
+| `fifa-connect-id/servicebus.json` | https://fci-servicebus-beta.azurewebsites.net/swagger/V3/swagger.json | 2026-11-30 | 2026-11-30 |
 | `teamworks-ams/openapi.json` | https://docs.ams.teamworksapp.com/llms.txt (joined from the reference pages it lists, see below) | 2026-11-30 | 2026-11-30 |
 
 `football-data/notes.txt` is not an API spec: it is football-data.co.uk's key
@@ -74,6 +77,10 @@ for s in externaltenants:v1 externalprofile:v1 extforcedecks:v2019q3 externalnor
          externalforceframe:v1 extsmartspeed:v1 extdynamo:v1 externalhumantrakv2:v2; do
   curl -sL -o specs/vald/${s%%:*}.json \
     https://prd-euw-api-${s%%:*}.valdperformance.com/swagger/${s##*:}/swagger.json
+done
+for s in hashing:V6 iddirectory:V6 servicebus:V3; do
+  curl -sL -o specs/fifa-connect-id/${s%%:*}.json \
+    https://fci-${s%%:*}-beta.azurewebsites.net/swagger/${s##*:}/swagger.json
 done
 ```
 
@@ -213,6 +220,24 @@ To refresh a vendor:
 
 `python3 scripts/gen_vendor_tables.py --check` writes nothing; it prints the diff
 and exits 1 if any generated section is out of date.
+
+## FIFA Connect ID
+
+FIFA Connect ID is FIFA's identity service for member associations'
+registration systems. Its support portal (https://support.id.ma.services/)
+links Swagger UIs for three services on the Beta environment, and says reading
+the Beta Swagger documentation needs no login (executing a method does). The
+portal's links end `/swagger/ui/index`, which returned 404 on 2026-11-30. Each UI
+is now at `https://fci-<service>-beta.azurewebsites.net/swagger/index.html` loads the
+spec mirrored here: Hashing V6 and ID Directory V6 at `/swagger/V6/swagger.json`,
+Connect Service Bus V3 at `/swagger/V3/swagger.json`. All three are Swagger 2.0
+with no `host` or `basePath`; they merge into one truth file. On 2026-11-30 a
+second fetch of each was byte-identical to the first.
+
+Only the spec files are mirrored. The Swagger UI's own `index.js` embeds an
+OAuth client configuration for the "Try it out" button; nothing from it is
+copied here. The specs carry no `info.license`, and the portal publishes no terms
+for them. The Preproduction and Production hosts serve no Swagger UI.
 
 ## What these are and are not
 

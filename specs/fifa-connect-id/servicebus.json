@@ -1,0 +1,476 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "FIFA Connect Service Bus - V3",
+    "version": "v3"
+  },
+  "paths": {
+    "/api/v3/certificate/upload": {
+      "post": {
+        "tags": [
+          "Certificate"
+        ],
+        "summary": "Uploads a public certificate to Connect Service Bus.",
+        "operationId": "Certificate_Upload",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/*+json"
+        ],
+        "produces": [
+          "application/json",
+          "text/json"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "A byte array that contains data for an X.509 certificate.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "byte"
+            }
+          }
+        ],
+        "responses": {
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponseType"
+            }
+          },
+          "400": {
+            "description": "Request is invalid",
+            "schema": {
+              "$ref": "#/definitions/BadRequestResponseType"
+            }
+          },
+          "401": {
+            "description": "Authorization failure."
+          },
+          "200": {
+            "description": "Certificate has been uploaded."
+          },
+          "500": {
+            "description": "Internal server error."
+          }
+        }
+      }
+    },
+    "/api/v3/certificate/download": {
+      "get": {
+        "tags": [
+          "Certificate"
+        ],
+        "summary": "Gets a byte array that contains data from an X.509 certificate for a given queue.",
+        "operationId": "Certificate_DownloadByQueueidentifier",
+        "produces": [
+          "application/json",
+          "text/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "queueIdentifier",
+            "description": "FIFA Unique Identifier with possible system name suffix",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponseType"
+            }
+          },
+          "400": {
+            "description": "Request is invalid",
+            "schema": {
+              "$ref": "#/definitions/BadRequestResponseType"
+            }
+          },
+          "401": {
+            "description": "Authorization failure."
+          },
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "string",
+              "format": "byte"
+            }
+          },
+          "404": {
+            "description": "Certificate has not been found."
+          },
+          "500": {
+            "description": "Internal server error."
+          }
+        }
+      }
+    },
+    "/api/v3/message/send": {
+      "post": {
+        "tags": [
+          "Message"
+        ],
+        "summary": "Sends a message to a specified recipient via Message Bus.",
+        "operationId": "Message_SendByRecipientAndActionAndProperties",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/*+json"
+        ],
+        "produces": [
+          "application/json",
+          "text/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "recipient",
+            "description": "Recipient, usually MA to receive the message.",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "header",
+            "name": "X-Action",
+            "description": "Name of the action represented by the message. Optional parameter",
+            "type": "string"
+          },
+          {
+            "in": "header",
+            "name": "X-Properties",
+            "description": "Unencrypted properties of the message. Optional parameter",
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "Message body",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "byte"
+            }
+          }
+        ],
+        "responses": {
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponseType"
+            }
+          },
+          "400": {
+            "description": "Request is invalid",
+            "schema": {
+              "$ref": "#/definitions/BadRequestResponseType"
+            }
+          },
+          "201": {
+            "description": "Message successfully sent to queue or topic"
+          },
+          "401": {
+            "description": "Authorization failure."
+          },
+          "403": {
+            "description": "Message delivery restricted.",
+            "schema": {
+              "$ref": "#/definitions/DeliveryRestrictedResponseType"
+            }
+          },
+          "404": {
+            "description": "Specified queue or topic does not exist."
+          },
+          "500": {
+            "description": "Internal server error."
+          }
+        }
+      }
+    },
+    "/api/v3/message/peeklock": {
+      "post": {
+        "tags": [
+          "Message"
+        ],
+        "summary": "Gets and locks a message without deleting it from the queue. If message is not deleted within configured time it's automatically unlocked and visible for other recipients.",
+        "operationId": "Message_PeekLockByRequest_Timeout",
+        "produces": [
+          "application/json",
+          "text/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "timeout",
+            "description": "The system will wait N number of seconds before returning \"no messages available\" message.",
+            "type": "integer",
+            "format": "int32",
+            "default": 60,
+            "maximum": 60,
+            "minimum": 1
+          }
+        ],
+        "responses": {
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponseType"
+            }
+          },
+          "400": {
+            "description": "Request is invalid",
+            "schema": {
+              "$ref": "#/definitions/BadRequestResponseType"
+            }
+          },
+          "201": {
+            "description": "Message successfully retrieved and locked.",
+            "schema": {
+              "type": "string",
+              "format": "byte"
+            },
+            "headers": {
+              "BrokerProperties": {
+                "description": "JSON-encoded set of BrokeredMessage properties. Model = {\"LockToken\":\"00000000-0000-0000-0000-000000000000\",\"MessageId\":null,\"DeliveryCount\":0,\"EnqueuedSequenceNumber\":0,\"EnqueuedTimeUtc\":\"0001-01-01T00:00:00\",\"ExpiresAtUtc\":\"0001-01-01T00:00:00\",\"LockedUntilUtc\":\"0001-01-01T00:00:00\",\"SequenceNumber\":null,\"Size\":0,\"Label\":null,\"TimeToLive\":0,\"State\":null}",
+                "type": "string"
+              },
+              "X-Action": {
+                "description": "Name of the action.",
+                "type": "string"
+              },
+              "X-Properties": {
+                "description": "Unencrypted properties of the message. ",
+                "type": "string"
+              }
+            }
+          },
+          "204": {
+            "description": "No messages available within the specified timeout period."
+          },
+          "401": {
+            "description": "Authorization failure."
+          },
+          "404": {
+            "description": "Specified queue or subscription does not exist."
+          },
+          "410": {
+            "description": "Specified queue or subscription does not exist."
+          },
+          "500": {
+            "description": "Internal server error."
+          }
+        }
+      }
+    },
+    "/api/v3/message/delete": {
+      "delete": {
+        "tags": [
+          "Message"
+        ],
+        "summary": "Deletes a previously locked message (see PeekLock method).",
+        "operationId": "Message_DeleteByRequest_MessageidAndRequest_Locktoken",
+        "produces": [
+          "application/json",
+          "text/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "messageId",
+            "description": "Message identifier returned by a previously called \"peeklock\" method.",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "lockToken",
+            "description": "Lock token, returned by a previously called \"peeklock\" method.",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponseType"
+            }
+          },
+          "400": {
+            "description": "Request is invalid",
+            "schema": {
+              "$ref": "#/definitions/BadRequestResponseType"
+            }
+          },
+          "200": {
+            "description": "Message successfully deleted."
+          },
+          "401": {
+            "description": "Authorization failure."
+          },
+          "404": {
+            "description": "No message was found with the specified MessageId or LockToken."
+          },
+          "410": {
+            "description": "Specified queue or subscription does not exist."
+          },
+          "500": {
+            "description": "Internal server error."
+          }
+        }
+      }
+    },
+    "/api/v3/message/unlock": {
+      "put": {
+        "tags": [
+          "Message"
+        ],
+        "summary": "Unlocks a previously locked message. The message is returned to the queue and can be fetched using PeekLock method.",
+        "operationId": "Message_UnlockByRequest_MessageidAndRequest_Locktoken",
+        "produces": [
+          "application/json",
+          "text/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "messageId",
+            "description": "Message identifier returned by a previously called \"peeklock\" method.",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "lockToken",
+            "description": "Lock token, returned by a previously called \"peeklock\" method.",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponseType"
+            }
+          },
+          "400": {
+            "description": "Request is invalid",
+            "schema": {
+              "$ref": "#/definitions/BadRequestResponseType"
+            }
+          },
+          "200": {
+            "description": "Message successfully unlocked."
+          },
+          "401": {
+            "description": "Authorization failure."
+          },
+          "404": {
+            "description": "No message was found with the specified MessageId or LockToken."
+          },
+          "410": {
+            "description": "Specified queue or subscription does not exist."
+          },
+          "500": {
+            "description": "Internal server error."
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "BadRequestResponseType": {
+      "type": "object",
+      "required": [
+        "details",
+        "message"
+      ],
+      "properties": {
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/DetailsItemType"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "DeliveryRestrictedResponseType": {
+      "type": "object",
+      "required": [
+        "message"
+      ],
+      "properties": {
+        "message": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "DetailsItemType": {
+      "type": "object",
+      "required": [
+        "key",
+        "value"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "TooManyRequestsResponseType": {
+      "type": "object",
+      "properties": {
+        "statusCode": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "message": {
+          "type": "string",
+          "x-nullable": true
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "securityDefinitions": {
+    "Bearer": {
+      "type": "oauth2",
+      "flow": "implicit",
+      "authorizationUrl": "https://login.microsoftonline.com/2219c2c6-7493-4866-bd3b-0e5a8eaf6d13/oauth2/authorize",
+      "scopes": {
+        "user_impersonation": "Service Access"
+      }
+    }
+  },
+  "security": [
+    {
+      "Bearer": [ ]
+    }
+  ],
+  "tags": [
+    {
+      "name": "Certificate"
+    },
+    {
+      "name": "Message"
+    }
+  ]
+}

@@ -242,6 +242,236 @@
       "sha256": "c8dd85e688e01b993d0c213a5399ee0f4d7d620d224fd95d2c1653b39cba6ae8"
     },
     {
+      "url": "https://support.id.ma.services/support/solutions/articles/7000010074-release-notes",
+      "kind": "html",
+      "sha256": "e3552f9dd30250ed276fc13dc903e840b4e50895d7cf84ffaf7709dd34895dfb"
+    },
+    {
+      "url": "https://support.id.ma.services/support/solutions/articles/7000095927-welcome-to-the-fifa-connect-id-support-portal-",
+      "kind": "html",
+      "sha256": "72adab289f937de23a412c18f39dd503df105e12dd16adb888932944cdac42b0"
+    },
+    {
+      "url": "https://support.id.ma.services/support/solutions/articles/7000095959-00-integration-overview",
+      "kind": "html",
+      "sha256": "09f24a20b2aedc2639dd03c1e2231a653a73ba0e5c3e73beb6c9a92276603f71"
+    },
+    {
+      "url": "https://support.id.ma.services/support/solutions/articles/7000021207-integration-with-fifa-connect-id-general-overview",
+      "kind": "html",
+      "sha256": "3bb36913edbadd28e6a8700047bd0edec3f3c7f83875fff8bf83397a22963edd"
+    },
+    {
+      "url": "https://support.id.ma.services/support/solutions/articles/7000057096-01-fifa-connect-id-on-boarding-approach-and-checkpoints",
+      "kind": "html",
+      "sha256": "90ba31e365e6f4f4d40e0c0bc1187151431b05756484feb3061da60683fc69e2"
+    },
+    {
+      "url": "https://support.id.ma.services/support/solutions/articles/7000057638-what-is-the-mandatory-and-optional-data-to-be-provided-when-assigning-a-fifa-id-to-a-person-",
+      "kind": "html",
+      "sha256": "0481d1dac3b03ab0809fb7583d4fcbed007e0a70c3f42b81c48f72527820690d"
+    },
+    {
+      "url": "https://support.id.ma.services/support/solutions/articles/7000063863-what-data-is-stored-in-the-fifa-connect-id-service-",
+      "kind": "html",
+      "sha256": "a30c653f7a6ce82cb8fe76e9e4bc7db617dfd28e37e62bc356581010de9a8b58"
+    },
+    {
+      "url": "https://support.id.ma.services/support/solutions/articles/7000035128-does-connect-id-store-registrations-history-",
+      "kind": "html",
+      "sha256": "13f7916c1c805e5487b13c9730ac1b482546d3df6757d648bfff0c0399dd665e"
+    },
+    {
+      "url": "https://support.id.ma.services/support/solutions/articles/7000097641-who-should-i-register-and-who-should-have-a-fifa-id-assigned-",
+      "kind": "html",
+      "sha256": "6cc73edd0597594b327b12bbd45acb2eb0adec707269d531ddd76191db97dbf3"
+    },
+    {
+      "url": "https://support.id.ma.services/support/solutions/articles/7000087036-what-is-an-organisation-type-",
+      "kind": "html",
+      "sha256": "b4c77e12e63bb3c9ff1c5b608e7ab7536be58cf03a39d5488e771ffd01a3a2f6"
+    },
+    {
+      "url": "https://support.id.ma.services/support/solutions/articles/7000087034-glossary-what-do-different-terms-and-abbreviations-mean-",
+      "kind": "html",
+      "sha256": "06496d9f7687980c4fa93ac3b1dfeac1de56d6d74eba729525e0ac33bf8b6921"
+    },
+    {
+      "url": "https://support.id.ma.services/support/solutions/articles/7000053349-system-id-explained",
+      "kind": "html",
+      "sha256": "959ef66a062e52578bb9368e1a2c0d3c0dc9115e781b65f1a6f4d9c7bb78f4f4"
+    },
+    {
+      "url": "https://support.id.ma.services/support/solutions/articles/7000073835-data-holders-explained",
+      "kind": "html",
+      "sha256": "b4f8feb2446e130f40934deed19bebe1993fa85c9f991584bc598f25de1661d7"
+    },
+    {
+      "url": "https://support.id.ma.services/support/solutions/articles/7000043928-how-to-interpret-scoring-information-sent-from-connect-id-when-duplicates-are-detected",
+      "kind": "html",
+      "sha256": "311155f3f8a3c0b9025f468b975ff0a1b6aab71966888c786bad019f591c4294"
+    },
+    {
+      "url": "https://support.id.ma.services/support/solutions/articles/7000045102-person-scoring-information-summary",
+      "kind": "html",
+      "sha256": "2882b56a4f7daa0bd4591f6b2b16a34e6d45e501423d84e736bde472cc55dfe6"
+    },
+    {
+      "url": "https://support.id.ma.services/support/solutions/articles/7000053738-customization-of-person-deduplication-process-score-thresholds",
+      "kind": "html",
+      "sha256": "e9d995d94e484fafe7faf158255b2e5d1cf4dcb8bab558d162346fe74eb11fd2"
+    },
+    {
+      "url": "https://support.id.ma.services/support/solutions/articles/7000060552-what-to-do-if-two-or-more-records-come-up-as-potential-duplicates-",
+      "kind": "html",
+      "sha256": "518d8f1fe8d38b3abeebac3eefd8e26ef7e16a32d3de1715f98369f79bbe63ec"
+    },
+    {
+      "url": "https://support.id.ma.services/support/solutions/articles/7000087213-how-does-a-duplicate-detection-work-for-organisations-and-facilities-",
+      "kind": "html",
+      "sha256": "618749709c3b3757ee44300cfbde05de0bc5e43440a6ff4a597bcfda7b3adaf5"
+    },
+    {
+      "url": "https://support.id.ma.services/support/solutions/articles/7000085727-what-to-do-with-clubs-which-have-been-registered-by-mistake-or-disaffiliated-or-merged-",
+      "kind": "html",
+      "sha256": "0d628fa41494a0a57ca55a2f8938284615a55d4490d3993e96ab892c8923ae17"
+    },
+    {
+      "url": "https://support.id.ma.services/support/solutions/articles/7000082102-merging-rules-explained",
+      "kind": "html",
+      "sha256": "88f1db89c9f04a9acc9367ccb07b1714b7a8b89c37ff5c1097665fcb61621438"
+    },
+    {
+      "url": "https://support.id.ma.services/support/solutions/articles/7000080785-merging-how-to-decide-which-record-is-primary-",
+      "kind": "html",
+      "sha256": "e6a87fe98fa5fe90043c276c8c0c32f9de652c95824f33b408267f8e32d6a857"
+    },
+    {
+      "url": "https://support.id.ma.services/support/solutions/articles/7000094290-merging-understanding-primary-and-secondary-fifa-ids-after-a-merge-in-connect-id",
+      "kind": "html",
+      "sha256": "e3886710a7abb6ff4e4be4d279b105ae93a64e6f7c67162ab7a7e853d95852ac"
+    },
+    {
+      "url": "https://support.id.ma.services/support/solutions/articles/7000100862-merging-what-does-my-member-association-need-to-do-",
+      "kind": "html",
+      "sha256": "0b9725744dfebae72c022156f7bc1af6aeeb88b6a75ecbb60ab83492784bb5f0"
+    },
+    {
+      "url": "https://support.id.ma.services/support/solutions/articles/7000057894-clearing-house-tms-integration",
+      "kind": "html",
+      "sha256": "4fa3561393d4debb752593da27a48223bb50b334b1d6e8bc06ecc74258c92839"
+    },
+    {
+      "url": "https://support.id.ma.services/support/solutions/articles/7000069673-connect-id-notifications",
+      "kind": "html",
+      "sha256": "a804f17a54379459e2fd481dbf9bb2196333f933dde5000ff80f0e9f46b5be64"
+    },
+    {
+      "url": "https://support.id.ma.services/support/solutions/articles/7000052312-transfer-taking-over-an-existing-player",
+      "kind": "html",
+      "sha256": "d7ce5a227bc800d7b290fe7f5dab9f45a6c41b503715fba093dbdf977ae39292"
+    },
+    {
+      "url": "https://support.id.ma.services/support/solutions/articles/7000091231-transfer-taking-over-an-existing-player-technical-overview",
+      "kind": "html",
+      "sha256": "9e0c54f3f14c86e56468ee64d368d2e2b7e96d8a1befe3228be9a964c425b120"
+    },
+    {
+      "url": "https://support.id.ma.services/support/solutions/articles/7000008826-authentication-and-authorization",
+      "kind": "html",
+      "sha256": "ee97bc9e8a013ff491d61ccf15b6014c76bbbc8ab46db61f8ea655908df27737"
+    },
+    {
+      "url": "https://support.id.ma.services/support/solutions/articles/7000060208-which-urls-should-i-whitelist-on-firewall-",
+      "kind": "html",
+      "sha256": "49582025e1da17650e1c2bfddc99bd560f5d648967ef3e9469be636dfc83cb2a"
+    },
+    {
+      "url": "https://support.id.ma.services/support/solutions/articles/7000009787-how-to-integrate-with-connect-id-when-using-technology-other-than-net-java-php-",
+      "kind": "html",
+      "sha256": "2974ee75d1665d20469580f5b902b520e733d60c153c13fcfe22361006938d72"
+    },
+    {
+      "url": "https://support.id.ma.services/support/solutions/articles/7000055119-why-is-direct-integration-via-connect-id-api-not-a-recommended-approach-",
+      "kind": "html",
+      "sha256": "cf7f54265c259c9384cbddcefe0f53b9e9cada87d8c64a9f888580d01f202258"
+    },
+    {
+      "url": "https://support.id.ma.services/support/solutions/articles/7000016085--net-sdk-6-x-x",
+      "kind": "html",
+      "sha256": "dda7b8e0ae21c80f79e33a5555d4daf689dae13191ab2c34cb3d0c34f30850c3"
+    },
+    {
+      "url": "https://support.id.ma.services/support/solutions/articles/7000053736-java-sdk-6-x-x",
+      "kind": "html",
+      "sha256": "263267ef27abcd0cb8f446ffb000e92a7ae5a903c8e8b08ce9bbb9cf8736e6ff"
+    },
+    {
+      "url": "https://support.id.ma.services/support/solutions/articles/7000016086-php-sdk-7-x-x",
+      "kind": "html",
+      "sha256": "a8504a55192d07e236f3f0dfdbf2f958266aa472d85ba0b1eefe4712ce0b6acc"
+    },
+    {
+      "url": "https://support.id.ma.services/support/solutions/articles/7000064033-definition-of-name-fields-local-vs-international-for-persons-and-clubs",
+      "kind": "html",
+      "sha256": "0fdc171e74e29d3aef3fbd7bcca1743e85db70d445336f70edc4106a8be73c58"
+    },
+    {
+      "url": "https://support.id.ma.services/support/solutions/articles/7000039386-integration-with-connect-id-step-by-step-instruction",
+      "kind": "html",
+      "sha256": "c56569e55e2b1e68feab8416f7871ed06eaf0b1ee914fb98591835a81f6c8279"
+    },
+    {
+      "url": "https://support.id.ma.services/support/solutions/articles/7000096937-using-fifa-connect-ida-for-assigning-fifa-ids-to-football-stakeholder-records",
+      "kind": "html",
+      "sha256": "f05a032dc284b4157767abef7a42f1fb68201c095e80f9be556a6bea516c8039"
+    },
+    {
+      "url": "https://support.id.ma.services/support/solutions/articles/7000084378-data-exchange-platform-dxp-a-tool-for-fixing-duplicate-cases",
+      "kind": "html",
+      "sha256": "d5af4708afa160177d49ebc2f964df7692be77b4bfe22e9ba4de4a140338a344"
+    },
+    {
+      "url": "https://support.id.ma.services/support/solutions/articles/7000037325-person-visibility-rights-in-admin-console",
+      "kind": "html",
+      "sha256": "90d04717b88e19c1d5897e91e1555c6c6990169d03f37955777dbcd830cfb132"
+    },
+    {
+      "url": "https://support.id.ma.services/support/solutions/articles/7000101257-migration-from-sdk-6-x-to-7-x",
+      "kind": "html",
+      "sha256": "c5c26f830665f781a83347057dfa1458ad34f528e5190f76967ed9c30c807389"
+    },
+    {
+      "url": "https://support.id.ma.services/support/solutions/articles/7000096382-no-4-2025-11-25-the-value-of-a-complete-registration",
+      "kind": "html",
+      "sha256": "025c2b0c6266156eef26f7aa562cca1bc2400b43a124accda71bc82d7102f1e4"
+    },
+    {
+      "url": "https://data.fifaconnect.org/content/v3_3/documentation/registration_FIFAIdentifier.html",
+      "kind": "html",
+      "sha256": "4795f3fcfa514cf61a61c8631e273438f22830e923e68212966f2cdc954ea093"
+    },
+    {
+      "url": "https://data.fifaconnect.org/content/v3_3/documentation/scenarios_PersonLocalType.html",
+      "kind": "html",
+      "sha256": "7333ee5a98a0954191dbf0bce4e4043d894fc70896c6818cb5d0778f15f482ff"
+    },
+    {
+      "url": "https://data.fifaconnect.org/releases/",
+      "kind": "html",
+      "sha256": "63b1455278257110f21c1538a9cd7b25a297e9c8d8d4de47c559b5100fabac9f"
+    },
+    {
+      "url": "https://inside.fifa.com/advancing-football/fifa-connect/programme-details",
+      "kind": "html",
+      "sha256": "25e7bd034f19a6a7832cea4d52b88a9e5aa50fab762ad255b00c1bfaf15fea70"
+    },
+    {
+      "url": "https://inside.fifa.com/transfer-system/clearing-house/systems-integration",
+      "kind": "html",
+      "sha256": "9937a358c00097d18288be298fd537c3a9a43b5aa858ebda4d2ade1e82354ae4"
+    },
+    {
       "url": "https://www.fifatrainingcentre.com/en/game/performance-analysis/football-language-analysis/landing-page.php",
       "docs": [
         "docs/fifa-football-language/overview.md"

@@ -1230,6 +1230,11 @@ describe("golden retrieval evals", () => {
       expected: ["`trimp`", "The TRIMP sum from the past 7 days.", "`acwr`"],
     },
     {
+      id: "fifa-connect-id-fifa-id-format",
+      args: { query: "FIFA ID format control digit", provider: "fifa-connect-id", max_results: 3 },
+      expected: ["`fc:FIFAIdentifier`", "[0123456789ABCDEFGHIJKLMNPQRSTU]", "control digit"],
+    },
+    {
       id: "kitman-labs-injury-endpoints",
       args: { query: "Kitman Labs injuries endpoint athlete_id", provider: "kitman-labs", max_results: 3 },
       expected: ["/api/external/organisations/{organisation_id}/athlete_users/{athlete_id}/injuries", "List injuries"],
@@ -1352,6 +1357,11 @@ describe("golden retrieval evals", () => {
       query: "Firstbeat",
       provider: "firstbeat",
       expected: ["**Display name:** Firstbeat Sports", "**Indexed:** yes", "firstbeat-sports"],
+    },
+    {
+      query: "FIFA Connect",
+      provider: "fifa-connect-id",
+      expected: ["**Display name:** FIFA Connect ID", "**Indexed:** yes", "fifa-id"],
     },
     {
       query: "TeamPro",
