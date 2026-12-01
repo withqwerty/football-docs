@@ -1,10 +1,12 @@
 ---
 name: New provider
-about: Request or offer to add docs for a provider we don't cover yet
+about: Request or offer docs for a provider we don't cover yet. Companies submitting their own docs, use the provider submission form.
 title: "New provider: [PROVIDER NAME]"
 labels: new-provider, help wanted
 type: Feature
 ---
+
+Use this form to ask for docs on someone else's product. If you work for the provider, or you have the documentation URLs and permission for a public endpoint, use the [provider submission form](https://github.com/withqwerty/football-docs/issues/new?template=provider-submission.yml) instead.
 
 ## Provider
 

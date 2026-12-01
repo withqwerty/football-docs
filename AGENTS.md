@@ -51,7 +51,8 @@ regenerated on each release and this file is not kept in lockstep with it.
 | `specs/` | Public vendor OpenAPI snapshots — see `specs/README.md` |
 | `data/docs.db` | SQLite FTS index (shipped with the package) |
 | `data/provider-truth/` | Generated ground truth for doc validation |
-| `providers.json` | Provider registry — doc sources, access level, crawl config, `exclude_categories`, `llms_indexes`, `exclude_sections` |
+| `providers.json` | Provider registry — doc sources, access level, crawl config, `exclude_categories`, `llms_indexes`, `exclude_sections`; optional `supplied_by_provider`, `provider_manifest` and `sponsor` (see INCLUSION.md) |
+| `schemas/provider-manifest.schema.json` | JSON Schema for a provider's `/.well-known/football-docs.json` |
 | `server.json` | MCP registry manifest |
 
 ## Commands
@@ -79,7 +80,8 @@ pnpm skillcorner:truth                # regenerate SkillCorner dynamic-events gr
 pnpm skillcorner:spec                 # rebuild docs/skillcorner/dynamic-events.md from SkillCorner's spec PDF (--check to diff only)
 python3 scripts/gen_vendor_tables.py  # rebuild the generated tables in the wearable vendor docs from specs/ (--check to diff only)
 pnpm check:upstream                   # check packages, specs, re-crawls, cited pages, metric quotes and live sources against upstream (run before a release)
-pnpm check:upstream -- --only recrawl # one section (packages, specs, derived, statsbomb, recrawl, pages, metrics, free-sources, reep, fpl)
+pnpm check:upstream -- --only recrawl # one section (packages, specs, derived, statsbomb, recrawl, pages, metrics, free-sources, reep, fpl, manifests)
+pnpm check:upstream -- --only manifests # fetch and validate each provider_manifest, and compare it with the provider's sources
 pnpm check:upstream -- --pin          # refresh the page hashes in data/upstream-pins.json after reading the changed pages
 python3 scripts/gen_metric_cards.py   # rebuild metrics/cards.json and docs/metric-cards/ from metrics/cards/*.toml (--check to diff only)
 python3 -m pytest metrics/tests       # metric card reference code against its test values (downloads pinned StatsBomb open data)

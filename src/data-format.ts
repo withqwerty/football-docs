@@ -70,6 +70,11 @@ const providerEntrySchema = z.looseObject({
   version: z.string().nullable(),
   sources: z.array(providerSourceSchema),
   last_crawled: z.string().nullable(),
+  // Optional fields from INCLUSION.md. A malformed value reads as absent, so
+  // it cannot make a whole registry unreadable; the corpus tests check shape.
+  supplied_by_provider: z.object({ submission: z.string(), date: z.string() }).optional().catch(undefined),
+  provider_manifest: z.string().optional().catch(undefined),
+  sponsor: z.boolean().optional().catch(undefined),
 });
 
 /** A provider that was assessed and is not indexed, with the reason. */

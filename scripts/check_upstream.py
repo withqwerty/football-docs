@@ -54,9 +54,17 @@ One report from the checks that otherwise live in separate places:
 8. Live checks. scripts/check_free_sources_live.py, scripts/check_reep_live.py and
    scripts/check_fpl_live.py (Fantasy Premier League field paths against
    data/fpl-observations.json).
+9. Provider manifests. Each provider with a `provider_manifest` in providers.json
+   has its /.well-known/football-docs.json fetched and checked against
+   schemas/provider-manifest.schema.json (by hand, to stay standard library
+   only). It reports a manifest that cannot be fetched or is invalid,
+   documentation URLs the manifest lists that are not in the provider's
+   `sources` (new), and source URLs the manifest no longer lists (removed).
+   See INCLUSION.md, "Provider manifest".
 
 Run some sections alone with `--only`, a comma-separated list of: packages,
-specs, derived, statsbomb, recrawl, pages, metrics, free-sources, reep, fpl.
+specs, derived, statsbomb, recrawl, pages, metrics, free-sources, reep, fpl,
+manifests.
 
 A finding is a list of things to review, not an error in itself: bump the pin,
 refresh the snapshot or fix the doc, then run the tests.
@@ -781,6 +789,128 @@ def pin_pages():
     return 1 if failed else 0
 
 
+MANIFEST_KEYS = {"schema_version", "provider", "contact", "documentation", "licence", "provenance",
+                 "provenance_notes", "updated"}
+MANIFEST_REQUIRED = MANIFEST_KEYS - {"provenance_notes"}
+MANIFEST_DOC_TYPES = {"openapi", "llms_txt", "reference", "data_dictionary", "changelog"}
+MANIFEST_PROVENANCE = {"first-party", "licensed", "aggregated", "derived"}
+
+
+def validate_manifest(manifest):
+    """Problems with a manifest against schemas/provider-manifest.schema.json; empty when it is valid."""
+    if not isinstance(manifest, dict):
+        return ["not a JSON object"]
+    problems = [f"missing {key}" for key in sorted(MANIFEST_REQUIRED - manifest.keys())]
+    problems += [f"unknown field {key}" for key in sorted(manifest.keys() - MANIFEST_KEYS)]
+
+    def text(value):
+        return isinstance(value, str) and value.strip() != ""
+
+    def https(value):
+        return isinstance(value, str) and re.fullmatch(r"https://\S+", value) is not None
+
+    if "schema_version" in manifest and (manifest["schema_version"] != 1 or isinstance(manifest["schema_version"], bool)):
+        problems.append("schema_version must be 1")
+    if "provider" in manifest and not text(manifest["provider"]):
+        problems.append("provider must be a non-empty string")
+    if "contact" in manifest and not (
+            isinstance(manifest["contact"], str) and re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", manifest["contact"])):
+        problems.append("contact must be an email address")
+    if "documentation" in manifest:
+        docs = manifest["documentation"]
+        if not isinstance(docs, list) or not docs:
+            problems.append("documentation must be a non-empty list")
+        else:
+            for index, doc in enumerate(docs):
+                where = f"documentation[{index}]"
+                if not isinstance(doc, dict):
+                    problems.append(f"{where} must be an object")
+                    continue
+                problems += [f"{where}: unknown field {key}" for key in sorted(doc.keys() - {"url", "type", "description"})]
+                if not https(doc.get("url")):
+                    problems.append(f"{where}.url must be an https URL")
+                if doc.get("type") not in MANIFEST_DOC_TYPES:
+                    problems.append(f"{where}.type must be one of {', '.join(sorted(MANIFEST_DOC_TYPES))}")
+                if "description" in doc and not isinstance(doc["description"], str):
+                    problems.append(f"{where}.description must be a string")
+    if "licence" in manifest:
+        licence = manifest["licence"]
+        if not isinstance(licence, dict):
+            problems.append("licence must be an object")
+        else:
+            problems += [f"licence: unknown field {key}" for key in sorted(licence.keys() - {"statement", "url"})]
+            if not text(licence.get("statement")):
+                problems.append("licence.statement must be a non-empty string")
+            if "url" in licence and not https(licence["url"]):
+                problems.append("licence.url must be an https URL")
+    if "provenance" in manifest:
+        provenance = manifest["provenance"]
+        if (not isinstance(provenance, list) or not provenance or len(set(map(str, provenance))) != len(provenance)
+                or any(item not in MANIFEST_PROVENANCE for item in provenance)):
+            problems.append(f"provenance must be a non-empty list of distinct values from {', '.join(sorted(MANIFEST_PROVENANCE))}")
+    if "provenance_notes" in manifest and not isinstance(manifest["provenance_notes"], str):
+        problems.append("provenance_notes must be a string")
+    if "updated" in manifest and not (
+            isinstance(manifest["updated"], str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", manifest["updated"])):
+        problems.append("updated must be a date (YYYY-MM-DD)")
+    return problems
+
+
+def _comparable_url(url):
+    """A URL with its fragment and trailing slash removed, so equivalent spellings compare equal."""
+    parts = urllib.parse.urlsplit(url.strip())
+    return urllib.parse.urlunsplit((parts.scheme.lower(), parts.netloc.lower(), parts.path.rstrip("/"), parts.query, ""))
+
+
+def compare_manifest(manifest, sources):
+    """(new, removed): manifest documentation URLs not in sources, and source URLs not in the manifest."""
+    listed = {_comparable_url(doc["url"]): doc["url"] for doc in manifest["documentation"]}
+    registered = {_comparable_url(source["url"]): source["url"] for source in sources if source.get("url")}
+    new = [listed[key] for key in sorted(listed.keys() - registered.keys())]
+    removed = [registered[key] for key in sorted(registered.keys() - listed.keys())]
+    return new, removed
+
+
+def check_manifests(providers=None, load=None):
+    """Section 9. `providers` and `load` (URL -> parsed JSON) are for tests; by default the registry and the web."""
+    if providers is None:
+        providers = json.loads((ROOT / "providers.json").read_text(encoding="utf-8"))["providers"]
+    load = load or (lambda url: json.loads(fetch(url)))
+    print("\nProvider manifests")
+    registered = {name: entry for name, entry in providers.items() if entry.get("provider_manifest")}
+    if not registered:
+        print("  no manifests registered")
+        return []
+    findings = []
+    for name, entry in registered.items():
+        url = entry["provider_manifest"]
+        try:
+            manifest = load(url)
+        except Exception as error:  # noqa: BLE001 - report and carry on
+            print(f"  ??? {name}: unreachable ({error})")
+            findings.append(f"{name}: provider manifest unreachable at {url} ({error})")
+            continue
+        problems = validate_manifest(manifest)
+        if problems:
+            print(f"  BAD {name}: invalid manifest at {url}")
+            for problem in problems:
+                print(f"      {problem}")
+            findings.append(f"{name}: provider manifest invalid ({'; '.join(problems)})")
+            continue
+        new, removed = compare_manifest(manifest, entry.get("sources") or [])
+        if not new and not removed:
+            print(f"  ok  {name}: manifest matches the registered sources")
+            continue
+        print(f"  NEW {name}: manifest at {url} differs from the registered sources")
+        for doc_url in new:
+            print(f"      new (in the manifest, not in sources): {doc_url}")
+            findings.append(f"{name}: manifest lists {doc_url}, which is not in its sources")
+        for source_url in removed:
+            print(f"      removed (in sources, not in the manifest): {source_url}")
+            findings.append(f"{name}: source {source_url} is not in its manifest")
+    return findings
+
+
 def run_live_check(script, command=None):
     print(f"\n{script}")
     command = command or [sys.executable, str(ROOT / "scripts" / script)]
@@ -802,6 +932,7 @@ SECTIONS = {
     "free-sources": lambda: run_live_check("check_free_sources_live.py"),
     "reep": lambda: run_live_check("check_reep_live.py"),
     "fpl": lambda: run_live_check("check_fpl_live.py"),
+    "manifests": check_manifests,
 }
 
 

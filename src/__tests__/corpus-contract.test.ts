@@ -107,6 +107,31 @@ describe("corpus and public contract", () => {
     }
   });
 
+  it("gives the optional submission and sponsorship fields their documented shape", () => {
+    const registry = readJson<{ providers: Record<string, Record<string, unknown>> }>(resolve(ROOT, "providers.json"));
+    const date = /^\d{4}-\d{2}-\d{2}$/;
+
+    for (const [provider, metadata] of Object.entries(registry.providers)) {
+      if ("supplied_by_provider" in metadata) {
+        const supplied = metadata.supplied_by_provider as { submission?: unknown; date?: unknown } | null;
+        expect(supplied && typeof supplied === "object", `${provider} supplied_by_provider`).toBe(true);
+        expect(Object.keys(supplied ?? {}).sort(), `${provider} supplied_by_provider keys`).toEqual(["date", "submission"]);
+        expect(String(supplied?.submission), `${provider} supplied_by_provider.submission`).toMatch(
+          /^https:\/\/\S+$/,
+        );
+        expect(String(supplied?.date), `${provider} supplied_by_provider.date`).toMatch(date);
+      }
+      if ("provider_manifest" in metadata) {
+        expect(String(metadata.provider_manifest), `${provider} provider_manifest`).toMatch(
+          /^https:\/\/[^/]+\/\.well-known\/football-docs\.json$/,
+        );
+      }
+      if ("sponsor" in metadata) {
+        expect(typeof metadata.sponsor, `${provider} sponsor`).toBe("boolean");
+      }
+    }
+  });
+
   it("keeps provider aliases unique in the public registry", () => {
     const registry = readJson<{
       providers: Record<string, { display_name: string; aliases: string[] }>;
