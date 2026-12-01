@@ -77,7 +77,7 @@ A submission gives us:
 
    We record the permission in the provider's `licence_status` in
    `providers.json`. A community submission for a public endpoint usually has
-   no such statement; the provider's own terms then decide what the docs can
+   no such statement. The provider's own terms then decide what the docs can
    reproduce.
 3. **A provenance statement**, in the categories under
    [Data provenance](#data-provenance).
