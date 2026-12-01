@@ -877,6 +877,22 @@ describe("golden retrieval evals", () => {
       ],
     },
     {
+      id: "hudl-sportscode-xml-instance-format",
+      args: {
+        query:
+          "Sportscode XML ALL_INSTANCES instance ID start end code label group text free_text instance notes seconds",
+        provider: "Sportscode",
+        max_results: 4,
+      },
+      expectedProvider: "hudl-sportscode",
+      expected: [
+        "**Category:** xml-format",
+        "ALL_INSTANCES and instance",
+        "`free_text`",
+        "Up to 10 decimal places",
+      ],
+    },
+    {
       id: "soccer-extended-probability-alias",
       args: {
         query: "win probability momentum timeline probabilities game state chart",

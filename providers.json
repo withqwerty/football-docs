@@ -126,6 +126,23 @@
       ],
       "last_crawled": "2026-06-03"
     },
+    "hudl-sportscode": {
+      "description": "Hudl Sportscode video coding software: the Sportscode XML timeline format (instances, labels, label groups, rows), its import and export routes, and how Opta, Wyscout and kloppy data reach a timeline",
+      "display_name": "Hudl Sportscode",
+      "aliases": ["sportscode", "sportscode-xml", "hudl-sportscode-xml", "sportstec"],
+      "access_level": "public-format-docs",
+      "licence_status": "Hudl's Sportscode manual and support centre articles are public and need no login (checked 2026-11-30). Hudl publishes no licence for reusing them, so the docs restate facts in tables with short quotes. Sportscode itself is commercial software; it has no public API.",
+      "public_safety_notes": "Document the file format and import/export steps from Hudl's public pages and open-source code only. No customer timelines, packages or provider data files. The manual describes Sportscode 10.0; newer menus come from the support centre, and each doc says which.",
+      "version": "Manual: Sportscode 10.0; support articles last published 2026",
+      "package": null,
+      "sources": [
+        { "url": "https://www.hudl.com/support/manuals/sportscode", "type": "curated", "note": "Sportscode manual (version 10.0); server-rendered pages, including the XML Edit List import page that defines the format" },
+        { "url": "https://support.hudl.com/s/article/import-or-export-a-sportscode-xml-sportscode", "type": "curated", "note": "Hudl support centre (Salesforce Experience site); article bodies load through the guest Aura endpoint, which scripts/check_upstream.py reads. Typed curated so a crawl leaves the hand-written docs alone" },
+        { "url": "https://github.com/PySport/kloppy/blob/v3.19.1/kloppy/infra/serializers/code/sportscode.py", "type": "curated", "note": "kloppy's Sportscode XML reader and writer" },
+        { "type": "curated", "note": "Format reference, import routes, identity and provenance notes written from the sources above, read 2026-11-30" }
+      ],
+      "last_crawled": "2026-11-30"
+    },
     "sportmonks": {
       "description": "REST API for football fixtures, standings, and events",
       "display_name": "SportMonks",

@@ -242,6 +242,160 @@
       "sha256": "c8dd85e688e01b993d0c213a5399ee0f4d7d620d224fd95d2c1653b39cba6ae8"
     },
     {
+      "url": "https://www.hudl.com/support/manuals/sportscode/introduction/quick-reference/common-sportscode-terms",
+      "kind": "html",
+      "sha256": "1d9f10777779f34762c5eff37658caac3d1cde5f8dbef883451e8a1494389ea5"
+    },
+    {
+      "url": "https://www.hudl.com/support/manuals/sportscode/code/importing-files/xml-edit-list",
+      "kind": "html",
+      "sha256": "0272de584b7baa49eaa81aa545ed7565d84e6e690738b86d5980713422dd9092"
+    },
+    {
+      "url": "https://www.hudl.com/support/manuals/sportscode/code/importing-files/overview",
+      "kind": "html",
+      "sha256": "e71ba58cfeecc20783c06be73b73f50c08ae08b5a7127467c124d32ac9db8fa1"
+    },
+    {
+      "url": "https://www.hudl.com/support/manuals/sportscode/code/importing-files/opta-football",
+      "kind": "html",
+      "sha256": "debfa828b86a04ce42d019f6baabb4ff14e7e42cac264a2abae3522639abfd01"
+    },
+    {
+      "url": "https://support.hudl.com/s/article/import-or-export-a-sportscode-xml-sportscode",
+      "kind": "html",
+      "sha256": "6b082fe54bc481256400506a9eff71a90d6495eb9cb77cf4e0e1af6a4c8dc8d6"
+    },
+    {
+      "url": "https://www.hudl.com/support/manuals/sportscode/introduction/overview-and-installation/sportscode-setup-requirements",
+      "docs": [
+        "docs/hudl-sportscode/overview.md"
+      ],
+      "note": "cited inline (not as source_url) by the Hudl Sportscode docs",
+      "kind": "html",
+      "sha256": "7735e0c7854594b70653ab9c07ef3461632c5089be57f43c5a596010099ad889"
+    },
+    {
+      "url": "https://www.hudl.com/support/manuals/sportscode/introduction/overview-and-installation/sportscode-overview",
+      "docs": [
+        "docs/hudl-sportscode/data-provenance.md"
+      ],
+      "note": "cited inline (not as source_url) by the Hudl Sportscode docs",
+      "kind": "html",
+      "sha256": "68842ac7575a4e4aacf86ec5d7e13e2c9d4da9a7176aea4c77ce7488b2722b32"
+    },
+    {
+      "url": "https://www.hudl.com/support/manuals/sportscode/distribute/exporting-data-files/xml-edit-list",
+      "docs": [
+        "docs/hudl-sportscode/xml-format.md",
+        "docs/hudl-sportscode/import-export.md"
+      ],
+      "note": "cited inline (not as source_url) by the Hudl Sportscode docs",
+      "kind": "html",
+      "sha256": "16ed7126da8b0701d0f70be6782254d13c931fd62fe285c92a6c5b2a436c4fa6"
+    },
+    {
+      "url": "https://www.hudl.com/support/manuals/sportscode/code/importing-files/edit-list",
+      "docs": [
+        "docs/hudl-sportscode/import-export.md"
+      ],
+      "note": "cited inline (not as source_url) by the Hudl Sportscode docs",
+      "kind": "html",
+      "sha256": "c452688a16e37e7298e2d662eb654617fcc9018dc28bb129e4a35f4c568f9148"
+    },
+    {
+      "url": "https://www.hudl.com/support/manuals/sportscode/code/importing-files/set-directory-for-auto-xml-import",
+      "docs": [
+        "docs/hudl-sportscode/import-export.md"
+      ],
+      "note": "cited inline (not as source_url) by the Hudl Sportscode docs",
+      "kind": "html",
+      "sha256": "375bbe96c42760743de6faff23706f3beaaddcce76cf643a4159269bc1554905"
+    },
+    {
+      "url": "https://www.hudl.com/support/manuals/sportscode/code/importing-files/reload-auto-xml-import",
+      "docs": [
+        "docs/hudl-sportscode/import-export.md"
+      ],
+      "note": "cited inline (not as source_url) by the Hudl Sportscode docs",
+      "kind": "html",
+      "sha256": "6960bb80494265a0706800a244a3497baa582a3171d0e5a748cbe30563655728"
+    },
+    {
+      "url": "https://www.hudl.com/support/manuals/sportscode/review-and-analyze/movie-playback/open-a-timeline-with-any-sportstec-xml",
+      "docs": [
+        "docs/hudl-sportscode/import-export.md"
+      ],
+      "note": "cited inline (not as source_url) by the Hudl Sportscode docs",
+      "kind": "html",
+      "sha256": "bbc1775901fa893596c63733160aeaba7204f7c498ff933e7d3614e0a0ae5b52"
+    },
+    {
+      "url": "https://www.hudl.com/support/manuals/sportscode/code/importing-files/amisco-data",
+      "docs": [
+        "docs/hudl-sportscode/import-export.md",
+        "docs/hudl-sportscode/third-party-data.md"
+      ],
+      "note": "cited inline (not as source_url) by the Hudl Sportscode docs",
+      "kind": "html",
+      "sha256": "4947a9c2b7a7ee188586223b4f268e5ae9e95de363a52c5f9516fa6faade1518"
+    },
+    {
+      "url": "https://support.hudl.com/s/article/align-data-and-video",
+      "docs": [
+        "docs/hudl-sportscode/import-export.md"
+      ],
+      "note": "cited inline (not as source_url) by the Hudl Sportscode docs",
+      "kind": "html",
+      "sha256": "b8ab06b8851c868b0faafa4ed0c7137521f53bebb6a8782923b277fe802c3470"
+    },
+    {
+      "url": "https://support.hudl.com/s/article/import-custom-data-from-a-sportscode-xml",
+      "docs": [
+        "docs/hudl-sportscode/import-export.md"
+      ],
+      "note": "cited inline (not as source_url) by the Hudl Sportscode docs",
+      "kind": "html",
+      "sha256": "51ea4d605fdca9e21492a508afc6f35de9e028fb0e9a9d553dc4b697a147236f"
+    },
+    {
+      "url": "https://support.hudl.com/s/article/download-a-hudl-sportscode-xml-from-wyscout",
+      "docs": [
+        "docs/hudl-sportscode/third-party-data.md"
+      ],
+      "note": "cited inline (not as source_url) by the Hudl Sportscode docs",
+      "kind": "html",
+      "sha256": "1db52d8ba185600a4e9f91e17b326eba04ad9fc102c731945b8a53ae56ca7f3d"
+    },
+    {
+      "url": "https://support.hudl.com/s/article/customize-your-xml-download-wyscout",
+      "docs": [
+        "docs/hudl-sportscode/third-party-data.md"
+      ],
+      "note": "cited inline (not as source_url) by the Hudl Sportscode docs",
+      "kind": "html",
+      "sha256": "b2f598ab66988596ec695cfdcf5467a60978416b491820467657f97b79c5af33"
+    },
+    {
+      "url": "https://www.hudl.com/products/sportscode/tiers",
+      "docs": [
+        "docs/hudl-sportscode/overview.md"
+      ],
+      "note": "cited inline (not as source_url) by the Hudl Sportscode docs",
+      "kind": "html",
+      "sha256": "9b5a6af5b280b5aa5e63c32031bbd01b2be9af611d62a05a0cdc38fdc5f86800"
+    },
+    {
+      "url": "https://www.hudl.com/releases/insight/2025-08-13",
+      "docs": [
+        "docs/hudl-sportscode/xml-format.md",
+        "docs/hudl-sportscode/import-export.md"
+      ],
+      "note": "cited inline (not as source_url) by the Hudl Sportscode docs",
+      "kind": "html",
+      "sha256": "9b9eee4e6e0fe022848767ab498951ce0afe7c17105aaa1cbff6f3f089a66b93"
+    },
+    {
       "url": "https://www.premierleague.com/en/news/106533",
       "kind": "html",
       "sha256": "b1b522a0dc6ae5a9663f26c45b8e85377878dfe2fa49f342e1ee0630503f91c0"
