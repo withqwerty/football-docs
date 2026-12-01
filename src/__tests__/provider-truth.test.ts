@@ -181,6 +181,7 @@ describe("provider docs are grounded in the vendor's OpenAPI spec", () => {
     "catapult",
     "teamworks-ams",
     "polar-team-pro",
+    "smrt-stats",
   ];
 
   it.each(PATH_CITING)("%s docs actually cite endpoints, so the check is not vacuous", (provider) => {

@@ -781,6 +781,38 @@
         }
       ],
       "last_crawled": "2026-11-30"
+    },
+    "smrt-stats": {
+      "description": "Football video scouting and analysis platform; Public API v1 for competitions, seasons, fixtures, squads, players, match event feeds, per-match team and player statistics, a live match analysis, change feeds and match video",
+      "display_name": "SMRT Stats",
+      "aliases": [
+        "smrtstats",
+        "smrt",
+        "smrt-stats-api",
+        "smrt-stats-public-api"
+      ],
+      "access_level": "public-api-docs",
+      "licence_status": "The API reference at public-api.smrtstats.com/docs and the OpenAPI document at /openapi.json are public and need no login; robots.txt allows everything (checked 2026-12-01). Neither states a licence, and the OpenAPI document has no license field. SMRT Stats contacted football-docs to be included; its written permission to index and republish the documentation is pending. Calling the API needs an account and a bearer token from public-api.smrtstats.com/dashboard/tokens; access can be limited to certain competitions.",
+      "public_safety_notes": "Player records include personal data (names, birth date, height, weight, gender, nationality, image URL). Document field names and types only; never include player payloads. The reference pages' example responses hold placeholder values only and are not reproduced. providerId is undocumented: do not present it as another provider's ID. Endpoint claims are validated in CI against data/provider-truth/smrt-stats.openapi.json, from specs/smrt-stats/openapi.json; the spec has no response fields, so field tables come from the reference pages (scripts/extract_smrt_stats_reference.py).",
+      "version": "SMRT Stats Public API v1 (OpenAPI 1.0.0)",
+      "package": null,
+      "sources": [
+        {
+          "url": "https://public-api.smrtstats.com/openapi.json",
+          "type": "openapi",
+          "note": "Public OpenAPI 3.0.0 document: 36 GET operations and their parameters; responses use one generic schema. Mirrored at specs/smrt-stats/openapi.json"
+        },
+        {
+          "url": "https://public-api.smrtstats.com/docs",
+          "type": "api_docs",
+          "note": "One HTML reference page per endpoint (34 pages) with parameter and response-attribute tables; scripts/extract_smrt_stats_reference.py converts them into docs/smrt-stats/endpoint-*.md"
+        },
+        {
+          "type": "curated",
+          "note": "Access, endpoint inventory, identity and provenance docs from the OpenAPI description and the reference pages, read 2026-12-01"
+        }
+      ],
+      "last_crawled": "2026-12-01"
     }
   },
   "not_indexed": {

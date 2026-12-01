@@ -1,0 +1,2127 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "SMRT Stats Public API",
+        "description": "Interactive documentation for the SMRT Stats Public API. Every endpoint except Health needs your API token.\n\n## How to use your token\n\n1. Sign in at [public-api.smrtstats.com/dashboard/tokens](https://public-api.smrtstats.com/dashboard/tokens) and click **Copy token**. If the page says your token cannot be shown again, click **Generate new token** and copy the new one.\n2. Click **Authorize** at the top right of this page, paste the token on its own (without the word Bearer), click **Authorize** and then **Close**. If you opened this page through **Swagger documentation** on the Tokens page, the token is already filled in and you can skip this step.\n3. Open an endpoint, click **Try it out**, fill in the parameters and click **Execute**. Swagger sends the token for you and shows the curl command, the request URL and the response.\n\nIn your own code, send the token on every request in the `Authorization` header:\n\n```\ncurl -H \"Authorization: Bearer <your token>\" \"https://public-api.smrtstats.com/api/v1/datas/live-analysis/719279?format=json\"\n```\n\nWithout a token, or with an invalid one, the answer is 401. If your account's access is limited (to certain competitions, for example), requests outside it answer 403 and lists include only what you can reach. Generating a new token on the Tokens page replaces the previous one at once.\n\n## Live analysis\n\nThe live analysis of a match, during the match and after it, is under **Live analysis**: one endpoint whose `include` parameter picks the parts you need (team data, players data, advanced data), the raw live event feed, and the advanced parameters.\n\nJSON endpoints accept `case=camelCase` (default) or `case=snake_case`; see each endpoint for its required query parameters.",
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "/api",
+            "description": "Current application host"
+        }
+    ],
+    "paths": {
+        "/up": {
+            "get": {
+                "tags": [
+                    "Health"
+                ],
+                "summary": "Check application health",
+                "operationId": "healthCheck",
+                "responses": {
+                    "200": {
+                        "description": "Application is healthy",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "required": [
+                                        "up"
+                                    ],
+                                    "properties": {
+                                        "up": {
+                                            "type": "boolean",
+                                            "example": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": []
+            },
+            "servers": [
+                {
+                    "url": "/",
+                    "description": "Application root"
+                }
+            ]
+        },
+        "/v1/auth/me": {
+            "get": {
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Get the authenticated user",
+                "operationId": "currentUser",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Case"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Authenticated user",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiDocument"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthenticated",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/v1/datas/advanced-parameters/{id}": {
+            "get": {
+                "tags": [
+                    "Live analysis",
+                    "Data API"
+                ],
+                "summary": "Get advanced match parameters",
+                "operationId": "showAdvancedParameters",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Match ID, for example 719279",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1
+                        },
+                        "example": 719279
+                    },
+                    {
+                        "$ref": "#/components/parameters/Format"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Case"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Advanced parameters",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiDocument"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/v1/datas/bio/{competition_id}/{season_id}": {
+            "get": {
+                "tags": [
+                    "Data API"
+                ],
+                "summary": "Get competition and season biographies",
+                "operationId": "showBio",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/CompetitionPathId"
+                    },
+                    {
+                        "$ref": "#/components/parameters/SeasonPathId"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Format"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Case"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Biography document",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiDocument"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/v1/datas/competition": {
+            "get": {
+                "tags": [
+                    "Data API"
+                ],
+                "summary": "Get a competition by query parameter",
+                "operationId": "showCompetitionByQuery",
+                "parameters": [
+                    {
+                        "name": "competition_id",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "$ref": "#/components/parameters/Format"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Case"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Competition document",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiDocument"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/v1/datas/competition-delta": {
+            "get": {
+                "tags": [
+                    "Data API"
+                ],
+                "summary": "List competition changes",
+                "operationId": "listCompetitionDeltas",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Format"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Lang"
+                    },
+                    {
+                        "$ref": "#/components/parameters/FromDate"
+                    },
+                    {
+                        "$ref": "#/components/parameters/ToDate"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Page"
+                    },
+                    {
+                        "$ref": "#/components/parameters/PerPage"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Case"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Competition changes",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiDocument"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/v1/datas/competition-null": {
+            "get": {
+                "tags": [
+                    "Data API"
+                ],
+                "summary": "List matches without a competition",
+                "operationId": "listCompetitionNull",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Format"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Page"
+                    },
+                    {
+                        "$ref": "#/components/parameters/PerPage"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Case"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Match IDs",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiDocument"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/v1/datas/competitions": {
+            "get": {
+                "tags": [
+                    "Data API"
+                ],
+                "summary": "List competitions",
+                "operationId": "listCompetitions",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Format"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Page"
+                    },
+                    {
+                        "$ref": "#/components/parameters/ReferencePerPage"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Case"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Competitions",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiDocument"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/v1/datas/competitions/{competition_id}": {
+            "get": {
+                "tags": [
+                    "Data API"
+                ],
+                "summary": "Get a competition by ID",
+                "operationId": "showCompetition",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/CompetitionPathId"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Format"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Case"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Competition",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiDocument"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/v1/datas/countries": {
+            "get": {
+                "tags": [
+                    "Data API"
+                ],
+                "summary": "List countries",
+                "operationId": "listCountries",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Format"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Page"
+                    },
+                    {
+                        "$ref": "#/components/parameters/PerPage"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Case"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Countries",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiDocument"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/v1/datas/db": {
+            "get": {
+                "tags": [
+                    "Data API"
+                ],
+                "summary": "Get database health status",
+                "operationId": "databaseHealth",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Case"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Health status",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiDocument"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/v1/datas/events/live/{id}": {
+            "get": {
+                "tags": [
+                    "Live analysis",
+                    "Data API"
+                ],
+                "summary": "Get live match events",
+                "description": "xG (expected goals) and all smrtIndex metrics are excluded from every response format.",
+                "operationId": "showLiveEvents",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Match ID, for example 719279",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1
+                        },
+                        "example": 719279
+                    },
+                    {
+                        "$ref": "#/components/parameters/Format"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Case"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Live events",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiDocument"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/v1/datas/events/stats/{match_id}": {
+            "get": {
+                "tags": [
+                    "Data API"
+                ],
+                "summary": "Get event statistics",
+                "description": "xG (expected goals) and all smrtIndex metrics are excluded from every response format.",
+                "operationId": "showEventStatistics",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/MatchId"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Lng"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Case"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Event statistics",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiDocument"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/v1/datas/events/{id}": {
+            "get": {
+                "tags": [
+                    "Data API"
+                ],
+                "summary": "Get match event feed",
+                "description": "Returns paginated match event markers with event identifiers, coordinates, players and match context. Supports JSON, CSV and XML responses. A match with no usable events still answers 200, carrying matchStatus, matchStatusReason and statusMessage instead of the feed. 404 means the match itself was not found. Scores are null until the analysis has produced them; hasFinalScore says which it is.",
+                "operationId": "showDataEvents",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Id"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Format"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Mirrored"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Page"
+                    },
+                    {
+                        "$ref": "#/components/parameters/PerPage"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Case"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Match event feed",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiDocument"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/v1/datas/fixtures/{season_id}": {
+            "get": {
+                "tags": [
+                    "Data API"
+                ],
+                "summary": "List fixtures for a season",
+                "description": "Each fixture carries matchStatus: 1 not started, 8 in progress, 9 delivered, 10 rejected (final), 11 on hold, 12 no detailed match data. matchStatusReason explains 10 and 11. A fixture moves 1 to 8 to 9 as work progresses and 9 does not go back; 10 is final and there is nothing to wait for; 11 means work is paused and may resume; 12 means the fixture is in our calendar but no detailed match data is available for it, and is not final: if data becomes available the fixture rejoins the normal sequence. matchStatus describes our analysis, not the score: a fixture can carry a final score while matchStatus is 1 or 12, and hasFinalScore is the field that speaks for the score.",
+                "operationId": "listDataFixtures",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/SeasonPathId"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Format"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Page"
+                    },
+                    {
+                        "$ref": "#/components/parameters/PerPage"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Case"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Fixtures",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiDocument"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/v1/datas/live-analysis/{id}": {
+            "get": {
+                "tags": [
+                    "Live analysis",
+                    "Data API"
+                ],
+                "summary": "Get the live analysis of a match",
+                "description": "The whole live analysis of one match in one document, during the match and after it: status and clock, teams, per-minute momentum, timeline, fifteen-minute dynamics, possession, lineups, per-player metrics, goals, discipline and attacking, every section computed from the live tagging stream of the match itself. The discipline section holds the referee indices of the match, each side's fouls, fouls won, cards and offsides with its aggression and discipline ratios, and every foul in order with its clock, the players involved and the card it drew. The attacking section holds each side's advanced attacking parameters as numerator, denominator and ratio; the numbers are the same as those of the advanced-parameters endpoint, and like there the possession count counts every possession marker, start and end. Momentum net is home minus away. Two limits of that source are worth knowing before building against it: the pitch positions in lineups are the tagged starting slots replayed through substitutions and dismissals, not tracked or averaged positions, and the stream carries no event coordinates and no pass recipients, so there is no shot map, no heat map and no passing network, and no body part or pitch zone behind a goal. Poll it with If-None-Match: send back the ETag of the last 200 and expect 304 with an empty body while nothing has changed. Cache-Control says how long the document is good for, five seconds while the match is live and three hundred seconds once it is not, and this endpoint allows 240 requests a minute for the token instead of the 60 the other Data API routes share. The body is snake_case at the source: case=snake_case returns it exactly as published, while the default camelCase also rewrites the data keys of the maps inside it (the dynamics bucket keys 0-15 and 30-45+ become 015 and 3045+, the possession duration buckets 0_10 and over_45 become 010 and over45).",
+                "operationId": "showLiveAnalysis",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Match ID, for example 719279",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1
+                        },
+                        "example": 719279
+                    },
+                    {
+                        "$ref": "#/components/parameters/Format"
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "description": "Comma-separated list of sections to return: momentum, timeline, dynamics, possession, lineups, players, goals, discipline, attacking. status, teams and match are always present; without include every section is returned. Unknown names are rejected with 422. Pick a ready-made selection from the examples.",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "team": {
+                                "summary": "Team data",
+                                "value": "dynamics,possession,momentum"
+                            },
+                            "players": {
+                                "summary": "Players data",
+                                "value": "players,lineups"
+                            },
+                            "advanced": {
+                                "summary": "Advanced data",
+                                "value": "attacking,discipline"
+                            },
+                            "timeline": {
+                                "summary": "Momentum and timeline",
+                                "value": "momentum,timeline"
+                            },
+                            "everything": {
+                                "summary": "Everything",
+                                "value": ""
+                            }
+                        }
+                    },
+                    {
+                        "name": "segments",
+                        "in": "query",
+                        "description": "Add the raw possession segments to the possession section. Off by default because the segment list is the largest part of the document.",
+                        "schema": {
+                            "type": "boolean",
+                            "default": false
+                        }
+                    },
+                    {
+                        "$ref": "#/components/parameters/Case"
+                    },
+                    {
+                        "name": "If-None-Match",
+                        "in": "header",
+                        "description": "Entity tag of the copy the client already has, taken from the ETag header of the last 200. A match answers 304 with no body.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Live analysis document. The example shows only the parts that are always present; every section named in include follows them.",
+                        "headers": {
+                            "ETag": {
+                                "description": "Weak entity tag of this representation, for example W/\"json.camelCase~la:v4:719279:1f902ecd821e\". It is qualified by the case and format that were asked for and by the section selection of include and segments, so a tag taken with one representation never matches a request made with another. Treat it as an opaque string and send it back in If-None-Match.",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            },
+                            "Cache-Control": {
+                                "description": "public, max-age=5 while the match is live; public, max-age=300 once it is not.",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiDocument"
+                                },
+                                "example": {
+                                    "matchId": 719279,
+                                    "meta": {
+                                        "generatedAt": "2026-10-07T10:00:00+00:00",
+                                        "definitionsVersion": 4,
+                                        "lastMarkerId": 896962,
+                                        "markerCount": 1618,
+                                        "etag": "W/\"json.camelCase~la:v4:719279:3cf6df7f486a\"",
+                                        "resolutionSeconds": 60,
+                                        "bucketMinutes": 15,
+                                        "sections": [
+                                            "status",
+                                            "teams",
+                                            "match",
+                                            "momentum",
+                                            "timeline",
+                                            "dynamics",
+                                            "possession",
+                                            "lineups",
+                                            "players",
+                                            "goals",
+                                            "discipline",
+                                            "attacking"
+                                        ]
+                                    },
+                                    "match": {
+                                        "date": "2026-04-05T00:00:00+00:00",
+                                        "season": {
+                                            "id": 4048,
+                                            "title": "India. Super League"
+                                        }
+                                    },
+                                    "status": {
+                                        "phase": "finished",
+                                        "isLive": false,
+                                        "analyseStatus": 3,
+                                        "currentHalf": 2,
+                                        "clock": {
+                                            "half": 2,
+                                            "second": 3178,
+                                            "display": "90+8'",
+                                            "regulationMinute": 97.97,
+                                            "timelineMinute": 102
+                                        },
+                                        "score": {
+                                            "home": 2,
+                                            "away": 0
+                                        },
+                                        "playedMinutes": 103
+                                    },
+                                    "teams": {
+                                        "home": {
+                                            "teamId": 25647,
+                                            "squadId": 1573711,
+                                            "name": "Sporting Club Delhi",
+                                            "shortName": "SC Delhi",
+                                            "logo": "teams/2YV0taIhMmlcJIO0Fl6RFTNiTVnt6vu7dfDfQsGF.png",
+                                            "logoUrl": "https://api-v1.smrtstats.com/storage/teams/2YV0taIhMmlcJIO0Fl6RFTNiTVnt6vu7dfDfQsGF.png",
+                                            "color": "#ff0000",
+                                            "colorNumber": "#ffffff"
+                                        },
+                                        "away": {
+                                            "teamId": 317,
+                                            "squadId": 1573712,
+                                            "name": "Kerala Blasters",
+                                            "shortName": "Kerala Blasters",
+                                            "logo": "pics/teams/Kerala.png",
+                                            "logoUrl": "https://api-v0.smrtstats.com/media/pics/teams/Kerala.png",
+                                            "color": "#ffffff",
+                                            "colorNumber": "#000000"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "304": {
+                        "description": "Not modified: the If-None-Match tag still matches the current document, so no body is returned"
+                    },
+                    "401": {
+                        "description": "Unauthenticated",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Competition or service access denied",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Match not found, or it carries no live tagging data to analyse (LIVE_ANALYSIS_DATA_NOT_AVAILABLE)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "408": {
+                        "description": "The live-analysis service did not answer in time (LIVE_ANALYSIS_FEED_TIMEOUT)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Invalid path or query parameter, including an unknown section name in include; an upstream refusal travels on unchanged as LIVE_ANALYSIS_FEED_REJECTED",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Rate limited: this endpoint allows 240 requests a minute for the token",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "502": {
+                        "description": "The live-analysis service answered with an unexpected response (LIVE_ANALYSIS_FEED_RESPONSE_ERROR)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "The live-analysis service could not be reached (LIVE_ANALYSIS_FEED_UNAVAILABLE)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/v1/datas/match-delta": {
+            "get": {
+                "tags": [
+                    "Data API"
+                ],
+                "summary": "List match changes",
+                "description": "Returns matches changed in the window, including delivery-state transitions, so this feed can be polled for matches becoming delivered or rejected. The window honours the time you send. matchStatusReason is not published here.",
+                "operationId": "listMatchDeltas",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Format"
+                    },
+                    {
+                        "$ref": "#/components/parameters/FromDate"
+                    },
+                    {
+                        "$ref": "#/components/parameters/ToDate"
+                    },
+                    {
+                        "$ref": "#/components/parameters/SeasonId"
+                    },
+                    {
+                        "$ref": "#/components/parameters/CompetitionId"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Page"
+                    },
+                    {
+                        "$ref": "#/components/parameters/PerPage"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Case"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Match changes",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiDocument"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/v1/datas/player-delta": {
+            "get": {
+                "tags": [
+                    "Data API"
+                ],
+                "summary": "List player changes",
+                "operationId": "listPlayerDeltas",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Format"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Lang"
+                    },
+                    {
+                        "$ref": "#/components/parameters/FromDate"
+                    },
+                    {
+                        "$ref": "#/components/parameters/ToDate"
+                    },
+                    {
+                        "$ref": "#/components/parameters/SeasonId"
+                    },
+                    {
+                        "$ref": "#/components/parameters/CompetitionId"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Page"
+                    },
+                    {
+                        "$ref": "#/components/parameters/PerPage"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Case"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Player changes",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiDocument"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/v1/datas/player-statistics/{match_id}": {
+            "get": {
+                "tags": [
+                    "Data API"
+                ],
+                "summary": "Get player parameter statistics for a match",
+                "description": "Values come from the SMRT Stats statistics engine once a match has been analysed; the lists are empty until then. Each parameter carries its match total, a split by half (extra time and the penalty shootout separately), eight 15-minute periods and fourteen pitch zones seen from the team's own attacking direction. halves, periods and zones are null for a parameter that is not broken down that way. See /docs for every field. xG (expected goals) and all smrtIndex metrics are excluded from every response format.",
+                "operationId": "showMatchPlayerStatistics",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/MatchId"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Format"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Case"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Player parameter statistics",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiDocument"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Match not found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/v1/datas/player-stats/{player_id}/{competition_id}": {
+            "get": {
+                "tags": [
+                    "Data API"
+                ],
+                "summary": "Get player statistics in a competition",
+                "description": "xG (expected goals) and all smrtIndex metrics are excluded from every response format.",
+                "operationId": "showPlayerStatistics",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/PlayerId"
+                    },
+                    {
+                        "$ref": "#/components/parameters/CompetitionPathId"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Format"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Lang"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Version"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Case"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Player statistics",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiDocument"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/v1/datas/players": {
+            "get": {
+                "tags": [
+                    "Data API"
+                ],
+                "summary": "List players",
+                "operationId": "listPlayers",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Format"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Page"
+                    },
+                    {
+                        "$ref": "#/components/parameters/PerPage"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Case"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Players",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiDocument"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/v1/datas/players/search": {
+            "get": {
+                "tags": [
+                    "Data API"
+                ],
+                "summary": "Search players",
+                "description": "Finds players available to the account by id, by name, or by both (both must then match). The name is matched against first name, middle name, surname, nickname and known name; every typed word must appear, in any order. Matching ignores case and accents (coric finds Ćorić and Čorić, djokovic finds Đoković, mueller finds Müller) and reads Serbian Cyrillic as Latin. Ordered by match quality (exact name, then a full name starting with the text, then a first name, surname or nickname starting with it, then word starts, then text inside a name), then player prominence. No matches is 200 with an empty items list. Records have the same fields as /v1/datas/players.",
+                "operationId": "searchPlayers",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Format"
+                    },
+                    {
+                        "name": "id",
+                        "in": "query",
+                        "description": "Player ID. Required when name is absent.",
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "name",
+                        "in": "query",
+                        "description": "Name to search for. Required when id is absent. At least two letters or digits; only the first 5 words are used.",
+                        "schema": {
+                            "type": "string",
+                            "maxLength": 100,
+                            "minLength": 2
+                        }
+                    },
+                    {
+                        "$ref": "#/components/parameters/Page"
+                    },
+                    {
+                        "$ref": "#/components/parameters/PerPage"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Case"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Matching players, best match first",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiDocument"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Neither id nor name, or an invalid value"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/v1/datas/players/{id}": {
+            "get": {
+                "tags": [
+                    "Data API"
+                ],
+                "summary": "Get player details",
+                "operationId": "showPlayer",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Id"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Format"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Case"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Player",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiDocument"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/v1/datas/season-delta": {
+            "get": {
+                "tags": [
+                    "Data API"
+                ],
+                "summary": "List season changes",
+                "operationId": "listSeasonDeltas",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Format"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Lang"
+                    },
+                    {
+                        "$ref": "#/components/parameters/FromDate"
+                    },
+                    {
+                        "$ref": "#/components/parameters/ToDate"
+                    },
+                    {
+                        "$ref": "#/components/parameters/CompetitionId"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Page"
+                    },
+                    {
+                        "$ref": "#/components/parameters/PerPage"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Case"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Season changes",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiDocument"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/v1/datas/squad/{match_id}": {
+            "get": {
+                "tags": [
+                    "Data API"
+                ],
+                "summary": "Get a match squad",
+                "operationId": "showSquad",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/MatchId"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Format"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Case"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Squad",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiDocument"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/v1/datas/stats/{id}/{entity}": {
+            "get": {
+                "tags": [
+                    "Data API"
+                ],
+                "summary": "Get match statistics",
+                "description": "xG (expected goals) and all smrtIndex metrics are excluded from every response format.",
+                "operationId": "showDataStatistics",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Id"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Entity"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Format"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Version"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Lng"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Case"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Match statistics",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiDocument"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/v1/datas/team-delta": {
+            "get": {
+                "tags": [
+                    "Data API"
+                ],
+                "summary": "List team changes",
+                "operationId": "listTeamDeltas",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Format"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Lang"
+                    },
+                    {
+                        "$ref": "#/components/parameters/FromDate"
+                    },
+                    {
+                        "$ref": "#/components/parameters/ToDate"
+                    },
+                    {
+                        "$ref": "#/components/parameters/SeasonId"
+                    },
+                    {
+                        "$ref": "#/components/parameters/CompetitionId"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Page"
+                    },
+                    {
+                        "$ref": "#/components/parameters/PerPage"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Case"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Team changes",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiDocument"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/v1/datas/team-statistics/{match_id}": {
+            "get": {
+                "tags": [
+                    "Data API"
+                ],
+                "summary": "Get team parameter statistics for a match",
+                "description": "Values come from the SMRT Stats statistics engine once a match has been analysed; the lists are empty until then. Each parameter carries its match total, a split by half (extra time and the penalty shootout separately), eight 15-minute periods and fourteen pitch zones seen from the team's own attacking direction. halves, periods and zones are null for a parameter that is not broken down that way. See /docs for every field. xG (expected goals) and all smrtIndex metrics are excluded from every response format.",
+                "operationId": "showMatchTeamStatistics",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/MatchId"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Format"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Case"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Team parameter statistics",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiDocument"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Match not found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/v1/datas/teams": {
+            "get": {
+                "tags": [
+                    "Data API"
+                ],
+                "summary": "List teams",
+                "operationId": "listTeams",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Format"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Page"
+                    },
+                    {
+                        "$ref": "#/components/parameters/PerPage"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Case"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Teams",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiDocument"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/v1/datas/teams/{id}": {
+            "get": {
+                "tags": [
+                    "Data API"
+                ],
+                "summary": "Get team details",
+                "operationId": "showTeam",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Id"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Format"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Case"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Team",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiDocument"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/v1/datas/video-delta": {
+            "get": {
+                "tags": [
+                    "Data API"
+                ],
+                "summary": "List video changes",
+                "operationId": "listVideoDeltas",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Format"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Lang"
+                    },
+                    {
+                        "$ref": "#/components/parameters/FromDate"
+                    },
+                    {
+                        "$ref": "#/components/parameters/ToDate"
+                    },
+                    {
+                        "$ref": "#/components/parameters/SeasonId"
+                    },
+                    {
+                        "$ref": "#/components/parameters/CompetitionId"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Page"
+                    },
+                    {
+                        "$ref": "#/components/parameters/PerPage"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Case"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Video changes",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiDocument"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/v1/datas/year-season": {
+            "get": {
+                "tags": [
+                    "Data API"
+                ],
+                "summary": "List year seasons",
+                "operationId": "listYearSeasons",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Format"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Lang"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Page"
+                    },
+                    {
+                        "$ref": "#/components/parameters/ReferencePerPage"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Case"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Year seasons",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiDocument"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/v1/advanced-videos/{match_id}": {
+            "get": {
+                "tags": [
+                    "Advanced Video API"
+                ],
+                "summary": "Get advanced match video data",
+                "operationId": "showAdvancedMatchVideo",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/MatchId"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Format"
+                    },
+                    {
+                        "$ref": "#/components/parameters/StartSec"
+                    },
+                    {
+                        "$ref": "#/components/parameters/EndSec"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Mirrored"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Case"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Advanced video data",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiDocument"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/v1/videos/events/video/{match_id}": {
+            "get": {
+                "tags": [
+                    "Video API"
+                ],
+                "summary": "Get video events for a match",
+                "description": "Returns paginated match event markers with event identifiers, coordinates and related video links. Supports JSON, CSV and XML responses.",
+                "operationId": "showVideoEvents",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/MatchId"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Lang"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Format"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Version"
+                    },
+                    {
+                        "$ref": "#/components/parameters/OffsetStart"
+                    },
+                    {
+                        "$ref": "#/components/parameters/OffsetEnd"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Page"
+                    },
+                    {
+                        "$ref": "#/components/parameters/PerPage"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Case"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Video events",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiDocument"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/v1/videos/fixturesv/{season_id}": {
+            "get": {
+                "tags": [
+                    "Video API"
+                ],
+                "summary": "List fixtures with available videos",
+                "operationId": "listVideoFixtures",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/SeasonPathId"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Format"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Page"
+                    },
+                    {
+                        "$ref": "#/components/parameters/PerPage"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Case"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Video fixtures",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiDocument"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/v1/videos/{match_id}": {
+            "get": {
+                "tags": [
+                    "Video API"
+                ],
+                "summary": "Get match video data",
+                "operationId": "showMatchVideo",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/MatchId"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Format"
+                    },
+                    {
+                        "$ref": "#/components/parameters/StartSec"
+                    },
+                    {
+                        "$ref": "#/components/parameters/EndSec"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Case"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Match video data",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiDocument"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "ApiDocument": {
+                "description": "Successful JSON response. Key style follows the `case` query parameter.",
+                "type": "object",
+                "additionalProperties": true
+            },
+            "Error": {
+                "description": "Every error carries a machine-readable code: UNAUTHENTICATED (401), DATA_API_ACCESS_DENIED or COMPETITION_ACCESS_DENIED (403), MATCH_NOT_FOUND or SEASON_NOT_FOUND (404).",
+                "required": [
+                    "message",
+                    "code",
+                    "errors"
+                ],
+                "properties": {
+                    "message": {
+                        "type": "string"
+                    },
+                    "code": {
+                        "type": "string"
+                    },
+                    "errors": {
+                        "type": "object",
+                        "additionalProperties": true
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "parameters": {
+            "Case": {
+                "name": "case",
+                "in": "query",
+                "description": "JSON response key style",
+                "schema": {
+                    "type": "string",
+                    "default": "camelCase",
+                    "enum": [
+                        "camelCase",
+                        "snake_case"
+                    ]
+                }
+            },
+            "Format": {
+                "name": "format",
+                "in": "query",
+                "description": "Response format",
+                "required": true,
+                "schema": {
+                    "type": "string",
+                    "default": "json",
+                    "enum": [
+                        "json",
+                        "csv",
+                        "xml"
+                    ]
+                }
+            },
+            "Page": {
+                "name": "page",
+                "in": "query",
+                "schema": {
+                    "type": "integer",
+                    "default": 1,
+                    "minimum": 1
+                }
+            },
+            "PerPage": {
+                "name": "perPage",
+                "in": "query",
+                "schema": {
+                    "type": "integer",
+                    "default": 20,
+                    "maximum": 100,
+                    "minimum": 1
+                }
+            },
+            "ReferencePerPage": {
+                "name": "perPage",
+                "in": "query",
+                "schema": {
+                    "type": "integer",
+                    "default": 20,
+                    "maximum": 500,
+                    "minimum": 1
+                }
+            },
+            "FromDate": {
+                "name": "fromDate",
+                "in": "query",
+                "required": true,
+                "schema": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}$",
+                    "example": "2026-08-01T00:00"
+                }
+            },
+            "ToDate": {
+                "name": "toDate",
+                "in": "query",
+                "required": true,
+                "schema": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}$",
+                    "example": "2026-08-03T00:00"
+                }
+            },
+            "Lang": {
+                "name": "lang",
+                "in": "query",
+                "schema": {
+                    "type": "string",
+                    "default": "en",
+                    "maxLength": 10,
+                    "minLength": 1
+                }
+            },
+            "Lng": {
+                "name": "lng",
+                "in": "query",
+                "schema": {
+                    "type": "string",
+                    "default": "en",
+                    "maxLength": 10,
+                    "minLength": 1
+                }
+            },
+            "SeasonId": {
+                "name": "seasonId",
+                "in": "query",
+                "schema": {
+                    "type": "integer",
+                    "minimum": 1
+                }
+            },
+            "CompetitionId": {
+                "name": "competitionId",
+                "in": "query",
+                "schema": {
+                    "type": "integer",
+                    "minimum": 1
+                }
+            },
+            "Mirrored": {
+                "name": "mirrored",
+                "in": "query",
+                "schema": {
+                    "type": "boolean",
+                    "default": false
+                }
+            },
+            "Version": {
+                "name": "version",
+                "in": "query",
+                "schema": {
+                    "type": "integer",
+                    "minimum": 1
+                }
+            },
+            "StartSec": {
+                "name": "startSec",
+                "in": "query",
+                "schema": {
+                    "type": "integer",
+                    "minimum": 0
+                }
+            },
+            "EndSec": {
+                "name": "endSec",
+                "in": "query",
+                "schema": {
+                    "type": "integer",
+                    "minimum": 0
+                }
+            },
+            "OffsetStart": {
+                "name": "offsetStart",
+                "in": "query",
+                "required": true,
+                "schema": {
+                    "type": "integer",
+                    "minimum": 0
+                }
+            },
+            "OffsetEnd": {
+                "name": "offsetEnd",
+                "in": "query",
+                "required": true,
+                "schema": {
+                    "type": "integer",
+                    "minimum": 0
+                }
+            },
+            "Id": {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                    "type": "integer",
+                    "minimum": 1
+                }
+            },
+            "MatchId": {
+                "name": "match_id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                    "type": "integer",
+                    "minimum": 1
+                }
+            },
+            "SeasonPathId": {
+                "name": "season_id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                    "type": "integer",
+                    "minimum": 1
+                }
+            },
+            "CompetitionPathId": {
+                "name": "competition_id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                    "type": "integer",
+                    "minimum": 1
+                }
+            },
+            "PlayerId": {
+                "name": "player_id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                    "type": "integer",
+                    "minimum": 1
+                }
+            },
+            "Entity": {
+                "name": "entity",
+                "in": "path",
+                "required": true,
+                "schema": {
+                    "type": "string",
+                    "enum": [
+                        "players",
+                        "team",
+                        "teams"
+                    ]
+                }
+            }
+        },
+        "securitySchemes": {
+            "bearerAuth": {
+                "type": "http",
+                "description": "Your API token from https://public-api.smrtstats.com/dashboard/tokens. Paste the token on its own; Swagger adds the Bearer prefix.",
+                "bearerFormat": "API token",
+                "scheme": "bearer"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Health"
+        },
+        {
+            "name": "Authentication"
+        },
+        {
+            "name": "Live analysis",
+            "description": "Live data of one match: the live analysis (pick its parts with include), the raw live event feed and the advanced parameters. Try them with match 719279 (Indian Super League) or a match from your own competitions."
+        },
+        {
+            "name": "Data API"
+        },
+        {
+            "name": "Video API"
+        },
+        {
+            "name": "Advanced Video API"
+        }
+    ]
+}

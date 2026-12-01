@@ -41,3 +41,5 @@ python3 scripts/gen_openapi_truth.py \
 python3 scripts/gen_openapi_truth.py specs/teamworks-ams/openapi.json --provider teamworks-ams
 # Polar serves no TeamPro spec file, only a Slate page rendered from one; derive from the page.
 python3 scripts/gen_slate_truth.py https://www.polar.com/teampro-api/ --provider polar-team-pro
+# SMRT Stats: paths and parameters only; response fields come from the reference pages (specs/README.md).
+python3 scripts/gen_openapi_truth.py specs/smrt-stats/openapi.json --provider smrt-stats
