@@ -308,6 +308,11 @@
       "last_crawled": "2026-07-09"
     },
     "bsd": {
+      "supplied_by_provider": {
+        "submission": "https://github.com/withqwerty/football-docs/pull/147",
+        "date": "2026-12-01"
+      },
+      "provider_manifest": "https://sports.bzzoiro.com/.well-known/football-docs.json",
       "description": "Bzzoiro Sports Data football API v2: matches, live scores, lineups, incidents, team and player match statistics, shot maps with xG, standings, squads, transfers, managers, referees and venues",
       "display_name": "BSD (Bzzoiro Sports Data)",
       "aliases": [
