@@ -158,7 +158,10 @@ neutrality.
 ## Sponsorship
 
 Individuals and companies can sponsor football-docs through
-[GitHub Sponsors](https://github.com/sponsors/withqwerty).
+[GitHub Sponsors](https://github.com/sponsors/withqwerty). Choose a
+football-docs tier, so the sponsorship goes to this project. A company that
+cannot pay through GitHub can sponsor by invoice from withqwerty Ltd: email
+getintouch@withqwerty.com. The same tiers and the same rules apply.
 
 - Sponsorship never affects inclusion, review, wording, search ranking or
   removal.
