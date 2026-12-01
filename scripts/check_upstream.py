@@ -14,8 +14,9 @@ One report from the checks that otherwise live in separate places:
    public URL and compared with the copy in specs/, byte for byte unless
    `comparable` says otherwise. Reep's snapshots are left to check_reep_live.py,
    which knows how its release stamps work.
-3. Derived truth. BeSoccer (a Postman collection) and Driblab (a Notion page)
-   publish no spec to mirror, so their truth files are regenerated from the
+3. Derived truth. BeSoccer (a Postman collection), Driblab (a Notion page) and
+   Polar Team Pro (a Slate page rendered from a spec it does not serve) publish no
+   spec to mirror, so their truth files are regenerated from the
    public source and compared with the committed ones, ignoring the `source`
    block. The committed files are restored afterwards, byte for byte.
    SkillCorner's dynamic-events truth is pinned to an open-data commit, so the
@@ -44,13 +45,18 @@ One report from the checks that otherwise live in separate places:
    a source in none of these is reported. A watched page is pinned by a sha256 of
    what it serves: the raw bytes of a PDF, canonical JSON, or the visible text of
    an HTML page. A page that renders in the browser and serves an almost empty
-   document is listed to check by hand, with its URL. Refresh the hashes with
-   `python3 scripts/check_upstream.py --pin` after reading the changed pages.
+   document is listed to check by hand, with its URL. A Hudl support article
+   (support.hudl.com/s/article/...) is such a page, so its body is read through
+   the Aura endpoint described in 4 and its visible text is hashed. Refresh the
+   hashes with `python3 scripts/check_upstream.py --pin` after reading the
+   changed pages.
 7. Metric card quotes: scripts/check-metric-sources.ts (`pnpm metrics:sources`).
-8. Live checks. scripts/check_free_sources_live.py and scripts/check_reep_live.py.
+8. Live checks. scripts/check_free_sources_live.py, scripts/check_reep_live.py and
+   scripts/check_fpl_live.py (Fantasy Premier League field paths against
+   data/fpl-observations.json).
 
 Run some sections alone with `--only`, a comma-separated list of: packages,
-specs, derived, statsbomb, recrawl, pages, metrics, free-sources, reep.
+specs, derived, statsbomb, recrawl, pages, metrics, free-sources, reep, fpl.
 
 A finding is a list of things to review, not an error in itself: bump the pin,
 refresh the snapshot or fix the doc, then run the tests.
@@ -173,17 +179,30 @@ def _extract_catapult():
     return result.stdout
 
 
+def _extract_teamworks_ams(_index_bytes):
+    # The spec is joined from every reference page the index lists, so the script
+    # fetches them itself; the index fetched by check_specs only proves it answers.
+    result = subprocess.run(
+        ["node", str(ROOT / "scripts" / "extract_teamworks_ams_openapi.mjs")],
+        capture_output=True, check=True,
+    )
+    return result.stdout
+
+
 def comparable(path, local_bytes, remote_bytes):
     """Both sides of a snapshot comparison, made stable where the publisher's output is not.
 
-    Most specs are compared byte for byte. Four are not stable or not a file:
+    Most specs are compared byte for byte. Five are not stable or not a file:
     VALD regenerates every operationId as a random GUID on each request, the
     STATSports server varies the path prefix, Hawkin publishes its spec inline
-    in an HTML page, and Catapult's is assembled from one block per reference
+    in an HTML page, Teamworks AMS publishes one small spec per reference
+    page, and Catapult's is assembled from one block per reference
     page (see specs/README.md).
     """
     if path == "hawkin-dynamics/openapi.json":
         remote_bytes = _extract_hawkin(remote_bytes)
+    if path == "teamworks-ams/openapi.json":
+        return json.loads(local_bytes), json.loads(_extract_teamworks_ams(remote_bytes))
     if path == "catapult/openapi.json":
         return json.loads(local_bytes), json.loads(_extract_catapult())
     if path.startswith("vald/"):
@@ -232,6 +251,8 @@ def check_specs():
 
 BESOCCER_COLLECTION = "https://documenter.gw.postman.com/api/collections/6414020/2s93JwM1t4"
 DRIBLAB_PAGE = "https://driblab.notion.site/Driblab-API-1-0-Guide-EN-65ce257f83b5451fb79896b01d41aede"
+# Polar renders its TeamPro OpenAPI document into a Slate page and serves no spec file.
+POLAR_TEAMPRO_PAGE = "https://www.polar.com/teampro-api/"
 
 
 def compare_regenerated(label, truth_file, command):
@@ -276,6 +297,11 @@ def check_derived_truth():
         "driblab",
         "driblab.notion.json",
         [sys.executable, "scripts/gen_notion_truth.py", DRIBLAB_PAGE, "--provider", "driblab"],
+    )
+    findings += compare_regenerated(
+        "polar-team-pro",
+        "polar-team-pro.openapi.json",
+        [sys.executable, "scripts/gen_slate_truth.py", POLAR_TEAMPRO_PAGE, "--provider", "polar-team-pro"],
     )
     findings += check_skillcorner_open_data()
     return findings
@@ -357,14 +383,19 @@ def _aura(page_html, page_path, descriptor, params):
     return action["returnValue"]
 
 
-def hudl_article_links(url_name):
-    """{drive_id: link label} from the Hudl article body."""
+def hudl_article_body(url_name):
+    """The HTML body of a Hudl support article, read through the guest Aura endpoint as the page does."""
     page_path = f"/s/article/{url_name}"
     page = fetch(HUDL_SITE + page_path).decode("utf-8")
     version_id = _aura(page, page_path, ARTICLE_VERSION_ACTION, {"urlName": url_name, "language": "en_US"})
     record = _aura(page, page_path, RECORD_FIELDS_ACTION,
                    {"recordId": version_id, "fields": ["Knowledge__kav.Content__c"]})
-    body = record["fields"]["Content__c"]["value"]
+    return record["fields"]["Content__c"]["value"]
+
+
+def hudl_article_links(url_name):
+    """{drive_id: link label} from the Hudl article body."""
+    body = hudl_article_body(url_name)
     links = {}
     for href, label in re.findall(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', body, re.S):
         match = re.search(r"drive\.google\.com/file/d/([A-Za-z0-9_-]+)", href)
@@ -594,7 +625,13 @@ def page_fingerprint(url, fetch_url=None):
     """(kind, sha256) of what a page serves now: raw bytes for a PDF, canonical JSON, or visible text.
 
     kind is "shell" for a page that renders in the browser and serves an almost empty document.
+    A Hudl support article is such a shell, so its body is read through the Aura endpoint instead.
     """
+    article = re.match(r"https://support\.hudl\.com/s/article/([\w-]+)$", url)
+    if article and not fetch_url:
+        parser = _VisibleText()
+        parser.feed(hudl_article_body(article[1]))
+        return "html", hashlib.sha256(" ".join(" ".join(parser.parts).split()).encode("utf-8")).hexdigest()
     body = fetch(fetch_url or _github_raw(url))
     if body.startswith(b"%PDF-"):
         return "pdf", hashlib.sha256(body).hexdigest()
@@ -641,6 +678,7 @@ def covered_elsewhere(pins):
         covered[page["url"]] = "StatsBomb specs"
     covered["https://documenter.getpostman.com/view/6414020/2s93JwM1t4"] = "Derived truth (BeSoccer)"
     covered[DRIBLAB_PAGE] = "Derived truth (Driblab)"
+    covered[POLAR_TEAMPRO_PAGE] = "Derived truth (Polar Team Pro)"
     spec_script = SKILLCORNER_SPEC_SCRIPT.read_text(encoding="utf-8")
     covered[re.search(r'SPEC_URL =\s*"([^"]+)"', spec_script)[1]] = "Derived truth (SkillCorner spec PDF)"
     recrawled = set(pins["recrawl"]["providers"])
@@ -763,6 +801,7 @@ SECTIONS = {
         "check-metric-sources.ts (pnpm metrics:sources)", [str(TSX), "scripts/check-metric-sources.ts"]),
     "free-sources": lambda: run_live_check("check_free_sources_live.py"),
     "reep": lambda: run_live_check("check_reep_live.py"),
+    "fpl": lambda: run_live_check("check_fpl_live.py"),
 }
 
 

@@ -1,0 +1,173 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "FIFA Connect ID - Hashing V6",
+    "version": "v6"
+  },
+  "paths": {
+    "/api/v6/hash/compute": {
+      "post": {
+        "tags": [
+          "Hash"
+        ],
+        "summary": "Computes a collection of hashes of person's first and last name.",
+        "operationId": "Hash_ComputeByRequest_FirstnameAndRequest_LastnameAndRequest_Prefer",
+        "produces": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "firstName",
+            "description": "'LocalFirstName' or 'InternationalFirstName' of 'PersonLocalType' as defined in FIFA Connect Data Standard.",
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "lastName",
+            "description": "'LocalLastName' or 'InternationalLastName' of 'PersonLocalType' as defined in FIFA Connect Data Standard.",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "header",
+            "name": "prefer",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponseType"
+            }
+          },
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/HashedNameType"
+              }
+            }
+          },
+          "400": {
+            "description": "Request is invalid",
+            "schema": {
+              "$ref": "#/definitions/BadRequestResponseType"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "BadRequestResponseType": {
+      "type": "object",
+      "required": [
+        "details",
+        "message"
+      ],
+      "properties": {
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/DetailsItemType"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "DetailsItemType": {
+      "type": "object",
+      "required": [
+        "key",
+        "value"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "HashedNameType": {
+      "type": "object",
+      "description": "",
+      "required": [
+        "hash",
+        "proximityScore",
+        "type"
+      ],
+      "properties": {
+        "hash": {
+          "type": "string",
+          "description": "One of the hashes of person's first and last name.",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "description": "The sequence of transformations used to generate this unique hash.",
+          "minLength": 1
+        },
+        "proximityScore": {
+          "type": "number",
+          "description": "An approximation of how closely this hashed name corresponds to the actual person's name.",
+          "format": "double"
+        }
+      },
+      "additionalProperties": false
+    },
+    "TooManyRequestsResponseType": {
+      "type": "object",
+      "properties": {
+        "statusCode": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "message": {
+          "type": "string",
+          "x-nullable": true
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "securityDefinitions": {
+    "Bearer": {
+      "type": "oauth2",
+      "flow": "implicit",
+      "authorizationUrl": "https://login.microsoftonline.com/2219c2c6-7493-4866-bd3b-0e5a8eaf6d13/oauth2/authorize",
+      "scopes": {
+        "user_impersonation": "Service Access"
+      }
+    }
+  },
+  "security": [
+    {
+      "Bearer": [ ]
+    }
+  ],
+  "tags": [
+    {
+      "name": "Hash"
+    }
+  ]
+}

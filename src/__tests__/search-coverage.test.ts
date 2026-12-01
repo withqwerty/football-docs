@@ -51,9 +51,9 @@ describe("search_docs coverage labels", () => {
   });
 
   it("matches a two-word provider name", () => {
-    const text = searchDocs(db, { query: "Kitman Labs player speed" }).content[0].text;
+    const text = searchDocs(db, { query: "Hudl WIMU player speed" }).content[0].text;
 
-    expect(text).toContain("Kitman Labs is not an indexed provider:");
+    expect(text).toContain("WIMU (Hudl) is not an indexed provider:");
   });
 
   it("says when the query names a registered provider with no indexed docs", () => {

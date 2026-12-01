@@ -32,3 +32,12 @@ python3 scripts/gen_openapi_truth.py \
   specs/vald/externalforceframe.json specs/vald/extsmartspeed.json \
   specs/vald/extdynamo.json specs/vald/externalhumantrakv2.json \
   --provider vald
+# FIFA Connect ID publishes one Swagger spec per service (Hashing, ID Directory, Service Bus).
+python3 scripts/gen_openapi_truth.py \
+  specs/fifa-connect-id/hashing.json specs/fifa-connect-id/iddirectory.json \
+  specs/fifa-connect-id/servicebus.json \
+  --provider fifa-connect-id
+# Teamworks AMS publishes one spec per reference page; specs/README.md says how they are joined.
+python3 scripts/gen_openapi_truth.py specs/teamworks-ams/openapi.json --provider teamworks-ams
+# Polar serves no TeamPro spec file, only a Slate page rendered from one; derive from the page.
+python3 scripts/gen_slate_truth.py https://www.polar.com/teampro-api/ --provider polar-team-pro
