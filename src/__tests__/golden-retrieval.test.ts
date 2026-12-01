@@ -1250,6 +1250,11 @@ describe("golden retrieval evals", () => {
       expected: ["VALD ForceDecks: `GET /tests`", "`ModifiedFromUtc`", "`GetCursorPagedTestsResponse`"],
     },
     {
+      id: "smrt-stats-fixture-status",
+      args: { query: "SMRT Stats fixtures season matchStatus hasFinalScore", provider: "smrt-stats", max_results: 3 },
+      expected: ["`GET /api/v1/datas/fixtures/{season_id}`", "`fixtures[].matchStatus`"],
+    },
+    {
       id: "teamworks-ams-event-sync",
       args: { query: "Smartabase synchronise event data lastSynchronisationTimeOnServer", provider: "teamworks-ams", max_results: 3 },
       expected: ["`POST /api/v1/synchronise`", "`lastSynchronisationTimeOnServer`", "`formName`"],
@@ -1392,6 +1397,11 @@ describe("golden retrieval evals", () => {
       query: "OpenField",
       provider: "catapult",
       expected: ["**Display name:** Catapult", "**Indexed:** yes", "catapult-sports"],
+    },
+    {
+      query: "SmrtStats",
+      provider: "smrt-stats",
+      expected: ["**Display name:** SMRT Stats", "**Indexed:** yes", "smrtstats"],
     },
     {
       query: "Smartabase",

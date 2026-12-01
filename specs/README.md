@@ -41,6 +41,7 @@ anyone can re-fetch and diff.
 | `fifa-connect-id/iddirectory.json` | https://fci-iddirectory-beta.azurewebsites.net/swagger/V6/swagger.json | 2026-11-30 | 2026-11-30 |
 | `fifa-connect-id/servicebus.json` | https://fci-servicebus-beta.azurewebsites.net/swagger/V3/swagger.json | 2026-11-30 | 2026-11-30 |
 | `teamworks-ams/openapi.json` | https://docs.ams.teamworksapp.com/llms.txt (joined from the reference pages it lists, see below) | 2026-11-30 | 2026-11-30 |
+| `smrt-stats/openapi.json` | https://public-api.smrtstats.com/openapi.json | 2026-12-01 | 2026-12-01 |
 
 `football-data/notes.txt` is not an API spec: it is football-data.co.uk's key
 to its CSV columns, served as plain text. It is stored with LF line ends (the
@@ -73,6 +74,7 @@ done
 curl -sL -o specs/firstbeat/openapi.json https://apidocs.firstbeat.com/assets/api-specification/openapi.json
 node scripts/extract_hawkin_openapi.mjs --out specs/hawkin-dynamics/openapi.json
 node scripts/extract_teamworks_ams_openapi.mjs --out specs/teamworks-ams/openapi.json
+curl -sL -o specs/smrt-stats/openapi.json https://public-api.smrtstats.com/openapi.json
 node scripts/extract_catapult_openapi.mjs --out specs/catapult/openapi.json
 curl -sL -o specs/hawkin-dynamics/metrics.json https://connect.hawkindynamics.com/assets/metrics.json
 for s in externaltenants:v1 externalprofile:v1 extforcedecks:v2019q3 externalnordbord:v1 \
@@ -394,3 +396,16 @@ The site publishes no licence for its pages, and the spec has no `license` field
 bodies and many response bodies are inline objects, and several responses have no
 schema, so `data/provider-truth/teamworks-ams.openapi.json` holds paths and
 parameters well but only the fields of the six component schemas.
+
+### SMRT Stats
+
+SMRT Stats publishes its OpenAPI document at
+https://public-api.smrtstats.com/openapi.json (OpenAPI 3.0.0, `info.version`
+1.0.0). It lists 36 GET operations with their parameters, but every successful
+response refers to one generic schema, `ApiDocument` (an object with
+`additionalProperties: true`). So `data/provider-truth/smrt-stats.openapi.json`
+holds paths and parameters, and no response fields. The response fields are on the
+HTML reference pages at https://public-api.smrtstats.com/docs/<slug>, which
+`scripts/extract_smrt_stats_reference.py` converts into
+`docs/smrt-stats/endpoint-*.md` (`--check` to diff only). Those pages are pinned in
+`data/upstream-pins.json`. The spec has no `license` field (checked 2026-12-01).
