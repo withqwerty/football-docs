@@ -533,8 +533,10 @@ or email getintouch@withqwerty.com.
 ## Sponsors
 
 Individuals and companies can sponsor football-docs through
-[GitHub Sponsors](https://github.com/sponsors/withqwerty). Sponsorship never affects
-inclusion, review, wording, search ranking or removal.
+[GitHub Sponsors](https://github.com/sponsors/withqwerty) (choose a football-docs
+tier), or by invoice for companies that cannot pay through GitHub (email
+getintouch@withqwerty.com). Sponsorship never affects inclusion, review, wording,
+search ranking or removal.
 
 No sponsors yet.
 
