@@ -43,9 +43,9 @@ describe("search_docs coverage labels", () => {
   });
 
   it("says when the query names a provider that was assessed and is not indexed", () => {
-    const text = searchDocs(db, { query: "Catapult player speed" }).content[0].text;
+    const text = searchDocs(db, { query: "InBody player speed" }).content[0].text;
 
-    expect(text).toContain("Catapult is not an indexed provider:");
+    expect(text).toContain("InBody is not an indexed provider:");
     expect(text).toContain("Results below come from other providers and do not cover it.");
     expect(text).toContain("## [1] Physical data");
   });
@@ -63,10 +63,10 @@ describe("search_docs coverage labels", () => {
   });
 
   it("gives the reason when the provider filter names an assessed provider", () => {
-    const result = searchDocs(db, { query: "speed", provider: "Catapult" });
+    const result = searchDocs(db, { query: "speed", provider: "InBody" });
 
     expect(result.isError).toBe(true);
-    expect(result.content[0].text).toMatch(/^Provider "Catapult" is not indexed: Catapult's OpenField Connect API docs/);
+    expect(result.content[0].text).toMatch(/^Provider "InBody" is not indexed: InBody's API documentation needs a LookinBody login/);
   });
 
   it("adds no provider note for an indexed provider", () => {

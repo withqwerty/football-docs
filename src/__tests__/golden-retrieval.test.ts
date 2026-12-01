@@ -1194,6 +1194,11 @@ describe("golden retrieval evals", () => {
       expected: ["`trimp`", "The TRIMP sum from the past 7 days.", "`acwr`"],
     },
     {
+      id: "catapult-10hz-sensor-fields",
+      args: { query: "Catapult 10Hz sensor data velocity heart rate", provider: "catapult", max_results: 3 },
+      expected: ["## [1] Sensor data fields (10 Hz)", "| `pl` | PlayerLoad, accumulated |", "| `hr` | Heart rate, instantaneous |"],
+    },
+    {
       id: "vald-forcedecks-tests-by-modified-date",
       args: { query: "ForceDecks test summaries ModifiedFromUtc TenantId", provider: "vald", max_results: 3 },
       expected: ["VALD ForceDecks: `GET /tests`", "`ModifiedFromUtc`", "`GetCursorPagedTestsResponse`"],
@@ -1209,6 +1214,16 @@ describe("golden retrieval evals", () => {
     for (const term of expected) {
       expect(text).toContain(term);
     }
+  });
+
+  it("answers a Catapult query from Catapult's own docs, not as a provider left out", () => {
+    // Catapult was listed under not_indexed until 2026-12-01, and a query naming it
+    // fell through to Impect chunks with a note that Catapult was not covered.
+    const text = searchDocs(db, { query: "Catapult PlayerLoad", max_results: 3 }).content[0].text;
+
+    expect(text).toContain("## [1] Parameters in OpenField\n**Provider:** catapult");
+    expect(text).not.toContain("not an indexed provider");
+    expect(text).not.toContain("registered but has no indexed docs");
   });
 
   it("lists the newly covered club API providers", () => {
@@ -1306,6 +1321,11 @@ describe("golden retrieval evals", () => {
       query: "Hawkin",
       provider: "hawkin-dynamics",
       expected: ["**Display name:** Hawkin Dynamics", "**Indexed:** yes", "hawkin"],
+    },
+    {
+      query: "OpenField",
+      provider: "catapult",
+      expected: ["**Display name:** Catapult", "**Indexed:** yes", "catapult-sports"],
     },
     {
       query: "ForceDecks",

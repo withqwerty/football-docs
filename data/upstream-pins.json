@@ -221,6 +221,62 @@
       "note": "cited by docs/skillcorner/api-access.md in PR #131, which is not merged into this branch yet; pinned ahead of it",
       "kind": "html",
       "sha256": "c8dd85e688e01b993d0c213a5399ee0f4d7d620d224fd95d2c1653b39cba6ae8"
+    },
+    {
+      "url": "https://docs.connect.catapultsports.com/reference/authentication-1",
+      "fetch": "https://docs.connect.catapultsports.com/reference/authentication-1.md",
+      "note": "the .md form of the page, as llms.txt lists it",
+      "kind": "text",
+      "sha256": "39b7cd72860492952566d099192ce9a1a2e721709571d11596934ebab0942dec"
+    },
+    {
+      "url": "https://docs.connect.catapultsports.com/reference/getallactivities",
+      "fetch": "https://docs.connect.catapultsports.com/reference/getallactivities.md",
+      "note": "the .md form of the page, as llms.txt lists it",
+      "kind": "text",
+      "sha256": "aad513f54ec08eb33c6e35c66ffbd745add66eb2c7db0e6b48bc82e288cc8c1e"
+    },
+    {
+      "url": "https://docs.connect.catapultsports.com/reference/sensor-data-10hz",
+      "fetch": "https://docs.connect.catapultsports.com/reference/sensor-data-10hz.md",
+      "note": "the .md form of the page, as llms.txt lists it",
+      "kind": "text",
+      "sha256": "76c97cec42e281aacd7952c04e9a31d40fd96f1614d0a72be2765a819f6a0f9e"
+    },
+    {
+      "url": "https://docs.connect.catapultsports.com/reference/athlete-thresholds",
+      "fetch": "https://docs.connect.catapultsports.com/reference/athlete-thresholds.md",
+      "note": "the .md form of the page, as llms.txt lists it",
+      "kind": "text",
+      "sha256": "75078dbf6b666a757d3d457ed03abf117f98a935299dff8c91747309bc7b4e55"
+    },
+    {
+      "url": "https://docs.connect.catapultsports.com/reference/events-data",
+      "fetch": "https://docs.connect.catapultsports.com/reference/events-data.md",
+      "note": "cited in docs/catapult/sensor-events-efforts.md; the .md form of the page, as llms.txt lists it",
+      "kind": "text",
+      "sha256": "9e1cd3d04764b356a35c8bd08c23e0ee037772d523793761eace8ee9b40dd674"
+    },
+    {
+      "url": "https://docs.connect.catapultsports.com/reference/efforts-data",
+      "fetch": "https://docs.connect.catapultsports.com/reference/efforts-data.md",
+      "note": "cited in docs/catapult/sensor-events-efforts.md; the .md form of the page, as llms.txt lists it",
+      "kind": "text",
+      "sha256": "9a8827a34e0e6ff1dc16e29d543db17c810bda592befb99e297f457e7cb6152d"
+    },
+    {
+      "url": "https://docs.connect.catapultsports.com/reference/webhooks",
+      "fetch": "https://docs.connect.catapultsports.com/reference/webhooks.md",
+      "note": "cited in docs/catapult/api-access.md; the .md form of the page, as llms.txt lists it",
+      "kind": "text",
+      "sha256": "90a047b41d5972d76358b2e7cf0d003c3e4a01c49de02530d58f07746c4b9bc3"
+    },
+    {
+      "url": "https://docs.connect.catapultsports.com/docs/frequently-asked-questions-faqs",
+      "fetch": "https://docs.connect.catapultsports.com/docs/frequently-asked-questions-faqs.md",
+      "note": "cited in docs/catapult/api-access.md and api-endpoints.md; the .md form of the page, as llms.txt lists it",
+      "kind": "text",
+      "sha256": "a9899d449569137c47bcc733b2425b66dda43bf4567cfa25009bdaf909161e3d"
     }
   ]
 }

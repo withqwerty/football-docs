@@ -2,7 +2,7 @@
 """
 Regenerate the spec-derived tables in the wearable vendor docs.
 
-The STATSports, Firstbeat, Hawkin Dynamics and VALD docs reproduce whole schemas
+The STATSports, Firstbeat, Hawkin Dynamics, VALD and Catapult docs reproduce whole schemas
 and metric vocabularies as markdown tables. This script rebuilds those tables from
 the mirrored specs in specs/, so a spec refresh is a rerun rather than a hand edit.
 
@@ -39,7 +39,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from gen_openapi_truth import with_short_schema_names
+from gen_openapi_truth import with_short_schema_names, with_titled_components
 
 REPO = Path(__file__).resolve().parent.parent
 SPECS = REPO / "specs"
@@ -82,6 +82,34 @@ PERSONAL_FIELDS: dict[str, set[str]] = {
         "AthleteInput.image",
         "AthleteUpdateInput.name",
         "AthleteUpdateInput.image",
+    },
+    "catapult": {
+        *(
+            f"{schema}.{field}"
+            for schema in ("Athlete", "ActivityAthlete", "AthleteCreationParameters", "AthleteUpdateRequest")
+            for field in (
+                "first_name",
+                "last_name",
+                "nickname",
+                "gender",
+                "height",
+                "weight",
+                "date_of_birth",
+                "date_of_birth_date",
+                "heart_rate_max",
+                "image",
+                "image_url",
+            )
+        ),
+        *(
+            f"{schema}.{field}"
+            for schema in ("Efforts", "Events", "Sensor")
+            for field in ("athlete_first_name", "athlete_last_name")
+        ),
+        *(f"SensorData.{field}" for field in ("lat", "long", "hr")),
+        *(f"User.{field}" for field in ("name", "full_name", "email")),
+        "DeepActivityAthlete.name",
+        "ActivityListItem.activity_athletes.name",
     },
     "vald": {
         *(f"AthleteItemDTO.{field}" for field in ("name", "givenName", "familyName")),
@@ -489,6 +517,19 @@ def hawkin_excluded() -> str:
     return table(["`canonicalTestTypeId`", "Name", "Metrics in the file"], rows)
 
 
+# --- Catapult ---------------------------------------------------------------
+
+
+@functools.cache
+def catapult_spec() -> dict[str, Any]:
+    """The assembled Connect v6 spec, with each titled inline schema named (see with_titled_components)."""
+    return with_titled_components(load("catapult/openapi.json"))
+
+
+def catapult_schema(name: str) -> str:
+    return full_field_table("catapult", name, catapult_spec()["components"]["schemas"][name])
+
+
 # --- VALD -------------------------------------------------------------------
 
 # Doc page -> (API name the docs use, host service and spec file name).
@@ -670,6 +711,16 @@ def sections() -> list[Section]:
                     lambda c=test_type["canonicalTestTypeId"]: hawkin_metrics(c),
                 )
             )
+
+    out.append(
+        Section(
+            "catapult-endpoint-inventory",
+            "catapult/api-endpoints.md",
+            lambda: table(["Method", "Path", "Tag", "Summary"], inventory(load("catapult/openapi.json"))),
+        )
+    )
+    for name in catapult_spec()["components"]["schemas"]:
+        out.append(Section(f"catapult-schema-{slug(name)}", "catapult/data-model.md", lambda n=name: catapult_schema(n)))
 
     out.append(Section("vald-endpoint-inventory", "vald/api-endpoints.md", vald_inventory))
     out.append(Section("vald-operation-counts", "vald/api-endpoints.md", vald_counts))

@@ -178,6 +178,7 @@ describe("provider docs are grounded in the vendor's OpenAPI spec", () => {
     "firstbeat",
     "hawkin-dynamics",
     "vald",
+    "catapult",
   ];
 
   it.each(PATH_CITING)("%s docs actually cite endpoints, so the check is not vacuous", (provider) => {
