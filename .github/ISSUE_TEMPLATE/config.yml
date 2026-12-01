@@ -3,3 +3,9 @@ contact_links:
   - name: Contributing guide
     url: https://github.com/withqwerty/football-docs/blob/main/CONTRIBUTING.md
     about: Step-by-step instructions for adding or improving docs
+  - name: Contribute your docs
+    url: https://docs.football/contribute/
+    about: How providers and community contributors submit documentation
+  - name: Email the maintainer
+    url: mailto:getintouch@withqwerty.com
+    about: For questions you would rather not ask in public

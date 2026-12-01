@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/withqwerty/football-docs/blob/main/schemas/provider-manifest.schema.json",
+  "title": "football-docs provider manifest",
+  "description": "Published by a provider at https://<provider domain>/.well-known/football-docs.json. See INCLUSION.md, 'Provider manifest'.",
+  "type": "object",
+  "required": ["schema_version", "provider", "contact", "documentation", "licence", "provenance", "updated"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "provider": { "type": "string", "minLength": 1 },
+    "contact": { "type": "string", "format": "email", "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$" },
+    "documentation": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["url", "type"],
+        "additionalProperties": false,
+        "properties": {
+          "url": { "type": "string", "format": "uri", "pattern": "^https://" },
+          "type": { "enum": ["openapi", "llms_txt", "reference", "data_dictionary", "changelog"] },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "licence": {
+      "type": "object",
+      "required": ["statement"],
+      "additionalProperties": false,
+      "properties": {
+        "statement": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "format": "uri", "pattern": "^https://" }
+      }
+    },
+    "provenance": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "enum": ["first-party", "licensed", "aggregated", "derived"] }
+    },
+    "provenance_notes": { "type": "string" },
+    "updated": { "type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+  }
+}

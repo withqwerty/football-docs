@@ -1,0 +1,101 @@
+name: Provider submission
+description: Submit documentation for your own product, or for a public endpoint, with sources we can check
+title: "Provider submission: "
+labels: ["provider-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to submit documentation formally. A company can submit its own product. Anyone can submit a public endpoint, such as the Fantasy Premier League API or API-Football.
+
+        We review every submission against [INCLUSION.md](https://github.com/withqwerty/football-docs/blob/main/INCLUSION.md#provider-submissions), which is the binding policy. A summary is at [docs.football/contribute](https://docs.football/contribute/). You can also email getintouch@withqwerty.com.
+
+        To ask for docs on another company's product, use the "New provider" form instead.
+  - type: input
+    id: provider
+    attributes:
+      label: Provider name
+      placeholder: Example Data
+    validations:
+      required: true
+  - type: input
+    id: role
+    attributes:
+      label: Your role at the provider
+      description: For example "Head of API". If you have no affiliation, write "community contributor, public endpoint".
+    validations:
+      required: true
+  - type: textarea
+    id: documentation
+    attributes:
+      label: Documentation URLs
+      description: Stable public URLs, one per line. Say which one is the OpenAPI or Swagger spec. An llms.txt, reference pages or a data dictionary also work. Add a changelog URL if there is one.
+      placeholder: |
+        https://api.example.com/openapi.json (OpenAPI spec)
+        https://docs.example.com/llms.txt
+        https://docs.example.com/changelog (changelog)
+    validations:
+      required: true
+  - type: checkboxes
+    id: permission-confirm
+    attributes:
+      label: Permission to index and republish
+      description: See [the submission pack](https://github.com/withqwerty/football-docs/blob/main/INCLUSION.md#the-submission-pack).
+      options:
+        - label: The documentation has a licence statement that allows this, or I give the permission below on behalf of the provider. (A community contributor for a public endpoint can leave this unticked and explain below.)
+  - type: textarea
+    id: permission
+    attributes:
+      label: Permission statement
+      description: Link the licence statement on the documentation site, or give the permission in your own words. We record it in providers.json.
+      value: |
+        <Company> permits football-docs to index, quote and republish the documentation at <URLs> as reference material for AI agents.
+    validations:
+      required: true
+  - type: checkboxes
+    id: provenance
+    attributes:
+      label: Where does the data come from?
+      description: See [data provenance](https://github.com/withqwerty/football-docs/blob/main/INCLUSION.md#data-provenance). Tick all that apply and name the sources below.
+      options:
+        - label: First-party (collected by the provider)
+        - label: Licensed (from a named upstream source)
+        - label: Aggregated (from public sources)
+        - label: Derived (models or metrics built on one of the above)
+        - label: Not publicly documented
+  - type: textarea
+    id: provenance-notes
+    attributes:
+      label: Provenance notes
+      description: Name the upstream sources where you can.
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: Contact for drift reports
+      description: An email address or GitHub handle we can tell when the docs and the source disagree.
+    validations:
+      required: true
+  - type: input
+    id: manifest
+    attributes:
+      label: Provider manifest URL (optional)
+      description: See [provider manifest](https://github.com/withqwerty/football-docs/blob/main/INCLUSION.md#provider-manifest).
+      placeholder: https://example.com/.well-known/football-docs.json
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence for inclusion
+      description: Which route applies? Established use, unique coverage or demand. Give links. See [evidence](https://github.com/withqwerty/football-docs/blob/main/INCLUSION.md#evidence).
+    validations:
+      required: true
+  - type: dropdown
+    id: write-docs
+    attributes:
+      label: Will you write the docs?
+      options:
+        - Yes, I will open a pull request
+        - No, please ask the maintainers to write them
+    validations:
+      required: true

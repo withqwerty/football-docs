@@ -521,6 +521,30 @@ Contributions are welcome from everyone. There are three ways to help:
 
 **You don't need to be an expert.** See **[CONTRIBUTING.md](CONTRIBUTING.md)** for the full guide.
 
+## Contributing docs
+
+Companies can submit documentation for their own product, and anyone can submit a
+public endpoint, with sources we can check. How it works:
+[docs.football/contribute](https://docs.football/contribute/). The binding policy is
+[INCLUSION.md](INCLUSION.md#provider-submissions). To start, use the
+[provider submission form](https://github.com/withqwerty/football-docs/issues/new?template=provider-submission.yml)
+or email getintouch@withqwerty.com.
+
+## Sponsors
+
+Individuals and companies can sponsor football-docs through
+[GitHub Sponsors](https://github.com/sponsors/withqwerty). Sponsorship never affects
+inclusion, review, wording, search ranking or removal.
+
+No sponsors yet.
+
+## Docs supplied by providers
+
+None yet.
+
+These are providers whose docs were supplied or approved by the provider itself.
+Search results label them "Docs supplied by the provider".
+
 ## For maintainers
 
 ### Crawl pipeline

@@ -12,7 +12,12 @@
     "To add a new provider: add an entry here, then run: npm run crawl -- --provider <name>",
     "",
     "not_indexed lists providers that were assessed and are not indexed, with the reason.",
-    "search_docs names them when a query mentions them, so agents do not read unrelated results as an answer."
+    "search_docs names them when a query mentions them, so agents do not read unrelated results as an answer.",
+    "",
+    "Optional provider fields (see INCLUSION.md, 'Provider submissions' and 'Sponsorship'):",
+    "  supplied_by_provider - { submission: issue or PR URL, date: YYYY-MM-DD } when the provider supplied or approved its docs",
+    "  provider_manifest    - URL of the provider's /.well-known/football-docs.json (pnpm check:upstream -- --only manifests)",
+    "  sponsor              - true when the provider sponsors football-docs; leave it out otherwise"
   ],
   "providers": {
     "api-football": {

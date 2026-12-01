@@ -556,6 +556,26 @@ function providerMetadata(registry: Registry, provider: string): ProviderRegistr
   return registry.providers[provider];
 }
 
+/**
+ * What a provider's entry says about its tie to football-docs: docs it supplied
+ * or approved, and sponsorship. INCLUSION.md requires both to be stated.
+ */
+export function providerAffiliation(metadata: ProviderRegistryEntry | undefined): string[] {
+  const notes: string[] = [];
+  if (metadata?.supplied_by_provider) {
+    notes.push(`Docs supplied by the provider (${metadata.supplied_by_provider.submission})`);
+  }
+  if (metadata?.sponsor === true) notes.push("Sponsor of football-docs");
+  return notes;
+}
+
+/** The affiliation notes as extra " | " segments for a header line; empty when there are none. */
+function affiliationSegments(registry: Registry, provider: string): string {
+  return providerAffiliation(providerMetadata(registry, provider))
+    .map((note) => ` | ${note}`)
+    .join("");
+}
+
 function providerCoverage(db: Database, provider: string): {
   indexed: boolean;
   total: number;
@@ -586,6 +606,7 @@ function formatProviderResolution(
   const metadata = providerMetadata(registry, provider);
   const coverage = providerCoverage(db, provider);
   const aliasText = metadata?.aliases.length ? metadata.aliases.join(", ") : "none";
+  const affiliation = providerAffiliation(metadata);
   const sourceText = metadata?.sources
     .map((source) => `${source.type}${source.url ? `: ${source.url}` : ""}`)
     .join("; ") || "none registered";
@@ -602,6 +623,7 @@ function formatProviderResolution(
     `**Version:** ${metadata?.version ?? "unversioned"}`,
     `**Last crawled:** ${metadata?.last_crawled ?? "not crawled"}`,
     `**Registered sources:** ${sourceText}`,
+    ...(affiliation.length ? [`**Affiliation:** ${affiliation.join("; ")}`] : []),
   ].join("\n");
 }
 
@@ -712,16 +734,19 @@ export function getProviderDocs(
   const metadata = providerMetadata(registry, provider);
   const docs = rows
     .map((row, index) => {
-      return `## [${index + 1}] ${row.title}\n**Provider:** ${row.provider} | **Category:** ${
-        row.category
-      } | ${sourceLabel(row)}\n\n${row.content}`;
+      return `## [${index + 1}] ${row.title}\n**Provider:** ${row.provider}${affiliationSegments(
+        registry,
+        row.provider,
+      )} | **Category:** ${row.category} | ${sourceLabel(row)}\n\n${row.content}`;
     })
     .join("\n\n---\n\n");
 
   return textResult(
     `Provider docs for **${provider}** (${metadata?.display_name ?? provider})${
       args.topic ? ` matching "${args.topic}"` : ""
-    }${category ? ` in category "${category}"` : ""}:\n\n${docs}`,
+    }${category ? ` in category "${category}"` : ""}:\n\n${providerAffiliation(metadata)
+      .map((note) => `${note}.\n\n`)
+      .join("")}${docs}`,
   );
 }
 
@@ -765,9 +790,10 @@ export function searchDocs(db: Database, args: SearchDocsArgs): ToolResponse {
   const results = rows
     .map((row, index) => {
       const match = index < strictRows.length ? "" : " | **Match:** partial";
-      return `## [${index + 1}] ${row.title}\n**Provider:** ${row.provider} | **Category:** ${
-        row.category
-      } | ${sourceLabel(row)}${match}\n\n${row.content}`;
+      return `## [${index + 1}] ${row.title}\n**Provider:** ${row.provider}${affiliationSegments(
+        registry,
+        row.provider,
+      )} | **Category:** ${row.category} | ${sourceLabel(row)}${match}\n\n${row.content}`;
     })
     .join("\n\n---\n\n");
 
@@ -815,7 +841,10 @@ export function listProviders(
     .map(([provider, info]) => {
       const aliases = registry.displayAliases[provider];
       const aliasText = aliases?.length ? ` | aliases: ${aliases.join(", ")}` : "";
-      return `**${provider}** (${info.total} chunks): ${info.categories.join(", ")}${aliasText}`;
+      return `**${provider}** (${info.total} chunks): ${info.categories.join(", ")}${aliasText}${affiliationSegments(
+        registry,
+        provider,
+      )}`;
     })
     .join("\n");
 

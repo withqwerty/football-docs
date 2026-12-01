@@ -1,5 +1,10 @@
 # Contributing to football-docs
 
+> **Submitting docs for your own product, or for a public endpoint?** Read
+> [docs.football/contribute](https://docs.football/contribute/) and use the
+> [provider submission form](https://github.com/withqwerty/football-docs/issues/new?template=provider-submission.yml).
+> The policy is in [INCLUSION.md](INCLUSION.md#provider-submissions).
+
 We want this to be the most comprehensive football data reference for AI agents. Anyone can contribute, regardless of experience level. You'll use your AI coding tool (Claude Code, Cursor, Copilot, etc.) to do most of the work.
 
 There are three types of contributions:
