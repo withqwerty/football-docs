@@ -64,6 +64,23 @@
       ],
       "last_crawled": "2026-09-06"
     },
+    "fantasy-premier-league": {
+      "description": "Curated observations of the unofficial Fantasy Premier League JSON API: season settings, gameweeks, chips, positions, players and availability status, fixtures, live gameweek points, manager entries, picks, transfers and classic league standings",
+      "display_name": "Fantasy Premier League",
+      "aliases": ["fpl", "fantasy-pl", "fpl-api", "fantasy-premier-league-api", "premier-league-fantasy"],
+      "access_level": "public-web",
+      "licence_status": "No published API, API documentation or open-data licence (checked 2026-11-30). Public reachability is not permission: the Premier League's terms bar commercial use, redistribution and building a database from the site beyond private and personal use. Verify the applicable terms.",
+      "public_safety_notes": "Original, dated structural observations only: field paths and types, plus game-wide enums (positions, chips, availability letters). No player, manager or league values are stored; entry and league responses carry manager names, which the docs list only as field names. Login-only endpoints are not documented. Endpoint shape and IDs change between seasons without notice.",
+      "version": null,
+      "package": null,
+      "sources": [
+        { "url": "https://fantasy.premierleague.com/api/bootstrap-static/", "type": "curated", "note": "FPL API responses requested without a login on 2026-11-30 (season 2026/27, gameweek 12). Field paths and types are recorded in data/fpl-observations.json by scripts/observe_fpl.py." },
+        { "url": "https://www.premierleague.com/en/news/106533", "type": "curated", "note": "Premier League article naming Opta as the supplier of the statistics behind the Bonus Points System; checked 2026-11-30." },
+        { "url": "https://www.premierleague.com/terms-and-conditions", "type": "curated", "note": "Premier League website and app terms; read 2026-11-30." },
+        { "url": "https://github.com/vaastav/Fantasy-Premier-League/tree/7ca01d3821a68ced454cd1f2195be40ed697629b/data", "type": "curated", "note": "Public archive of past seasons' player and team lists; used to confirm that element and team IDs change between seasons." }
+      ],
+      "last_crawled": "2026-11-30"
+    },
     "statsbomb": {
       "description": "Event data provider with free open-data repository",
       "display_name": "StatsBomb",
@@ -108,6 +125,23 @@
         { "type": "curated", "note": "kloppy loading, academic open-data (Pappalardo) pointers" }
       ],
       "last_crawled": "2026-06-03"
+    },
+    "hudl-sportscode": {
+      "description": "Hudl Sportscode video coding software: the Sportscode XML timeline format (instances, labels, label groups, rows), its import and export routes, and how Opta, Wyscout and kloppy data reach a timeline",
+      "display_name": "Hudl Sportscode",
+      "aliases": ["sportscode", "sportscode-xml", "hudl-sportscode-xml", "sportstec"],
+      "access_level": "public-format-docs",
+      "licence_status": "Hudl's Sportscode manual and support centre articles are public and need no login (checked 2026-11-30). Hudl publishes no licence for reusing them, so the docs restate facts in tables with short quotes. Sportscode itself is commercial software; it has no public API.",
+      "public_safety_notes": "Document the file format and import/export steps from Hudl's public pages and open-source code only. No customer timelines, packages or provider data files. The manual describes Sportscode 10.0; newer menus come from the support centre, and each doc says which.",
+      "version": "Manual: Sportscode 10.0; support articles last published 2026",
+      "package": null,
+      "sources": [
+        { "url": "https://www.hudl.com/support/manuals/sportscode", "type": "curated", "note": "Sportscode manual (version 10.0); server-rendered pages, including the XML Edit List import page that defines the format" },
+        { "url": "https://support.hudl.com/s/article/import-or-export-a-sportscode-xml-sportscode", "type": "curated", "note": "Hudl support centre (Salesforce Experience site); article bodies load through the guest Aura endpoint, which scripts/check_upstream.py reads. Typed curated so a crawl leaves the hand-written docs alone" },
+        { "url": "https://github.com/PySport/kloppy/blob/v3.19.1/kloppy/infra/serializers/code/sportscode.py", "type": "curated", "note": "kloppy's Sportscode XML reader and writer" },
+        { "type": "curated", "note": "Format reference, import routes, identity and provenance notes written from the sources above, read 2026-11-30" }
+      ],
+      "last_crawled": "2026-11-30"
     },
     "sportmonks": {
       "description": "REST API for football fixtures, standings, and events",
@@ -621,6 +655,112 @@
         }
       ],
       "last_crawled": "2026-11-30"
+    },
+    "fifa-football-language": {
+      "description": "FIFA's published framework of operational definitions for football actions (in possession, out of possession, in contest, goalkeeping, possession outcomes) used in FIFA's own performance analysis, plus FIFA's Enhanced Football Intelligence (EFI) match metrics and phases of play. A vocabulary, not a data feed",
+      "display_name": "FIFA Football Language",
+      "aliases": ["fifa-language", "fifa-football-intelligence", "fifa-efi", "enhanced-football-intelligence", "fifa-training-centre-football-language"],
+      "access_level": "public-web",
+      "licence_status": "Public FIFA Training Centre pages, readable without a login (checked 2026-11-30). FIFA's Terms of Service reserve its rights in site content and allow non-commercial display with attribution and a link back; FIFA gives no licence for the language although its 2021 launch page calls it open-source. Docs give short paraphrases with a source link per term and do not copy FIFA's definitions.",
+      "public_safety_notes": "Paraphrase each definition briefly and link the FIFA page; never reproduce FIFA's definition text or videos at length. Do not map FIFA terms to other providers' event types unless FIFA states the mapping. FIFA publishes no API, file format or dataset for the language. No betting content.",
+      "version": "No version stated; term pages dated 4 Nov 2021 to 13 Jul 2022; EFI Explanation Document v1.1 (11 Jul 2023)",
+      "package": null,
+      "sources": [
+        { "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/", "type": "curated", "note": "Study the FIFA Football Language (24 Aug 2021) and the term pages under it; every term page cited in docs/fifa-football-language/ is watched in data/upstream-pins.json" },
+        { "url": "https://www.fifatrainingcentre.com/en/game/performance-analysis/football-language-analysis/the-fifa-football-language.php", "type": "curated", "note": "Explainer article (24 Nov 2022): structure, units and team shape, manual and automated collection" },
+        { "url": "https://www.fifatrainingcentre.com/media/native/tournaments/womens-world-cup/2023/FIFA%20Enhanced%20Football%20Intelligence%20%28EFI%29%20Explainations_EN%20v1.1.pdf", "type": "curated", "note": "EFI Explanation Document v1.1 (11 Jul 2023): the public match metrics and phases of play" },
+        { "url": "https://www.fifatrainingcentre.com/en/resources-tools/football-language/data-analysis-definitions.php", "type": "curated", "note": "Data analysis definitions (29 Jul 2024): summary statistics and normalisations" },
+        { "url": "https://www.fifatrainingcentre.com/en/terms-of-service.php", "type": "curated", "note": "FIFA Terms of Service linked from the Training Centre; read 2026-11-30 for reuse terms" }
+      ],
+      "last_crawled": "2026-11-30"
+    },
+    "teamworks-ams": {
+      "description": "Athlete management system (formerly Smartabase); per-site API (v1, v2, v3) for a club's own users, groups, customer-configured event, profile and database forms, files and dashboards",
+      "display_name": "Teamworks AMS",
+      "aliases": ["smartabase", "teamworks-ams-api", "teamworks-athlete-management", "ams-api"],
+      "access_level": "public-api-docs",
+      "licence_status": "The API reference at docs.ams.teamworksapp.com is public and needs no login, but Teamworks publishes no licence for reusing it and the per-page OpenAPI documents have no license field (checked 2026-11-30). Calling the API needs an account on a customer's own AMS site; how customers get API access is not stated.",
+      "public_safety_notes": "The API returns personal and health data (names, email addresses, dates of birth, sex, phone numbers, addresses, and whatever wellness, medical or injury forms a club builds). Document field names and types only; never include athlete payloads or sample values. Form and field names are customer-configured, so no doc lists them. The Smartabase help centre (smartabase.zendesk.com) is closed and is not a source; the Postman collection says it is no longer maintained. specs/teamworks-ams/openapi.json joins the OpenAPI blocks of the public reference pages - see specs/README.md. Endpoint claims are validated against it in CI.",
+      "version": "Teamworks AMS API 1.0.0 (v1, v2, v3)",
+      "package": null,
+      "sources": [
+        { "url": "https://docs.ams.teamworksapp.com/llms.txt", "type": "openapi", "note": "Public ReadMe reference; each operation page's markdown (.md) holds an OpenAPI 3.1.0 block, joined into specs/teamworks-ams/openapi.json by scripts/extract_teamworks_ams_openapi.mjs" },
+        { "type": "curated", "note": "Access, endpoint, data-model, identity and provenance docs from the joined spec and the public guide and recipe pages (Authentication, Understanding AMS Data Structures, API Versions, Error Handling and seven recipes), read 2026-11-30. Client library facts from the smartabaseR and teamworksams READMEs on GitHub" }
+      ],
+      "last_crawled": "2026-11-30"
+    },
+    "kitman-labs": {
+      "description": "Athlete management, medical and performance platform (iP: Intelligence Platform); customer API for athlete users, staff, squads, questionnaires, training variables, injuries and illnesses, sessions, third-party metrics, fixtures and competitions. Public endpoint list only: request and response schemas are given to customers",
+      "display_name": "Kitman Labs",
+      "aliases": [
+        "kitman",
+        "kitman-labs-ip",
+        "kitman-intelligence-platform",
+        "ip-intelligence-platform",
+        "api-for-ip",
+        "football-intelligence-platform"
+      ],
+      "access_level": "licensed",
+      "licence_status": "Partial public documentation. Kitman Labs publishes a PDF of endpoint paths and methods and a product page describing access, both public and readable without login (checked 2026-11-30). The full API documentation (schemas, parameters, authentication flow) goes only to customers once provisioned, so there is no complete public API contract; 'licensed' is the closest access level. The PDF states no licence for reuse. API access is a paid add-on to iP, tied to the Solutions an organisation has enabled.",
+      "public_safety_notes": "The API returns personal and health data (athlete profiles, injuries, illnesses, chronic issues, availability, questionnaire answers). Document endpoint paths, methods and path parameters only; never include athlete payloads or sample values. Do not infer field names from endpoint names: no response schema is public. The PDF is not mirrored in the repo; its hash is pinned in data/upstream-pins.json.",
+      "version": "KL_API_Endpoints_2.pdf (created 2026-06-12)",
+      "package": null,
+      "sources": [
+        {
+          "url": "https://www.kitmanlabs.com/wp-content/uploads/2025/05/KL_API_Endpoints_2.pdf",
+          "type": "curated",
+          "note": "Public five-page PDF listing every endpoint group, method and path; no schemas"
+        },
+        {
+          "url": "https://www.kitmanlabs.com/platform/sports-data-integration-api/",
+          "type": "curated",
+          "note": "Product page and FAQ: access model, tokens and role-based permissions, documentation after provisioning"
+        },
+        {
+          "url": "https://www.kitmanlabs.com/blog/api-intelligence-platform/",
+          "type": "curated",
+          "note": "Launch post 'Your Data, Your Way: Introducing API for iP: Intelligence Platform' (2 June 2025): Solutions and data covered"
+        },
+        {
+          "type": "curated",
+          "note": "Access, endpoint, identity and provenance docs written by hand from the three public sources above, read 2026-11-30. Not an automatic crawl: the sources are marketing pages and a PDF"
+        }
+      ],
+      "last_crawled": "2026-11-30"
+    },
+    "polar-team-pro": {
+      "description": "Team heart-rate and GPS sensors (Polar Team Pro system); TeamPro API for a team's roster, sport profiles, team training sessions and each player's session summaries, zones and time series samples",
+      "display_name": "Polar Team Pro",
+      "aliases": [
+        "polar",
+        "polar-teampro",
+        "teampro",
+        "polar-team-pro-api",
+        "teampro-api"
+      ],
+      "access_level": "public-api-docs",
+      "licence_status": "The TeamPro API documentation page is public and needs no login (checked 2026-11-30). Its licence link goes to the Polar API Limited License Agreement (latest update 22 August 2025), which governs use of the API and grants no licence to republish the documentation; the docs here are fact tables written from the page. Polar publishes no OpenAPI file. Data access needs an OAuth2 client registered at admin.polaraccesslink.com and a team coach's authorisation (scope team_read).",
+      "public_safety_notes": "The API returns personal and health data about a team's players (names, heart rate, RR intervals, RMSSD, training and recovery loads, fat, carbohydrate and protein percentages, GPS location samples). Document field names and types only; never include athlete payloads or sample values, including the page's own example values. Endpoint and field claims are validated in CI against data/provider-truth/polar-team-pro.openapi.json, which scripts/gen_slate_truth.py derives from the public page.",
+      "version": "TeamPro API v1.1.0",
+      "package": null,
+      "sources": [
+        {
+          "url": "https://www.polar.com/teampro-api/",
+          "type": "curated",
+          "note": "TeamPro API v1.1.0 documentation page (a Slate rendering of an OpenAPI document; no spec file is served). Access, endpoint, data-model and identity docs written from it on 2026-11-30."
+        },
+        {
+          "url": "https://www.polar.com/en/legal/polar-api-agreement",
+          "type": "curated",
+          "note": "Polar API Limited License Agreement, latest update 22 August 2025: terms, data controller roles, and the statement that AccessLink and the Team Pro API are separate APIs. Read 2026-11-30."
+        },
+        {
+          "url": "https://www.polar.com/en/developers",
+          "type": "curated",
+          "note": "Polar developers page: the Team Pro API provides data from the Polar Team Pro system. Read 2026-11-30."
+        }
+      ],
+      "last_crawled": "2026-11-30"
     }
   },
   "not_indexed": {
@@ -633,13 +773,6 @@
         "catapult-openfield"
       ],
       "reason": "Catapult's OpenField Connect API docs are public but not licensed for republishing, and the docs site disallows crawling (checked 2026-09-30). Impect, which Catapult owns, is indexed."
-    },
-    "kitman-labs": {
-      "display_name": "Kitman Labs",
-      "aliases": [
-        "kitman"
-      ],
-      "reason": "Kitman Labs gives its API documentation to customers only (checked 2026-09-30)."
     },
     "inbody": {
       "display_name": "InBody",

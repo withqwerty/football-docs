@@ -46,6 +46,16 @@ describe("golden retrieval evals", () => {
       expected: ["## Values in the delivered CSV", "`first` / `second_last` / `last`"],
     },
     {
+      // FIFA's line-break direction values; through must stay below head height, over above it.
+      id: "fifa-football-language-line-break-direction",
+      args: {
+        query: "FIFA line break direction through around over",
+        provider: "fifa-football-language",
+        max_results: 3,
+      },
+      expected: ["### Line break: direction", "| Through | Ball goes between the unit's two widest players, below head height."],
+    },
+    {
       id: "fmdb-pro-players-endpoint",
       args: { query: "FMDB Pro players endpoint", provider: "fmdb-pro", max_results: 5 },
       expected: ["/api/players", "x-api-key"],
@@ -528,6 +538,16 @@ describe("golden retrieval evals", () => {
       expected: ["**Provider:** soccerdata", "sd.ESPN", "read_matchsheet"],
     },
     {
+      id: "fpl-player-identity",
+      args: {
+        query: "FPL player id code opta_code photo across seasons",
+        provider: "FPL",
+        max_results: 5,
+      },
+      expectedProvider: "fantasy-premier-league",
+      expected: ["elements[].code", "opta_code", "history_past[].element_code"],
+    },
+    {
       id: "metrica-databallpy-alias",
       args: {
         query: "Metrica tracking events open data game provider coordinates",
@@ -867,6 +887,22 @@ describe("golden retrieval evals", () => {
       ],
     },
     {
+      id: "hudl-sportscode-xml-instance-format",
+      args: {
+        query:
+          "Sportscode XML ALL_INSTANCES instance ID start end code label group text free_text instance notes seconds",
+        provider: "Sportscode",
+        max_results: 4,
+      },
+      expectedProvider: "hudl-sportscode",
+      expected: [
+        "**Category:** xml-format",
+        "ALL_INSTANCES and instance",
+        "`free_text`",
+        "Up to 10 decimal places",
+      ],
+    },
+    {
       id: "soccer-extended-probability-alias",
       args: {
         query: "win probability momentum timeline probabilities game state chart",
@@ -1199,9 +1235,24 @@ describe("golden retrieval evals", () => {
       expected: ["`fc:FIFAIdentifier`", "[0123456789ABCDEFGHIJKLMNPQRSTU]", "control digit"],
     },
     {
+      id: "kitman-labs-injury-endpoints",
+      args: { query: "Kitman Labs injuries endpoint athlete_id", provider: "kitman-labs", max_results: 3 },
+      expected: ["/api/external/organisations/{organisation_id}/athlete_users/{athlete_id}/injuries", "List injuries"],
+    },
+    {
       id: "vald-forcedecks-tests-by-modified-date",
       args: { query: "ForceDecks test summaries ModifiedFromUtc TenantId", provider: "vald", max_results: 3 },
       expected: ["VALD ForceDecks: `GET /tests`", "`ModifiedFromUtc`", "`GetCursorPagedTestsResponse`"],
+    },
+    {
+      id: "teamworks-ams-event-sync",
+      args: { query: "Smartabase synchronise event data lastSynchronisationTimeOnServer", provider: "teamworks-ams", max_results: 3 },
+      expected: ["`POST /api/v1/synchronise`", "`lastSynchronisationTimeOnServer`", "`formName`"],
+    },
+    {
+      id: "polar-team-pro-player-session-samples",
+      args: { query: "Polar Team Pro player training session samples rr_intervals", provider: "polar-team-pro", max_results: 3 },
+      expected: ["`GET /v1/training_sessions/{player_session_id}`", "`forward_acceleration`", "`rr_intervals`"],
     },
   ])("answers $id from sourced docs", ({ args, expected, expectedProvider }) => {
     const result = searchDocs(db, args);
@@ -1313,9 +1364,24 @@ describe("golden retrieval evals", () => {
       expected: ["**Display name:** FIFA Connect ID", "**Indexed:** yes", "fifa-id"],
     },
     {
+      query: "TeamPro",
+      provider: "polar-team-pro",
+      expected: ["**Display name:** Polar Team Pro", "**Indexed:** yes", "polar-teampro"],
+    },
+    {
       query: "Hawkin",
       provider: "hawkin-dynamics",
       expected: ["**Display name:** Hawkin Dynamics", "**Indexed:** yes", "hawkin"],
+    },
+    {
+      query: "Smartabase",
+      provider: "teamworks-ams",
+      expected: ["**Display name:** Teamworks AMS", "**Indexed:** yes", "smartabase"],
+    },
+    {
+      query: "Kitman",
+      provider: "kitman-labs",
+      expected: ["**Display name:** Kitman Labs", "**Indexed:** yes", "kitman"],
     },
     {
       query: "ForceDecks",
@@ -1400,6 +1466,12 @@ describe("golden retrieval evals", () => {
       topic: "usage limits daily quota",
       expectedProvider: "firstbeat",
       expected: ["5000 requests / day", "ThrottledException"],
+    },
+    {
+      provider: "Polar Team Pro",
+      topic: "rate limit burst bucket",
+      expectedProvider: "polar-team-pro",
+      expected: ["burst bucket", "TOO_MANY_REQUESTS"],
     },
   ])("gets provider docs for $provider", ({ provider, topic, expectedProvider, expected }) => {
     const result = getProviderDocs(db, { provider, topic, max_results: 5 });

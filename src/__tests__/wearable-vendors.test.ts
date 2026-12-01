@@ -4,11 +4,12 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { loadOpenApiTruth } from "../provider-truth.js";
 
-// The STATSports, Firstbeat, Hawkin Dynamics and VALD docs reproduce whole schemas
-// and metric vocabularies as tables. provider-truth.test.ts holds their endpoints
-// to the specs; this file holds their field names, and checks that the two large
-// vocabularies (STATSports DrillKpiV7, Hawkin metrics.json) are complete.
-// Snapshots and refresh steps: specs/README.md.
+// The STATSports, Firstbeat, Hawkin Dynamics, VALD and Polar Team Pro docs reproduce
+// whole schemas and metric vocabularies as tables. provider-truth.test.ts holds their
+// endpoints to the specs; this file holds their field names, and checks that the two
+// large vocabularies (STATSports DrillKpiV7, Hawkin metrics.json) are complete.
+// Snapshots and refresh steps: specs/README.md. Polar serves no spec file; its truth
+// is derived from the public documentation page by scripts/gen_slate_truth.py.
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 
@@ -55,6 +56,7 @@ const FIELD_TABLE_DOCS: Record<string, string[]> = {
   statsports: ["data-model.md", "drill-kpi-metrics.md"],
   firstbeat: ["data-model.md"],
   "hawkin-dynamics": ["data-model.md"],
+  "polar-team-pro": ["data-model.md"],
   vald: readdirSync(resolve(ROOT, "docs", "vald")).filter(
     (f) => !["api-access.md", "api-endpoints.md", "identity-surfaces.md", "data-provenance.md"].includes(f),
   ),
