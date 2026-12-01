@@ -30,6 +30,10 @@
       "reason": "a live ESPN API response that changes with every match; scripts/observe_espn.py refreshes the observations by hand"
     },
     {
+      "pattern": "^https://fantasy\\.premierleague\\.com/api/",
+      "reason": "a live Fantasy Premier League API response that changes with every gameweek; scripts/check_fpl_live.py compares its field paths with data/fpl-observations.json, and scripts/observe_fpl.py refreshes them by hand"
+    },
+    {
       "pattern": "^https://www\\.hudl\\.com/(blog|en_gb/products)/",
       "reason": "Hudl blog post or product page: marketing, not documentation"
     },
@@ -197,6 +201,21 @@
     {
       "url": "https://www.api-football.com/documentation-v3",
       "by_hand": "answers HTTP 403 to this script (bot protection); open it in a browser"
+    },
+    {
+      "url": "https://www.kitmanlabs.com/blog/api-intelligence-platform/",
+      "kind": "html",
+      "sha256": "92d91cabc3a5e434367b4dc9a4fb27a781204334e8fe5d51ce1af6b4f8b28ffe"
+    },
+    {
+      "url": "https://www.kitmanlabs.com/platform/sports-data-integration-api/",
+      "kind": "html",
+      "sha256": "7d5d0989bd413c256b2672f684c389eeac23744bcf3c8fc1727b112efff8a53c"
+    },
+    {
+      "url": "https://www.kitmanlabs.com/wp-content/uploads/2025/05/KL_API_Endpoints_2.pdf",
+      "kind": "pdf",
+      "sha256": "4a0aab8aa588a19f9bbefad04c82b262be77dd8cd2f6f02f66d443ff1e8f8017"
     },
     {
       "url": "https://www.thesportsdb.com/docs_api_data",
@@ -1297,6 +1316,245 @@
       "note": "cited in the body of the FIFA Football Language docs (a term page or supporting source)",
       "kind": "pdf",
       "sha256": "2fd67787ac5f79004ddd8fdcb25324b16e7141c0e09d79719a10c5cd41df6fb7"
+    },
+    {
+      "url": "https://www.hudl.com/support/manuals/sportscode/introduction/quick-reference/common-sportscode-terms",
+      "kind": "html",
+      "sha256": "1d9f10777779f34762c5eff37658caac3d1cde5f8dbef883451e8a1494389ea5"
+    },
+    {
+      "url": "https://www.hudl.com/support/manuals/sportscode/code/importing-files/xml-edit-list",
+      "kind": "html",
+      "sha256": "0272de584b7baa49eaa81aa545ed7565d84e6e690738b86d5980713422dd9092"
+    },
+    {
+      "url": "https://www.hudl.com/support/manuals/sportscode/code/importing-files/overview",
+      "kind": "html",
+      "sha256": "e71ba58cfeecc20783c06be73b73f50c08ae08b5a7127467c124d32ac9db8fa1"
+    },
+    {
+      "url": "https://www.hudl.com/support/manuals/sportscode/code/importing-files/opta-football",
+      "kind": "html",
+      "sha256": "debfa828b86a04ce42d019f6baabb4ff14e7e42cac264a2abae3522639abfd01"
+    },
+    {
+      "url": "https://support.hudl.com/s/article/import-or-export-a-sportscode-xml-sportscode",
+      "kind": "html",
+      "sha256": "6b082fe54bc481256400506a9eff71a90d6495eb9cb77cf4e0e1af6a4c8dc8d6"
+    },
+    {
+      "url": "https://www.hudl.com/support/manuals/sportscode/introduction/overview-and-installation/sportscode-setup-requirements",
+      "docs": [
+        "docs/hudl-sportscode/overview.md"
+      ],
+      "note": "cited inline (not as source_url) by the Hudl Sportscode docs",
+      "kind": "html",
+      "sha256": "7735e0c7854594b70653ab9c07ef3461632c5089be57f43c5a596010099ad889"
+    },
+    {
+      "url": "https://www.hudl.com/support/manuals/sportscode/introduction/overview-and-installation/sportscode-overview",
+      "docs": [
+        "docs/hudl-sportscode/data-provenance.md"
+      ],
+      "note": "cited inline (not as source_url) by the Hudl Sportscode docs",
+      "kind": "html",
+      "sha256": "68842ac7575a4e4aacf86ec5d7e13e2c9d4da9a7176aea4c77ce7488b2722b32"
+    },
+    {
+      "url": "https://www.hudl.com/support/manuals/sportscode/distribute/exporting-data-files/xml-edit-list",
+      "docs": [
+        "docs/hudl-sportscode/xml-format.md",
+        "docs/hudl-sportscode/import-export.md"
+      ],
+      "note": "cited inline (not as source_url) by the Hudl Sportscode docs",
+      "kind": "html",
+      "sha256": "16ed7126da8b0701d0f70be6782254d13c931fd62fe285c92a6c5b2a436c4fa6"
+    },
+    {
+      "url": "https://www.hudl.com/support/manuals/sportscode/code/importing-files/edit-list",
+      "docs": [
+        "docs/hudl-sportscode/import-export.md"
+      ],
+      "note": "cited inline (not as source_url) by the Hudl Sportscode docs",
+      "kind": "html",
+      "sha256": "c452688a16e37e7298e2d662eb654617fcc9018dc28bb129e4a35f4c568f9148"
+    },
+    {
+      "url": "https://www.hudl.com/support/manuals/sportscode/code/importing-files/set-directory-for-auto-xml-import",
+      "docs": [
+        "docs/hudl-sportscode/import-export.md"
+      ],
+      "note": "cited inline (not as source_url) by the Hudl Sportscode docs",
+      "kind": "html",
+      "sha256": "375bbe96c42760743de6faff23706f3beaaddcce76cf643a4159269bc1554905"
+    },
+    {
+      "url": "https://www.hudl.com/support/manuals/sportscode/code/importing-files/reload-auto-xml-import",
+      "docs": [
+        "docs/hudl-sportscode/import-export.md"
+      ],
+      "note": "cited inline (not as source_url) by the Hudl Sportscode docs",
+      "kind": "html",
+      "sha256": "6960bb80494265a0706800a244a3497baa582a3171d0e5a748cbe30563655728"
+    },
+    {
+      "url": "https://www.hudl.com/support/manuals/sportscode/review-and-analyze/movie-playback/open-a-timeline-with-any-sportstec-xml",
+      "docs": [
+        "docs/hudl-sportscode/import-export.md"
+      ],
+      "note": "cited inline (not as source_url) by the Hudl Sportscode docs",
+      "kind": "html",
+      "sha256": "bbc1775901fa893596c63733160aeaba7204f7c498ff933e7d3614e0a0ae5b52"
+    },
+    {
+      "url": "https://www.hudl.com/support/manuals/sportscode/code/importing-files/amisco-data",
+      "docs": [
+        "docs/hudl-sportscode/import-export.md",
+        "docs/hudl-sportscode/third-party-data.md"
+      ],
+      "note": "cited inline (not as source_url) by the Hudl Sportscode docs",
+      "kind": "html",
+      "sha256": "4947a9c2b7a7ee188586223b4f268e5ae9e95de363a52c5f9516fa6faade1518"
+    },
+    {
+      "url": "https://support.hudl.com/s/article/align-data-and-video",
+      "docs": [
+        "docs/hudl-sportscode/import-export.md"
+      ],
+      "note": "cited inline (not as source_url) by the Hudl Sportscode docs",
+      "kind": "html",
+      "sha256": "b8ab06b8851c868b0faafa4ed0c7137521f53bebb6a8782923b277fe802c3470"
+    },
+    {
+      "url": "https://support.hudl.com/s/article/import-custom-data-from-a-sportscode-xml",
+      "docs": [
+        "docs/hudl-sportscode/import-export.md"
+      ],
+      "note": "cited inline (not as source_url) by the Hudl Sportscode docs",
+      "kind": "html",
+      "sha256": "51ea4d605fdca9e21492a508afc6f35de9e028fb0e9a9d553dc4b697a147236f"
+    },
+    {
+      "url": "https://support.hudl.com/s/article/download-a-hudl-sportscode-xml-from-wyscout",
+      "docs": [
+        "docs/hudl-sportscode/third-party-data.md"
+      ],
+      "note": "cited inline (not as source_url) by the Hudl Sportscode docs",
+      "kind": "html",
+      "sha256": "1db52d8ba185600a4e9f91e17b326eba04ad9fc102c731945b8a53ae56ca7f3d"
+    },
+    {
+      "url": "https://support.hudl.com/s/article/customize-your-xml-download-wyscout",
+      "docs": [
+        "docs/hudl-sportscode/third-party-data.md"
+      ],
+      "note": "cited inline (not as source_url) by the Hudl Sportscode docs",
+      "kind": "html",
+      "sha256": "b2f598ab66988596ec695cfdcf5467a60978416b491820467657f97b79c5af33"
+    },
+    {
+      "url": "https://www.hudl.com/products/sportscode/tiers",
+      "docs": [
+        "docs/hudl-sportscode/overview.md"
+      ],
+      "note": "cited inline (not as source_url) by the Hudl Sportscode docs",
+      "kind": "html",
+      "sha256": "9b5a6af5b280b5aa5e63c32031bbd01b2be9af611d62a05a0cdc38fdc5f86800"
+    },
+    {
+      "url": "https://www.hudl.com/releases/insight/2025-08-13",
+      "docs": [
+        "docs/hudl-sportscode/xml-format.md",
+        "docs/hudl-sportscode/import-export.md"
+      ],
+      "note": "cited inline (not as source_url) by the Hudl Sportscode docs",
+      "kind": "html",
+      "sha256": "9b9eee4e6e0fe022848767ab498951ce0afe7c17105aaa1cbff6f3f089a66b93"
+    },
+    {
+      "url": "https://www.premierleague.com/en/news/106533",
+      "kind": "html",
+      "sha256": "b1b522a0dc6ae5a9663f26c45b8e85377878dfe2fa49f342e1ee0630503f91c0"
+    },
+    {
+      "url": "https://docs.ams.teamworksapp.com/docs/authentication.md",
+      "kind": "text",
+      "sha256": "62890109cbae406149de5ddca5be613185b18adbc4abb1dda8ba11a8612ba2e4"
+    },
+    {
+      "url": "https://docs.ams.teamworksapp.com/docs/understanding-ams-data-structures.md",
+      "kind": "text",
+      "sha256": "d5c91264380a570376cc949185c48978e1b0b5365830d1b4165fe6855a191fe1"
+    },
+    {
+      "url": "https://docs.ams.teamworksapp.com/docs/api-versions.md",
+      "kind": "text",
+      "sha256": "494c9ba117ffb6c26c13676094b427a1595415a82872e642405705e350c9986a"
+    },
+    {
+      "url": "https://docs.ams.teamworksapp.com/docs/error-handling.md",
+      "kind": "text",
+      "sha256": "1de0c0119c59eaf004879b6a460005117c2578c87d246e66f10c17d78bb3a4c6"
+    },
+    {
+      "url": "https://docs.ams.teamworksapp.com/docs/getting-started.md",
+      "kind": "text",
+      "sha256": "82d6f8a40bb6eb5f38421fbe8af12f3ac657a6fdd265deb613a2293eca3bd71b"
+    },
+    {
+      "url": "https://docs.ams.teamworksapp.com/recipes/authentication-with-v2v3-endpoints.md",
+      "kind": "text",
+      "sha256": "596d5c17a5b8aac53179ff3ac6cb1adf9bf24b9e14d7095c0cf37018c11c6ef3"
+    },
+    {
+      "url": "https://docs.ams.teamworksapp.com/recipes/bulk-importing-events.md",
+      "kind": "text",
+      "sha256": "0bcfb7affeec6898a5142973d36e52307530f20510ecbe15ab84d8a0146a727f"
+    },
+    {
+      "url": "https://docs.ams.teamworksapp.com/recipes/managing-user-accounts-at-scale.md",
+      "kind": "text",
+      "sha256": "ef9fb901f08552fa288caa68b45be5008a746f94113b485e0540295ee08d3bf2"
+    },
+    {
+      "url": "https://docs.ams.teamworksapp.com/recipes/pushing-data-to-ams.md",
+      "kind": "text",
+      "sha256": "f216856df14cd6cf65c83c8c81b31602560947c49926639d79663d03cb7b7673"
+    },
+    {
+      "url": "https://docs.ams.teamworksapp.com/recipes/syncing-data-to-an-external-system.md",
+      "kind": "text",
+      "sha256": "9b27d013b49ec20819118b0f16120bd273a227541d09a9de6b4881aaa3c26683"
+    },
+    {
+      "url": "https://docs.ams.teamworksapp.com/recipes/uploading-and-attaching-files.md",
+      "kind": "text",
+      "sha256": "035bb425637dfdcabe3f4d0f3d24bb063dd73b03040c4d40e94f562fa45ae9ee"
+    },
+    {
+      "url": "https://docs.ams.teamworksapp.com/recipes/working-with-databases.md",
+      "kind": "text",
+      "sha256": "a9cc74f060e200ca2a6cf841ca7f92082d84c04f78b981299bb48c28681b8522"
+    },
+    {
+      "url": "https://documenter.gw.postman.com/view/metadata/2sA3rzJs2V",
+      "kind": "json",
+      "sha256": "719e29766f479fb8d9863e67265efc0e4d2bfd98b8f45070099ce9d98e52be57"
+    },
+    {
+      "url": "https://www.polar.com/en/developers",
+      "kind": "html",
+      "sha256": "987cad42efaca3139326e3c231ea97fbe8985ae8c4814f1227c622a18d5937a4"
+    },
+    {
+      "url": "https://www.polar.com/en/legal/polar-api-agreement",
+      "docs": [
+        "docs/polar-team-pro/api-access.md",
+        "docs/polar-team-pro/data-provenance.md"
+      ],
+      "note": "cited in the body of the Polar Team Pro docs (terms, data controller roles, AccessLink vs Team Pro API), not as a source_url",
+      "kind": "html",
+      "sha256": "395817eebceb8d0643c1e0ee177da9e054cfc991d2b17610d26df46b6939b69e"
     }
   ]
 }

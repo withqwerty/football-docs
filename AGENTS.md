@@ -79,7 +79,7 @@ pnpm skillcorner:truth                # regenerate SkillCorner dynamic-events gr
 pnpm skillcorner:spec                 # rebuild docs/skillcorner/dynamic-events.md from SkillCorner's spec PDF (--check to diff only)
 python3 scripts/gen_vendor_tables.py  # rebuild the generated tables in the wearable vendor docs from specs/ (--check to diff only)
 pnpm check:upstream                   # check packages, specs, re-crawls, cited pages, metric quotes and live sources against upstream (run before a release)
-pnpm check:upstream -- --only recrawl # one section (packages, specs, derived, statsbomb, recrawl, pages, metrics, free-sources, reep)
+pnpm check:upstream -- --only recrawl # one section (packages, specs, derived, statsbomb, recrawl, pages, metrics, free-sources, reep, fpl)
 pnpm check:upstream -- --pin          # refresh the page hashes in data/upstream-pins.json after reading the changed pages
 python3 scripts/gen_metric_cards.py   # rebuild metrics/cards.json and docs/metric-cards/ from metrics/cards/*.toml (--check to diff only)
 python3 -m pytest metrics/tests       # metric card reference code against its test values (downloads pinned StatsBomb open data)
