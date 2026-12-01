@@ -1204,6 +1204,11 @@ describe("golden retrieval evals", () => {
       expected: ["VALD ForceDecks: `GET /tests`", "`ModifiedFromUtc`", "`GetCursorPagedTestsResponse`"],
     },
     {
+      id: "teamworks-ams-event-sync",
+      args: { query: "Smartabase synchronise event data lastSynchronisationTimeOnServer", provider: "teamworks-ams", max_results: 3 },
+      expected: ["`POST /api/v1/synchronise`", "`lastSynchronisationTimeOnServer`", "`formName`"],
+    },
+    {
       id: "polar-team-pro-player-session-samples",
       args: { query: "Polar Team Pro player training session samples rr_intervals", provider: "polar-team-pro", max_results: 3 },
       expected: ["`GET /v1/training_sessions/{player_session_id}`", "`forward_acceleration`", "`rr_intervals`"],
@@ -1321,6 +1326,11 @@ describe("golden retrieval evals", () => {
       query: "Hawkin",
       provider: "hawkin-dynamics",
       expected: ["**Display name:** Hawkin Dynamics", "**Indexed:** yes", "hawkin"],
+    },
+    {
+      query: "Smartabase",
+      provider: "teamworks-ams",
+      expected: ["**Display name:** Teamworks AMS", "**Indexed:** yes", "smartabase"],
     },
     {
       query: "Kitman",
