@@ -2,8 +2,8 @@
 """
 Regenerate the spec-derived tables in the wearable vendor docs.
 
-The STATSports, Firstbeat, Hawkin Dynamics and VALD docs reproduce whole schemas
-and metric vocabularies as markdown tables. This script rebuilds those tables from
+The STATSports, Firstbeat, Hawkin Dynamics, VALD and Teamworks AMS docs reproduce
+whole schemas and metric vocabularies as markdown tables. This script rebuilds those tables from
 the mirrored specs in specs/, so a spec refresh is a rerun rather than a hand edit.
 
 It owns only the text between marker comments:
@@ -170,10 +170,35 @@ def yes(flag: bool) -> str:
     return "yes" if flag else ""
 
 
+# Teamworks AMS defines most request and response bodies inline, with no schema
+# name to key on, so its personal fields are flagged by field name wherever they occur.
+PERSONAL_FIELD_NAMES: dict[str, set[str]] = {
+    "teamworks-ams": {
+        "firstName",
+        "lastName",
+        "middleName",
+        "middleNames",
+        "knownAs",
+        "emailAddress",
+        "dob",
+        "dateOfBirth",
+        "sex",
+        "phoneNumbers",
+        "addresses",
+        "address",
+        "suburb",
+        "city",
+        "postcode",
+        "prefix",
+        "number",
+    },
+}
+
+
 def notes(vendor: str, schema: str, field: str, prop: dict[str, Any]) -> str:
     """The Description cell: personal-data flag, spec description, then constraints."""
     parts: list[str] = []
-    if f"{schema}.{field}" in PERSONAL_FIELDS[vendor]:
+    if f"{schema}.{field}" in PERSONAL_FIELDS.get(vendor, set()) or field in PERSONAL_FIELD_NAMES.get(vendor, set()):
         parts.append(PERSONAL)
     if prop.get("description"):
         parts.append(cell(prop["description"]))
@@ -589,6 +614,102 @@ def vald_schemas(service: str) -> str:
     return "\n\n".join(blocks)
 
 
+# --- Teamworks AMS ----------------------------------------------------------
+
+TEAMWORKS_SPEC = "teamworks-ams/openapi.json"
+# Parameters every v1 or v2/v3 operation repeats; api-access.md describes them once.
+TEAMWORKS_COMMON_PARAMS = {"XAppId", "SessionHeader", "SessionCookie"}
+TEAMWORKS_AUTH = {"basicAuth": "HTTP Basic", "sessionAuth": "v2/v3 session"}
+
+
+def teamworks_inventory() -> str:
+    spec = load(TEAMWORKS_SPEC)
+    rows = [
+        [
+            f"`{method}`",
+            f"`{path}`",
+            cell(", ".join(op.get("tags", []))),
+            cell(op.get("summary", "")),
+            ", ".join(TEAMWORKS_AUTH[k] for req in op.get("security", spec["security"]) for k in req),
+        ]
+        for method, path, op in operations(spec)
+    ]
+    return table(["Method", "Path", "Tag", "Summary", "Auth"], rows)
+
+
+def first_paragraph(text: str) -> str:
+    return " ".join(text.strip().split("\n\n")[0].split())
+
+
+def first_sentence(text: str) -> str:
+    """The opening sentence only: later sentences can name calls the reference does not document."""
+    return re.split(r"(?<=[.!?])\s+(?=[A-Z*`])", first_paragraph(text), maxsplit=1)[0]
+
+
+def teamworks_operation(method: str, path: str, op: dict[str, Any], spec: dict[str, Any]) -> str:
+    parts = [f"## `{method} {path}`"]
+    auth = ", ".join(TEAMWORKS_AUTH[k] for req in op.get("security", spec["security"]) for k in req)
+    common = [p["$ref"].rsplit("/", 1)[-1] for p in op.get("parameters", []) if "$ref" in p]
+    headers = [n for n in ("SessionHeader", "SessionCookie") if n in common]
+    lead = f"{cell(op.get('summary', ''))}. Tag: {cell(', '.join(op.get('tags', [])))}. Auth in the spec: {auth}."
+    if headers:
+        names = {"SessionHeader": "the `session-header` header", "SessionCookie": "the `JSESSIONID` cookie"}
+        lead += f" Takes {' and '.join(names[h] for h in headers)}."
+    parts.append(lead)
+    if op.get("description"):
+        parts.append(f"The reference page begins: \"{first_sentence(op['description'])}\"")
+    params = [p for p in op.get("parameters", []) if "$ref" not in p]
+    if params:
+        rows = [
+            [
+                f"`{p['name']}`",
+                p["in"],
+                type_of(p.get("schema", {})),
+                yes(p.get("required", False)),
+                notes("teamworks-ams", op["operationId"], p["name"], {**p.get("schema", {}), **p}),
+            ]
+            for p in params
+        ]
+        parts.append(table(["Parameter", "In", "Type", "Required", "Description"], rows))
+    body = body_schema(op.get("requestBody", {}).get("content"))
+    if body:
+        media, schema = body
+        required = " (required)" if op["requestBody"].get("required") else ""
+        if schema.get("properties"):
+            parts.append(f"Request body{required}, `{media}`:")
+            parts.append(compact_field_table("teamworks-ams", op["operationId"], schema))
+        else:
+            parts.append(f"Request body{required}, `{media}`: {type_of(schema)}, fields not listed in the spec.")
+    responses = []
+    tables = []
+    for status, response in op["responses"].items():
+        found = body_schema(response.get("content"))
+        text = cell(first_paragraph(response.get("description", "")))
+        if text and text[-1] not in ".:!?":
+            text += "."
+        line = f"- `{status}` {text}"
+        if found and found[1].get("properties"):
+            tables.append((status, found[1]))
+            line += " Fields below."
+        elif found:
+            line += f" Body: {type_of(found[1])}."
+        responses.append(line)
+    parts.append("Responses:\n\n" + "\n".join(responses))
+    for status, schema in tables:
+        parts.append(f"`{status}` response fields:")
+        parts.append(compact_field_table("teamworks-ams", f"{op['operationId']}.{status}", schema))
+    return "\n\n".join(parts)
+
+
+def teamworks_endpoints() -> str:
+    spec = load(TEAMWORKS_SPEC)
+    return "\n\n".join(teamworks_operation(m, p, op, spec) for m, p, op in operations(spec))
+
+
+def teamworks_schema(name: str) -> str:
+    return compact_field_table("teamworks-ams", name, load(TEAMWORKS_SPEC)["components"]["schemas"][name])
+
+
 # --- Registry ---------------------------------------------------------------
 
 
@@ -678,6 +799,13 @@ def sections() -> list[Section]:
         out.append(Section(f"vald-{page}-endpoints", doc, lambda s=service: vald_endpoints(s)))
         out.append(Section(f"vald-{page}-health", doc, lambda s=service: vald_health(s)))
         out.append(Section(f"vald-{page}-schemas", doc, lambda s=service: vald_schemas(s)))
+
+    out.append(Section("teamworks-ams-endpoint-inventory", "teamworks-ams/api-endpoints.md", teamworks_inventory))
+    out.append(Section("teamworks-ams-endpoints", "teamworks-ams/api-endpoints.md", teamworks_endpoints))
+    for name in load(TEAMWORKS_SPEC)["components"]["schemas"]:
+        out.append(
+            Section(f"teamworks-ams-schema-{slug(name)}", "teamworks-ams/data-model.md", lambda n=name: teamworks_schema(n))
+        )
 
     ids = [s.id for s in out]
     duplicates = {i for i in ids if ids.count(i) > 1}

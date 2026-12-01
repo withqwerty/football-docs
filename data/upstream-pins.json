@@ -203,6 +203,21 @@
       "by_hand": "answers HTTP 403 to this script (bot protection); open it in a browser"
     },
     {
+      "url": "https://www.kitmanlabs.com/blog/api-intelligence-platform/",
+      "kind": "html",
+      "sha256": "92d91cabc3a5e434367b4dc9a4fb27a781204334e8fe5d51ce1af6b4f8b28ffe"
+    },
+    {
+      "url": "https://www.kitmanlabs.com/platform/sports-data-integration-api/",
+      "kind": "html",
+      "sha256": "7d5d0989bd413c256b2672f684c389eeac23744bcf3c8fc1727b112efff8a53c"
+    },
+    {
+      "url": "https://www.kitmanlabs.com/wp-content/uploads/2025/05/KL_API_Endpoints_2.pdf",
+      "kind": "pdf",
+      "sha256": "4a0aab8aa588a19f9bbefad04c82b262be77dd8cd2f6f02f66d443ff1e8f8017"
+    },
+    {
       "url": "https://www.thesportsdb.com/docs_api_data",
       "kind": "html",
       "sha256": "026ffc0830e1cd6cb5045dd276c158c102aed0f52a261f0cce50b1384a22b292"
@@ -230,6 +245,86 @@
       "url": "https://www.premierleague.com/en/news/106533",
       "kind": "html",
       "sha256": "b1b522a0dc6ae5a9663f26c45b8e85377878dfe2fa49f342e1ee0630503f91c0"
+    },
+    {
+      "url": "https://docs.ams.teamworksapp.com/docs/authentication.md",
+      "kind": "text",
+      "sha256": "62890109cbae406149de5ddca5be613185b18adbc4abb1dda8ba11a8612ba2e4"
+    },
+    {
+      "url": "https://docs.ams.teamworksapp.com/docs/understanding-ams-data-structures.md",
+      "kind": "text",
+      "sha256": "d5c91264380a570376cc949185c48978e1b0b5365830d1b4165fe6855a191fe1"
+    },
+    {
+      "url": "https://docs.ams.teamworksapp.com/docs/api-versions.md",
+      "kind": "text",
+      "sha256": "494c9ba117ffb6c26c13676094b427a1595415a82872e642405705e350c9986a"
+    },
+    {
+      "url": "https://docs.ams.teamworksapp.com/docs/error-handling.md",
+      "kind": "text",
+      "sha256": "1de0c0119c59eaf004879b6a460005117c2578c87d246e66f10c17d78bb3a4c6"
+    },
+    {
+      "url": "https://docs.ams.teamworksapp.com/docs/getting-started.md",
+      "kind": "text",
+      "sha256": "82d6f8a40bb6eb5f38421fbe8af12f3ac657a6fdd265deb613a2293eca3bd71b"
+    },
+    {
+      "url": "https://docs.ams.teamworksapp.com/recipes/authentication-with-v2v3-endpoints.md",
+      "kind": "text",
+      "sha256": "596d5c17a5b8aac53179ff3ac6cb1adf9bf24b9e14d7095c0cf37018c11c6ef3"
+    },
+    {
+      "url": "https://docs.ams.teamworksapp.com/recipes/bulk-importing-events.md",
+      "kind": "text",
+      "sha256": "0bcfb7affeec6898a5142973d36e52307530f20510ecbe15ab84d8a0146a727f"
+    },
+    {
+      "url": "https://docs.ams.teamworksapp.com/recipes/managing-user-accounts-at-scale.md",
+      "kind": "text",
+      "sha256": "ef9fb901f08552fa288caa68b45be5008a746f94113b485e0540295ee08d3bf2"
+    },
+    {
+      "url": "https://docs.ams.teamworksapp.com/recipes/pushing-data-to-ams.md",
+      "kind": "text",
+      "sha256": "f216856df14cd6cf65c83c8c81b31602560947c49926639d79663d03cb7b7673"
+    },
+    {
+      "url": "https://docs.ams.teamworksapp.com/recipes/syncing-data-to-an-external-system.md",
+      "kind": "text",
+      "sha256": "9b27d013b49ec20819118b0f16120bd273a227541d09a9de6b4881aaa3c26683"
+    },
+    {
+      "url": "https://docs.ams.teamworksapp.com/recipes/uploading-and-attaching-files.md",
+      "kind": "text",
+      "sha256": "035bb425637dfdcabe3f4d0f3d24bb063dd73b03040c4d40e94f562fa45ae9ee"
+    },
+    {
+      "url": "https://docs.ams.teamworksapp.com/recipes/working-with-databases.md",
+      "kind": "text",
+      "sha256": "a9cc74f060e200ca2a6cf841ca7f92082d84c04f78b981299bb48c28681b8522"
+    },
+    {
+      "url": "https://documenter.gw.postman.com/view/metadata/2sA3rzJs2V",
+      "kind": "json",
+      "sha256": "719e29766f479fb8d9863e67265efc0e4d2bfd98b8f45070099ce9d98e52be57"
+    },
+    {
+      "url": "https://www.polar.com/en/developers",
+      "kind": "html",
+      "sha256": "987cad42efaca3139326e3c231ea97fbe8985ae8c4814f1227c622a18d5937a4"
+    },
+    {
+      "url": "https://www.polar.com/en/legal/polar-api-agreement",
+      "docs": [
+        "docs/polar-team-pro/api-access.md",
+        "docs/polar-team-pro/data-provenance.md"
+      ],
+      "note": "cited in the body of the Polar Team Pro docs (terms, data controller roles, AccessLink vs Team Pro API), not as a source_url",
+      "kind": "html",
+      "sha256": "395817eebceb8d0643c1e0ee177da9e054cfc991d2b17610d26df46b6939b69e"
     }
   ]
 }

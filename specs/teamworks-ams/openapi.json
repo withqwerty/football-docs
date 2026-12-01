@@ -1,0 +1,4344 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Teamworks AMS API",
+    "version": "1.0.0",
+    "x-readme": {
+      "auth-description": "The AMS API uses two authentication methods depending on the API version.\n\n**v1 endpoints — Basic Auth**\nEnter your AMS username and password. These are passed as an HTTP Basic Auth header on every v1 request. No session management required.\n\n**v2 and v3 endpoints — Session Token**\nYou must first obtain a session token by calling `POST /api/v2/application/getApplicationDescription`, then authenticate with `POST /api/v2/user/loginUser`. Paste the returned session token into the `session-header` field on each v2/v3 endpoint.\n\nSee the [Authenticating with v2/v3](/recipes/authenticating-with-v2-v3) recipe for a step-by-step walkthrough.\n"
+    },
+    "description": "Welcome to the Teamworks AMS API documentation. This documentation outlines how to use common calls across the v1, v2, and v3 APIs.\n\n## Before You Begin\n\n- **MFA/SSO/Terms Documents**: The AMS API does not support MFA, SSO, or Terms Documents. If your AMS instance enforces any of these, your API account must be exempted via the Admin portal.\n- **Creating new objects**: When saving a new object, set the `id` field to `-1`. Using a specific ID may override an existing object.\n- **Permissions**: The API respects the same permissions as the AMS web and mobile apps. If you cannot access a form in the UI, you cannot access it via the API. Contact your site administrator if you encounter access issues.\n- **Use with care**: The API is powerful. Test extensively before production use. Incorrect use may not be recoverable and support may be limited.\n\n## API Versions\n\nAMS has three APIs with different designs and purposes. Pay particular attention to the **Authentication** section — auth differs between each version.\n\n| Version | Auth Method | Notes |\n|---------|-------------|-------|\n| v1 | HTTP Basic Auth | Simplest to get started |\n| v2 | Session-based (2-step) | Required for v2 and v3 endpoints |\n| v3 | Session-based (2-step) | Same session as v2 |\n\n## Getting Started\n\n1. Obtain an AMS account with Coach access to all users, and Read/Write access to all forms you need.\n2. Set up your environment variables (server URL, app name, credentials).\n3. Make your first call using [(v1) Authenticate User](#tag/Authentication/operation/v1AuthenticateUser) to verify connectivity.\n\n## Further Reading\n\nAMS is a no-code platform — your instance will have bespoke data structures, calculations, and workflows. Concepts like \"Training Sessions\" or \"Athlete Classifications\" are just Events stored in Event Forms with custom labels. We strongly recommend completing the [AMS Fundamentals](https://academy.smartabase.com/teamworks-ams-fundamentals) course (free, ~2 hours) before building against this API.\n"
+  },
+  "servers": [
+    {
+      "url": "https://{amsServer}/{amsAppName}",
+      "description": "Your AMS instance",
+      "variables": {
+        "amsServer": {
+          "default": "server.smartabase.com",
+          "description": "The server part of your AMS URL (e.g. server.smartabase.com)"
+        },
+        "amsAppName": {
+          "default": "site",
+          "description": "The site/app name part of your AMS URL (e.g. smartabase.server.com/site)"
+        }
+      }
+    }
+  ],
+  "security": [
+    {
+      "basicAuth": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "Authentication",
+      "description": "Authentication differs between API versions. v1 uses HTTP Basic Auth on every request. v2 and v3 require a two-step process to obtain a session token before making any calls.\n\n### v1 Authentication\nPass `username` and `password` as HTTP Basic Auth headers on every request. No session management required.\n\n### v2 and v3 Authentication\nTwo steps are required before making any v2 or v3 call:\n1. **Get a session ID** — call `POST /api/v2/application/getApplicationDescription`. The response contains a `session-header` value.\n2. **Authenticate the user** — call `POST /api/v2/user/loginUser` with the session header from step 1.\n\nAll subsequent v2 and v3 calls must include:\n- `session-header` header: set to the session token\n- `Cookie` header: set to `JSESSIONID={session-token}`\n"
+    },
+    {
+      "name": "Users",
+      "description": "Users are individual accounts in the system. Use these endpoints to find, create, and manage user accounts and their group/role memberships.\n\nRecommended approach for listing users: use `/api/v1/usersynchronise` and cache results. Pass `lastSynchronisationTimeOnServer` on subsequent calls to retrieve only changed records.\n\nLearn more: [AMS Accounts](https://help.teamworks.com/ams/s/article/logging-into-teamworks-ams)"
+    },
+    {
+      "name": "Groups",
+      "description": "Groups are collections of users. You must be a coach of a group to see its members. Use these endpoints to list groups, inspect membership, and manage group hierarchy."
+    },
+    {
+      "name": "Forms",
+      "description": "Forms in AMS are used to capture data and are built uniquely per AMS instance. There are three types:\n- **Events** — the primary form type for ongoing, time-stamped data entry\n- **Profile** — for static data that does not change over time\n- **Databases** — special form type used to create lookup lists referenced by other forms\n\nUse the forms endpoints to discover what forms exist on an instance and inspect their schema (fields, sections, configuration).\n"
+    },
+    {
+      "name": "Events",
+      "description": "Events represent the majority of data stored in AMS. They are saved against Event Forms, which define their schema. Event Forms are fully configurable via the UI.\n\n**Recommended read pattern**: Use `/api/v1/synchronise` with caching and `lastSynchronisationTimeOnServer` rather than search/filter endpoints. Only pull the full dataset on first sync.\n\nLearn more: [Introduction to Data Entry](https://help.teamworks.com/ams/s/article/introduction-to-data-entry), [Event Forms](https://help.teamworks.com/ams/s/article/event-forms).\n"
+    },
+    {
+      "name": "Profiles",
+      "description": "A Profile is like a special event with only one record per user — no entry date, not tracked over time. Used for static biographical or classification data. Far less common than Events.\n\nLearn more: [Profile Forms](https://help.teamworks.com/ams/s/article/profile-forms).\n"
+    },
+    {
+      "name": "Databases",
+      "description": "Databases (despite the name) are dynamic lists of records saved against the application itself rather than against individual users. Think of them as managed lookup tables that can be referenced by Event forms — useful for standardised dropdown values that end users can manage via the UI.\n\nLearn more: [Database Forms](https://help.teamworks.com/ams/s/article/database-forms).\n"
+    },
+    {
+      "name": "Files",
+      "description": "Files can be attached to events or used as user profile images. Uploading a file is a **three-step process**:\n1. Upload the file using `POST /fileupload`\n2. Retrieve the file ID and name using `POST /api/v2/fileupload/getUploadStatus`\n3. Reference the file as `{file_id}|{file_name}` in a subsequent `POST /api/v1/eventimport` or `POST /api/v2/person/save` call — sending just the ID links the file but leaves it unnamed in the AMS UI\n\n**Important:** Files carry permissions. If a user opens an event or profile containing a file they do not have permission to access, they will see a full-screen \"Not Authorised\" error and be logged out.\n"
+    },
+    {
+      "name": "Dashboards",
+      "description": "Endpoints for inspecting dashboard change history and retrieving dashboard content at specific historical versions. Requires builder or admin access.\n"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "basicAuth": {
+        "type": "http",
+        "scheme": "basic",
+        "description": "Used for all v1 endpoints. Pass your AMS username and password."
+      },
+      "sessionAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "session-header",
+        "description": "Used for all v2 and v3 endpoints. Obtain by calling `POST /api/v2/application/getApplicationDescription` then `POST /api/v2/user/loginUser`. The session token is returned in both the `session-header` response header and the `JSESSIONID` cookie — both must be passed on subsequent requests.\n**Try It limitation:** Browser security restrictions prevent the `Cookie` header from being set in browser-based API consoles. The Try It button will return 401 for v2/v3 endpoints. Use the generated curl command instead.\n"
+      }
+    },
+    "parameters": {
+      "XAppId": {
+        "name": "X-APP-ID",
+        "in": "header",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "example": "mycompany.integration.v1"
+        },
+        "description": "A unique identifier for your application. Helps Teamworks support staff identify your requests if you need assistance."
+      },
+      "SessionHeader": {
+        "name": "session-header",
+        "in": "header",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "description": "The current session token. Returned by most API calls and must be passed on all subsequent v2/v3 calls."
+      },
+      "SessionCookie": {
+        "name": "JSESSIONID",
+        "in": "cookie",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "example": "abc123"
+        },
+        "description": "Session cookie. The same value as `session-header`. Required on all v2/v3 requests. **Note:** Browser-based API consoles cannot set Cookie headers due to browser security restrictions — use the generated curl command to test session-authenticated endpoints."
+      }
+    },
+    "schemas": {
+      "GroupSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 2677
+          },
+          "name": {
+            "type": "string",
+            "example": "All Users"
+          }
+        }
+      },
+      "SuccessMessage": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "example": "Successfully imported"
+          },
+          "state": {
+            "type": "string",
+            "example": "SUCCESS"
+          }
+        }
+      },
+      "PhoneNumber": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "example": "OTHER"
+          },
+          "countryCode": {
+            "type": "string",
+            "example": "1"
+          },
+          "prefix": {
+            "type": "string",
+            "example": "123"
+          },
+          "number": {
+            "type": "string",
+            "example": "1231234"
+          }
+        }
+      },
+      "Address": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "example": "ALTERNATIVE"
+          },
+          "address": {
+            "type": "string",
+            "example": "1 Street Street"
+          },
+          "suburb": {
+            "type": "string",
+            "example": "Suburb"
+          },
+          "city": {
+            "type": "string",
+            "example": "City"
+          },
+          "country": {
+            "type": "string",
+            "example": "Australia"
+          },
+          "postcode": {
+            "type": "string",
+            "example": "3000"
+          }
+        }
+      },
+      "ErrorV3": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "example": 404
+          },
+          "href": {
+            "type": "string",
+            "example": "/api/v3/group-athletes/9999"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "errorCode": {
+                  "type": "string",
+                  "example": "itemNotFound"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "Could not find group 9999."
+                },
+                "metaData": {
+                  "nullable": true
+                }
+              }
+            }
+          }
+        }
+      },
+      "EventRow": {
+        "type": "object",
+        "properties": {
+          "row": {
+            "type": "integer",
+            "description": "Row index (0-based). Use multiple rows for forms that support multi-row entry.",
+            "example": 0
+          },
+          "pairs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "description": "The exact field name as configured in the AMS form builder",
+                  "example": "Field Name"
+                },
+                "value": {
+                  "type": "string",
+                  "description": "The value to set for this field. For file fields, use `{file_id}|{file_name}` as returned by `getUploadStatus`.",
+                  "example": "Field Value"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/api/v1/userauthentication": {
+      "post": {
+        "operationId": "v1AuthenticateUser",
+        "summary": "(v1) Authenticate User",
+        "tags": [
+          "Authentication"
+        ],
+        "description": "Authenticates a user using HTTP Basic Auth to verify that the account can use API v1. This call is not required before other v1 calls, but is useful to confirm credentials and permissions are configured correctly before you begin building.\n",
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XAppId"
+          },
+          {
+            "name": "informat",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "username",
+                  "password"
+                ],
+                "properties": {
+                  "username": {
+                    "type": "string",
+                    "description": "The AMS username of the user attempting to authenticate",
+                    "example": "api.user"
+                  },
+                  "password": {
+                    "type": "string",
+                    "description": "The password of the user attempting to authenticate",
+                    "example": "••••••••"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Authentication succeeded."
+          },
+          "401": {
+            "description": "Invalid credentials. AMS returns HTTP 401 for authentication failures on this endpoint — not HTTP 200.\n",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "userId": {
+                      "type": "integer",
+                      "example": 1398
+                    },
+                    "firstName": {
+                      "type": "string",
+                      "example": "Staging"
+                    },
+                    "lastName": {
+                      "type": "string",
+                      "example": "API"
+                    },
+                    "username": {
+                      "type": "string",
+                      "example": "api.staging"
+                    },
+                    "emailAddress": {
+                      "type": "string",
+                      "example": "api.staging@smartabase.com"
+                    },
+                    "uuid": {
+                      "type": "string",
+                      "example": "1398"
+                    },
+                    "groupsAndRoles": {
+                      "type": "object",
+                      "properties": {
+                        "coachGroups": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/GroupSummary"
+                          }
+                        },
+                        "athleteGroups": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/GroupSummary"
+                          }
+                        },
+                        "role": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/GroupSummary"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/application/getApplicationDescription": {
+      "post": {
+        "operationId": "v2GetSessionId",
+        "summary": "(v2) Get Session ID",
+        "tags": [
+          "Authentication"
+        ],
+        "description": "Generates a session ID to be used in all subsequent v2 and v3 calls. This must be called **before** authenticating the user.\n\nThe `session-header` value returned in the response headers must be captured and passed to `POST /api/v2/user/loginUser`.\n\n**Session reuse:** Call this endpoint **once** and reuse the session token for the duration of your workflow. Do not call `getApplicationDescription` + `loginUser` before every API request — this causes unnecessary login overhead and has been observed to generate 1,600+ logins per sync run in production integrations, degrading server performance for all tenants on the instance.\n",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XAppId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "appName"
+                ],
+                "properties": {
+                  "appName": {
+                    "type": "string",
+                    "description": "The site name from your AMS URL (e.g. `smartabase.com/appName`)",
+                    "example": "mysite"
+                  },
+                  "currentDateOnClient": {
+                    "type": "string",
+                    "description": "Current date/time on the client in `DD-MM-yyyy HH:mm` format",
+                    "example": "30-04-2026 09:00"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Session ID generated. Capture the `session-header` value from the response headers for use in the next step.",
+            "headers": {
+              "session-header": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Session token — pass this as a header on all subsequent v2/v3 calls"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/user/loginUser": {
+      "post": {
+        "operationId": "v2AuthenticateUser",
+        "summary": "(v2) Authenticate User",
+        "tags": [
+          "Authentication"
+        ],
+        "description": "Authenticates a user using the session ID obtained from `POST /api/v2/application/getApplicationDescription`. This step is **required** before calling any other v2 or v3 endpoint.\n\nOn success, the response includes an `applicationId` and a `skypeName` — a CSRF check passed as `session-token` on file upload requests. It is not a session identifier and does not replace the session cookie.\n\n**Error semantics:** AMS returns HTTP 200 for both success and failure. Always check the response body — a failed authentication returns an object with `\"__is_rpc_exception__\": true` and a `type` field (e.g. `\"LoginException\"`) rather than a user object.\n\n**Date formats:** Dates throughout the AMS API are returned as human-readable strings (e.g. `\"30/04/2026\"`) — not ISO 8601 or Unix timestamps. Parse accordingly.\n",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SessionHeader"
+          },
+          {
+            "$ref": "#/components/parameters/SessionCookie"
+          },
+          {
+            "$ref": "#/components/parameters/XAppId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "username",
+                  "password",
+                  "loginProperties"
+                ],
+                "properties": {
+                  "username": {
+                    "type": "string",
+                    "example": "api.user"
+                  },
+                  "password": {
+                    "type": "string",
+                    "example": "••••••••"
+                  },
+                  "loginProperties": {
+                    "type": "object",
+                    "required": [
+                      "appName",
+                      "clientTime"
+                    ],
+                    "properties": {
+                      "appName": {
+                        "type": "string",
+                        "description": "The site name from your AMS URL",
+                        "example": "mysite"
+                      },
+                      "clientTime": {
+                        "type": "string",
+                        "description": "Current date/time in `YYYY-MM-DDTHH:mm` format",
+                        "example": "2026-04-30T09:00"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Authentication result. AMS returns HTTP 200 for both success and failure — always check the body. A failed auth returns an object with `\"__is_rpc_exception__\": true` and a `type` field such as `\"LoginException\"`. A successful auth returns the user object below.\n",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "__is_rpc_exception__": {
+                      "type": "boolean",
+                      "description": "Present and `true` on failure. If set, check `type` and `value.detailMessage` for the error detail."
+                    },
+                    "type": {
+                      "type": "string",
+                      "description": "Error type on failure, e.g. `\"LoginException\"`. Only present when `__is_rpc_exception__` is `true`.",
+                      "example": "LoginException"
+                    },
+                    "isAthlete": {
+                      "type": "boolean"
+                    },
+                    "isCoach": {
+                      "type": "boolean"
+                    },
+                    "isAdmin": {
+                      "type": "boolean"
+                    },
+                    "applicationId": {
+                      "type": "integer",
+                      "description": "Application ID — required for some v2 write operations",
+                      "example": 4001
+                    },
+                    "user": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "example": 1398
+                        },
+                        "username": {
+                          "type": "string",
+                          "example": "api.staging"
+                        },
+                        "firstName": {
+                          "type": "string"
+                        },
+                        "lastName": {
+                          "type": "string"
+                        },
+                        "emailAddress": {
+                          "type": "string"
+                        },
+                        "skypeName": {
+                          "type": "string",
+                          "description": "A CSRF check passed as `session-token` on file upload requests. Not a session identifier — file uploads still require the session cookie.",
+                          "example": "5849964013545462099"
+                        },
+                        "timezone": {
+                          "type": "string",
+                          "example": "Australia/Brisbane"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/user/logout": {
+      "post": {
+        "operationId": "v2LogOut",
+        "summary": "(v2) Log Out",
+        "tags": [
+          "Authentication"
+        ],
+        "description": "Logs the current user out and invalidates the session.",
+        "security": [
+          {
+            "sessionAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SessionHeader"
+          },
+          {
+            "$ref": "#/components/parameters/SessionCookie"
+          },
+          {
+            "$ref": "#/components/parameters/XAppId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully logged out"
+          }
+        }
+      }
+    },
+    "/api/v1/usersynchronise": {
+      "post": {
+        "operationId": "v1SynchroniseUsers",
+        "summary": "(v1) Synchronise Users",
+        "tags": [
+          "Users"
+        ],
+        "description": "Returns a list of users the authenticated account has access to.\n\n**This is the preferred endpoint for fetching users.** Cache the results on first call, then pass `lastSynchronisationTimeOnServer` from the previous response to retrieve only changed/new users on subsequent calls. This is significantly more performant than fetching the full list each time.\n\nSupports cursor pagination (100 users per page by default; override with `pagination.pageSize`).\n\n**Response notes:**\n- `mergedUsers`: Array of merged user records since last call. `oldId` is the user ID that no longer exists — remove it from your cache.\n- `idsOfDeletedUsers`: IDs of deleted users since last call. Only returned for user IDs you provide in `userIds`. Remove these from your cache.\n- **Coach (non-Admin) accounts:** This endpoint will not return users who are still on the server but have been removed from a group you have access to. For these cases, use `/api/v1/listgroups` + `/api/v1/groupmembers` to get valid user IDs first.\n\n**Pagination:**\n\nPass pagination parameters as a nested `pagination` object in the request body:\n```json\n{\n  \"pagination\": {\n    \"paginate\": true,\n    \"cursor\": \"{{cursor}}\"\n  }\n}\n```\n`paginate` must be a JSON boolean (`true`), not the string `\"True\"`. Omit `cursor` (or pass `null`) on the first page. Use the cursor value from each response to fetch the next page (100 users per page by default).\n\n**Upcoming enforcement:** A future AMS release will add server-side enforcement that rejects unpaginated requests on high-volume endpoints. Implement pagination now to avoid disruption when that ships.\n",
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XAppId"
+          },
+          {
+            "name": "informat",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "lastSynchronisationTimeOnServer"
+                ],
+                "properties": {
+                  "lastSynchronisationTimeOnServer": {
+                    "type": "number",
+                    "description": "Server timestamp to limit results to users created or updated since this time. Set to `0` to return all users. On subsequent calls, pass the value returned by the previous call. When paging, keep this value unchanged on every page request and persist only the final page's returned value for the next sync run.\n",
+                    "example": 0
+                  },
+                  "userIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    },
+                    "description": "Optional list of user IDs to check for deletions or merges.",
+                    "example": []
+                  },
+                  "pagination": {
+                    "type": "object",
+                    "description": "Optional. Omit entirely to return all users unpaginated (not recommended for large datasets).",
+                    "properties": {
+                      "paginate": {
+                        "type": "boolean",
+                        "description": "Set to `true` to enable cursor pagination (100 users per page by default)",
+                        "example": true
+                      },
+                      "cursor": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "Cursor from a previous paginated response. Omit or pass `null` on the first page.",
+                        "example": null
+                      },
+                      "pageSize": {
+                        "type": "integer",
+                        "default": 100,
+                        "minimum": 1,
+                        "description": "Optional records per page. Defaults to 100 and is clamped to a maximum of 5000. Values of 0 or less are rejected.",
+                        "example": 100
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "List of users matching the sync criteria",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "lastSynchronisationTimeOnServer": {
+                      "type": "number",
+                      "description": "Persist this value and pass it as `lastSynchronisationTimeOnServer` on the next call to retrieve only changed records. While paging, keep the timestamp you started the sync with on every page request and persist only the final page's value for the next run.",
+                      "example": 1714000000000
+                    },
+                    "pagination": {
+                      "type": "object",
+                      "properties": {
+                        "cursor": {
+                          "type": "string",
+                          "nullable": true,
+                          "description": "Present when more pages are available. Pass this value as `pagination.cursor` on the next request. The `pagination` object is omitted on the final page.",
+                          "example": "eyJsYXN0SWQiOjEyMzR9"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/usersearch": {
+      "post": {
+        "operationId": "v1SearchForUser",
+        "summary": "(v1) Search for a User",
+        "tags": [
+          "Users"
+        ],
+        "description": "Search for a specific user by username, UUID, or email address.\n\n**Note:** For fetching all users, `/api/v1/usersynchronise` is strongly preferred. Use this endpoint only when you need to look up a single specific user.\n\nOmit all of `username`, `uuid`, and `emailAddress` to return all users (not recommended — use synchronise instead).\n\n**Pagination:**\n\nPass pagination parameters as a nested object in the request body:\n\n```json\n{\n  \"pagination\": {\n    \"paginate\": true,\n    \"cursor\": \"{{cursor}}\"\n  }\n}\n```\n\nOmit `cursor` on the first page. The default page size is 500 users; override it with `pagination.pageSize` (maximum 5000). Full-roster unpaginated calls cause performance issues.\n\n**Upcoming enforcement:** A future AMS release will add server-side enforcement that rejects unpaginated requests on high-volume endpoints. Implement pagination now to avoid disruption when that ships.\n",
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XAppId"
+          },
+          {
+            "name": "informat",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "identification"
+                ],
+                "properties": {
+                  "identification": {
+                    "type": "array",
+                    "description": "An array containing one identification object — use one of `username`, `uuid`, or `emailAddress`",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "username": {
+                          "type": "string",
+                          "description": "AMS username. Omit if using uuid or emailAddress.",
+                          "example": "jamie.anderson"
+                        },
+                        "uuid": {
+                          "type": "string",
+                          "description": "User UUID. Omit if using username or emailAddress."
+                        },
+                        "emailAddress": {
+                          "type": "string",
+                          "description": "Email address. Omit if using username or uuid."
+                        }
+                      }
+                    }
+                  },
+                  "pagination": {
+                    "type": "object",
+                    "description": "Optional. Omit entirely to return all matching users unpaginated (not recommended for large datasets).",
+                    "properties": {
+                      "paginate": {
+                        "type": "boolean",
+                        "description": "Set to `true` to enable cursor pagination (500 users per page by default)",
+                        "example": true
+                      },
+                      "cursor": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "Cursor from a previous paginated response. Omit or pass `null` on the first page.",
+                        "example": null
+                      },
+                      "pageSize": {
+                        "type": "integer",
+                        "default": 500,
+                        "minimum": 1,
+                        "description": "Optional records per page. Defaults to 500 and is clamped to a maximum of 5000. Values of 0 or less are rejected.",
+                        "example": 500
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Matching user record(s)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "results": {
+                      "type": "array",
+                      "description": "Query results. Without pagination there is one entry per identification query, in the order supplied; with pagination the page's users are returned in a single entry.",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "search": {
+                            "type": "object",
+                            "description": "The identification query this entry answers, echoed from the request.",
+                            "additionalProperties": true
+                          },
+                          "results": {
+                            "type": "array",
+                            "description": "Users matching the query. `groupsAndRoles` is only included when a single user is returned.",
+                            "items": {
+                              "type": "object",
+                              "additionalProperties": true
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "pagination": {
+                      "type": "object",
+                      "description": "Present in a paginated response while more pages are available; omitted on the final page.",
+                      "properties": {
+                        "cursor": {
+                          "type": "string",
+                          "description": "Pass this value as `pagination.cursor` on the next request.",
+                          "example": "MDoxMDAx"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/adduser": {
+      "post": {
+        "operationId": "v1CreateUser",
+        "summary": "(v1) Create a User",
+        "tags": [
+          "Users"
+        ],
+        "description": "Creates a new user account.\n\n**Important:** Users created via this endpoint are set to **inactive** by default. They can have data saved against them but cannot log in until manually activated in the Admin portal. To control the `active` flag on creation, use `POST /api/v2/person/save` instead.\n",
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XAppId"
+          },
+          {
+            "name": "informat",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "identification"
+                ],
+                "properties": {
+                  "identification": {
+                    "type": "object",
+                    "required": [
+                      "firstName",
+                      "lastName",
+                      "username",
+                      "emailAddress",
+                      "dob"
+                    ],
+                    "properties": {
+                      "firstName": {
+                        "type": "string",
+                        "example": "Jamie"
+                      },
+                      "lastName": {
+                        "type": "string",
+                        "example": "Anderson"
+                      },
+                      "username": {
+                        "type": "string",
+                        "example": "jamie.anderson"
+                      },
+                      "emailAddress": {
+                        "type": "string",
+                        "description": "Must be unique across the system",
+                        "example": "jamie.anderson@team.com"
+                      },
+                      "dob": {
+                        "type": "string",
+                        "description": "Date of birth in `dd/mm/yyyy` format",
+                        "example": "01/01/2000"
+                      },
+                      "uuid": {
+                        "type": "string",
+                        "description": "Optional UUID to assign to the user"
+                      }
+                    }
+                  },
+                  "password": {
+                    "type": "string",
+                    "description": "Password to set for the new account",
+                    "example": "S3cur3P@ssw0rd"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "User created successfully"
+          }
+        }
+      }
+    },
+    "/api/v1/edituser": {
+      "post": {
+        "operationId": "v1EditUser",
+        "summary": "(v1) Edit a User",
+        "tags": [
+          "Users"
+        ],
+        "description": "Edits an existing user account.\n\nOnly `userId`, `firstName`, `lastName`, `username`, and `emailAddress` are required. All other fields are optional for users that already have values set — omitted optional fields are left unchanged. For users with no existing value for a field (e.g. newly created users), include all fields explicitly. The safest approach is to use the full user object returned by `/api/v1/usersynchronise` as the base, with your changes applied.\n\nTo set the `active` flag or make more granular changes, use `POST /api/v2/person/save` instead.\n",
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "informat",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "userId",
+                  "firstName",
+                  "lastName",
+                  "username",
+                  "emailAddress"
+                ],
+                "properties": {
+                  "userId": {
+                    "type": "integer",
+                    "description": "The ID of the user to update",
+                    "example": 1009
+                  },
+                  "firstName": {
+                    "type": "string",
+                    "example": "Jamie"
+                  },
+                  "lastName": {
+                    "type": "string",
+                    "example": "Anderson"
+                  },
+                  "middleName": {
+                    "type": "string",
+                    "example": ""
+                  },
+                  "knownAs": {
+                    "type": "string",
+                    "example": ""
+                  },
+                  "username": {
+                    "type": "string",
+                    "example": "jamie.anderson"
+                  },
+                  "emailAddress": {
+                    "type": "string",
+                    "example": "jamie.anderson@team.com"
+                  },
+                  "dob": {
+                    "type": "string",
+                    "description": "Date of birth in `dd/mm/yyyy` format",
+                    "example": "01/01/2000"
+                  },
+                  "sex": {
+                    "type": "string",
+                    "enum": [
+                      "MALE",
+                      "FEMALE",
+                      "UNSPECIFIED"
+                    ],
+                    "example": "MALE"
+                  },
+                  "uuid": {
+                    "type": "string",
+                    "example": "123456789"
+                  },
+                  "phoneNumbers": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/PhoneNumber"
+                    }
+                  },
+                  "addresses": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/Address"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "User updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessMessage"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/person/save": {
+      "post": {
+        "operationId": "v2CreateOrEditUser",
+        "summary": "(v2) Create or Edit User",
+        "tags": [
+          "Users"
+        ],
+        "description": "Creates or updates a user account. Provides more control than the v1 user endpoints, including the ability to set the `active` flag.\n\nTo create a new user, set `id` to `-1`. To update an existing user, provide their numeric ID.\n",
+        "security": [
+          {
+            "sessionAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SessionHeader"
+          },
+          {
+            "$ref": "#/components/parameters/SessionCookie"
+          },
+          {
+            "$ref": "#/components/parameters/XAppId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "person"
+                ],
+                "properties": {
+                  "person": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "firstName",
+                      "lastName",
+                      "username",
+                      "emailAddress"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Set to `-1` to create a new user. Set to an existing user ID to update.",
+                        "example": "-1"
+                      },
+                      "firstName": {
+                        "type": "string",
+                        "example": "Test"
+                      },
+                      "lastName": {
+                        "type": "string",
+                        "example": "User"
+                      },
+                      "knownAs": {
+                        "type": "string",
+                        "example": ""
+                      },
+                      "language": {
+                        "type": "string",
+                        "example": "English"
+                      },
+                      "middleNames": {
+                        "type": "string",
+                        "example": ""
+                      },
+                      "username": {
+                        "type": "string",
+                        "example": "test.user"
+                      },
+                      "emailAddress": {
+                        "type": "string",
+                        "example": "test.user@team.com"
+                      },
+                      "uuid": {
+                        "type": "string",
+                        "example": "abc123"
+                      },
+                      "dateOfBirth": {
+                        "type": "string",
+                        "description": "Date of birth in `yyyy-MM-dd` format. The saved `person` object in the response returns `dateOfBirth` in the same `yyyy-MM-dd` format.",
+                        "example": "2000-07-10"
+                      },
+                      "password": {
+                        "type": "string",
+                        "example": "S3cur3P@ssw0rd"
+                      },
+                      "active": {
+                        "type": "boolean",
+                        "description": "Whether the user can log in. Set to `true` to activate the account.",
+                        "example": false
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Returns the saved `person` object, including the assigned `id` and an `__mtime__` value required for any later update. **Date formats:** the returned `dateOfBirth` is in `yyyy-MM-dd` format. **Error semantics:** AMS returns HTTP 200 for both success and failure — always inspect the response body rather than relying on the status code."
+          }
+        }
+      }
+    },
+    "/api/v3/users": {
+      "post": {
+        "operationId": "v3CreateUser",
+        "summary": "(v3) Create User",
+        "tags": [
+          "Users"
+        ],
+        "description": "Creates a new user account. REST equivalent of `POST /api/v1/adduser`.\n\nUser fields must be wrapped in a `person` object (same shape as `POST /api/v2/person/save`).\n\n**Note:** Schema details are best-effort — confirm field names against your instance before building.\n",
+        "security": [
+          {
+            "sessionAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SessionHeader"
+          },
+          {
+            "$ref": "#/components/parameters/SessionCookie"
+          },
+          {
+            "$ref": "#/components/parameters/XAppId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "person"
+                ],
+                "properties": {
+                  "person": {
+                    "type": "object",
+                    "required": [
+                      "firstName",
+                      "lastName",
+                      "username",
+                      "emailAddress"
+                    ],
+                    "properties": {
+                      "firstName": {
+                        "type": "string",
+                        "example": "Jamie"
+                      },
+                      "lastName": {
+                        "type": "string",
+                        "example": "Anderson"
+                      },
+                      "username": {
+                        "type": "string",
+                        "example": "jamie.anderson"
+                      },
+                      "emailAddress": {
+                        "type": "string",
+                        "example": "jamie.anderson@team.com"
+                      },
+                      "dateOfBirth": {
+                        "type": "string",
+                        "description": "Date of birth in `yyyy-MM-dd` format",
+                        "example": "2000-01-01"
+                      },
+                      "active": {
+                        "type": "boolean",
+                        "description": "Whether the account is active on creation. Defaults to `false` if omitted.",
+                        "example": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "User created successfully"
+          }
+        }
+      },
+      "get": {
+        "operationId": "v3GetUsers",
+        "summary": "(v3) Get Users",
+        "tags": [
+          "Users"
+        ],
+        "description": "Returns a list of users accessible to the authenticated account. REST equivalent of `POST /api/v1/usersynchronise`.\n\nFor most integrations, `POST /api/v1/usersynchronise` with caching and `lastSynchronisationTimeOnServer` is still the preferred pattern — it handles incremental sync more efficiently. Use this endpoint when a clean REST interface is preferred over the v1 sync pattern.\n\n**Access:** Currently restricted to **admin** user type only. Pass `userType=ADMIN` as a required query parameter on every request — other values return 422.\n",
+        "security": [
+          {
+            "sessionAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SessionHeader"
+          },
+          {
+            "$ref": "#/components/parameters/SessionCookie"
+          },
+          {
+            "$ref": "#/components/parameters/XAppId"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Database ID as starting point for cursor-based pagination (returns records with ID greater than this value)",
+            "example": 100
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Maximum number of results to return",
+            "example": 50
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Number of records to skip before returning results",
+            "example": 0
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter expression. Example: `filter=in(id,1,2,3)`",
+            "example": "in(id,1,2,3)"
+          },
+          {
+            "name": "sortDir",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            },
+            "description": "Sort direction"
+          },
+          {
+            "name": "sortName",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Field name to sort by"
+          },
+          {
+            "name": "userType",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ADMIN"
+              ]
+            },
+            "description": "User type to return. Currently only `ADMIN` is supported — other values return 422. Additional user types will be enabled in a future release.",
+            "example": "ADMIN"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of users accessible to the authenticated account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "objects": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "example": 12345
+                          },
+                          "firstName": {
+                            "type": "string",
+                            "example": "Jamie"
+                          },
+                          "middleNames": {
+                            "type": "string",
+                            "example": ""
+                          },
+                          "lastName": {
+                            "type": "string",
+                            "example": "Anderson"
+                          },
+                          "username": {
+                            "type": "string",
+                            "example": "jamie.anderson"
+                          },
+                          "knownAs": {
+                            "type": "string",
+                            "example": ""
+                          },
+                          "emailAddress": {
+                            "type": "string",
+                            "example": "jamie.anderson@example.com"
+                          },
+                          "dateOfBirth": {
+                            "type": "string",
+                            "description": "Date of birth in `yyyy-MM-dd` format",
+                            "example": "1999-12-31"
+                          },
+                          "sex": {
+                            "type": "string",
+                            "enum": [
+                              "MALE",
+                              "FEMALE",
+                              "UNSPECIFIED"
+                            ],
+                            "example": "MALE"
+                          },
+                          "avatarId": {
+                            "type": "integer",
+                            "example": 1
+                          },
+                          "organisationId": {
+                            "type": "integer",
+                            "example": 1
+                          }
+                        }
+                      }
+                    },
+                    "totalCount": {
+                      "type": "integer",
+                      "example": 42
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": ""
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/person/delete": {
+      "post": {
+        "operationId": "v2DeleteUser",
+        "summary": "(v2) Delete User",
+        "tags": [
+          "Users"
+        ],
+        "description": "Permanently deletes a user account by ID. This action cannot be undone.\n\n**Use with caution.** All event and profile data associated with the user will be orphaned or deleted depending on instance configuration. For deactivating a user without deleting their data, use `POST /api/v2/person/save` with `\"active\": false` instead.\n\nRequires **administrator** access.\n",
+        "security": [
+          {
+            "sessionAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SessionHeader"
+          },
+          {
+            "$ref": "#/components/parameters/SessionCookie"
+          },
+          {
+            "$ref": "#/components/parameters/XAppId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "id"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "description": "The AMS user ID to delete. Returned by `POST /api/v1/usersynchronise`.",
+                    "example": 1009
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "User deleted successfully"
+          }
+        }
+      }
+    },
+    "/api/v1/addusergroupsandroles": {
+      "post": {
+        "operationId": "v1AddUserGroupsAndRoles",
+        "summary": "(v1) Add to User's Roles and Groups",
+        "tags": [
+          "Users"
+        ],
+        "description": "Adds a user to one or more groups (as athlete or coach) and/or roles. Multiple additions can be made in a single call.\n",
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XAppId"
+          },
+          {
+            "name": "informat",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "userId",
+                  "groupsAndRoles"
+                ],
+                "properties": {
+                  "userId": {
+                    "type": "integer",
+                    "description": "The ID of the user whose groups and roles are being updated",
+                    "example": 31822
+                  },
+                  "groupsAndRoles": {
+                    "type": "object",
+                    "properties": {
+                      "athleteGroups": {
+                        "type": "array",
+                        "description": "Groups to add the user to as an athlete",
+                        "items": {
+                          "$ref": "#/components/schemas/GroupSummary"
+                        }
+                      },
+                      "coachGroups": {
+                        "type": "array",
+                        "description": "Groups to add the user to as a coach",
+                        "items": {
+                          "$ref": "#/components/schemas/GroupSummary"
+                        }
+                      },
+                      "role": {
+                        "type": "array",
+                        "description": "Roles to assign to the user",
+                        "items": {
+                          "$ref": "#/components/schemas/GroupSummary"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "User groups and roles updated"
+          }
+        }
+      }
+    },
+    "/api/v1/removeusergroupsandroles": {
+      "post": {
+        "operationId": "v1RemoveUserGroupsAndRoles",
+        "summary": "(v1) Remove User Groups and Roles",
+        "tags": [
+          "Users"
+        ],
+        "description": "Removes a user from one or more groups (as athlete or coach) and/or roles. Multiple removals can be made in a single call.\n",
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XAppId"
+          },
+          {
+            "name": "informat",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "userId",
+                  "groupsAndRoles"
+                ],
+                "properties": {
+                  "userId": {
+                    "type": "integer",
+                    "description": "The ID of the user whose groups and roles are being updated",
+                    "example": 31822
+                  },
+                  "groupsAndRoles": {
+                    "type": "object",
+                    "properties": {
+                      "athleteGroups": {
+                        "type": "array",
+                        "description": "Groups to remove the user from as an athlete",
+                        "items": {
+                          "$ref": "#/components/schemas/GroupSummary"
+                        }
+                      },
+                      "coachGroups": {
+                        "type": "array",
+                        "description": "Groups to remove the user from as a coach",
+                        "items": {
+                          "$ref": "#/components/schemas/GroupSummary"
+                        }
+                      },
+                      "role": {
+                        "type": "array",
+                        "description": "Roles to remove from the user",
+                        "items": {
+                          "$ref": "#/components/schemas/GroupSummary"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "User groups and roles updated"
+          }
+        }
+      }
+    },
+    "/api/v3/users/{userId}/history/forms": {
+      "get": {
+        "operationId": "v3GetUserFormHistory",
+        "summary": "(v3) Get User Form History",
+        "tags": [
+          "Users"
+        ],
+        "description": "Returns an audit trail of form **schema** changes made by a specific user — i.e. changes they made to form definitions in the Builder (adding fields, modifying sections, etc.). This is not a log of data entries made by the user.\n\nUseful for auditing who modified a form configuration and when.\n\nRequires **superadmin, admin, or coach** access for the specified user.\n",
+        "security": [
+          {
+            "sessionAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SessionHeader"
+          },
+          {
+            "$ref": "#/components/parameters/SessionCookie"
+          },
+          {
+            "$ref": "#/components/parameters/XAppId"
+          },
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "The AMS user ID",
+            "example": 1009
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Form change history for the specified user"
+          },
+          "404": {
+            "description": "The specified user was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorV3"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v3/users/{userId}/history/dashboards": {
+      "get": {
+        "operationId": "v3GetUserDashboardHistory",
+        "summary": "(v3) Get User Dashboard History",
+        "tags": [
+          "Users"
+        ],
+        "description": "Returns an audit trail of dashboard changes made by a specific user — i.e. dashboards they modified in the Dashboard Builder.\n\nUseful for auditing who changed a dashboard configuration and when.\n\nRequires **superadmin, admin, or coach** access for the specified user.\n",
+        "security": [
+          {
+            "sessionAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SessionHeader"
+          },
+          {
+            "$ref": "#/components/parameters/SessionCookie"
+          },
+          {
+            "$ref": "#/components/parameters/XAppId"
+          },
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "The AMS user ID",
+            "example": 1009
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Dashboard change history for the specified user"
+          },
+          "404": {
+            "description": "The specified user was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorV3"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/listgroups": {
+      "post": {
+        "operationId": "v1GetAllGroups",
+        "summary": "(v1) Get All Groups",
+        "tags": [
+          "Groups"
+        ],
+        "description": "Returns a list of all groups the authenticated user has coach access to.\n\n**Note:** The request body requires the authenticated user's `username` as a `name` field — this is an atypical pattern for a read endpoint. Use the same username and password used to authenticate.\n\nFor a more structured alternative that supports filtering and hierarchy traversal, use `GET /api/v3/group-athletes/top-level`.\n",
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XAppId"
+          },
+          {
+            "name": "informat",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": "The AMS username of the authenticated user",
+                    "example": "api.user"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "List of accessible groups"
+          }
+        }
+      }
+    },
+    "/api/v1/groupmembers": {
+      "post": {
+        "operationId": "v1GetGroupMembers",
+        "summary": "(v1) Get Group Members",
+        "tags": [
+          "Groups"
+        ],
+        "description": "Returns the list of users who are members of a specified group. The authenticated user must be a **coach** of the group.\n",
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XAppId"
+          },
+          {
+            "name": "informat",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": "The exact name of the group. Use `(v1) Get All Groups` to retrieve group names.",
+                    "example": "Group 1"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "List of users in the group"
+          }
+        }
+      }
+    },
+    "/api/v3/group-athletes": {
+      "get": {
+        "operationId": "v3GetGroupsAndAthletes",
+        "summary": "(v3) Get Groups and Athletes",
+        "tags": [
+          "Groups"
+        ],
+        "description": "Returns all groups and their athlete members that the authenticated user has access to.\n\nRequires **coach** access to the group or its parent group. Athletes see only their own group without subgroup or sibling details.\n\nReturns a flat list of group objects, each containing the group's athletes. To traverse the hierarchy from the top, use `GET /api/v3/group-athletes/top-level` first.\n",
+        "security": [
+          {
+            "sessionAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SessionHeader"
+          },
+          {
+            "$ref": "#/components/parameters/SessionCookie"
+          },
+          {
+            "$ref": "#/components/parameters/XAppId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of accessible groups and their athletes"
+          }
+        }
+      }
+    },
+    "/api/v3/group-athletes/{group_id}": {
+      "get": {
+        "operationId": "v3GetGroupMembers",
+        "summary": "(v3) Get Group Members",
+        "tags": [
+          "Groups"
+        ],
+        "description": "Returns all athletes in a specific group.\n\nAccess requirements (one of):\n- Coach of the specified group\n- Coach of the specified group's parent group\n- Athlete of the specified group (in which case subgroup info and other athletes are not returned)\n",
+        "security": [
+          {
+            "sessionAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SessionHeader"
+          },
+          {
+            "$ref": "#/components/parameters/SessionCookie"
+          },
+          {
+            "$ref": "#/components/parameters/XAppId"
+          },
+          {
+            "name": "group_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "example": 35
+            },
+            "description": "The group ID. Usually returned from `GET /api/v3/group-athletes`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Athletes in the specified group"
+          },
+          "404": {
+            "description": "Group not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorV3"
+                },
+                "example": {
+                  "status": 404,
+                  "href": "/api/v3/group-athletes/9999",
+                  "errors": [
+                    {
+                      "errorCode": "itemNotFound",
+                      "message": "Could not find group 9999.",
+                      "metaData": null
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "No valid group ID provided",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorV3"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v3/group-athletes/current": {
+      "get": {
+        "operationId": "v3GetCurrentUserGroups",
+        "summary": "(v3) Get Current User's Groups",
+        "tags": [
+          "Groups"
+        ],
+        "description": "Returns all groups the currently authenticated user belongs to as an athlete. Useful for scoping requests to the user's own group membership without requiring a separate lookup.\n",
+        "security": [
+          {
+            "sessionAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SessionHeader"
+          },
+          {
+            "$ref": "#/components/parameters/SessionCookie"
+          },
+          {
+            "$ref": "#/components/parameters/XAppId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Groups the authenticated user belongs to as an athlete"
+          }
+        }
+      }
+    },
+    "/api/v3/group-athletes/top-level": {
+      "get": {
+        "operationId": "v3GetTopLevelGroups",
+        "summary": "(v3) Get Top-Level Groups",
+        "tags": [
+          "Groups"
+        ],
+        "description": "Returns all top-level groups (groups with no parent group) that the authenticated user has coach access to. Useful for traversing the group hierarchy from the root.\n",
+        "security": [
+          {
+            "sessionAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SessionHeader"
+          },
+          {
+            "$ref": "#/components/parameters/SessionCookie"
+          },
+          {
+            "$ref": "#/components/parameters/XAppId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Top-level groups accessible to the authenticated user"
+          }
+        }
+      }
+    },
+    "/api/v2/group/save": {
+      "post": {
+        "operationId": "v2CreateOrEditGroup",
+        "summary": "(v2) Create or Edit Group",
+        "tags": [
+          "Groups"
+        ],
+        "description": "Creates or updates a group. Set `id` to `-1` to create a new group.\n",
+        "security": [
+          {
+            "sessionAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SessionHeader"
+          },
+          {
+            "$ref": "#/components/parameters/SessionCookie"
+          },
+          {
+            "$ref": "#/components/parameters/XAppId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "group"
+                ],
+                "properties": {
+                  "group": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "applicationId",
+                      "name"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "integer",
+                        "description": "Set to `-1` to create a new group",
+                        "example": -1
+                      },
+                      "applicationId": {
+                        "type": "integer",
+                        "description": "The application ID returned by `(v2) Authenticate User`",
+                        "example": 4001
+                      },
+                      "name": {
+                        "type": "string",
+                        "example": "Example Group"
+                      },
+                      "description": {
+                        "type": "string",
+                        "example": "Some description"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Group created or updated successfully"
+          }
+        }
+      }
+    },
+    "/api/v2/subgroup/save": {
+      "post": {
+        "operationId": "v2AssignSubgroup",
+        "summary": "(v2) Assign Group as Subgroup",
+        "tags": [
+          "Groups"
+        ],
+        "description": "Assigns a group as a subgroup of a parent group.",
+        "security": [
+          {
+            "sessionAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SessionHeader"
+          },
+          {
+            "$ref": "#/components/parameters/SessionCookie"
+          },
+          {
+            "$ref": "#/components/parameters/XAppId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "subgroup"
+                ],
+                "properties": {
+                  "subgroup": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "subgroupId",
+                      "parentGroupId"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "integer",
+                        "description": "Set to `-1` for a new assignment",
+                        "example": -1
+                      },
+                      "subgroupId": {
+                        "type": "integer",
+                        "description": "The ID of the group to assign as a subgroup",
+                        "example": 3953
+                      },
+                      "parentGroupId": {
+                        "type": "integer",
+                        "description": "The ID of the parent group",
+                        "example": 2677
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Subgroup assignment saved"
+          }
+        }
+      }
+    },
+    "/api/v3/forms/summaries": {
+      "get": {
+        "operationId": "v3GetForms",
+        "summary": "(v3) Get Forms",
+        "tags": [
+          "Forms"
+        ],
+        "description": "Returns all forms the authenticated user has access to, including Events, Profiles, and Databases. Use the returned `id` and `type` values with `GET /api/v3/forms/{form_type}/{form_id}` to retrieve the schema for a specific form.\n",
+        "security": [
+          {
+            "sessionAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SessionHeader"
+          },
+          {
+            "$ref": "#/components/parameters/SessionCookie"
+          },
+          {
+            "$ref": "#/components/parameters/XAppId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of accessible forms with summary information"
+          }
+        }
+      }
+    },
+    "/api/v3/forms/{form_type}/{form_id}": {
+      "get": {
+        "operationId": "v3GetFormSchema",
+        "summary": "(v3) Get Form Schema",
+        "tags": [
+          "Forms"
+        ],
+        "description": "Returns the full schema of a specific form, including form-level properties, section names, and all field definitions (types, options, validation rules, etc.).\n\nUse this to discover the exact field names required when reading or writing data to a form.\n",
+        "security": [
+          {
+            "sessionAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SessionHeader"
+          },
+          {
+            "$ref": "#/components/parameters/SessionCookie"
+          },
+          {
+            "$ref": "#/components/parameters/XAppId"
+          },
+          {
+            "name": "form_type",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "event",
+                "profile",
+                "database"
+              ]
+            },
+            "description": "The type of form",
+            "example": "event"
+          },
+          {
+            "name": "form_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "The unique form ID, returned by `GET /api/v3/forms/summaries`",
+            "example": 834
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Form schema including all field definitions"
+          },
+          "404": {
+            "description": "The specified form was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorV3"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v3/forms/summaries/{form_type}": {
+      "get": {
+        "operationId": "v3GetFormsByType",
+        "summary": "(v3) Get Forms by Type",
+        "tags": [
+          "Forms"
+        ],
+        "description": "Returns all forms of a specific type that the authenticated user has access to. Filtered version of `GET /api/v3/forms/summaries` — useful when you only need event, profile, or database forms.\n",
+        "security": [
+          {
+            "sessionAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SessionHeader"
+          },
+          {
+            "$ref": "#/components/parameters/SessionCookie"
+          },
+          {
+            "$ref": "#/components/parameters/XAppId"
+          },
+          {
+            "name": "form_type",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "event",
+                "profile",
+                "database"
+              ]
+            },
+            "description": "The type of form to return",
+            "example": "event"
+          },
+          {
+            "name": "as",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "builder",
+                "admin"
+              ]
+            },
+            "description": "Access context. `builder` returns all forms on the application and the full Form object (requires builder access). `admin` behaves similarly. Omit to return only forms the user has explicit access to.",
+            "example": "builder"
+          },
+          {
+            "name": "incLinkedEntryOnly",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": true
+            },
+            "description": "Event forms only. Set to `false` to exclude forms with \"Entry Mode — linked only\". Defaults to `true`.",
+            "example": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of forms of the specified type"
+          }
+        }
+      }
+    },
+    "/api/v1/synchronise": {
+      "post": {
+        "operationId": "v1SynchroniseEventData",
+        "summary": "(v1) Synchronise Event Data",
+        "tags": [
+          "Events"
+        ],
+        "description": "Returns a list of events for a specified form.\n\n**This is the preferred read pattern.** Cache results on first call, then use `lastSynchronisationTimeOnServer` from the previous response to fetch only changed/new events. Only fetch the full dataset on first sync.\n\nSupports cursor pagination (100 events per page by default; override with `pagination.pageSize`).\n\n**Pagination:**\n\nPass pagination parameters as a nested object in the request body:\n\n```json\n{\n  \"pagination\": {\n    \"paginate\": true,\n    \"cursor\": \"{{cursor}}\"\n  }\n}\n```\n\nOmit `cursor` (or pass `null`) on the first page. Use the cursor value from each response to fetch the next page.\n\n**Upcoming enforcement:** A future AMS release will add server-side enforcement that rejects unpaginated requests on high-volume endpoints. Implement pagination now to avoid disruption when that ships.\n\n**`lastSynchronisationTimeOnServer`:**\n\nThe `lastSynchronisationTimeOnServer` value returned in each response must be:\n\n1. **Persisted** after every call.\n2. **Passed back** as the lower time bound on the next call to retrieve only changed records.\n3. **Never hardcoded to `0` or a fixed timestamp** — doing so forces a full history scan on every run, which causes server-level memory exhaustion under concurrent load.\n\n**Paging:** keep the timestamp you started the sync with unchanged on every page request, and persist only the **final page's** returned value for the next sync run. Advancing the lower bound between pages skips records that fall inside the original window.\n\n**Error semantics:**\n- `HTTP 500` on this endpoint typically means the request payload is too large — usually caused by requesting too many users without pagination, or `lastSynchronisationTimeOnServer: 0` on a large dataset. Enable pagination and pass a non-zero `lastSynchronisationTimeOnServer` on subsequent calls.\n- `HTTP 403` means the authenticated account does not have access to the specified form. Check form permissions in the AMS Admin portal.\n",
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XAppId"
+          },
+          {
+            "name": "informat",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "formName",
+                  "lastSynchronisationTimeOnServer"
+                ],
+                "properties": {
+                  "formName": {
+                    "type": "string",
+                    "description": "The exact name of the Event Form as configured in AMS",
+                    "example": "Availability"
+                  },
+                  "lastSynchronisationTimeOnServer": {
+                    "type": "number",
+                    "description": "Server timestamp to limit results to events created or updated since this time. Set to `0` on first call to return all events. On subsequent calls, pass the value returned by the previous response. When paging, keep this value unchanged on every page request and persist only the final page's returned value for the next sync run.\n",
+                    "example": 0
+                  },
+                  "userIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    },
+                    "description": "List of user IDs to return events for",
+                    "example": [
+                      1009
+                    ]
+                  },
+                  "pagination": {
+                    "type": "object",
+                    "description": "Optional. Omit entirely to return all results unpaginated (not recommended for large datasets — see pagination warning above).",
+                    "properties": {
+                      "paginate": {
+                        "type": "boolean",
+                        "description": "Set to `true` to enable cursor pagination (100 events per page by default)",
+                        "example": true
+                      },
+                      "cursor": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "Cursor from previous paginated response. Omit or pass `null` on the first page.",
+                        "example": null
+                      },
+                      "pageSize": {
+                        "type": "integer",
+                        "default": 100,
+                        "minimum": 1,
+                        "description": "Optional records per page. Defaults to 100 and is clamped to a maximum of 5000. Values of 0 or less are rejected.",
+                        "example": 100
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "List of events matching the sync criteria",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "lastSynchronisationTimeOnServer": {
+                      "type": "number",
+                      "description": "Persist this value and pass it as `lastSynchronisationTimeOnServer` on the next call to retrieve only changed records. While paging, keep the timestamp you started the sync with on every page request and persist only the final page's value for the next run.",
+                      "example": 1714000000000
+                    },
+                    "pagination": {
+                      "type": "object",
+                      "properties": {
+                        "cursor": {
+                          "type": "string",
+                          "nullable": true,
+                          "description": "Present when more pages are available. Pass this value in `pagination.cursor` on the next request. The `pagination` object is omitted on the final page.",
+                          "example": "eyJsYXN0SWQiOjEyMzR9"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/eventsearch": {
+      "post": {
+        "operationId": "v1SearchEventData",
+        "summary": "(v1) Search Event Data",
+        "tags": [
+          "Events"
+        ],
+        "description": "Searches for events matching date range and user criteria.\n\n**Note:** For most use cases, `POST /api/v1/synchronise` with local caching and filtering is preferred. Use this endpoint when you specifically need server-side date filtering without maintaining a local cache.\n\n**Pagination:**\n\nPass pagination parameters at the top level of the request body:\n\n```json\n{\n  \"paginate\": true,\n  \"cursor\": \"{{cursor}}\"\n}\n```\n\nOmit `cursor` on the first page. The response includes `nextCursor` — absent on the final page. Override the default page size (100 events) with `pageSize` (maximum 5000).\n\n**Upcoming enforcement:** A future AMS release will add server-side enforcement that rejects unpaginated requests on high-volume endpoints. Implement pagination now to avoid disruption when that ships.\n",
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XAppId"
+          },
+          {
+            "name": "informat",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "formNames"
+                ],
+                "properties": {
+                  "formNames": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "List of form names to return data for. Names must match exactly as they appear in AMS.",
+                    "example": [
+                      "My Event Form"
+                    ]
+                  },
+                  "startDate": {
+                    "type": "string",
+                    "description": "Return events on or after this date. Format `dd/mm/yyyy`. Omit to return events with any start date.",
+                    "example": "01/01/2026"
+                  },
+                  "finishDate": {
+                    "type": "string",
+                    "description": "Return events on or before this date. Format `dd/mm/yyyy`. Omit to return events with any finish date.",
+                    "example": "30/04/2026"
+                  },
+                  "startTime": {
+                    "type": "string",
+                    "description": "Filter by start time. Format `h:mm AM/PM` (e.g. `12:00 AM`).",
+                    "example": "12:00 AM"
+                  },
+                  "finishTime": {
+                    "type": "string",
+                    "description": "Filter by finish time. Format `h:mm AM/PM` (e.g. `11:59 PM`).",
+                    "example": "11:59 PM"
+                  },
+                  "resultsPerUser": {
+                    "type": "integer",
+                    "description": "Maximum number of results to return per user",
+                    "example": 1
+                  },
+                  "userIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    },
+                    "example": [
+                      1009
+                    ]
+                  },
+                  "paginate": {
+                    "type": "boolean",
+                    "description": "Set to `true` to enable cursor pagination (100 events per page by default)",
+                    "example": true
+                  },
+                  "cursor": {
+                    "type": "string",
+                    "nullable": true,
+                    "description": "Cursor from previous paginated response. Omit or pass `null` on the first page.",
+                    "example": null
+                  },
+                  "pageSize": {
+                    "type": "integer",
+                    "default": 100,
+                    "minimum": 1,
+                    "description": "Optional events per page. Defaults to 100 and is clamped to a maximum of 5000. Values of 0 or less are rejected.",
+                    "example": 100
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Events matching the search criteria",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "events": {
+                      "type": "array",
+                      "description": "Event records matching the search criteria",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "description": "Unique ID of the event record",
+                            "example": 5678
+                          }
+                        },
+                        "additionalProperties": true
+                      }
+                    },
+                    "nextCursor": {
+                      "type": "string",
+                      "nullable": true,
+                      "description": "Present when more pages are available. Pass this value as `cursor` on the next request. Omitted on the final page.",
+                      "example": "eyJsYXN0SWQiOjEyMzR9"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/filteredeventsearch": {
+      "post": {
+        "operationId": "v1FilterEventData",
+        "summary": "(v1) Filter Event Data",
+        "tags": [
+          "Events"
+        ],
+        "description": "Returns events that match specific field-level data criteria, allowing server-side filtering on form field values.\n\n**Note:** For most use cases, `POST /api/v1/synchronise` with local caching is still preferred — this endpoint is useful when you need to find events where a specific field equals a specific value.\n\n**Pagination:**\n\nPass pagination parameters at the top level of the request body:\n\n```json\n{\n  \"paginate\": true,\n  \"cursor\": \"{{cursor}}\"\n}\n```\n\nOmit `cursor` on the first page. The response includes `next_cursor` — absent on the final page.\n\n**Upcoming enforcement:** A future AMS release will add server-side enforcement that rejects unpaginated requests on high-volume endpoints. Implement pagination now to avoid disruption when that ships.\n\n**Best practices:** Send an explicit date range — both `startDate`/`startTime` and `finishDate`/`finishTime` — rather than an open-ended one: a request without a date range can search the form's entire history, which is slow and rarely what you want. Keep each range bounded (a year or less is a good default) and page within it with the cursor. To read older history, request an earlier date range — the cursor does not reach beyond the range you ask for. Always pass an explicit `userIds` list; omitting it searches every user the account can access, which is significantly slower. Combined with `paginate: true`, that keeps large requests fast and predictable.\n",
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XAppId"
+          },
+          {
+            "name": "informat",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "filter"
+                ],
+                "properties": {
+                  "filter": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "formName"
+                      ],
+                      "properties": {
+                        "formName": {
+                          "type": "string",
+                          "description": "Exact form name as it appears in AMS",
+                          "example": "My Event Form"
+                        },
+                        "filterSet": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "key": {
+                                "type": "string",
+                                "description": "The field name to filter on",
+                                "example": "Field Name"
+                              },
+                              "value": {
+                                "type": "string",
+                                "description": "The value to match",
+                                "example": "Target Value"
+                              },
+                              "filterCondition": {
+                                "type": "integer",
+                                "description": "Filter type. `1` = match all results.",
+                                "example": 1
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "resultsPerUser": {
+                    "type": "integer",
+                    "example": 1
+                  },
+                  "userIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    },
+                    "description": "User IDs to search. When omitted, every user the account can access is searched, which is significantly slower.",
+                    "example": [
+                      1009
+                    ]
+                  },
+                  "startDate": {
+                    "type": "string",
+                    "description": "Start of the date range. Format `dd/mm/yyyy`.",
+                    "example": "01/01/2026"
+                  },
+                  "finishDate": {
+                    "type": "string",
+                    "description": "End of the date range. Format `dd/mm/yyyy`.",
+                    "example": "30/04/2026"
+                  },
+                  "startTime": {
+                    "type": "string",
+                    "description": "Start time. Format `h:mm AM/PM` (e.g. `9:00 AM`).",
+                    "example": "9:00 AM"
+                  },
+                  "finishTime": {
+                    "type": "string",
+                    "description": "End time. Format `h:mm AM/PM` (e.g. `5:00 PM`).",
+                    "example": "5:00 PM"
+                  },
+                  "paginate": {
+                    "type": "boolean",
+                    "description": "Set to `true` to enable cursor pagination (100 events per page)",
+                    "example": true
+                  },
+                  "cursor": {
+                    "type": "string",
+                    "nullable": true,
+                    "description": "Cursor from previous paginated response. Omit or pass `null` on the first page.",
+                    "example": null
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Events matching the filter criteria",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "cursor": {
+                      "type": "string",
+                      "nullable": true,
+                      "description": "Present when more pages are available. Pass this value as `cursor` on the next request. `null` on the final page.",
+                      "example": "eyJsYXN0SWQiOjEyMzR9"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/eventimport": {
+      "post": {
+        "operationId": "v1ImportEventData",
+        "summary": "(v1) Import Event Data",
+        "tags": [
+          "Events"
+        ],
+        "description": "Creates new events or updates existing events.\n\nTo **update** an existing event, provide its ID in `existingEventId`. To **create** a new event, omit `existingEventId` or leave it empty.\n\nThe `rows` array supports multi-row entry for forms that allow multiple rows per event.\n\nField `key` values must exactly match the field names as configured in AMS (use `GET /api/v3/forms/{form_type}/{form_id}` to retrieve exact field names).\n",
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XAppId"
+          },
+          {
+            "name": "informat",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "formName",
+                  "startDate",
+                  "finishDate",
+                  "startTime",
+                  "userId",
+                  "rows"
+                ],
+                "properties": {
+                  "formName": {
+                    "type": "string",
+                    "description": "Exact form name as it appears in AMS",
+                    "example": "My Event Form"
+                  },
+                  "startDate": {
+                    "type": "string",
+                    "description": "Event start date in `dd/MM/yyyy` format",
+                    "example": "30/04/2026"
+                  },
+                  "finishDate": {
+                    "type": "string",
+                    "description": "Event finish date in `dd/MM/yyyy` format",
+                    "example": "30/04/2026"
+                  },
+                  "startTime": {
+                    "type": "string",
+                    "description": "Event start time in `h:mm AM/PM` format (e.g. `9:00 AM`)",
+                    "example": "9:00 AM"
+                  },
+                  "finishTime": {
+                    "type": "string",
+                    "description": "Event finish time in `h:mm AM/PM` format. If omitted, defaults to one hour after `startTime`.",
+                    "example": "10:00 AM"
+                  },
+                  "userId": {
+                    "type": "object",
+                    "required": [
+                      "userId"
+                    ],
+                    "properties": {
+                      "userId": {
+                        "type": "integer",
+                        "description": "The ID of the user this event is being saved against",
+                        "example": 1009
+                      }
+                    }
+                  },
+                  "enteredByUserId": {
+                    "type": "integer",
+                    "description": "The user ID to set as the 'entered by' user. Defaults to the authenticated account.",
+                    "example": 1
+                  },
+                  "existingEventId": {
+                    "type": "string",
+                    "description": "The ID of an existing event to update. Omit to create a new event.",
+                    "example": ""
+                  },
+                  "rows": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/EventRow"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Event created or updated successfully"
+          }
+        }
+      }
+    },
+    "/api/v1/eventsimport": {
+      "post": {
+        "operationId": "v1BulkImportEventData",
+        "summary": "(v1) Bulk Import Event Data",
+        "tags": [
+          "Events"
+        ],
+        "description": "Bulk version of `POST /api/v1/eventimport`. Accepts an `events` array where each item is identical in structure to a single `eventimport` payload.\n\n**All-or-nothing behaviour:** if any item in the array has a malformed payload, the entire request fails and no events are imported. There are no partial imports.\n\n**Field values must be strings**, even for fields that look numeric (e.g. user IDs in `rows` pairs).\n\nRecommended for integrators already familiar with `eventimport`. If you are new to event import, start with `POST /api/v1/eventimport` to validate your payload structure before using this endpoint.\n",
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XAppId"
+          },
+          {
+            "name": "informat",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "events"
+                ],
+                "properties": {
+                  "events": {
+                    "type": "array",
+                    "description": "Array of events to create or update. Each item follows the same structure as a single `eventimport` request body.",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "formName",
+                        "startDate",
+                        "finishDate",
+                        "startTime",
+                        "finishTime",
+                        "userId",
+                        "rows"
+                      ],
+                      "properties": {
+                        "formName": {
+                          "type": "string",
+                          "description": "Exact form name as it appears in AMS",
+                          "example": "My Event Form"
+                        },
+                        "startDate": {
+                          "type": "string",
+                          "description": "Event start date in `dd/MM/yyyy` format",
+                          "example": "30/04/2026"
+                        },
+                        "finishDate": {
+                          "type": "string",
+                          "description": "Event finish date in `dd/MM/yyyy` format",
+                          "example": "30/04/2026"
+                        },
+                        "startTime": {
+                          "type": "string",
+                          "description": "Event start time in `h:mm AM/PM` format (e.g. `9:00 AM`)",
+                          "example": "9:00 AM"
+                        },
+                        "finishTime": {
+                          "type": "string",
+                          "description": "Event finish time in `h:mm AM/PM` format (e.g. `10:00 AM`)",
+                          "example": "10:00 AM"
+                        },
+                        "userId": {
+                          "type": "object",
+                          "required": [
+                            "userId"
+                          ],
+                          "properties": {
+                            "userId": {
+                              "type": "integer",
+                              "description": "The ID of the user this event is being saved against",
+                              "example": 1009
+                            }
+                          }
+                        },
+                        "enteredByUserId": {
+                          "type": "integer",
+                          "description": "The user ID to set as the 'entered by' user. Defaults to the authenticated account.",
+                          "example": 1
+                        },
+                        "existingEventId": {
+                          "type": "string",
+                          "description": "The ID of an existing event to update. Omit to create a new event.",
+                          "example": ""
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/EventRow"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Bulk import completed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "result": {
+                      "type": "object",
+                      "properties": {
+                        "state": {
+                          "type": "string",
+                          "example": "SUCCESSFULLY_IMPORTED"
+                        }
+                      }
+                    },
+                    "eventImportResultForForm": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "formName": {
+                            "type": "string",
+                            "example": "My Event Form"
+                          },
+                          "eventImportResults": {
+                            "type": "object",
+                            "properties": {
+                              "state": {
+                                "type": "string",
+                                "example": "SUCCESSFULLY_IMPORTED"
+                              },
+                              "message": {
+                                "type": "string",
+                                "example": "2 out of 2 records successfully imported."
+                              },
+                              "ids": {
+                                "type": "array",
+                                "items": {
+                                  "type": "integer"
+                                },
+                                "example": [
+                                  3178656,
+                                  3178657
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/deleteevent": {
+      "post": {
+        "operationId": "v1DeleteSingleEvent",
+        "summary": "(v1) Delete Single Event",
+        "tags": [
+          "Events"
+        ],
+        "description": "Permanently deletes a single event by its ID. This action cannot be undone.\n\nObtain the event ID from `POST /api/v1/synchronise` or `POST /api/v1/eventsearch`. To delete multiple events in one call, use `POST /api/v2/event/deleteAll`.\n",
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XAppId"
+          },
+          {
+            "name": "informat",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "eventId"
+                ],
+                "properties": {
+                  "eventId": {
+                    "type": "integer",
+                    "description": "The event ID to delete. Returned by event search/synchronise endpoints.",
+                    "example": 12345
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Event deleted successfully"
+          }
+        }
+      }
+    },
+    "/api/v2/event/deleteAll": {
+      "post": {
+        "operationId": "v2DeleteMultipleEvents",
+        "summary": "(v2) Delete Multiple Events",
+        "tags": [
+          "Events"
+        ],
+        "description": "Permanently deletes multiple events in a single call. This action cannot be undone.\n\n**Note:** Event IDs must be provided as **strings**, not integers (e.g. `\"12345\"` not `12345`). Obtain event IDs from `POST /api/v1/synchronise` or `POST /api/v1/eventsearch`. To delete a single event, use `POST /api/v1/deleteevent`.\n",
+        "security": [
+          {
+            "sessionAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SessionHeader"
+          },
+          {
+            "$ref": "#/components/parameters/SessionCookie"
+          },
+          {
+            "$ref": "#/components/parameters/XAppId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "eventIds"
+                ],
+                "properties": {
+                  "eventIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Array of event IDs to delete",
+                    "example": [
+                      "1",
+                      "2"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Events deleted successfully"
+          }
+        }
+      }
+    },
+    "/api/v3/forms/event/{formId}/data/{dataId}": {
+      "get": {
+        "operationId": "v3GetSingleEventRecord",
+        "summary": "(v3) Get Single Event Record",
+        "tags": [
+          "Events"
+        ],
+        "description": "Returns a single event record by its ID. Useful for confirming the current state of a record before patching it with `PATCH /api/v3/forms/event/{formId}/data/{dataId}`, or for spot-checking an individual entry after a bulk import.\n",
+        "security": [
+          {
+            "sessionAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SessionHeader"
+          },
+          {
+            "$ref": "#/components/parameters/SessionCookie"
+          },
+          {
+            "$ref": "#/components/parameters/XAppId"
+          },
+          {
+            "name": "formId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "The form ID",
+            "example": 834
+          },
+          {
+            "name": "dataId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "The event record ID",
+            "example": 3050264
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The event record"
+          },
+          "404": {
+            "description": "Event not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorV3"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "operationId": "v3UpdateEventRecord",
+        "summary": "(v3) Update Event Record",
+        "tags": [
+          "Events"
+        ],
+        "description": "Partially updates an existing event record. Unlike `POST /api/v1/eventimport`, only the fields included in the request body are updated — all other fields are left unchanged.\n\nField names must match exactly as configured in AMS.\n\n**Note:** Schema details are best-effort — confirm field names using `GET /api/v3/forms/{form_type}/{form_id}` before building.\n",
+        "security": [
+          {
+            "sessionAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SessionHeader"
+          },
+          {
+            "$ref": "#/components/parameters/SessionCookie"
+          },
+          {
+            "$ref": "#/components/parameters/XAppId"
+          },
+          {
+            "name": "formId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "The form ID",
+            "example": 834
+          },
+          {
+            "name": "dataId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "The event record ID to update",
+            "example": 3050264
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "data"
+                ],
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "description": "Key/value pairs of fields to update. Only included fields are changed. Field names must match exactly as configured in AMS.",
+                    "additionalProperties": true,
+                    "example": {
+                      "Field Name": "New Value"
+                    }
+                  }
+                },
+                "example": {
+                  "data": {
+                    "Field Name": "New Value"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Event record updated successfully"
+          },
+          "404": {
+            "description": "Event not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorV3"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/profilesearch": {
+      "post": {
+        "operationId": "v1GetProfileData",
+        "summary": "(v1) Get Profile Data",
+        "tags": [
+          "Profiles"
+        ],
+        "description": "Returns profile form data for specified users. `formNames` is required and must contain at least one entry.\n\n**Note:** `userIds` is optional. Omitting it, or supplying an empty array, does not cause the request to fail — it returns a successful response containing no profile data. Users who have no submission for a requested profile form are likewise omitted from the response rather than causing a failure.\n",
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XAppId"
+          },
+          {
+            "name": "informat",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "formNames"
+                ],
+                "properties": {
+                  "formNames": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "List of profile form names to return data for. Names must match exactly as they appear in AMS. Required — must contain at least one form name.",
+                    "example": [
+                      "Profile Form Name"
+                    ]
+                  },
+                  "userIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    },
+                    "description": "List of user IDs to return profile data for. Optional — if omitted or empty, the request still succeeds but no profile data is returned.",
+                    "example": [
+                      1009
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Profile data for the specified users and forms. Returns an empty object if `userIds` is omitted or empty, or if none of the specified users have a submission for the requested form(s)."
+          }
+        }
+      }
+    },
+    "/api/v1/profileimport": {
+      "post": {
+        "operationId": "v1ImportProfileData",
+        "summary": "(v1) Import Profile Data",
+        "tags": [
+          "Profiles"
+        ],
+        "description": "Creates or updates profile data for a user.\n\n**Important:** Importing data to a profile form that already has data will **overwrite** the existing record. There is no merge — the full profile is replaced.\n",
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XAppId"
+          },
+          {
+            "name": "informat",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "formName",
+                  "userId",
+                  "rows"
+                ],
+                "properties": {
+                  "formName": {
+                    "type": "string",
+                    "description": "Exact profile form name as it appears in AMS",
+                    "example": "My Profile Form"
+                  },
+                  "userId": {
+                    "type": "object",
+                    "required": [
+                      "userId"
+                    ],
+                    "properties": {
+                      "userId": {
+                        "type": "integer",
+                        "example": 1009
+                      }
+                    }
+                  },
+                  "enteredByUserId": {
+                    "type": "integer",
+                    "description": "User ID to record as the data entry user. Defaults to the authenticated account.",
+                    "example": 2
+                  },
+                  "rows": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/EventRow"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Profile data saved successfully"
+          }
+        }
+      }
+    },
+    "/api/v3/forms/profile/{formId}/data": {
+      "post": {
+        "operationId": "v3CreateOrUpdateProfileData",
+        "summary": "(v3) Create or Update Profile Data",
+        "tags": [
+          "Profiles"
+        ],
+        "description": "Creates or updates a profile record for a user. REST alternative to `POST /api/v1/profileimport`.\n\n**Important:** Importing data to a profile form that already has data will overwrite the existing record. There is no merge.\n\n**Note:** Schema details are best-effort — confirm field names using `GET /api/v3/forms/{form_type}/{form_id}` before building.\n",
+        "security": [
+          {
+            "sessionAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SessionHeader"
+          },
+          {
+            "$ref": "#/components/parameters/SessionCookie"
+          },
+          {
+            "$ref": "#/components/parameters/XAppId"
+          },
+          {
+            "name": "formId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "The profile form ID",
+            "example": 271
+          },
+          {
+            "name": "as",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "api_user"
+              ]
+            },
+            "description": "Pass `as=api_user` when authenticating as an API user account (one created via Integrations Manager) that does not have explicit profile form permissions. Omitting this param causes the request to be treated as a normal user and may result in a permission error.",
+            "example": "api_user"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "@type",
+                  "formId",
+                  "userId",
+                  "rows"
+                ],
+                "properties": {
+                  "@type": {
+                    "type": "string",
+                    "enum": [
+                      "Profile"
+                    ],
+                    "description": "Jackson type discriminator required by the API. Must be the literal string `\"Profile\"`.",
+                    "example": "Profile"
+                  },
+                  "formId": {
+                    "type": "string",
+                    "description": "The profile form ID (same value as the `formId` path parameter, passed as a string).",
+                    "example": "271"
+                  },
+                  "applicationId": {
+                    "type": "string",
+                    "description": "The numeric application ID for the AMS instance. Obtain from the `(v2) Authenticate User` response (`applicationId` field).",
+                    "example": "165"
+                  },
+                  "userId": {
+                    "type": "string",
+                    "description": "The ID of the user whose profile record to create or update. Passed as a string.",
+                    "example": "1009"
+                  },
+                  "changed": {
+                    "type": "boolean",
+                    "description": "Set to `true` to mark the record as changed.",
+                    "example": true
+                  },
+                  "rows": {
+                    "type": "object",
+                    "description": "Map of row index (as a string key) to an object of field key/value pairs. Profile forms typically have one row (`\"0\"`).",
+                    "additionalProperties": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "string"
+                      }
+                    },
+                    "example": {
+                      "0": {
+                        "Field Name": "Field Value"
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "@type": "Profile",
+                  "formId": "271",
+                  "applicationId": "165",
+                  "userId": "1009",
+                  "changed": true,
+                  "rows": {
+                    "0": {
+                      "Field Name": "Field Value"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Profile record created or updated successfully"
+          },
+          "404": {
+            "description": "The specified profile form was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorV3"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/userdefineddatabase/findTableByDatabaseFormId": {
+      "post": {
+        "operationId": "v2GetDatabase",
+        "summary": "(v2) Get Database",
+        "tags": [
+          "Databases"
+        ],
+        "description": "Returns the entries from a database form, with offset-based pagination.\n\nUse `GET /api/v3/forms/summaries` (filtered by type `database`) to find the `databaseFormId`. Paginate using `limit` and `offset` — start at `offset: 0` and increment by `limit` until the returned list is shorter than your page size.\n",
+        "security": [
+          {
+            "sessionAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SessionHeader"
+          },
+          {
+            "$ref": "#/components/parameters/SessionCookie"
+          },
+          {
+            "$ref": "#/components/parameters/XAppId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "databaseFormId"
+                ],
+                "properties": {
+                  "databaseFormId": {
+                    "type": "integer",
+                    "description": "The ID of the database form. Use `GET /api/v3/forms/summaries` to find it.",
+                    "example": 2
+                  },
+                  "limit": {
+                    "type": "integer",
+                    "description": "Maximum number of entries to return",
+                    "example": 10
+                  },
+                  "offset": {
+                    "type": "integer",
+                    "description": "Number of entries to skip (for pagination)",
+                    "example": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Paginated list of database entries for the specified form"
+          }
+        }
+      }
+    },
+    "/api/v2/userdefineddatabase/findById": {
+      "post": {
+        "operationId": "v2GetDatabaseEntry",
+        "summary": "(v2) Get Database Entry",
+        "tags": [
+          "Databases"
+        ],
+        "description": "Returns a single database entry by its ID. Use this when you already have a specific entry ID and need to retrieve its current field values. To list all entries in a database form, use `POST /api/v2/userdefineddatabase/findTableByDatabaseFormId`.\n",
+        "security": [
+          {
+            "sessionAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SessionHeader"
+          },
+          {
+            "$ref": "#/components/parameters/SessionCookie"
+          },
+          {
+            "$ref": "#/components/parameters/XAppId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "id"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "description": "The ID of the database entry. Returned by `(v2) Get Database`.",
+                    "example": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The database entry with all field values"
+          }
+        }
+      }
+    },
+    "/api/v2/userdefineddatabase/save": {
+      "post": {
+        "operationId": "v2SaveDatabaseEntry",
+        "summary": "(v2) Save Database Entry",
+        "tags": [
+          "Databases"
+        ],
+        "description": "Creates or updates a database entry.\n\n- To **create** a new entry, set `entryMode` to `0` and `id` to `-1`\n- To **update** an existing entry, set `entryMode` to `1` and provide the existing record `id`\n",
+        "security": [
+          {
+            "sessionAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SessionHeader"
+          },
+          {
+            "$ref": "#/components/parameters/SessionCookie"
+          },
+          {
+            "$ref": "#/components/parameters/XAppId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "event"
+                ],
+                "properties": {
+                  "event": {
+                    "type": "object",
+                    "required": [
+                      "entryMode",
+                      "applicationId",
+                      "formId",
+                      "id",
+                      "rows"
+                    ],
+                    "properties": {
+                      "entryMode": {
+                        "type": "string",
+                        "enum": [
+                          "0",
+                          "1"
+                        ],
+                        "description": "`0` = new entry (set id to -1). `1` = update existing entry (provide record id).",
+                        "example": "0"
+                      },
+                      "applicationId": {
+                        "type": "string",
+                        "description": "The application ID returned by `(v2) Authenticate User`",
+                        "example": "205"
+                      },
+                      "formId": {
+                        "type": "string",
+                        "description": "The database form ID",
+                        "example": "1757"
+                      },
+                      "id": {
+                        "type": "string",
+                        "description": "Set to `-1` for new entries. Set to existing record ID for updates.",
+                        "example": "-1"
+                      },
+                      "rows": {
+                        "type": "object",
+                        "description": "An object keyed by row index (0-based), with field name/value pairs",
+                        "example": {
+                          "0": {
+                            "Field Name": "Example Value"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Database entry saved"
+          }
+        }
+      }
+    },
+    "/api/v2/userdefineddatabase/delete": {
+      "post": {
+        "operationId": "v2DeleteDatabaseEntry",
+        "summary": "(v2) Delete Database Entry",
+        "tags": [
+          "Databases"
+        ],
+        "description": "Permanently deletes a single database entry. This action cannot be undone.\n\nConfirm the entry ID using `POST /api/v2/userdefineddatabase/findTableByDatabaseFormId` before deleting, as there is no recycle bin or soft-delete.\n",
+        "security": [
+          {
+            "sessionAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SessionHeader"
+          },
+          {
+            "$ref": "#/components/parameters/SessionCookie"
+          },
+          {
+            "$ref": "#/components/parameters/XAppId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "id"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "description": "The ID of the database entry to delete. Returned by `(v2) Get Database`.",
+                    "example": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Database entry deleted"
+          }
+        }
+      }
+    },
+    "/x/FileDownloadServlet": {
+      "get": {
+        "operationId": "v2DownloadFile",
+        "summary": "(v2) Download a File",
+        "tags": [
+          "Files"
+        ],
+        "description": "Downloads a specific file. The file ID (`id`) and token are typically obtained from event or profile data returned by search/synchronise endpoints.\n\nFile attachment URLs are returned in the `attachmentUrl` array of event responses in this format:\n```json\n{\n  \"attachmentUrl\": \"https://demo.smartabase.com/x/FileDownloadServlet?id=...\",\n  \"name\": \"example.txt\",\n  \"description\": \"\"\n}\n```\n\nThe `token` parameter should use the `skypeName` value from the login response.\n",
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SessionHeader"
+          },
+          {
+            "$ref": "#/components/parameters/SessionCookie"
+          },
+          {
+            "$ref": "#/components/parameters/XAppId"
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The file ID from the attachment URL"
+          },
+          {
+            "name": "token",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The `skypeName` value from the authentication response"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "File contents"
+          }
+        }
+      }
+    },
+    "/fileupload": {
+      "post": {
+        "operationId": "v2UploadFile",
+        "summary": "(v2) Upload a File",
+        "tags": [
+          "Files"
+        ],
+        "description": "Step 1 of 3 in the file upload process. Uploads a file to the server's file store.\n\nAfter a successful upload (HTTP 200, empty body), call `POST /api/v2/fileupload/getUploadStatus` to retrieve the file ID and name.\n\n**Content-Type**: This endpoint uses `multipart/form-data`.\n\n**Session reuse:** Requires the session cookie from the v2 login session in addition to Basic Auth. `session-token` (the `skypeName` value) is a CSRF check only and does not identify the session. **Warning:** Omitting the session cookie still returns HTTP 200 with an empty body, but the file is never stored.\n",
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SessionHeader"
+          },
+          {
+            "$ref": "#/components/parameters/SessionCookie"
+          },
+          {
+            "$ref": "#/components/parameters/XAppId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "session-token",
+                  "filename",
+                  "processorkey",
+                  "filedata"
+                ],
+                "properties": {
+                  "session-token": {
+                    "type": "string",
+                    "description": "The `skypeName` value from the authentication response — a CSRF check, not a session identifier"
+                  },
+                  "filename": {
+                    "type": "string",
+                    "description": "Filename including file extension (e.g. `image.png`)",
+                    "example": "profile-photo.png"
+                  },
+                  "processorkey": {
+                    "type": "string",
+                    "description": "Leave as `document-key`",
+                    "example": "document-key"
+                  },
+                  "filedata": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "The file content to upload"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "File uploaded successfully. Empty response body. Call `POST /api/v2/fileupload/getUploadStatus` next to retrieve the file ID and name."
+          }
+        }
+      }
+    },
+    "/api/v2/fileupload/getUploadStatus": {
+      "post": {
+        "operationId": "v2GetUploadStatus",
+        "summary": "(v2) Retrieve Upload Status and File ID",
+        "tags": [
+          "Files"
+        ],
+        "description": "Step 2 of 3 in the file upload process. Returns the status and details of the most recently uploaded file in the current session, including the file ID and name needed for the final step.\n\nAfter obtaining the file ID and name, combine them as `{id}|{name}` and use that in `POST /api/v1/eventimport` (to attach to an event) or `POST /api/v2/person/save` (to set as a user avatar).\n",
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SessionHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {}
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Upload status and file details",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "uploadStatus": {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "boolean",
+                          "example": false
+                        },
+                        "finished": {
+                          "type": "boolean",
+                          "example": true
+                        },
+                        "progress": {
+                          "type": "integer",
+                          "example": -1
+                        },
+                        "message": {
+                          "type": "string",
+                          "example": "Upload Completed"
+                        }
+                      }
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "example": "clientfile"
+                          },
+                          "value": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer",
+                                "description": "The file ID. Combine with `name` as `{id}|{name}` when setting a file field value — the ID alone links the file but leaves it unnamed in the AMS UI.",
+                                "example": 664
+                              },
+                              "name": {
+                                "type": "string",
+                                "description": "The stored file name — combine with `id` as `{id}|{name}` when setting a file field value.",
+                                "example": "profile-photo.png"
+                              },
+                              "url": {
+                                "type": "string",
+                                "example": "https://demo.smartabase.com/x/FileDownloadServlet?id=abc123"
+                              },
+                              "size": {
+                                "type": "integer",
+                                "example": 18556
+                              },
+                              "created": {
+                                "type": "string",
+                                "example": "1695128267633"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v3/dashboards/history/{id}": {
+      "get": {
+        "operationId": "v3GetDashboardHistory",
+        "summary": "(v3) Get Dashboard History",
+        "tags": [
+          "Dashboards"
+        ],
+        "description": "Returns the change history for a specific dashboard. Each entry records who made a change and when. Use the version IDs from this response to retrieve or revert to a specific state with `GET /api/v3/dashboards/{id}/version/{versionId}`.\n\nIntended for auditing and integration tooling, not general data access. Requires **builder or admin** access.\n",
+        "security": [
+          {
+            "sessionAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SessionHeader"
+          },
+          {
+            "$ref": "#/components/parameters/SessionCookie"
+          },
+          {
+            "$ref": "#/components/parameters/XAppId"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "The dashboard ID",
+            "example": 134
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Change history for the dashboard"
+          },
+          "404": {
+            "description": "The specified dashboard was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorV3"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v3/dashboards/{id}/published-id": {
+      "get": {
+        "operationId": "v3GetDashboardPublishedId",
+        "summary": "(v3) Get Dashboard Published ID",
+        "tags": [
+          "Dashboards"
+        ],
+        "description": "Returns the published ID for a given DashboardBuilder dashboard ID. DashboardBuilder dashboards have two IDs — the builder ID (used internally) and the published ID (used for linking or embedding in the AMS UI). Use this endpoint when you have the builder ID and need the published ID.\n\nRequires **builder** access.\n",
+        "security": [
+          {
+            "sessionAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SessionHeader"
+          },
+          {
+            "$ref": "#/components/parameters/SessionCookie"
+          },
+          {
+            "$ref": "#/components/parameters/XAppId"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "The DashboardBuilder dashboard ID",
+            "example": 134
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The published dashboard ID"
+          },
+          "404": {
+            "description": "The specified dashboard was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorV3"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

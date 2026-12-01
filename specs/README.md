@@ -36,6 +36,7 @@ anyone can re-fetch and diff.
 | `vald/extsmartspeed.json` | https://prd-euw-api-extsmartspeed.valdperformance.com/swagger/v1/swagger.json | 2026-09-30 | 2026-09-30 |
 | `vald/extdynamo.json` | https://prd-euw-api-extdynamo.valdperformance.com/swagger/v1/swagger.json | 2026-09-30 | 2026-09-30 |
 | `vald/externalhumantrakv2.json` | https://prd-euw-api-externalhumantrakv2.valdperformance.com/swagger/v2/swagger.json | 2026-09-30 | 2026-09-30 |
+| `teamworks-ams/openapi.json` | https://docs.ams.teamworksapp.com/llms.txt (joined from the reference pages it lists, see below) | 2026-11-30 | 2026-11-30 |
 
 `football-data/notes.txt` is not an API spec: it is football-data.co.uk's key
 to its CSV columns, served as plain text. It is stored with LF line ends (the
@@ -67,6 +68,7 @@ for v in 5 6 7; do
 done
 curl -sL -o specs/firstbeat/openapi.json https://apidocs.firstbeat.com/assets/api-specification/openapi.json
 node scripts/extract_hawkin_openapi.mjs --out specs/hawkin-dynamics/openapi.json
+node scripts/extract_teamworks_ams_openapi.mjs --out specs/teamworks-ams/openapi.json
 curl -sL -o specs/hawkin-dynamics/metrics.json https://connect.hawkindynamics.com/assets/metrics.json
 for s in externaltenants:v1 externalprofile:v1 extforcedecks:v2019q3 externalnordbord:v1 \
          externalforceframe:v1 extsmartspeed:v1 extdynamo:v1 externalhumantrakv2:v2; do
@@ -95,8 +97,8 @@ pnpm test
 
 ## Wearable and sports-science vendors
 
-STATSports, Firstbeat, Hawkin Dynamics and VALD sell measuring devices. Their APIs
-return a customer's own athlete data. The specifications describe that data: field
+STATSports, Firstbeat, Hawkin Dynamics and VALD sell measuring devices, and Teamworks
+AMS is an athlete management system. Their APIs return a customer's own athlete data. The specifications describe that data: field
 names, types, units where stated, and endpoint paths. None of the files holds
 athlete data. Several fields they describe are personal or health data (dates of
 birth, sex, body weight, heart rate); the docs list those as fields only.
@@ -318,3 +320,23 @@ and the namespace table in `docs/reep/identity-and-ids.md`. Reread the API page,
 compare the namespace table with `SELECT DISTINCT provider, namespace FROM bridges`
 on the current DuckDB file.
 
+### Teamworks AMS
+
+Teamworks publishes no specification file. Its ReadMe reference site
+(https://docs.ams.teamworksapp.com) has the OpenAPI download turned off. Each
+reference page is also served as markdown (the page URL plus `.md`), and each
+operation page carries an "OpenAPI definition" block: an OpenAPI 3.1.0 document
+holding that one operation and the components it uses.
+`scripts/extract_teamworks_ams_openapi.mjs` reads the page list from
+`llms.txt`, takes the block from every reference page and joins them. It parses
+JSON only. The join fails, rather than choosing, if `openapi`, `info`, `servers` or
+`security` differ between pages, or if a component, tag or operation is defined
+twice with different content. On 2026-11-30 the 48 operation pages joined cleanly
+into 46 paths and 6 component schemas. `check_upstream.py` rebuilds the file from
+the live pages and compares it as JSON.
+
+The site publishes no licence for its pages, and the spec has no `license` field
+(checked 2026-11-30); its robots.txt allows the reference pages. Most request
+bodies and many response bodies are inline objects, and several responses have no
+schema, so `data/provider-truth/teamworks-ams.openapi.json` holds paths and
+parameters well but only the fields of the six component schemas.
