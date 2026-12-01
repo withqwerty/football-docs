@@ -307,6 +307,43 @@
       ],
       "last_crawled": "2026-07-09"
     },
+    "bsd": {
+      "supplied_by_provider": {
+        "submission": "https://github.com/withqwerty/football-docs/pull/147",
+        "date": "2026-12-01"
+      },
+      "provider_manifest": "https://sports.bzzoiro.com/.well-known/football-docs.json",
+      "description": "Bzzoiro Sports Data football API v2: matches, live scores, lineups, incidents, team and player match statistics, shot maps with xG, standings, squads, transfers, managers, referees and venues",
+      "display_name": "BSD (Bzzoiro Sports Data)",
+      "aliases": [
+        "bzzoiro",
+        "bzzoiro-sports-data",
+        "bsd-api"
+      ],
+      "access_level": "public-api-docs",
+      "licence_status": "Bzzoiro Sports Data permits football-docs to index, quote and republish the documentation at https://sports.bzzoiro.com/docs/, https://sports.bzzoiro.com/api/schema/ and https://sports.bzzoiro.com/llms.txt as reference material for AI agents. Data access requires a free API key and remains subject to the BSD API data licence. No raw response payloads are reproduced.",
+      "public_safety_notes": "Index football data endpoints and original field/type notes only. Exclude odds, predictions and other betting endpoints and fields. Do not include keys, account details or customer payloads.",
+      "version": "football v2",
+      "package": null,
+      "sources": [
+        {
+          "url": "https://sports.bzzoiro.com/api/schema/",
+          "type": "curated",
+          "note": "OpenAPI 3.0 schema and direct API field/type observations checked 2026-12-01, without raw payloads (data/bsd-observations.json)."
+        },
+        {
+          "url": "https://sports.bzzoiro.com/docs/conventions/",
+          "type": "curated",
+          "note": "Authentication, pagination, error envelope, unknown-parameter 400s and dated rate limits, checked 2026-12-01."
+        },
+        {
+          "url": "https://sports.bzzoiro.com/docs/football/events/",
+          "type": "curated",
+          "note": "Shot map, xG estimation flags and shot-count rules; coordinate ranges measured over 11,294 shots on 2026-12-01."
+        }
+      ],
+      "last_crawled": "2026-12-01"
+    },
     "metric-cards": {
       "description": "Metric cards: one checked definition per football metric (xG, npxG, xG assisted, xA, PPDA, progressive passes and carries, xT, VAEP, field tilt, pass completion), with each published variant, its source and a checked quote, and reference code tested on public open data. Read one with get_metric.",
       "display_name": "Metric cards",
