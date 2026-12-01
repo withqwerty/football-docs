@@ -169,6 +169,16 @@ def _extract_hawkin(page_bytes):
     return result.stdout
 
 
+def _extract_catapult():
+    # The spec is assembled from every reference page llms.txt lists, so the
+    # fetched llms.txt alone is not the comparison; the extractor fetches the pages.
+    result = subprocess.run(
+        ["node", str(ROOT / "scripts" / "extract_catapult_openapi.mjs")],
+        capture_output=True, check=True,
+    )
+    return result.stdout
+
+
 def _extract_teamworks_ams(_index_bytes):
     # The spec is joined from every reference page the index lists, so the script
     # fetches them itself; the index fetched by check_specs only proves it answers.
@@ -182,16 +192,19 @@ def _extract_teamworks_ams(_index_bytes):
 def comparable(path, local_bytes, remote_bytes):
     """Both sides of a snapshot comparison, made stable where the publisher's output is not.
 
-    Most specs are compared byte for byte. Four are not stable or not a file:
+    Most specs are compared byte for byte. Five are not stable or not a file:
     VALD regenerates every operationId as a random GUID on each request, the
     STATSports server varies the path prefix, Hawkin publishes its spec inline
-    in an HTML page, and Teamworks AMS publishes one small spec per reference
+    in an HTML page, Teamworks AMS publishes one small spec per reference
+    page, and Catapult's is assembled from one block per reference
     page (see specs/README.md).
     """
     if path == "hawkin-dynamics/openapi.json":
         remote_bytes = _extract_hawkin(remote_bytes)
     if path == "teamworks-ams/openapi.json":
         return json.loads(local_bytes), json.loads(_extract_teamworks_ams(remote_bytes))
+    if path == "catapult/openapi.json":
+        return json.loads(local_bytes), json.loads(_extract_catapult())
     if path.startswith("vald/"):
         return (_without_operation_ids(json.loads(local_bytes)),
                 _without_operation_ids(json.loads(remote_bytes)))

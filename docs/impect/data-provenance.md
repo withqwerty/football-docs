@@ -22,3 +22,9 @@ Source: [Catapult IMPECT](https://www.catapult.com/blog/impect-data-from-footbal
 "We collect all data internally with our collection team based in The
 Philippines. This allows us to control how we collect our data & ensure the
 highest possible quality is generated." Checked 2026-09-24.
+
+## Relation to Catapult's wearable data
+
+Catapult's own API, OpenField Connect, returns wearable (GPS and inertial) data and
+is documented separately under Catapult. It does not return Impect event data, and
+the two products use separate ids.

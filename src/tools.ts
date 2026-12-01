@@ -313,10 +313,9 @@ function unknownProviderMessage(
 /**
  * Providers a query names that have no indexed docs: ones assessed and left
  * out (providers.json not_indexed), and registered ones not indexed yet. A
- * query for "Catapult PlayerLoad" otherwise gets Impect chunks, because the
- * Impect docs mention that Catapult owns it, with nothing to say Catapult's own
- * data is not covered. Single words and adjacent pairs are checked, so
- * "Kitman Labs" matches as well as "kitman".
+ * query for "InBody body composition" otherwise gets other providers' chunks,
+ * with nothing to say InBody's own data is not covered. Single words and
+ * adjacent pairs are checked, so "WIMU Pro" matches as well as "wimu".
  */
 function unindexedProviderNote(db: Database, registry: Registry, query: string): string {
   const words = query.match(/[\p{L}\p{N}]+/gu) ?? [];

@@ -25,6 +25,7 @@ anyone can re-fetch and diff.
 | `statsports/thirdpartyapi-v6.json` | https://statsportsproseries.com/thirdpartyapi/swagger/v6/swagger.json | 2026-11-16 | 2026-11-16 |
 | `statsports/thirdpartyapi-v7.json` | https://statsportsproseries.com/thirdpartyapi/swagger/v7/swagger.json | 2026-11-16 | 2026-11-16 |
 | `firstbeat/openapi.json` | https://apidocs.firstbeat.com/assets/api-specification/openapi.json | 2026-09-30 | 2026-09-30 |
+| `catapult/openapi.json` | https://docs.connect.catapultsports.com/llms.txt (assembled from the reference pages it lists, see below) | 2026-11-30 | 2026-12-01 |
 | `football-data/notes.txt` | https://www.football-data.co.uk/notes.txt | 2026-11-16 | 2026-11-16 |
 | `hawkin-dynamics/openapi.json` | https://connect.hawkindynamics.com/api (extracted from the page, see below) | 2026-11-03 | 2026-11-03 |
 | `hawkin-dynamics/metrics.json` | https://connect.hawkindynamics.com/assets/metrics.json | 2026-09-30 | 2026-09-30 |
@@ -72,6 +73,7 @@ done
 curl -sL -o specs/firstbeat/openapi.json https://apidocs.firstbeat.com/assets/api-specification/openapi.json
 node scripts/extract_hawkin_openapi.mjs --out specs/hawkin-dynamics/openapi.json
 node scripts/extract_teamworks_ams_openapi.mjs --out specs/teamworks-ams/openapi.json
+node scripts/extract_catapult_openapi.mjs --out specs/catapult/openapi.json
 curl -sL -o specs/hawkin-dynamics/metrics.json https://connect.hawkindynamics.com/assets/metrics.json
 for s in externaltenants:v1 externalprofile:v1 extforcedecks:v2019q3 externalnordbord:v1 \
          externalforceframe:v1 extsmartspeed:v1 extdynamo:v1 externalhumantrakv2:v2; do
@@ -104,7 +106,7 @@ pnpm test
 
 ## Wearable and sports-science vendors
 
-STATSports, Firstbeat, Hawkin Dynamics and VALD sell measuring devices, and Teamworks
+STATSports, Firstbeat, Hawkin Dynamics, VALD and Catapult sell measuring devices, and Teamworks
 AMS is an athlete management system. Their APIs return a customer's own athlete data. The specifications describe that data: field
 names, types, units where stated, and endpoint paths. None of the files holds
 athlete data. Several fields they describe are personal or health data (dates of
@@ -177,10 +179,37 @@ other five still use GUIDs.
 The VALD help centre (`support.vald.com`) returns a bot challenge to
 non-browser clients. Nothing from it is mirrored or quoted, and it is not crawled.
 
+### Catapult
+
+Catapult publishes no specification file. `GET /api/v6/docs/spec` on its API hosts
+needs a bearer token, and the OpenAPI download on its ReadMe documentation site is
+switched off. Each reference page's Markdown form
+(`https://docs.connect.catapultsports.com/reference/<slug>.md`) ends with an "OpenAPI
+definition" block: an OpenAPI 3.0.0 document holding that one operation, with the
+same `info` and `servers` on every page. `scripts/extract_catapult_openapi.mjs`
+reads `llms.txt`, fetches each reference page it lists and merges the blocks:
+paths in `llms.txt` order, tags and components by name. Two pages that define the
+same thing differently stop the script. The 2026-11-30 copy has 92 operations on
+64 paths. Category pages carry no block.
+
+The site's robots.txt disallows all crawling. The site is not crawled: the docs in
+`docs/catapult/` were written by hand from the spec and from the reference
+category pages, and the extractor reads only the pages `llms.txt` lists, as an
+explicit fetch of each operation's published definition.
+
+Every schema is written inline, named only by its `title`.
+`scripts/gen_openapi_truth.py --titled-components` and `scripts/gen_vendor_tables.py`
+move each titled object into `components.schemas` under its title before they read
+the spec. One title, `Venue`, names two different objects; the one used most often
+(the `GET /venues` shape) takes the name and the other stays inline.
+
+`scripts/check_upstream.py` compares the snapshot with a fresh run of the extractor,
+as parsed JSON.
+
 ### Generated tables
 
-The large tables in `docs/statsports/`, `docs/firstbeat/`, `docs/hawkin-dynamics/`
-and `docs/vald/` are built from the files above by `scripts/gen_vendor_tables.py`:
+The large tables in `docs/statsports/`, `docs/firstbeat/`, `docs/hawkin-dynamics/`,
+`docs/vald/` and `docs/catapult/` are built from the files above by `scripts/gen_vendor_tables.py`:
 schema field tables, the STATSports drill KPI tables, Hawkin's per-test-type metric
 tables, VALD's schema and enum tables, and the endpoint tables. Each one sits
 between two marker comments:

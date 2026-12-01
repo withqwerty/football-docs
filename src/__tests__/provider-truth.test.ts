@@ -178,6 +178,7 @@ describe("provider docs are grounded in the vendor's OpenAPI spec", () => {
     "firstbeat",
     "hawkin-dynamics",
     "vald",
+    "catapult",
     "teamworks-ams",
     "polar-team-pro",
   ];

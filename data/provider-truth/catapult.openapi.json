@@ -1,0 +1,795 @@
+{
+  "provider": "catapult",
+  "kind": "openapi",
+  "source": {
+    "specs": [
+      {
+        "spec": "specs/catapult/openapi.json",
+        "title": "OpenField Connect v6 API",
+        "version": "6.0.0"
+      }
+    ],
+    "generated_at": "2026-12-01"
+  },
+  "basePaths": [
+    "/api/v6"
+  ],
+  "paths": {
+    "/activities": [
+      "DELETE",
+      "GET"
+    ],
+    "/activities/user/{user_id}": [
+      "PUT"
+    ],
+    "/activities/{activity_id}/athletes/{athlete_id}/efforts": [
+      "GET"
+    ],
+    "/activities/{activity_id}/athletes/{athlete_id}/events": [
+      "GET"
+    ],
+    "/activities/{activity_id}/athletes/{athlete_id}/sensor": [
+      "GET"
+    ],
+    "/activities/{id}": [
+      "GET",
+      "PUT"
+    ],
+    "/activities/{id}/annotations": [
+      "GET"
+    ],
+    "/activities/{id}/athletes": [
+      "GET"
+    ],
+    "/activities/{id}/devices": [
+      "GET"
+    ],
+    "/activities/{id}/periods": [
+      "GET"
+    ],
+    "/activities/{id}/tags": [
+      "GET"
+    ],
+    "/activities/{id}?include=all": [
+      "GET"
+    ],
+    "/annotation_categories": [
+      "GET",
+      "POST"
+    ],
+    "/annotation_categories/{idOrName}": [
+      "GET"
+    ],
+    "/annotation_categories/{id}": [
+      "DELETE",
+      "PATCH"
+    ],
+    "/annotations": [
+      "POST"
+    ],
+    "/annotations/{id}": [
+      "DELETE",
+      "GET",
+      "PATCH"
+    ],
+    "/athletes": [
+      "GET",
+      "POST"
+    ],
+    "/athletes/archive": [
+      "PUT"
+    ],
+    "/athletes/unarchive": [
+      "PUT"
+    ],
+    "/athletes/{athlete_id}/annotations/{annotation_athlete_id}": [
+      "GET"
+    ],
+    "/athletes/{id}": [
+      "GET",
+      "PUT"
+    ],
+    "/athletes/{id}/annotations": [
+      "GET"
+    ],
+    "/docs/spec": [
+      "GET"
+    ],
+    "/entity_tags": [
+      "DELETE"
+    ],
+    "/entity_tags/batch": [
+      "DELETE",
+      "POST"
+    ],
+    "/injection": [
+      "DELETE",
+      "POST"
+    ],
+    "/injection/activities": [
+      "POST"
+    ],
+    "/injection/activities/{id}": [
+      "PUT"
+    ],
+    "/injection/template": [
+      "POST"
+    ],
+    "/oauth/refresh": [
+      "POST"
+    ],
+    "/oauth/token": [
+      "POST"
+    ],
+    "/parameter_types": [
+      "GET"
+    ],
+    "/parameters": [
+      "GET",
+      "POST"
+    ],
+    "/parameters/{id}": [
+      "DELETE",
+      "GET",
+      "PATCH"
+    ],
+    "/periods": [
+      "GET"
+    ],
+    "/periods/{id}": [
+      "GET"
+    ],
+    "/periods/{id}/annotations": [
+      "GET"
+    ],
+    "/periods/{id}/athletes": [
+      "GET"
+    ],
+    "/periods/{period_id}/athletes/{athlete_id}/efforts": [
+      "GET"
+    ],
+    "/periods/{period_id}/athletes/{athlete_id}/events": [
+      "GET"
+    ],
+    "/periods/{period_id}/athletes/{athlete_id}/sensor": [
+      "GET"
+    ],
+    "/positions": [
+      "GET",
+      "POST"
+    ],
+    "/settings": [
+      "GET"
+    ],
+    "/settings/default": [
+      "POST"
+    ],
+    "/stats": [
+      "POST"
+    ],
+    "/tags": [
+      "GET",
+      "POST"
+    ],
+    "/tags/{id}": [
+      "PUT"
+    ],
+    "/tags/{tag_type}": [
+      "GET"
+    ],
+    "/tagtype": [
+      "GET",
+      "POST"
+    ],
+    "/tagtype/{id}": [
+      "GET",
+      "PUT"
+    ],
+    "/teams": [
+      "GET",
+      "POST"
+    ],
+    "/teams/{id}": [
+      "DELETE",
+      "GET"
+    ],
+    "/teams/{id}/athletes": [
+      "GET",
+      "PATCH"
+    ],
+    "/threshold_alerts": [
+      "GET",
+      "PUT"
+    ],
+    "/threshold_sets": [
+      "DELETE",
+      "GET",
+      "POST"
+    ],
+    "/threshold_sets/restore": [
+      "POST"
+    ],
+    "/threshold_sets/{id}": [
+      "GET",
+      "PUT"
+    ],
+    "/venues": [
+      "GET",
+      "POST"
+    ],
+    "/venues/{id}": [
+      "GET"
+    ],
+    "/webhook_configs": [
+      "GET",
+      "POST"
+    ],
+    "/webhook_configs/{webhook_config_id}": [
+      "DELETE",
+      "GET",
+      "PUT"
+    ],
+    "/webhook_events": [
+      "GET"
+    ],
+    "/webhook_events/{webhook_config_id}": [
+      "GET"
+    ]
+  },
+  "parameters": [
+    "Accept",
+    "Content-Type",
+    "acceleration_bands",
+    "activity_id",
+    "annotation_athlete_id",
+    "archived",
+    "athlete_id",
+    "data_source",
+    "deleted",
+    "effort_types",
+    "end_time",
+    "event_types",
+    "field_centre_latitude",
+    "field_centre_longitude",
+    "field_length",
+    "field_rotation",
+    "field_width",
+    "first_name",
+    "force_units",
+    "frequency",
+    "id",
+    "idOrName",
+    "ima_acceleration_intensity_threshold",
+    "include",
+    "jersey",
+    "last_name",
+    "lps_field",
+    "nulls",
+    "page",
+    "page_size",
+    "page_size_seconds",
+    "parameters",
+    "period_id",
+    "query",
+    "sort",
+    "start_time",
+    "stream_type",
+    "tag_type",
+    "tags",
+    "team_ids",
+    "user_id",
+    "velocity_bands",
+    "webhook_config_id",
+    "xy_middle"
+  ],
+  "schemas": [
+    "ActDicStatuses",
+    "ActDicSyncStatus",
+    "Activity",
+    "ActivityAthlete",
+    "ActivityDictionary",
+    "ActivityListItem",
+    "ActivityPeriod",
+    "ActivityPeriodAthlete",
+    "ActivityTag",
+    "ActivityUpdateRequest",
+    "Annotation",
+    "AnnotationAthlete",
+    "AnnotationCategory",
+    "AnnotationCategoryCreateRequest",
+    "AnnotationCategoryUpdateRequest",
+    "AnnotationCreateRequest",
+    "AnnotationMetadata",
+    "AnnotationUpdateRequest",
+    "ArchiveAthletesRequest",
+    "Athlete",
+    "AthleteArchiveResult",
+    "AthleteCreationParameters",
+    "AthleteProfileSettings",
+    "AthleteUpdateRequest",
+    "CreateThresholdSetRequest",
+    "DeepActivity",
+    "DeepActivityAthlete",
+    "DeepActivityPeriod",
+    "DeleteActivitiesRequest",
+    "DeleteInjectedDataRequest",
+    "DeleteThresholdSetsRequest",
+    "DeviceInfo",
+    "Efforts",
+    "EffortsData",
+    "EntityTagRequestObject",
+    "Events",
+    "EventsData",
+    "GetInjectionTemplateRequest",
+    "InjectedActivityCreateRequest",
+    "InjectedActivityUpdateRequest",
+    "OAuthResponse",
+    "Parameter",
+    "ParameterCreateRequest",
+    "ParameterType",
+    "ParameterUpdateRequest",
+    "PasswordGrantRequest",
+    "Period",
+    "PeriodAthlete",
+    "Position",
+    "PositionCreateRequest",
+    "RefreshTokenGrantRequest",
+    "RestoreThresholdSetsRequest",
+    "Rotation",
+    "Sensor",
+    "SensorData",
+    "Setting",
+    "StatRow",
+    "StatsFilter",
+    "StatsRequest",
+    "Tag",
+    "TagCreationParameters",
+    "TagItem",
+    "TagType",
+    "TagTypeCreateRequest",
+    "TagTypeUpdateRequest",
+    "TagUpdateRequest",
+    "Tags",
+    "Team",
+    "TeamHistory",
+    "TeamSetting",
+    "TeamSimple",
+    "ThresholdAlertSettings",
+    "ThresholdSet",
+    "ThresholdSetAthlete",
+    "ThresholdSetAthleteUpdateRequest",
+    "ThresholdSetParameter",
+    "ThresholdSetParameterUpdateRequest",
+    "ThresholdSetSimple",
+    "ThresholdSetUpdateRequest",
+    "UnarchiveAthletesRequest",
+    "UpdateActivitiesUserRequest",
+    "UpdateInjectedArrayDataRequest",
+    "UpdateInjectedDataRequest",
+    "User",
+    "Venue",
+    "VenueCreateRequest",
+    "VenueField",
+    "WebhookConfig",
+    "WebhookConfigCreateRequest",
+    "WebhookConfigCreateResponse",
+    "WebhookConfigDetail",
+    "WebhookConfigUpdateRequest",
+    "WebhookConfigUpdateResponse",
+    "WebhookEvent",
+    "WebhookSimulate"
+  ],
+  "fields": [
+    "0343",
+    "1594090953",
+    "1594090954",
+    "297",
+    "5825",
+    "a",
+    "acceleration",
+    "acceleration_dwell_time",
+    "acceleration_efforts",
+    "acceleration_max",
+    "acceleration_rhie_bands",
+    "access_token",
+    "account_type_name",
+    "actdic_status",
+    "action",
+    "active",
+    "activity_athlete_id",
+    "activity_athletes",
+    "activity_dictionaries",
+    "activity_id",
+    "activity_participation",
+    "activity_tag_list",
+    "activity_tags",
+    "aggregation",
+    "alert",
+    "alt",
+    "amber",
+    "annotation",
+    "annotation_category",
+    "annotation_category_id",
+    "annotation_metadata",
+    "athlete",
+    "athlete_count",
+    "athlete_first_name",
+    "athlete_id",
+    "athlete_ids",
+    "athlete_last_name",
+    "athlete_tag_list",
+    "athlete_tags",
+    "athletes",
+    "attributes",
+    "audit",
+    "bake",
+    "bake_status",
+    "ballSensor",
+    "band",
+    "base_name",
+    "be",
+    "bs",
+    "calculation",
+    "callback",
+    "client_id",
+    "client_secret",
+    "colour",
+    "comment",
+    "comparison",
+    "configuration",
+    "configuration_id",
+    "created_at",
+    "cs",
+    "csv_file",
+    "ctr_order",
+    "current",
+    "current_team_id",
+    "custom",
+    "customer",
+    "customer_id",
+    "data",
+    "data_end",
+    "data_source",
+    "data_start",
+    "data_type",
+    "date_of_birth",
+    "date_of_birth_date",
+    "default",
+    "default_color",
+    "device_id",
+    "device_info",
+    "direction",
+    "distance",
+    "draw_color",
+    "email",
+    "end_centiseconds",
+    "end_offset",
+    "end_time",
+    "end_time_ms",
+    "end_velocity",
+    "entity_max",
+    "entity_tag_table_name",
+    "errors",
+    "expires",
+    "expires_at",
+    "expires_in",
+    "face",
+    "field",
+    "field_id",
+    "fill_colour",
+    "filters",
+    "first_name",
+    "flagged_region",
+    "flagged_region_tag_list",
+    "flagged_region_tags",
+    "fr",
+    "full_name",
+    "game_id",
+    "gender",
+    "goalkeeping_v2",
+    "grant_type",
+    "green",
+    "group_by",
+    "has_data",
+    "hdop",
+    "heart_rate_dwell_time",
+    "heart_rate_max",
+    "height",
+    "highFreq",
+    "home",
+    "home_team",
+    "home_team_id",
+    "host",
+    "hr",
+    "http",
+    "icon",
+    "id",
+    "ids",
+    "ima",
+    "ima_acceleration",
+    "ima_jump",
+    "image",
+    "image_url",
+    "impact_load",
+    "import_name",
+    "imported_id",
+    "is_additional",
+    "is_bakeable",
+    "is_default",
+    "is_deleted",
+    "is_demo",
+    "is_editable",
+    "is_event",
+    "is_injected",
+    "is_synced",
+    "is_visible",
+    "jersey",
+    "key",
+    "last_name",
+    "lat",
+    "latitude",
+    "length",
+    "level",
+    "lft",
+    "live",
+    "lng",
+    "load",
+    "locked",
+    "logo",
+    "logo_url",
+    "long",
+    "longitude",
+    "major",
+    "max_heart_rate",
+    "max_mechanical_power",
+    "max_player_load_per_minute",
+    "max_velocity",
+    "mechanical_power_max",
+    "mechp",
+    "message",
+    "mfa_message",
+    "mfa_type",
+    "minor",
+    "modified_at",
+    "moved",
+    "mp",
+    "munged",
+    "name",
+    "need_to_accept_eula",
+    "need_to_set_password",
+    "need_to_setup",
+    "need_to_setup_mfa",
+    "needs_password_update",
+    "nickname",
+    "o",
+    "oneHz",
+    "original_name",
+    "owner",
+    "owner_id",
+    "parameter_slug",
+    "parameter_type_id",
+    "parameter_value",
+    "parameters",
+    "parent_id",
+    "participation",
+    "participation_tag_list",
+    "participation_tags",
+    "password",
+    "payload",
+    "period_athletes",
+    "period_count",
+    "period_depth_id",
+    "period_depth_type_id",
+    "period_id",
+    "period_tag_list",
+    "period_tags",
+    "periods",
+    "permissions",
+    "pl",
+    "player_id",
+    "player_load_dwell_time",
+    "player_load_max",
+    "pli",
+    "position",
+    "position_id",
+    "position_name",
+    "post_event_load",
+    "pq",
+    "pre_event_load",
+    "primary_colour",
+    "process_status",
+    "provider",
+    "raw",
+    "readonly",
+    "recorded",
+    "red",
+    "ref",
+    "refresh_token",
+    "requested_only",
+    "require_mfa",
+    "rgt",
+    "rhie_effort_count",
+    "rhie_effort_recovery",
+    "rotation",
+    "rotations",
+    "row",
+    "rv",
+    "sd",
+    "secondary_colour",
+    "secret",
+    "service",
+    "settings",
+    "simulate",
+    "skipped",
+    "sl",
+    "slug",
+    "software_version",
+    "sorting",
+    "source",
+    "sport_id",
+    "sport_name",
+    "start_centiseconds",
+    "start_offset",
+    "start_time",
+    "start_time_ms",
+    "start_velocity",
+    "stats",
+    "status",
+    "stream_type",
+    "stroke_colour",
+    "subminor",
+    "synced",
+    "synced_at",
+    "system",
+    "table_id",
+    "table_name",
+    "tag_id",
+    "tag_list",
+    "tag_name",
+    "tag_type",
+    "tag_type_id",
+    "tag_type_name",
+    "tags",
+    "tags_list",
+    "team_history",
+    "team_id",
+    "team_ids",
+    "team_name",
+    "teams",
+    "thresholdSetAthletes",
+    "time_to_feet",
+    "timezone",
+    "token_type",
+    "topic",
+    "total_duration",
+    "trail_colour_end",
+    "trail_colour_start",
+    "trigger",
+    "ts",
+    "type",
+    "unit_type",
+    "unsynced",
+    "uri",
+    "url",
+    "user_guid",
+    "user_id",
+    "username",
+    "v",
+    "value",
+    "values",
+    "velocity_dwell_time",
+    "velocity_efforts",
+    "velocity_max",
+    "velocity_rhie_bands",
+    "venue",
+    "venue_field_attributes",
+    "venue_field_id",
+    "venue_field_points",
+    "venue_fields",
+    "version",
+    "video",
+    "webhook",
+    "weight",
+    "width",
+    "x",
+    "y"
+  ],
+  "enums": {
+    "comparison": [
+      "<",
+      "<=",
+      "<>",
+      "=",
+      ">",
+      ">="
+    ],
+    "data_source": [
+      "bake",
+      "live",
+      "munged",
+      "recorded"
+    ],
+    "data_type": [
+      "bake",
+      "ballSensor",
+      "be",
+      "bs",
+      "fr",
+      "highFreq",
+      "ima",
+      "oneHz",
+      "raw",
+      "sd",
+      "video"
+    ],
+    "is_deleted": [
+      "0",
+      "1"
+    ],
+    "mfa_type": [
+      "otp",
+      "sms"
+    ],
+    "permissions": [
+      "download",
+      "editor",
+      "league",
+      "report",
+      "reporting",
+      "settings",
+      "settings/activities",
+      "settings/athletes",
+      "settings/averages",
+      "settings/bands",
+      "settings/fields",
+      "settings/parameters",
+      "settings/periods",
+      "settings/positions",
+      "settings/rawfiles",
+      "settings/sdexport",
+      "settings/smartabase",
+      "settings/tags",
+      "settings/teams",
+      "settings/thresholds",
+      "settings/tokens",
+      "settings/users",
+      "settings/venues",
+      "settings/webhook",
+      "shared-link",
+      "timeline",
+      "vector-app-welcome"
+    ],
+    "source": [
+      "annotation_stats",
+      "cached_stats"
+    ],
+    "table_name": [
+      "activity",
+      "activity_athlete",
+      "athlete",
+      "device",
+      "period",
+      "period_athlete",
+      "position",
+      "team",
+      "venue"
+    ],
+    "type": [
+      "DIV_ZERO",
+      "NO_EQ",
+      "NO_SET",
+      "NO_VAR",
+      "PARSE",
+      "UNSPECIFIED"
+    ],
+    "unit_type": [
+      "",
+      "count",
+      "distance",
+      "duration",
+      "percentage",
+      "speed",
+      "weight"
+    ]
+  }
+}

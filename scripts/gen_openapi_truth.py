@@ -69,6 +69,50 @@ def with_short_schema_names(spec: dict[str, Any]) -> dict[str, Any]:
     return copy
 
 
+def with_titled_components(spec: dict[str, Any]) -> dict[str, Any]:
+    """A copy of the spec with each titled inline object schema moved to components.schemas.
+
+    Some publishers inline every schema into each operation and keep only its
+    `title` (Catapult's reference pages do this). Each titled object (one with
+    `properties`) becomes components.schemas[<title>] and the place it sat becomes
+    a $ref to it. When one title is used for different objects, the variant used
+    most often takes the name (ties: the one with more fields); the others stay
+    inline. Examples are left as they are.
+    """
+    copy = json.loads(json.dumps(spec))
+    variants: dict[str, dict[str, list[Any]]] = {}
+
+    def key(node: dict[str, Any]) -> str:
+        return json.dumps(node, sort_keys=True)
+
+    def visit(node: Any, collect: bool) -> Any:
+        if isinstance(node, list):
+            return [visit(child, collect) for child in node]
+        if not isinstance(node, dict):
+            return node
+        title = node.get("title")
+        titled = isinstance(title, str) and isinstance(node.get("properties"), dict)
+        if titled and not collect and title in chosen and key(node) == chosen[title][0]:
+            return {"$ref": f"#/components/schemas/{title}"}
+        if titled and collect:
+            variants.setdefault(title, {}).setdefault(key(node), [node, 0])[1] += 1
+        return {k: (v if k in {"example", "examples"} else visit(v, collect)) for k, v in node.items()}
+
+    chosen: dict[str, tuple[str, Any]] = {}
+    visit(copy.get("paths") or {}, collect=True)
+    for title, seen in variants.items():
+        best = max(seen.items(), key=lambda kv: (kv[1][1], len(kv[1][0]["properties"])))
+        chosen[title] = (best[0], best[1][0])
+    copy["paths"] = visit(copy.get("paths") or {}, collect=False)
+    schemas = copy.setdefault("components", {}).setdefault("schemas", {})
+    for title, (_, node) in chosen.items():
+        if title in schemas:
+            raise SystemExit(f"components.schemas already has {title}")
+        # The chosen schema's own titled fields become $refs too; the schema itself stays.
+        schemas[title] = {k: (v if k in {"example", "examples"} else visit(v, False)) for k, v in node.items()}
+    return copy
+
+
 def walk_schemas(node: Any, fields: set[str], enums: dict[str, list[str]], name: str = "") -> None:
     """Collect property names and enum members from anywhere in the schema tree."""
     if isinstance(node, dict):
@@ -101,6 +145,11 @@ def main() -> None:
         action="store_true",
         help="record .NET full-name schema ids without their namespace (see short_schema_name)",
     )
+    ap.add_argument(
+        "--titled-components",
+        action="store_true",
+        help="treat titled inline object schemas as named schemas (see with_titled_components)",
+    )
     args = ap.parse_args()
 
     paths: dict[str, list[str]] = {}
@@ -118,6 +167,8 @@ def main() -> None:
         spec = load_spec(spec_path)
         if args.short_schema_names:
             spec = with_short_schema_names(spec)
+        if args.titled_components:
+            spec = with_titled_components(spec)
         info = spec.get("info") or {}
         infos.append({
             "spec": str(spec_path),

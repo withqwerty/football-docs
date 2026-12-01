@@ -23,6 +23,8 @@ python3 scripts/gen_openapi_truth.py \
   --provider statsports --short-schema-names
 python3 scripts/gen_openapi_truth.py specs/firstbeat/openapi.json --provider firstbeat
 python3 scripts/gen_openapi_truth.py specs/hawkin-dynamics/openapi.json --provider hawkin-dynamics
+# Catapult inlines every schema and names it only by title (see specs/README.md).
+python3 scripts/gen_openapi_truth.py specs/catapult/openapi.json --provider catapult --titled-components
 # VALD publishes one specification per product API, each on its own host.
 python3 scripts/gen_openapi_truth.py \
   specs/vald/externaltenants.json specs/vald/externalprofile.json \

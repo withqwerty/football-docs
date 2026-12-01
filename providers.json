@@ -617,6 +617,21 @@
       ],
       "last_crawled": "2026-09-30"
     },
+    "catapult": {
+      "description": "GPS and inertial wearables (Vector) and OpenField software; OpenField Connect v6 API for a customer's activities, periods, athletes, summary stats, 10 Hz sensor data, efforts, events, annotations and webhooks",
+      "display_name": "Catapult",
+      "aliases": ["catapult-sports", "catapult-connect", "openfield", "catapult-openfield"],
+      "access_level": "public-api-docs",
+      "licence_status": "The reference at docs.connect.catapultsports.com needs no login, but Catapult publishes no licence or terms for the documentation or spec (checked 2026-12-01). The site's robots.txt disallows all crawling, and the ReadMe OpenAPI download is switched off; GET /api/v6/docs/spec needs a bearer token. Each reference page's .md form embeds the OpenAPI definition of its own operation, and specs/catapult/openapi.json is assembled from those blocks by scripts/extract_catapult_openapi.mjs. The maintainer decided on 2026-12-01 that robots.txt blocks scraping the site, not using the OpenAPI document, and reversed the earlier not-indexed decision. API access is for Catapult customers: integration tokens from OpenField Cloud, or client credentials from OpenField Support.",
+      "public_safety_notes": "The API returns personal and health data (names, date of birth, gender, height, weight, heart rate, GPS position). Document field names and types only; never include athlete payloads or sample values. The docs site is not crawled; only the per-operation OpenAPI blocks and the category pages are read. Endpoint and field claims are validated against the assembled spec in CI.",
+      "version": "OpenField Connect v6 API 6.0.0",
+      "package": null,
+      "sources": [
+        { "url": "https://docs.connect.catapultsports.com/llms.txt", "type": "openapi", "note": "OpenAPI 3.0.0 definitions embedded in each reference .md page listed in llms.txt, assembled by scripts/extract_catapult_openapi.mjs into specs/catapult/openapi.json" },
+        { "type": "curated", "note": "Access, endpoint, data-model, sensor/efforts/events, parameter, identity and provenance docs from the assembled spec and the reference category pages (Authentication, Sensor Data, Efforts Data, Events Data, Athlete Thresholds, Webhooks, FAQ), read 2026-11-30" }
+      ],
+      "last_crawled": "2026-11-30"
+    },
     "fifa-connect-id": {
       "description": "FIFA's identity service for football: issues the 7-character FIFA ID to persons, organisations (clubs, associations) and facilities for member associations' national registration systems, with duplicate detection, merges, data holders and the message exchange that links registration systems to TMS and the Clearing House",
       "display_name": "FIFA Connect ID",
@@ -764,16 +779,6 @@
     }
   },
   "not_indexed": {
-    "catapult": {
-      "display_name": "Catapult",
-      "aliases": [
-        "catapult-sports",
-        "catapult-connect",
-        "openfield",
-        "catapult-openfield"
-      ],
-      "reason": "Catapult's OpenField Connect API docs are public but not licensed for republishing, and the docs site disallows crawling (checked 2026-09-30). Impect, which Catapult owns, is indexed."
-    },
     "inbody": {
       "display_name": "InBody",
       "aliases": [

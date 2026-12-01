@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { loadOpenApiTruth } from "../provider-truth.js";
 
-// The STATSports, Firstbeat, Hawkin Dynamics, VALD and Polar Team Pro docs reproduce
+// The STATSports, Firstbeat, Hawkin Dynamics, VALD, Polar Team Pro and Catapult docs reproduce
 // whole schemas and metric vocabularies as tables. provider-truth.test.ts holds their
 // endpoints to the specs; this file holds their field names, and checks that the two
 // large vocabularies (STATSports DrillKpiV7, Hawkin metrics.json) are complete.
@@ -56,6 +56,7 @@ const FIELD_TABLE_DOCS: Record<string, string[]> = {
   statsports: ["data-model.md", "drill-kpi-metrics.md"],
   firstbeat: ["data-model.md"],
   "hawkin-dynamics": ["data-model.md"],
+  catapult: ["data-model.md"],
   "polar-team-pro": ["data-model.md"],
   vald: readdirSync(resolve(ROOT, "docs", "vald")).filter(
     (f) => !["api-access.md", "api-endpoints.md", "identity-surfaces.md", "data-provenance.md"].includes(f),
@@ -131,6 +132,14 @@ describe("wearable vendor docs are grounded in the vendor's spec", () => {
     for (const testType of shown) {
       expect(tableUnder(text, `${testType.testTypeName} metrics`)).toEqual(testType.metrics.map((m) => m.id));
     }
+  });
+
+  it("lists every athlete threshold parameter slug the Catapult page publishes", () => {
+    // The slugs come from a prose page, not the spec; the doc copies all 144 rows.
+    const slugs = tableUnder(readDoc("catapult", "parameters.md"), "Athlete threshold parameter slugs");
+    expect(slugs).toHaveLength(144);
+    expect(new Set(slugs).size).toBe(144);
+    expect(slugs).toContain("velocity_distance_set2_band8");
   });
 
   it("keeps sample athlete values out of the docs", () => {
