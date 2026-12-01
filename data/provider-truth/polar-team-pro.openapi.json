@@ -1,0 +1,283 @@
+{
+  "provider": "polar-team-pro",
+  "kind": "openapi-slate-page",
+  "source": {
+    "specs": [
+      {
+        "spec": "https://www.polar.com/teampro-api/",
+        "title": "TeamPro API",
+        "version": "1.1.0"
+      }
+    ],
+    "note": "Derived from the rendered documentation page; the vendor publishes no spec file.",
+    "generated_at": "2026-11-30"
+  },
+  "basePaths": [],
+  "paths": {
+    "/v1/players/{player_id}/training_sessions": [
+      "GET"
+    ],
+    "/v1/teams": [
+      "GET"
+    ],
+    "/v1/teams/training_sessions/{training_session_id}": [
+      "GET"
+    ],
+    "/v1/teams/{team_id}": [
+      "GET"
+    ],
+    "/v1/teams/{team_id}/sport-profiles": [
+      "GET"
+    ],
+    "/v1/teams/{team_id}/training_sessions": [
+      "GET"
+    ],
+    "/v1/training_sessions/{player_session_id}": [
+      "GET"
+    ],
+    "/v1/training_sessions/{player_session_id}/phase_summaries": [
+      "GET"
+    ],
+    "/v1/training_sessions/{player_session_id}/session_summary": [
+      "GET"
+    ]
+  },
+  "parameters": [
+    "code",
+    "grant_type",
+    "pagination",
+    "player_id",
+    "player_session_id",
+    "redirect_uri",
+    "refresh_token",
+    "samples",
+    "since",
+    "team_id",
+    "training_session_id",
+    "type",
+    "until"
+  ],
+  "schemas": [
+    "acceleration_zone_ms2",
+    "heart_rate_zone",
+    "marker",
+    "paginationQuery",
+    "paginationResponse",
+    "participant",
+    "player",
+    "playerTeamTrainingSessionDetails",
+    "playerTeamTrainingSessionPhaseSummary",
+    "playerTrainingSession",
+    "playerTrainingSessionDetails",
+    "power_zone",
+    "speed_zone_kmh",
+    "sportProfileAccelerationZones",
+    "sportProfileZone",
+    "sportProfileZones",
+    "team",
+    "teamDetails",
+    "teamSportProfile",
+    "team_training_heart_rate_zone",
+    "team_training_power_zone",
+    "team_training_speed_zone_kmh",
+    "trainingSession",
+    "trainingSessionDetails",
+    "trainingSessionSamples"
+  ],
+  "fields": [
+    "acceleration_zones",
+    "acceleration_zones_ms2",
+    "arena",
+    "ascent",
+    "average_rr",
+    "cadence_avg",
+    "cadence_max",
+    "calories",
+    "carbo_percentage",
+    "cardio_load",
+    "cardio_load_interpretation",
+    "counter",
+    "created",
+    "data",
+    "deceleration_zones",
+    "descent",
+    "distance",
+    "distance_meters",
+    "duration_ms",
+    "end_time",
+    "fat_percentage",
+    "feeling",
+    "fields",
+    "first_name",
+    "free_acceleration_zones",
+    "gps_state",
+    "heart_rate",
+    "heart_rate_average",
+    "heart_rate_avg",
+    "heart_rate_avg_percent",
+    "heart_rate_max",
+    "heart_rate_max_percent",
+    "heart_rate_min",
+    "heart_rate_min_percent",
+    "heart_rate_zone_type",
+    "heart_rate_zones",
+    "higher_limit",
+    "id",
+    "in_zone",
+    "in_zone_meters",
+    "in_zone_muscle_load",
+    "index",
+    "kilo_calories",
+    "kilocalories",
+    "last_name",
+    "latitude",
+    "limit",
+    "longitude",
+    "lower_limit",
+    "marker_type",
+    "markers",
+    "maximum_rr",
+    "minimum_rr",
+    "modified",
+    "muscle_load",
+    "muscle_load_interpretation",
+    "muscle_load_setting",
+    "name",
+    "note",
+    "organisation",
+    "out_of_heart_rate_zones",
+    "out_of_power_zones",
+    "out_of_speed_zones",
+    "page",
+    "page_number",
+    "participants",
+    "per_page",
+    "player_id",
+    "player_number",
+    "player_session_id",
+    "players",
+    "power",
+    "power_zone_type",
+    "power_zones",
+    "product",
+    "protein_percentage",
+    "record_end_time",
+    "record_start_time",
+    "recovery_time_ms",
+    "rmssd",
+    "role",
+    "rr_intervals",
+    "running_index",
+    "samples",
+    "speed",
+    "speed_avg_kmh",
+    "speed_max_kmh",
+    "speed_zone_type",
+    "speed_zones_kmh",
+    "sport",
+    "sport_profiles",
+    "sprint_counter",
+    "sprint_threshold",
+    "sprint_threshold_type",
+    "start_time",
+    "stop_time",
+    "team_id",
+    "timezone_offset",
+    "total_elements",
+    "total_pages",
+    "training_benefit",
+    "training_load",
+    "trimmed_start_time",
+    "type",
+    "values",
+    "walking_distance_meters",
+    "walking_duration_ms",
+    "zones"
+  ],
+  "enums": {
+    "feeling": [
+      "AWESOME",
+      "BAD",
+      "GREAT",
+      "NOT_GOOD",
+      "OKAY"
+    ],
+    "fields": [
+      "altitude",
+      "cadence",
+      "distance",
+      "forward_acceleration",
+      "hr",
+      "lat",
+      "lon",
+      "power",
+      "speed",
+      "time"
+    ],
+    "gps_state": [
+      "GPS_ON_10_HZ",
+      "GPS_ON_MEDIUM",
+      "OFF",
+      "ON_LONG",
+      "ON_NORMAL"
+    ],
+    "heart_rate_zone_type": [
+      "DEFAULT",
+      "FREE",
+      "THRESHOLD"
+    ],
+    "marker_type": [
+      "NOTE",
+      "PHASE",
+      "RECOVERY"
+    ],
+    "muscle_load_setting": [
+      "OFF",
+      "ON"
+    ],
+    "power_zone_type": [
+      "DEFAULT",
+      "FREE"
+    ],
+    "speed_zone_type": [
+      "DEFAULT",
+      "FREE"
+    ],
+    "sprint_threshold_type": [
+      "ACCELERATION",
+      "SPEED"
+    ],
+    "training_benefit": [
+      "BASIC_AND_STEADY_STATE_TRAINING",
+      "BASIC_AND_STEADY_STATE_TRAINING_LONG",
+      "BASIC_TRAINING",
+      "BASIC_TRAINING_LONG",
+      "MAXIMUM_AND_TEMPO_TRAINING",
+      "MAXIMUM_TRAINING",
+      "MAXIMUM_TRAINING_PLUS",
+      "NONE",
+      "RECOVERY_TRAINING",
+      "STEADY_STATE_AND_BASIC_TRAINING",
+      "STEADY_STATE_AND_BASIC_TRAINING_LONG",
+      "STEADY_STATE_AND_TEMPO_TRAINING",
+      "STEADY_STATE_TRAINING",
+      "STEADY_STATE_TRAINING_PLUS",
+      "TEMPO_AND_MAXIMUM_TRAINING",
+      "TEMPO_AND_STEADY_STATE_TRAINING",
+      "TEMPO_TRAINING",
+      "TEMPO_TRAINING_PLUS"
+    ],
+    "type": [
+      "ALL",
+      "DRILL",
+      "GAME",
+      "INDIVIDUAL",
+      "MATCH",
+      "OTHER",
+      "STRENGTH AND CONDITION",
+      "TEAM",
+      "TEST",
+      "TRAINING"
+    ]
+  }
+}
