@@ -48,10 +48,12 @@ One report from the checks that otherwise live in separate places:
    document is listed to check by hand, with its URL. Refresh the hashes with
    `python3 scripts/check_upstream.py --pin` after reading the changed pages.
 7. Metric card quotes: scripts/check-metric-sources.ts (`pnpm metrics:sources`).
-8. Live checks. scripts/check_free_sources_live.py and scripts/check_reep_live.py.
+8. Live checks. scripts/check_free_sources_live.py, scripts/check_reep_live.py and
+   scripts/check_fpl_live.py (Fantasy Premier League field paths against
+   data/fpl-observations.json).
 
 Run some sections alone with `--only`, a comma-separated list of: packages,
-specs, derived, statsbomb, recrawl, pages, metrics, free-sources, reep.
+specs, derived, statsbomb, recrawl, pages, metrics, free-sources, reep, fpl.
 
 A finding is a list of things to review, not an error in itself: bump the pin,
 refresh the snapshot or fix the doc, then run the tests.
@@ -772,6 +774,7 @@ SECTIONS = {
         "check-metric-sources.ts (pnpm metrics:sources)", [str(TSX), "scripts/check-metric-sources.ts"]),
     "free-sources": lambda: run_live_check("check_free_sources_live.py"),
     "reep": lambda: run_live_check("check_reep_live.py"),
+    "fpl": lambda: run_live_check("check_fpl_live.py"),
 }
 
 

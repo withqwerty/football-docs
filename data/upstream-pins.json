@@ -30,6 +30,10 @@
       "reason": "a live ESPN API response that changes with every match; scripts/observe_espn.py refreshes the observations by hand"
     },
     {
+      "pattern": "^https://fantasy\\.premierleague\\.com/api/",
+      "reason": "a live Fantasy Premier League API response that changes with every gameweek; scripts/check_fpl_live.py compares its field paths with data/fpl-observations.json, and scripts/observe_fpl.py refreshes them by hand"
+    },
+    {
       "pattern": "^https://www\\.hudl\\.com/(blog|en_gb/products)/",
       "reason": "Hudl blog post or product page: marketing, not documentation"
     },
@@ -236,6 +240,11 @@
       "note": "cited by docs/skillcorner/api-access.md in PR #131, which is not merged into this branch yet; pinned ahead of it",
       "kind": "html",
       "sha256": "c8dd85e688e01b993d0c213a5399ee0f4d7d620d224fd95d2c1653b39cba6ae8"
+    },
+    {
+      "url": "https://www.premierleague.com/en/news/106533",
+      "kind": "html",
+      "sha256": "b1b522a0dc6ae5a9663f26c45b8e85377878dfe2fa49f342e1ee0630503f91c0"
     },
     {
       "url": "https://docs.ams.teamworksapp.com/docs/authentication.md",

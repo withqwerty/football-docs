@@ -64,6 +64,23 @@
       ],
       "last_crawled": "2026-09-06"
     },
+    "fantasy-premier-league": {
+      "description": "Curated observations of the unofficial Fantasy Premier League JSON API: season settings, gameweeks, chips, positions, players and availability status, fixtures, live gameweek points, manager entries, picks, transfers and classic league standings",
+      "display_name": "Fantasy Premier League",
+      "aliases": ["fpl", "fantasy-pl", "fpl-api", "fantasy-premier-league-api", "premier-league-fantasy"],
+      "access_level": "public-web",
+      "licence_status": "No published API, API documentation or open-data licence (checked 2026-11-30). Public reachability is not permission: the Premier League's terms bar commercial use, redistribution and building a database from the site beyond private and personal use. Verify the applicable terms.",
+      "public_safety_notes": "Original, dated structural observations only: field paths and types, plus game-wide enums (positions, chips, availability letters). No player, manager or league values are stored; entry and league responses carry manager names, which the docs list only as field names. Login-only endpoints are not documented. Endpoint shape and IDs change between seasons without notice.",
+      "version": null,
+      "package": null,
+      "sources": [
+        { "url": "https://fantasy.premierleague.com/api/bootstrap-static/", "type": "curated", "note": "FPL API responses requested without a login on 2026-11-30 (season 2026/27, gameweek 12). Field paths and types are recorded in data/fpl-observations.json by scripts/observe_fpl.py." },
+        { "url": "https://www.premierleague.com/en/news/106533", "type": "curated", "note": "Premier League article naming Opta as the supplier of the statistics behind the Bonus Points System; checked 2026-11-30." },
+        { "url": "https://www.premierleague.com/terms-and-conditions", "type": "curated", "note": "Premier League website and app terms; read 2026-11-30." },
+        { "url": "https://github.com/vaastav/Fantasy-Premier-League/tree/7ca01d3821a68ced454cd1f2195be40ed697629b/data", "type": "curated", "note": "Public archive of past seasons' player and team lists; used to confirm that element and team IDs change between seasons." }
+      ],
+      "last_crawled": "2026-11-30"
+    },
     "statsbomb": {
       "description": "Event data provider with free open-data repository",
       "display_name": "StatsBomb",
