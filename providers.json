@@ -582,6 +582,45 @@
         { "type": "curated", "note": "Access, endpoint, schema, identity and provenance docs from the specs; token request, region codes and paging behaviour from VALD's MIT-licensed valdr 4.0.0 R package (https://cran.r-project.org/package=valdr)" }
       ],
       "last_crawled": "2026-09-30"
+    },
+    "fifa-connect-id": {
+      "description": "FIFA's identity service for football: issues the 7-character FIFA ID to persons, organisations (clubs, associations) and facilities for member associations' national registration systems, with duplicate detection, merges, data holders and the message exchange that links registration systems to TMS and the Clearing House",
+      "display_name": "FIFA Connect ID",
+      "aliases": [
+        "fifa-id",
+        "fifa-connect",
+        "connect-id",
+        "fifa-connect-id-service",
+        "fcid"
+      ],
+      "access_level": "public-api-docs",
+      "licence_status": "The support portal (support.id.ma.services), the release notes, the Beta Swagger specs and the FIFA Connect Data Standard pages are public and need no login; none states a licence for reuse (checked 2026-11-30). Service access is not public: the Connect ID team issues Azure AD service accounts to member associations and other connected systems.",
+      "public_safety_notes": "An identity register for real people, including minors. Document field names, types, formats and processes only; never include person records, FIFA IDs of named people, or national identifiers. Spec snapshots in specs/fifa-connect-id/ come from the public Beta Swagger UIs - see specs/README.md; endpoint claims are validated against them in CI. Never copy the OAuth client configuration in the Swagger UI's index.js. No public source shows other data providers carrying FIFA IDs; do not claim they do.",
+      "version": "ID Directory V6; SDKs .NET 6.2.118, Java 6.2.980, PHP 7.0.0 (Sprint 285, 2026-11-19)",
+      "package": null,
+      "sources": [
+        {
+          "url": "https://support.id.ma.services/support/solutions/articles/7000010074-release-notes",
+          "type": "curated",
+          "note": "Release notes, Sprint 29 (2016-12-22) to Sprint 285 (2026-11-19); watched in data/upstream-pins.json"
+        },
+        {
+          "url": "https://support.id.ma.services/support/solutions",
+          "type": "curated",
+          "note": "Public Freshdesk support portal (also idservice.freshdesk.com): integration overview, step-by-step guide, mandatory data, duplicates, merging, data holders, System ID, Clearing House/TMS, notifications"
+        },
+        {
+          "url": "https://fci-iddirectory-beta.azurewebsites.net/swagger/V6/swagger.json",
+          "type": "openapi",
+          "note": "Public Swagger 2.0 specs for ID Directory V6, Hashing V6 and Service Bus V3 (Beta), mirrored in specs/fifa-connect-id/"
+        },
+        {
+          "url": "https://data.fifaconnect.org/content/v3_3/documentation/registration_FIFAIdentifier.html",
+          "type": "curated",
+          "note": "FIFA Connect Data Standard 3.3: FIFAIdentifier format and PersonLocalType"
+        }
+      ],
+      "last_crawled": "2026-11-30"
     }
   },
   "not_indexed": {

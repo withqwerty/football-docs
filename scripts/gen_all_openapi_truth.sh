@@ -30,3 +30,8 @@ python3 scripts/gen_openapi_truth.py \
   specs/vald/externalforceframe.json specs/vald/extsmartspeed.json \
   specs/vald/extdynamo.json specs/vald/externalhumantrakv2.json \
   --provider vald
+# FIFA Connect ID publishes one Swagger spec per service (Hashing, ID Directory, Service Bus).
+python3 scripts/gen_openapi_truth.py \
+  specs/fifa-connect-id/hashing.json specs/fifa-connect-id/iddirectory.json \
+  specs/fifa-connect-id/servicebus.json \
+  --provider fifa-connect-id

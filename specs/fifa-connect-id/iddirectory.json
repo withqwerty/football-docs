@@ -1,0 +1,4292 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "FIFA Connect ID - ID Directory V6",
+    "version": "v6"
+  },
+  "paths": {
+    "/api/v6/dataholder/get": {
+      "get": {
+        "tags": [
+          "DataHolder"
+        ],
+        "operationId": "DataHolder_GetByPersonfifaid",
+        "produces": [
+          "application/json",
+          "text/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "personFifaId",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponseType"
+            }
+          },
+          "200": {
+            "description": "Data Holders returned successfully",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "400": {
+            "description": "Person FIFA_ID is invalid",
+            "schema": {
+              "$ref": "#/definitions/BadRequestResponseType"
+            }
+          },
+          "404": {
+            "description": "Person not found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v6/dataholder/claim": {
+      "put": {
+        "tags": [
+          "DataHolder"
+        ],
+        "operationId": "DataHolder_ClaimByPersonfifaid",
+        "produces": [
+          "application/json",
+          "text/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "personFifaId",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "header",
+            "name": "X-ActorDetails",
+            "description": "Name or identifier of a user invoking the method on API",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponseType"
+            }
+          },
+          "202": {
+            "description": "Accepted"
+          },
+          "400": {
+            "description": "Person FIFA_ID is invalid"
+          },
+          "404": {
+            "description": "Person not found"
+          },
+          "403": {
+            "description": "The client does not have exactly one acting organization"
+          },
+          "301": {
+            "description": "Person merged",
+            "schema": {
+              "$ref": "#/definitions/PersonType"
+            }
+          },
+          "410": {
+            "description": "Person has been deleted"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v6/facility/get": {
+      "get": {
+        "tags": [
+          "Facility"
+        ],
+        "summary": "Gets facility data associated with the specified FIFA Unique Identifier.",
+        "operationId": "Facility_GetByFacilityfifaid",
+        "produces": [
+          "application/json",
+          "text/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "facilityFifaId",
+            "description": "FIFA Unique Identifier",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponseType"
+            }
+          },
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/FacilityLocalType"
+            }
+          },
+          "400": {
+            "description": "The request is invalid",
+            "schema": {
+              "$ref": "#/definitions/BadRequestResponseType"
+            }
+          },
+          "404": {
+            "description": "Facility not found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v6/facility/getduplicates": {
+      "post": {
+        "tags": [
+          "Facility"
+        ],
+        "summary": "Gets a list of facilities this facility may be duplicated with.",
+        "operationId": "Facility_GetDuplicates",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/*+json"
+        ],
+        "produces": [
+          "application/json",
+          "text/json"
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-ActorDetails",
+            "description": "Name or identifier of a user invoking the method on API",
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "Facility data",
+            "required": true,
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/FacilityLocalType"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponseType"
+            }
+          },
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GetFacilityDuplicatesResponseType"
+            }
+          },
+          "400": {
+            "description": "The request is invalid",
+            "schema": {
+              "$ref": "#/definitions/BadRequestResponseType"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v6/facility/register": {
+      "post": {
+        "tags": [
+          "Facility"
+        ],
+        "summary": "Registers a new facility and assigns FIFA Unique Identifier.",
+        "operationId": "Facility_RegisterByForce",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/*+json"
+        ],
+        "produces": [
+          "application/json",
+          "text/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "force",
+            "description": "Ignores FIFA registration rules violation check",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "in": "header",
+            "name": "X-ActorDetails",
+            "description": "Name or identifier of a user invoking the method on API",
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "Facility data.",
+            "required": true,
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/FacilityLocalType"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponseType"
+            }
+          },
+          "201": {
+            "description": "Facility has been registered",
+            "schema": {
+              "$ref": "#/definitions/RegisterResponseType"
+            }
+          },
+          "400": {
+            "description": "The request is invalid",
+            "schema": {
+              "$ref": "#/definitions/BadRequestResponseType"
+            }
+          },
+          "409": {
+            "description": "Duplicated facility found",
+            "schema": {
+              "$ref": "#/definitions/GetFacilityDuplicatesResponseType"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v6/facility/update": {
+      "post": {
+        "tags": [
+          "Facility"
+        ],
+        "summary": "Updates facility data.",
+        "operationId": "Facility_UpdateByForce",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/*+json"
+        ],
+        "produces": [
+          "application/json",
+          "text/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "force",
+            "description": "Ignores FIFA registration rules violation check",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "in": "header",
+            "name": "X-ActorDetails",
+            "description": "Name or identifier of a user invoking the method on API",
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "Facility data to be updated.",
+            "required": true,
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/FacilityLocalType"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponseType"
+            }
+          },
+          "200": {
+            "description": "Facility was updated",
+            "schema": {
+              "$ref": "#/definitions/FacilityLocalType"
+            }
+          },
+          "400": {
+            "description": "The request is invalid",
+            "schema": {
+              "$ref": "#/definitions/BadRequestResponseType"
+            }
+          },
+          "404": {
+            "description": "Facility not found"
+          },
+          "409": {
+            "description": "Duplicated facility found",
+            "schema": {
+              "$ref": "#/definitions/GetFacilityDuplicatesResponseType"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v6/facility/find": {
+      "post": {
+        "tags": [
+          "Facility"
+        ],
+        "summary": "Finds facilities matching provided data",
+        "operationId": "Facility_Find",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/*+json"
+        ],
+        "produces": [
+          "application/json",
+          "text/json"
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-ActorDetails",
+            "description": "Name or identifier of a user invoking the method on API",
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "Request object",
+            "required": true,
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/FindFacilitiesRequestType"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponseType"
+            }
+          },
+          "200": {
+            "description": "The result of searching",
+            "schema": {
+              "$ref": "#/definitions/FindFacilitiesResponseType"
+            }
+          },
+          "400": {
+            "description": "The request is invalid",
+            "schema": {
+              "$ref": "#/definitions/BadRequestResponseType"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v6/organisation/get": {
+      "get": {
+        "tags": [
+          "Organisation"
+        ],
+        "summary": "Gets organisation data associated with the specified FIFA Unique Identifier.",
+        "operationId": "Organisation_GetByOrganisationfifaid",
+        "produces": [
+          "application/json",
+          "text/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "organisationFifaId",
+            "description": "FIFA Unique Identifier",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponseType"
+            }
+          },
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/OrganisationLocalType"
+            }
+          },
+          "301": {
+            "description": "Organisation merged",
+            "schema": {
+              "$ref": "#/definitions/OrganisationLocalType"
+            },
+            "headers": {
+              "X-Merged-Into": {
+                "description": "Primary organisation FIFA Unique Identifier",
+                "type": "string"
+              }
+            }
+          },
+          "400": {
+            "description": "The request is invalid",
+            "schema": {
+              "$ref": "#/definitions/BadRequestResponseType"
+            }
+          },
+          "404": {
+            "description": "Organisation not found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v6/organisation/getactingorganisations": {
+      "get": {
+        "tags": [
+          "Organisation"
+        ],
+        "summary": "Returns a list of string identifiers of acting organisations",
+        "operationId": "Organisation_GetActingOrganisations",
+        "produces": [
+          "application/json",
+          "text/json"
+        ],
+        "responses": {
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponseType"
+            }
+          },
+          "200": {
+            "description": "Returns a list of string identifiers of acting organisations",
+            "schema": {
+              "$ref": "#/definitions/GetActingOrganisationsResponseType"
+            }
+          },
+          "400": {
+            "description": "The request is invalid",
+            "schema": {
+              "$ref": "#/definitions/BadRequestResponseType"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v6/organisation/getduplicates": {
+      "post": {
+        "tags": [
+          "Organisation"
+        ],
+        "summary": "Gets a list of organisations this organisation may be duplicated with.",
+        "operationId": "Organisation_GetDuplicates",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/*+json"
+        ],
+        "produces": [
+          "application/json",
+          "text/json"
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-ActorDetails",
+            "description": "Name or identifier of a user invoking the method on API",
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "Organisation data",
+            "required": true,
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/OrganisationLocalType"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponseType"
+            }
+          },
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GetOrganisationDuplicatesResponseType"
+            }
+          },
+          "400": {
+            "description": "The request is invalid",
+            "schema": {
+              "$ref": "#/definitions/BadRequestResponseType"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v6/organisation/register": {
+      "post": {
+        "tags": [
+          "Organisation"
+        ],
+        "summary": "Registers a new organisation and assigns FIFA Unique Identifier.",
+        "operationId": "Organisation_RegisterByForce",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/*+json"
+        ],
+        "produces": [
+          "application/json",
+          "text/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "force",
+            "description": "Ignores FIFA registration rules violation check",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "in": "header",
+            "name": "X-ActorDetails",
+            "description": "Name or identifier of a user invoking the method on API",
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "Organisation data.",
+            "required": true,
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/OrganisationLocalType"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponseType"
+            }
+          },
+          "201": {
+            "description": "Organisation was registered",
+            "schema": {
+              "$ref": "#/definitions/RegisterResponseType"
+            }
+          },
+          "400": {
+            "description": "The request is invalid",
+            "schema": {
+              "$ref": "#/definitions/BadRequestResponseType"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "409": {
+            "description": "Duplicated organisation found",
+            "schema": {
+              "$ref": "#/definitions/GetOrganisationDuplicatesResponseType"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v6/organisation/merge": {
+      "post": {
+        "tags": [
+          "Organisation"
+        ],
+        "summary": "Merges two organisations. Returns the primary organisation.",
+        "operationId": "Organisation_Merge",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/*+json"
+        ],
+        "produces": [
+          "application/json",
+          "text/json"
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-ActorDetails",
+            "description": "Name or identifier of a user invoking the method on API",
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "Request with secondary and primary organisations FIFA Unique Identifiers.",
+            "required": true,
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/MergeOrganisationsRequestType"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponseType"
+            }
+          },
+          "200": {
+            "description": "Merge has succeeded",
+            "schema": {
+              "$ref": "#/definitions/OrganisationLocalType"
+            }
+          },
+          "404": {
+            "description": "Organisation not found"
+          },
+          "400": {
+            "description": "The request is invalid",
+            "schema": {
+              "$ref": "#/definitions/BadRequestResponseType"
+            }
+          },
+          "409": {
+            "description": "A conflicting operation is currently in progress",
+            "schema": {
+              "$ref": "#/definitions/ConflictResponseType"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v6/organisation/unmerge": {
+      "post": {
+        "tags": [
+          "Organisation"
+        ],
+        "summary": "Reverts merge operation. Returns the secondary organisation when unmerge operations is completed.",
+        "operationId": "Organisation_Unmerge",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/*+json"
+        ],
+        "produces": [
+          "application/json",
+          "text/json"
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-ActorDetails",
+            "description": "Name or identifier of a user invoking the method on API",
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "Request with secondary and primary organisations FIFA Unique Identifiers.",
+            "required": true,
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/UnmergeOrganisationsRequestType"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponseType"
+            }
+          },
+          "200": {
+            "description": "Unmerge has succeeded",
+            "schema": {
+              "$ref": "#/definitions/OrganisationLocalType"
+            }
+          },
+          "404": {
+            "description": "Organisation not found"
+          },
+          "400": {
+            "description": "The request is invalid",
+            "schema": {
+              "$ref": "#/definitions/BadRequestResponseType"
+            }
+          },
+          "409": {
+            "description": "A conflicting operation is currently in progress",
+            "schema": {
+              "$ref": "#/definitions/ConflictResponseType"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v6/organisation/update": {
+      "post": {
+        "tags": [
+          "Organisation"
+        ],
+        "summary": "Updates organisation data.",
+        "operationId": "Organisation_UpdateByForce",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/*+json"
+        ],
+        "produces": [
+          "application/json",
+          "text/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "force",
+            "description": "Ignores FIFA registration rules violation check",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "in": "header",
+            "name": "X-ActorDetails",
+            "description": "Name or identifier of a user invoking the method on API",
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "Organisation data to be updated.",
+            "required": true,
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/OrganisationLocalType"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponseType"
+            }
+          },
+          "200": {
+            "description": "Organisation was updated",
+            "schema": {
+              "$ref": "#/definitions/OrganisationLocalType"
+            }
+          },
+          "400": {
+            "description": "The request is invalid",
+            "schema": {
+              "$ref": "#/definitions/BadRequestResponseType"
+            }
+          },
+          "404": {
+            "description": "Organisation not found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "409": {
+            "description": "Duplicated organisation found",
+            "schema": {
+              "$ref": "#/definitions/GetOrganisationDuplicatesResponseType"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v6/organisation/find": {
+      "post": {
+        "tags": [
+          "Organisation"
+        ],
+        "summary": "Finds organisations matching provided data",
+        "operationId": "Organisation_Find",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/*+json"
+        ],
+        "produces": [
+          "application/json",
+          "text/json"
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-ActorDetails",
+            "description": "Name or identifier of a user invoking the method on API",
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "Request object",
+            "required": true,
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/FindOrganisationsRequestType"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponseType"
+            }
+          },
+          "200": {
+            "description": "The result of searching",
+            "schema": {
+              "$ref": "#/definitions/FindOrganisationsResponseType"
+            }
+          },
+          "400": {
+            "description": "The request is invalid",
+            "schema": {
+              "$ref": "#/definitions/BadRequestResponseType"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v6/organisation/getall": {
+      "post": {
+        "tags": [
+          "Organisation"
+        ],
+        "summary": "Gets organisations matching provided data",
+        "operationId": "Organisation_GetAll",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/*+json"
+        ],
+        "produces": [
+          "application/json",
+          "text/json"
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-ActorDetails",
+            "description": "Name or identifier of a user invoking the method on API",
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "Request object",
+            "required": true,
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/GetAllOrganisationsRequestType"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponseType"
+            }
+          },
+          "200": {
+            "description": "The result of querying",
+            "schema": {
+              "$ref": "#/definitions/GetAllOrganisationsResponseType"
+            }
+          },
+          "400": {
+            "description": "The request is invalid",
+            "schema": {
+              "$ref": "#/definitions/BadRequestResponseType"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v6/organisation/getmemberassociationsonboardedstatus": {
+      "post": {
+        "tags": [
+          "Organisation"
+        ],
+        "summary": "Returns a list of objects with fifaId and onboarded status.",
+        "operationId": "Organisation_GetMemberAssociationsOnboardedStatus",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/*+json"
+        ],
+        "produces": [
+          "application/json",
+          "text/json"
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-ActorDetails",
+            "description": "Name or identifier of a user invoking the method on API",
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/NationalAssociationsOnboardedRequestType"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponseType"
+            }
+          },
+          "200": {
+            "description": "Returns boolean which indicates if Organisation is onboarded.",
+            "schema": {
+              "$ref": "#/definitions/NationalAssociationsOnboardedResponseType"
+            }
+          },
+          "400": {
+            "description": "The request is invalid",
+            "schema": {
+              "$ref": "#/definitions/BadRequestResponseType"
+            }
+          },
+          "404": {
+            "description": "Organisation not found."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v6/organisation/getmemberassociationforfifaid": {
+      "get": {
+        "tags": [
+          "Organisation"
+        ],
+        "summary": "Gets a member association FIFA Unique Identifier and short name of searched organisation.",
+        "operationId": "Organisation_GetMemberAssociationForFifaIdByOrganisationfifaid",
+        "produces": [
+          "application/json",
+          "text/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "organisationFifaId",
+            "description": "FIFA Unique Identifier",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponseType"
+            }
+          },
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/MemberAssociationResponseType"
+            }
+          },
+          "400": {
+            "description": "The request is invalid",
+            "schema": {
+              "$ref": "#/definitions/BadRequestResponseType"
+            }
+          },
+          "404": {
+            "description": "Organisation not found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v6/person/get": {
+      "get": {
+        "tags": [
+          "Person"
+        ],
+        "summary": "Gets person data associated with the specified FIFA Unique Identifier.",
+        "operationId": "Person_GetByPersonfifaid",
+        "produces": [
+          "application/json",
+          "text/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "personFifaId",
+            "description": "FIFA Unique Identifier",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponseType"
+            }
+          },
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/PersonType"
+            }
+          },
+          "301": {
+            "description": "Person merged",
+            "schema": {
+              "$ref": "#/definitions/PersonType"
+            },
+            "headers": {
+              "X-Merged-Into": {
+                "description": "Primary person FIFA Unique Identifier",
+                "type": "string"
+              }
+            }
+          },
+          "400": {
+            "description": "The request is invalid",
+            "schema": {
+              "$ref": "#/definitions/BadRequestResponseType"
+            }
+          },
+          "404": {
+            "description": "Person not found"
+          },
+          "410": {
+            "description": "Person has been deleted"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v6/person/getduplicates": {
+      "post": {
+        "tags": [
+          "Person"
+        ],
+        "summary": "Gets a list of people this person may be duplicated with.",
+        "operationId": "Person_GetDuplicates",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/*+json"
+        ],
+        "produces": [
+          "application/json",
+          "text/json"
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-ActorDetails",
+            "description": "Name or identifier of a user invoking the method on API",
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "Person data with name hashes",
+            "required": true,
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/GetDuplicatesRequestType"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponseType"
+            }
+          },
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GetDuplicatesResponseType"
+            }
+          },
+          "400": {
+            "description": "The request is invalid",
+            "schema": {
+              "$ref": "#/definitions/BadRequestResponseType"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v6/person/getduplicatesbyfifaid": {
+      "post": {
+        "tags": [
+          "Person"
+        ],
+        "summary": "Gets a list of people this person may be duplicated with.",
+        "operationId": "Person_GetDuplicatesByFIFAId",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/*+json"
+        ],
+        "produces": [
+          "application/json",
+          "text/json"
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-ActorDetails",
+            "description": "Name or identifier of a user invoking the method on API",
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "Request with person FIFA Unique Identifier and trusted organisations' FIFA Unique Identifiers.",
+            "required": true,
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/GetDuplicatesByFIFAIdRequestType"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponseType"
+            }
+          },
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GetDuplicatesOfRegisteredPersonResponseType"
+            }
+          },
+          "400": {
+            "description": "The request is invalid",
+            "schema": {
+              "$ref": "#/definitions/BadRequestResponseType"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v6/person/getprimarydataproviderregistration": {
+      "get": {
+        "tags": [
+          "Person"
+        ],
+        "summary": "Gets registration belonging to the primary data provider",
+        "operationId": "Person_GetPrimaryDataProviderRegistrationByPersonfifaid",
+        "produces": [
+          "application/json",
+          "text/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "personFifaId",
+            "description": "FIFA Unique Identifier",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponseType"
+            }
+          },
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/RegistrationType"
+            }
+          },
+          "301": {
+            "description": "Person merged",
+            "schema": {
+              "$ref": "#/definitions/PersonType"
+            },
+            "headers": {
+              "X-Merged-Into": {
+                "description": "Primary person FIFA Unique Identifier",
+                "type": "string"
+              }
+            }
+          },
+          "400": {
+            "description": "The request is invalid",
+            "schema": {
+              "$ref": "#/definitions/BadRequestResponseType"
+            }
+          },
+          "404": {
+            "description": "Person not found"
+          },
+          "410": {
+            "description": "Person has been deleted"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v6/person/register": {
+      "post": {
+        "tags": [
+          "Person"
+        ],
+        "summary": "Registers a new person and assigns FIFA Unique Identifier. If duplicates are found the person is not registered.",
+        "operationId": "Person_Register",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/*+json"
+        ],
+        "produces": [
+          "application/json",
+          "text/json"
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-ActorDetails",
+            "description": "Name or identifier of a user invoking the method on API",
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "Person data with name hashes",
+            "required": true,
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/RegisterPersonRequestType"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponseType"
+            }
+          },
+          "201": {
+            "description": "Person was registered",
+            "schema": {
+              "$ref": "#/definitions/RegisterResponseType"
+            }
+          },
+          "409": {
+            "description": "Duplicated person found",
+            "schema": {
+              "$ref": "#/definitions/GetDuplicatesResponseType"
+            }
+          },
+          "400": {
+            "description": "The request is invalid",
+            "schema": {
+              "$ref": "#/definitions/BadRequestResponseType"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v6/person/forceregister": {
+      "post": {
+        "tags": [
+          "Person"
+        ],
+        "summary": "Registers a new person even if possible duplicates are found.",
+        "operationId": "Person_ForceRegister",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/*+json"
+        ],
+        "produces": [
+          "application/json",
+          "text/json"
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-ActorDetails",
+            "description": "Name or identifier of a user invoking the method on API",
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "Person data with name hashes",
+            "required": true,
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/RegisterPersonRequestType"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponseType"
+            }
+          },
+          "201": {
+            "description": "Person was registered",
+            "schema": {
+              "$ref": "#/definitions/RegisterResponseType"
+            }
+          },
+          "400": {
+            "description": "The request is invalid",
+            "schema": {
+              "$ref": "#/definitions/BadRequestResponseType"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v6/person/reload": {
+      "post": {
+        "tags": [
+          "Person"
+        ],
+        "summary": "Reloads a person with a given FIFA Id even if possible duplicates are found.",
+        "operationId": "Person_Reload",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/*+json"
+        ],
+        "produces": [
+          "application/json",
+          "text/json"
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-ActorDetails",
+            "description": "Name or identifier of a user invoking the method on API",
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "Person data with name hashes and FIFA Id",
+            "required": true,
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/ReloadPersonRequestType"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponseType"
+            }
+          },
+          "201": {
+            "description": "Person was reloaded",
+            "schema": {
+              "$ref": "#/definitions/RegisterResponseType"
+            }
+          },
+          "400": {
+            "description": "The request is invalid",
+            "schema": {
+              "$ref": "#/definitions/BadRequestResponseType"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v6/person/updateperson": {
+      "post": {
+        "tags": [
+          "Person"
+        ],
+        "summary": "Updates person data.",
+        "operationId": "Person_UpdatePersonByForce",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/*+json"
+        ],
+        "produces": [
+          "application/json",
+          "text/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "force",
+            "description": "Ignores FIFA registration rules violation check",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "in": "header",
+            "name": "X-ActorDetails",
+            "description": "Name or identifier of a user invoking the method on API",
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "Request with person FIFA Unique Identifier and data to be updated.",
+            "required": true,
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/UpdatePersonRequestType"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponseType"
+            }
+          },
+          "200": {
+            "description": "Person was updated",
+            "schema": {
+              "$ref": "#/definitions/PersonType"
+            }
+          },
+          "400": {
+            "description": "The request is invalid",
+            "schema": {
+              "$ref": "#/definitions/BadRequestResponseType"
+            }
+          },
+          "404": {
+            "description": "Person not found"
+          },
+          "409": {
+            "description": "Duplicated person found",
+            "schema": {
+              "$ref": "#/definitions/GetDuplicatesOfRegisteredPersonResponseType"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v6/person/merge": {
+      "post": {
+        "tags": [
+          "Person"
+        ],
+        "summary": "Merges two persons. Returns the primary person.",
+        "operationId": "Person_Merge",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/*+json"
+        ],
+        "produces": [
+          "application/json",
+          "text/json"
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-ActorDetails",
+            "description": "Name or identifier of a user invoking the method on API",
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "Request with secondary and primary persons FIFA Unique Identifiers.",
+            "required": true,
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/MergePersonsRequestType"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponseType"
+            }
+          },
+          "200": {
+            "description": "Merge has succeeded",
+            "schema": {
+              "$ref": "#/definitions/PersonType"
+            }
+          },
+          "404": {
+            "description": "Person not found"
+          },
+          "400": {
+            "description": "The request is invalid",
+            "schema": {
+              "$ref": "#/definitions/BadRequestResponseType"
+            }
+          },
+          "409": {
+            "description": "A conflicting operation is currently in progress",
+            "schema": {
+              "$ref": "#/definitions/ConflictResponseType"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v6/person/unmerge": {
+      "post": {
+        "tags": [
+          "Person"
+        ],
+        "summary": "Reverts merge operation. Returns the secondary person which will be active again when unmerge operations is completed.",
+        "operationId": "Person_Unmerge",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/*+json"
+        ],
+        "produces": [
+          "application/json",
+          "text/json"
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-ActorDetails",
+            "description": "Name or identifier of a user invoking the method on API",
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "Request with secondary and primary persons FIFA Unique Identifiers.",
+            "required": true,
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/UnmergePersonsRequestType"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponseType"
+            }
+          },
+          "200": {
+            "description": "Unmerge has succeeded",
+            "schema": {
+              "$ref": "#/definitions/PersonType"
+            }
+          },
+          "404": {
+            "description": "Person not found"
+          },
+          "400": {
+            "description": "The request is invalid",
+            "schema": {
+              "$ref": "#/definitions/BadRequestResponseType"
+            }
+          },
+          "409": {
+            "description": "A conflicting operation is currently in progress",
+            "schema": {
+              "$ref": "#/definitions/ConflictResponseType"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v6/person/addregistrations": {
+      "post": {
+        "tags": [
+          "Person"
+        ],
+        "summary": "Adds new person registrations.",
+        "operationId": "Person_AddRegistrationsByForce",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/*+json"
+        ],
+        "produces": [
+          "application/json",
+          "text/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "force",
+            "description": "Ignores FIFA registration rules violation check",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "in": "header",
+            "name": "X-ActorDetails",
+            "description": "Name or identifier of a user invoking the method on API",
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/AddRegistrationsRequestType"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponseType"
+            }
+          },
+          "201": {
+            "description": "Registrations were added",
+            "schema": {
+              "$ref": "#/definitions/PersonType"
+            }
+          },
+          "400": {
+            "description": "The request is invalid",
+            "schema": {
+              "$ref": "#/definitions/BadRequestResponseType"
+            }
+          },
+          "404": {
+            "description": "Person not found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v6/person/updateregistrations": {
+      "post": {
+        "tags": [
+          "Person"
+        ],
+        "summary": "Updates specified person registrations.",
+        "operationId": "Person_UpdateRegistrationsByForce",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/*+json"
+        ],
+        "produces": [
+          "application/json",
+          "text/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "force",
+            "description": "Ignores FIFA registration rules violation check",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "in": "header",
+            "name": "X-ActorDetails",
+            "description": "Name or identifier of a user invoking the method on API",
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "",
+            "required": true,
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/UpdateRegistrationsRequestType"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponseType"
+            }
+          },
+          "200": {
+            "description": "Registrations were updated",
+            "schema": {
+              "$ref": "#/definitions/PersonType"
+            }
+          },
+          "400": {
+            "description": "The request is invalid",
+            "schema": {
+              "$ref": "#/definitions/BadRequestResponseType"
+            }
+          },
+          "404": {
+            "description": "Person not found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v6/person/bulkdeactivateregistrations": {
+      "post": {
+        "tags": [
+          "Person"
+        ],
+        "summary": "Deactivates given set of registrations.",
+        "operationId": "Person_BulkDeactivateRegistrations",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/*+json"
+        ],
+        "produces": [
+          "application/json",
+          "text/json"
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-ActorDetails",
+            "description": "Name or identifier of a user invoking the method on API",
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "Request contains a list of pairs: Person FIFA ID with Person Registrations that should be deactivated",
+            "required": true,
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/BulkDeactivateRegistrationsRequestType"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponseType"
+            }
+          },
+          "200": {
+            "description": "Registrations were deactivated",
+            "schema": {
+              "$ref": "#/definitions/BulkDeactivateRegistrationsResponseType"
+            }
+          },
+          "400": {
+            "description": "The request is invalid",
+            "schema": {
+              "$ref": "#/definitions/BadRequestResponseType"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v6/person/getmergedsecondaryfifaids": {
+      "get": {
+        "tags": [
+          "Person"
+        ],
+        "operationId": "Person_GetMergedSecondaryFifaIdsByPersonfifaid",
+        "produces": [
+          "application/json",
+          "text/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "personFifaId",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponseType"
+            }
+          },
+          "200": {
+            "description": "Merged secondary FIFA IDs fetched successfully",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "400": {
+            "description": "Provided person FIFA ID is invalid",
+            "schema": {
+              "$ref": "#/definitions/BadRequestResponseType"
+            }
+          },
+          "404": {
+            "description": "Person not found"
+          },
+          "410": {
+            "description": "Person has been deleted"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "AddRegistrationsRequestType": {
+      "type": "object",
+      "required": [
+        "personId",
+        "registrations"
+      ],
+      "properties": {
+        "personId": {
+          "type": "string",
+          "description": "FIFA Unique Identifier",
+          "minLength": 1
+        },
+        "registrations": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/PersonRegistrationsType"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "AddressType": {
+      "type": "object",
+      "required": [
+        "address",
+        "country",
+        "town"
+      ],
+      "properties": {
+        "country": {
+          "type": "string",
+          "minLength": 1
+        },
+        "region": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "postalCode": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "town": {
+          "type": "string",
+          "minLength": 1
+        },
+        "address": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "BadRequestResponseType": {
+      "type": "object",
+      "required": [
+        "details",
+        "message"
+      ],
+      "properties": {
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/DetailsItemType"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "BulkDeactivateRegistrationsRequestType": {
+      "type": "object",
+      "required": [
+        "persons"
+      ],
+      "properties": {
+        "persons": {
+          "type": "array",
+          "description": "An array of pairs: Person FIFA ID with Person Registrations that should be deactivated",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/PersonDeactivateType"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "BulkDeactivateRegistrationsResponseType": {
+      "type": "object",
+      "properties": {
+        "results": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/BulkDeactivateRegistrationsResult"
+          },
+          "x-nullable": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "BulkDeactivateRegistrationsResult": {
+      "type": "object",
+      "properties": {
+        "personId": {
+          "type": "string",
+          "readOnly": true,
+          "x-nullable": true
+        },
+        "success": {
+          "type": "boolean"
+        },
+        "exception": {
+          "type": "string",
+          "x-nullable": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "ComplianceAndPaymentManagerType": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "email": {
+          "type": "string",
+          "x-nullable": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "ConflictResponseType": {
+      "type": "object",
+      "required": [
+        "message"
+      ],
+      "properties": {
+        "message": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "DetailsItemType": {
+      "type": "object",
+      "required": [
+        "key",
+        "value"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "FacilityLocalType": {
+      "type": "object",
+      "required": [
+        "localCountry",
+        "localLanguage",
+        "localName",
+        "officialAddress",
+        "organisationFIFAId",
+        "status"
+      ],
+      "properties": {
+        "facilityFIFAId": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "inactive",
+            "pending"
+          ]
+        },
+        "internationalName": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "internationalShortName": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "localName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "localShortName": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "localSystemMAId": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "localLanguage": {
+          "type": "string",
+          "minLength": 1
+        },
+        "localCountry": {
+          "type": "string",
+          "minLength": 1
+        },
+        "organisationFIFAId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parentFacilityFIFAId": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "localFacilityName": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/LocalNameType"
+          },
+          "x-nullable": true
+        },
+        "field": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/FieldType"
+          },
+          "x-nullable": true
+        },
+        "officialAddress": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/AddressType"
+            }
+          ]
+        },
+        "webAddress": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "email": {
+          "type": "string",
+          "pattern": "^(([^<>()\\[\\]\\\\.,;:\\s@\"]+(\\.[^<>()\\[\\]\\\\.,;:\\s@\"]+)*)|(\".+\"))@(([^<>()\\[\\]\\\\.,;:\\s@\"]+\\.)+[a-zA-Z]{2,})$",
+          "x-nullable": true
+        },
+        "phone": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "fax": {
+          "type": "string",
+          "x-nullable": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "FieldType": {
+      "type": "object",
+      "required": [
+        "capacity",
+        "discipline",
+        "groundNature",
+        "orderNumber"
+      ],
+      "properties": {
+        "orderNumber": {
+          "type": "integer",
+          "format": "int32",
+          "maximum": 2147483647,
+          "minimum": 1
+        },
+        "discipline": {
+          "type": "string",
+          "enum": [
+            "Football",
+            "Futsal",
+            "BeachSoccer"
+          ]
+        },
+        "capacity": {
+          "type": "integer",
+          "format": "int32",
+          "maximum": 2147483647,
+          "minimum": 0
+        },
+        "groundNature": {
+          "type": "string",
+          "enum": [
+            "grass",
+            "turf2star",
+            "turf1star",
+            "turf",
+            "hard pitch",
+            "unknown"
+          ]
+        },
+        "length": {
+          "type": "number",
+          "format": "float",
+          "x-nullable": true
+        },
+        "width": {
+          "type": "number",
+          "format": "float",
+          "x-nullable": true
+        },
+        "latitude": {
+          "type": "number",
+          "format": "float",
+          "x-nullable": true
+        },
+        "longitude": {
+          "type": "number",
+          "format": "float",
+          "x-nullable": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "FindFacilitiesRequestType": {
+      "type": "object",
+      "properties": {
+        "internationalName": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "internationalShortName": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "localName": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "localShortName": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "parentFacilityFIFAId": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "organisationFIFAId": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "officialAddress": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/SearchAddressType"
+            }
+          ],
+          "x-nullable": true
+        },
+        "numberOfResults": {
+          "type": "integer",
+          "format": "int32",
+          "maximum": 50,
+          "minimum": 1
+        },
+        "modifiedFromDateTime": {
+          "type": "string",
+          "format": "date-time",
+          "x-nullable": true
+        },
+        "modifiedToDateTime": {
+          "type": "string",
+          "format": "date-time",
+          "x-nullable": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "FindFacilitiesResponseType": {
+      "type": "object",
+      "properties": {
+        "facilities": {
+          "type": "array",
+          "description": "A list of found facilities",
+          "items": {
+            "$ref": "#/definitions/FoundFacilityLocalType"
+          },
+          "x-nullable": true
+        },
+        "totalHits": {
+          "type": "integer",
+          "description": "Total number of facilities matching find criteria",
+          "format": "int64"
+        }
+      },
+      "additionalProperties": false
+    },
+    "FindOrganisationsRequestType": {
+      "type": "object",
+      "properties": {
+        "internationalName": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "internationalShortName": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "localName": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "localShortName": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "parentOrganisationFIFAId": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "organisationNature": {
+          "type": "string",
+          "enum": [
+            "WorldFederation",
+            "Confederation",
+            "NationalAssociation",
+            "RegionalAssociation",
+            "Club",
+            "Team",
+            "School",
+            "MA Academy",
+            "Grassroot Programme",
+            "Private Academy",
+            "College",
+            "University",
+            "Other"
+          ],
+          "x-nullable": true
+        },
+        "nationalIdentifier": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "officialAddress": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/SearchAddressType"
+            }
+          ],
+          "x-nullable": true
+        },
+        "modifiedFromDateTime": {
+          "type": "string",
+          "format": "date-time",
+          "x-nullable": true
+        },
+        "modifiedToDateTime": {
+          "type": "string",
+          "format": "date-time",
+          "x-nullable": true
+        },
+        "numberOfResults": {
+          "type": "integer",
+          "format": "int32",
+          "maximum": 5000,
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "FindOrganisationsResponseType": {
+      "type": "object",
+      "properties": {
+        "organisations": {
+          "type": "array",
+          "description": "A list of found organisations",
+          "items": {
+            "$ref": "#/definitions/FoundOrganisationLocalType"
+          },
+          "x-nullable": true
+        },
+        "totalHits": {
+          "type": "integer",
+          "description": "Total number of organisations matching find criteria",
+          "format": "int64"
+        }
+      },
+      "additionalProperties": false
+    },
+    "FoundFacilityLocalType": {
+      "type": "object",
+      "required": [
+        "localCountry",
+        "localLanguage",
+        "localName",
+        "modifiedAt",
+        "officialAddress",
+        "organisationFIFAId",
+        "status"
+      ],
+      "properties": {
+        "modifiedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "matchScore": {
+          "type": "number",
+          "format": "double",
+          "x-nullable": true
+        },
+        "facilityFIFAId": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "inactive",
+            "pending"
+          ]
+        },
+        "internationalName": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "internationalShortName": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "localName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "localShortName": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "localSystemMAId": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "localLanguage": {
+          "type": "string",
+          "minLength": 1
+        },
+        "localCountry": {
+          "type": "string",
+          "minLength": 1
+        },
+        "organisationFIFAId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parentFacilityFIFAId": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "localFacilityName": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/LocalNameType"
+          },
+          "x-nullable": true
+        },
+        "field": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/FieldType"
+          },
+          "x-nullable": true
+        },
+        "officialAddress": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/AddressType"
+            }
+          ]
+        },
+        "webAddress": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "email": {
+          "type": "string",
+          "pattern": "^(([^<>()\\[\\]\\\\.,;:\\s@\"]+(\\.[^<>()\\[\\]\\\\.,;:\\s@\"]+)*)|(\".+\"))@(([^<>()\\[\\]\\\\.,;:\\s@\"]+\\.)+[a-zA-Z]{2,})$",
+          "x-nullable": true
+        },
+        "phone": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "fax": {
+          "type": "string",
+          "x-nullable": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "FoundOrganisationLocalType": {
+      "type": "object",
+      "required": [
+        "internationalName",
+        "localCountry",
+        "localLanguage",
+        "localName",
+        "modifiedAt",
+        "officialAddress",
+        "organisationNature",
+        "status"
+      ],
+      "properties": {
+        "modifiedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "matchScore": {
+          "type": "number",
+          "format": "double",
+          "x-nullable": true
+        },
+        "organisationFIFAId": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "inactive",
+            "pending"
+          ]
+        },
+        "internationalName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "internationalShortName": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "localName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "localShortName": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "localSystemMAId": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "localLanguage": {
+          "type": "string",
+          "minLength": 1
+        },
+        "localCountry": {
+          "type": "string",
+          "minLength": 1
+        },
+        "organisationNature": {
+          "type": "string",
+          "enum": [
+            "WorldFederation",
+            "Confederation",
+            "NationalAssociation",
+            "RegionalAssociation",
+            "Club",
+            "Team",
+            "School",
+            "MA Academy",
+            "Grassroot Programme",
+            "Private Academy",
+            "College",
+            "University",
+            "Other"
+          ]
+        },
+        "clubTrainingCategory": {
+          "type": "string",
+          "enum": [
+            "Category1",
+            "Category2",
+            "Category3",
+            "Category4"
+          ],
+          "x-nullable": true
+        },
+        "complianceAndPaymentManager": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/ComplianceAndPaymentManagerType"
+            }
+          ],
+          "x-nullable": true
+        },
+        "foundationDate": {
+          "type": "string",
+          "format": "date",
+          "x-nullable": true
+        },
+        "dissolutionDate": {
+          "type": "string",
+          "format": "date",
+          "x-nullable": true
+        },
+        "parentOrganisationFIFAId": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "nationalIdentifier": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/NationalIdentifierType"
+          },
+          "x-nullable": true
+        },
+        "localOrganisationName": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/LocalNameType"
+          },
+          "x-nullable": true
+        },
+        "supportedDiscipline": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/SupportedDisciplineType"
+          },
+          "x-nullable": true
+        },
+        "officialAddress": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/AddressType"
+            }
+          ]
+        },
+        "webAddress": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "email": {
+          "type": "string",
+          "pattern": "^(([^<>()\\[\\]\\\\.,;:\\s@\"]+(\\.[^<>()\\[\\]\\\\.,;:\\s@\"]+)*)|(\".+\"))@(([^<>()\\[\\]\\\\.,;:\\s@\"]+\\.)+[a-zA-Z]{2,})$",
+          "x-nullable": true
+        },
+        "phone": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "fax": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "logo": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/PictureType"
+            }
+          ],
+          "x-nullable": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "GetActingOrganisationsResponseType": {
+      "type": "object",
+      "properties": {
+        "organisationsFIFAIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "x-nullable": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "GetAllOrganisationsRequestType": {
+      "type": "object",
+      "required": [
+        "organisationId"
+      ],
+      "properties": {
+        "organisationId": {
+          "type": "string",
+          "description": "FIFA Unique Identifier",
+          "minLength": 1
+        },
+        "modifiedFromDateTime": {
+          "type": "string",
+          "format": "date-time",
+          "x-nullable": true
+        },
+        "modifiedToDateTime": {
+          "type": "string",
+          "format": "date-time",
+          "x-nullable": true
+        },
+        "nextBatchToken": {
+          "type": "string",
+          "description": "A next batch continuation token",
+          "x-nullable": true
+        },
+        "batchSize": {
+          "type": "integer",
+          "description": "If not set a default value of 10k is taken",
+          "format": "int32",
+          "maximum": 10000,
+          "minimum": 1000,
+          "x-nullable": true
+        },
+        "includeMergedAndDeleted": {
+          "type": "boolean",
+          "description": "Set to true if the response should contain organisations deleted or merged as secondary"
+        }
+      },
+      "additionalProperties": false
+    },
+    "GetAllOrganisationsResponseType": {
+      "type": "object",
+      "properties": {
+        "organisations": {
+          "type": "array",
+          "description": "A list of found organisations",
+          "items": {
+            "$ref": "#/definitions/FoundOrganisationLocalType"
+          },
+          "x-nullable": true
+        },
+        "totalHits": {
+          "type": "integer",
+          "description": "Total number of organisations matching find criteria",
+          "format": "int64"
+        },
+        "nextBatchToken": {
+          "type": "string",
+          "x-nullable": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "GetDuplicatesByFIFAIdRequestType": {
+      "type": "object",
+      "required": [
+        "personFIFAId"
+      ],
+      "properties": {
+        "personFIFAId": {
+          "type": "string",
+          "description": "Person FIFA Unique Identifier. Duplicates of given person will be returned.",
+          "minLength": 1
+        },
+        "trustedOrganisationsFIFAIds": {
+          "type": "array",
+          "description": "Trusted organisations' FIFA Unique Identifiers. Duplicates marked as known duplicate by trusted organization will not be returned.",
+          "items": {
+            "type": "string"
+          },
+          "x-nullable": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "GetDuplicatesOfRegisteredPersonResponseType": {
+      "type": "object",
+      "required": [
+        "duplicates"
+      ],
+      "properties": {
+        "requestedPersonRegistrationContext": {
+          "description": "The context of the registration in Connect ID",
+          "allOf": [
+            {
+              "$ref": "#/definitions/PersonRegistrationContextType"
+            }
+          ],
+          "x-nullable": true
+        },
+        "duplicates": {
+          "type": "array",
+          "description": "A list of people this person may be duplicated with",
+          "items": {
+            "$ref": "#/definitions/PersonDuplicateType"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "GetDuplicatesRequestType": {
+      "type": "object",
+      "required": [
+        "nameHashes",
+        "person"
+      ],
+      "properties": {
+        "organisationsFIFAIds": {
+          "type": "array",
+          "description": "Organisations' FIFA Unique Identifiers. Only duplicates from specified organizations will be returned",
+          "items": {
+            "type": "string"
+          },
+          "x-nullable": true
+        },
+        "nameHashes": {
+          "type": "array",
+          "description": "A list of hashes generated by the FIFA hashing service",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/HashedNameType"
+          }
+        },
+        "person": {
+          "description": "A person data that can be stored in central system",
+          "allOf": [
+            {
+              "$ref": "#/definitions/PersonType"
+            }
+          ]
+        },
+        "localId": {
+          "type": "string",
+          "description": "Local identifier of person",
+          "x-nullable": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "GetDuplicatesResponseType": {
+      "type": "object",
+      "required": [
+        "duplicates"
+      ],
+      "properties": {
+        "duplicates": {
+          "type": "array",
+          "description": "A list of people this person may be duplicated with",
+          "items": {
+            "$ref": "#/definitions/PersonDuplicateType"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "GetFacilityDuplicatesResponseType": {
+      "type": "object",
+      "required": [
+        "duplicates"
+      ],
+      "properties": {
+        "duplicates": {
+          "type": "array",
+          "description": "A list of facilities this facility may be duplicated with",
+          "items": {
+            "$ref": "#/definitions/FacilityLocalType"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "GetOrganisationDuplicatesResponseType": {
+      "type": "object",
+      "required": [
+        "duplicates"
+      ],
+      "properties": {
+        "duplicates": {
+          "type": "array",
+          "description": "A list of organisations this organisation may be duplicated with",
+          "items": {
+            "$ref": "#/definitions/OrganisationLocalType"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "HashedNameType": {
+      "type": "object",
+      "required": [
+        "hash",
+        "proximityScore",
+        "type"
+      ],
+      "properties": {
+        "hash": {
+          "type": "string",
+          "description": "One of the hashes of person's first and last name",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "description": "The sequence of transformations used to generate this unique hash",
+          "minLength": 1
+        },
+        "proximityScore": {
+          "type": "number",
+          "description": "An approximation of how closely this hashed name corresponds to the actual person's name",
+          "format": "double"
+        }
+      },
+      "additionalProperties": false
+    },
+    "LocalNameType": {
+      "type": "object",
+      "required": [
+        "language",
+        "name"
+      ],
+      "properties": {
+        "language": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "shortName": {
+          "type": "string",
+          "x-nullable": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "MatchOfficialRegistrationType": {
+      "type": "object",
+      "description": "This represents match official (e.g. Referee) registration and its attributes. A match official registration is assigned to a person. A match official registration marks a person as a match official for an organisation and the given validity period.",
+      "required": [
+        "discipline",
+        "matchOfficialRole",
+        "organisationFIFAId",
+        "status"
+      ],
+      "properties": {
+        "matchOfficialRole": {
+          "type": "string",
+          "description": "The match official role type, e.g. Referee or Observer.",
+          "format": "Enumeration",
+          "enum": [
+            "Referee",
+            "RefereeAssistant",
+            "Observer",
+            "Delegate",
+            "Other",
+            "VAR",
+            "AVAR"
+          ]
+        },
+        "discipline": {
+          "type": "string",
+          "description": "The sport/discipline this registration is for. E.g. a futsal referee is distinct from a football referee.",
+          "format": "Enumeration",
+          "enum": [
+            "Football",
+            "Futsal",
+            "BeachSoccer"
+          ]
+        },
+        "organisationFIFAId": {
+          "type": "string",
+          "description": "The worldwide unique FIFA id of the club or organisation the person is registered for.",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "description": "The status of the registration.",
+          "format": "Enumeration",
+          "enum": [
+            "active",
+            "inactive",
+            "pending"
+          ]
+        },
+        "systemId": {
+          "type": "string",
+          "description": "The identifier of the system to which the registration belongs",
+          "x-nullable": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "MemberAssociationResponseType": {
+      "type": "object",
+      "required": [
+        "id",
+        "internationalShortName"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "FIFA Unique Identifier of Member Association",
+          "minLength": 1
+        },
+        "internationalShortName": {
+          "type": "string",
+          "description": "International short name of Member Association",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "MergeOrganisationsRequestType": {
+      "type": "object",
+      "required": [
+        "primaryOrganisationFIFAId",
+        "secondaryOrganisationFIFAId"
+      ],
+      "properties": {
+        "secondaryOrganisationFIFAId": {
+          "type": "string",
+          "description": "Secondary organisation FIFA Unique Identifier",
+          "minLength": 1
+        },
+        "primaryOrganisationFIFAId": {
+          "type": "string",
+          "description": "Primary organisation FIFA Unique Identifier",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "MergePersonsRequestType": {
+      "type": "object",
+      "required": [
+        "primaryPersonFIFAId",
+        "secondaryPersonFIFAId"
+      ],
+      "properties": {
+        "secondaryPersonFIFAId": {
+          "type": "string",
+          "description": "Secondary person FIFA Unique Identifier",
+          "minLength": 1
+        },
+        "primaryPersonFIFAId": {
+          "type": "string",
+          "description": "Primary person FIFA Unique Identifier",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "NationalAssociationOnboardedStatusType": {
+      "type": "object",
+      "properties": {
+        "fifaId": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "isOnboarded": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "NationalAssociationsOnboardedRequestType": {
+      "type": "object",
+      "properties": {
+        "nationalAssociationsFifaIds": {
+          "type": "array",
+          "description": "List with National Associations Fifa Ids",
+          "items": {
+            "type": "string"
+          },
+          "x-nullable": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "NationalAssociationsOnboardedResponseType": {
+      "type": "object",
+      "properties": {
+        "onboardedStatuses": {
+          "type": "array",
+          "description": "A list of national associations with their onboarding status",
+          "items": {
+            "$ref": "#/definitions/NationalAssociationOnboardedStatusType"
+          },
+          "x-nullable": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "NationalIdentifierType": {
+      "type": "object",
+      "required": [
+        "country",
+        "identifier",
+        "nationalIdentifierNature"
+      ],
+      "properties": {
+        "identifier": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nationalIdentifierNature": {
+          "type": "string",
+          "enum": [
+            "PassportNumber",
+            "SocialSecurityNumber",
+            "BirthCertificate",
+            "TaxID",
+            "PersonalID",
+            "NationalSystemID",
+            "ContinentalSystemID"
+          ]
+        },
+        "country": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dateFrom": {
+          "type": "string",
+          "format": "date",
+          "x-nullable": true
+        },
+        "dateTo": {
+          "type": "string",
+          "format": "date",
+          "x-nullable": true
+        },
+        "description": {
+          "type": "string",
+          "x-nullable": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "OrganisationLocalType": {
+      "type": "object",
+      "required": [
+        "internationalName",
+        "localCountry",
+        "localLanguage",
+        "localName",
+        "officialAddress",
+        "organisationNature",
+        "status"
+      ],
+      "properties": {
+        "organisationFIFAId": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "inactive",
+            "pending"
+          ]
+        },
+        "internationalName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "internationalShortName": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "localName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "localShortName": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "localSystemMAId": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "localLanguage": {
+          "type": "string",
+          "minLength": 1
+        },
+        "localCountry": {
+          "type": "string",
+          "minLength": 1
+        },
+        "organisationNature": {
+          "type": "string",
+          "enum": [
+            "WorldFederation",
+            "Confederation",
+            "NationalAssociation",
+            "RegionalAssociation",
+            "Club",
+            "Team",
+            "School",
+            "MA Academy",
+            "Grassroot Programme",
+            "Private Academy",
+            "College",
+            "University",
+            "Other"
+          ]
+        },
+        "clubTrainingCategory": {
+          "type": "string",
+          "enum": [
+            "Category1",
+            "Category2",
+            "Category3",
+            "Category4"
+          ],
+          "x-nullable": true
+        },
+        "complianceAndPaymentManager": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/ComplianceAndPaymentManagerType"
+            }
+          ],
+          "x-nullable": true
+        },
+        "foundationDate": {
+          "type": "string",
+          "format": "date",
+          "x-nullable": true
+        },
+        "dissolutionDate": {
+          "type": "string",
+          "format": "date",
+          "x-nullable": true
+        },
+        "parentOrganisationFIFAId": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "nationalIdentifier": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/NationalIdentifierType"
+          },
+          "x-nullable": true
+        },
+        "localOrganisationName": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/LocalNameType"
+          },
+          "x-nullable": true
+        },
+        "supportedDiscipline": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/SupportedDisciplineType"
+          },
+          "x-nullable": true
+        },
+        "officialAddress": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/AddressType"
+            }
+          ]
+        },
+        "webAddress": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "email": {
+          "type": "string",
+          "pattern": "^(([^<>()\\[\\]\\\\.,;:\\s@\"]+(\\.[^<>()\\[\\]\\\\.,;:\\s@\"]+)*)|(\".+\"))@(([^<>()\\[\\]\\\\.,;:\\s@\"]+\\.)+[a-zA-Z]{2,})$",
+          "x-nullable": true
+        },
+        "phone": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "fax": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "logo": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/PictureType"
+            }
+          ],
+          "x-nullable": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "OrganisationOfficialRegistrationType": {
+      "type": "object",
+      "description": "This represents an organisation official  (e.g. President, Secretary, Press Officer) registration and its attributes. An organisation organisation registration is assigned to a person. An organisation official registration marks a person as an organisation official for an organisation and the given validity period.",
+      "required": [
+        "organisationFIFAId",
+        "organisationOfficialRole",
+        "status"
+      ],
+      "properties": {
+        "organisationOfficialRole": {
+          "type": "string",
+          "description": "The organisation official's role type, e.g. President or Press Officer.",
+          "format": "Enumeration",
+          "enum": [
+            "President",
+            "VicePresident",
+            "GeneralSecretary",
+            "BoardMember",
+            "BoardChairman",
+            "MediaOfficer",
+            "SportsDirector",
+            "TechnicalDirector",
+            "Owner",
+            "Other"
+          ]
+        },
+        "organisationFIFAId": {
+          "type": "string",
+          "description": "The worldwide unique FIFA id of the club or organisation the person is registered for.",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "description": "The status of the registration.",
+          "format": "Enumeration",
+          "enum": [
+            "active",
+            "inactive",
+            "pending"
+          ]
+        },
+        "systemId": {
+          "type": "string",
+          "description": "The identifier of the system to which the registration belongs",
+          "x-nullable": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "PersonDeactivateType": {
+      "type": "object",
+      "required": [
+        "personId",
+        "registrations"
+      ],
+      "properties": {
+        "personId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "registrations": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/PersonRegistrationsType"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "PersonDuplicateMatchType": {
+      "type": "object",
+      "required": [
+        "matchedDateOfBirth",
+        "matchedHash",
+        "queriedDateOfBirth",
+        "queriedHash"
+      ],
+      "properties": {
+        "queriedHash": {
+          "type": "string",
+          "description": "Queried name hash type",
+          "minLength": 1
+        },
+        "queriedDateOfBirth": {
+          "type": "string",
+          "description": "Queried date of birth type",
+          "minLength": 1
+        },
+        "matchedHash": {
+          "type": "string",
+          "description": "Matched name hash type",
+          "minLength": 1
+        },
+        "matchedDateOfBirth": {
+          "type": "string",
+          "description": "Matched date of birth type",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "PersonDuplicateType": {
+      "type": "object",
+      "required": [
+        "duplicateMatchType",
+        "person",
+        "personFifaId",
+        "personRegistrationContext",
+        "proximityScore"
+      ],
+      "properties": {
+        "personFifaId": {
+          "type": "string",
+          "description": "FIFA Unique Identifier",
+          "minLength": 1
+        },
+        "proximityScore": {
+          "type": "number",
+          "description": "An approximation of how likely this person is a duplicate",
+          "format": "double"
+        },
+        "duplicateMatchType": {
+          "description": "An explanation of what type of matching led to finding the duplicate",
+          "allOf": [
+            {
+              "$ref": "#/definitions/PersonDuplicateMatchType"
+            }
+          ]
+        },
+        "person": {
+          "description": "Data of matching person",
+          "allOf": [
+            {
+              "$ref": "#/definitions/PersonType"
+            }
+          ]
+        },
+        "primaryDataProviderRegistrationType": {
+          "description": "Registration belonging to the primary data provider",
+          "allOf": [
+            {
+              "$ref": "#/definitions/RegistrationType"
+            }
+          ],
+          "x-nullable": true
+        },
+        "personRegistrationContext": {
+          "description": "The context of the registration in Connect ID",
+          "allOf": [
+            {
+              "$ref": "#/definitions/PersonRegistrationContextType"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "PersonRegistrationContextType": {
+      "type": "object",
+      "required": [
+        "registrationDate"
+      ],
+      "properties": {
+        "registrationDate": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "additionalProperties": false
+    },
+    "PersonRegistrationsType": {
+      "type": "object",
+      "required": [
+        "matchOfficialRegistrations",
+        "organisationOfficialRegistrations",
+        "playerRegistrations",
+        "teamOfficialRegistrations"
+      ],
+      "properties": {
+        "playerRegistrations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/PlayerRegistrationType"
+          }
+        },
+        "matchOfficialRegistrations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/MatchOfficialRegistrationType"
+          }
+        },
+        "teamOfficialRegistrations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TeamOfficialRegistrationType"
+          }
+        },
+        "organisationOfficialRegistrations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/OrganisationOfficialRegistrationType"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "PersonType": {
+      "type": "object",
+      "required": [
+        "dateOfBirth"
+      ],
+      "properties": {
+        "dateOfBirth": {
+          "type": "string",
+          "description": "The date of birth of a person",
+          "format": "date"
+        },
+        "gender": {
+          "type": "string",
+          "description": "The sex of the person",
+          "enum": [
+            "male",
+            "female"
+          ],
+          "x-nullable": true
+        },
+        "playerRegistrations": {
+          "type": "array",
+          "description": "A collection of player's registrations with attributes",
+          "items": {
+            "$ref": "#/definitions/PlayerRegistrationType"
+          },
+          "x-nullable": true
+        },
+        "matchOfficialRegistrations": {
+          "type": "array",
+          "description": "A collection of match official registrations with attributes",
+          "items": {
+            "$ref": "#/definitions/MatchOfficialRegistrationType"
+          },
+          "x-nullable": true
+        },
+        "teamOfficialRegistrations": {
+          "type": "array",
+          "description": "A collection of team official registrations with attributes",
+          "items": {
+            "$ref": "#/definitions/TeamOfficialRegistrationType"
+          },
+          "x-nullable": true
+        },
+        "organisationOfficialRegistrations": {
+          "type": "array",
+          "description": "A collection of organisation official registrations with attributes",
+          "items": {
+            "$ref": "#/definitions/OrganisationOfficialRegistrationType"
+          },
+          "x-nullable": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "PictureEmbeddedType": {
+      "type": "object",
+      "required": [
+        "contentType",
+        "value"
+      ],
+      "properties": {
+        "contentType": {
+          "type": "string",
+          "minLength": 3
+        },
+        "value": {
+          "type": "string",
+          "format": "byte",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "PictureLinkType": {
+      "type": "object",
+      "required": [
+        "mimeType",
+        "pictureLink"
+      ],
+      "properties": {
+        "pictureLink": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mimeType": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "PictureType": {
+      "type": "object",
+      "properties": {
+        "pictureLink": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/PictureLinkType"
+            }
+          ],
+          "x-nullable": true
+        },
+        "pictureEmbedded": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/PictureEmbeddedType"
+            }
+          ],
+          "x-nullable": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "PlayerRegistrationType": {
+      "type": "object",
+      "required": [
+        "discipline",
+        "level",
+        "organisationFIFAId",
+        "status"
+      ],
+      "properties": {
+        "level": {
+          "type": "string",
+          "description": "The level the person was playing on for the club.",
+          "format": "Enumeration",
+          "enum": [
+            "Pro",
+            "Amateur"
+          ]
+        },
+        "discipline": {
+          "type": "string",
+          "description": "The sport/discipline this registration is for. E.g. a futsal referee is distinct from a football referee.",
+          "format": "Enumeration",
+          "enum": [
+            "Football",
+            "Futsal",
+            "BeachSoccer"
+          ]
+        },
+        "registrationNature": {
+          "type": "string",
+          "description": "Defines the type of the registration whether it is a loan or permanent one.",
+          "format": "Enumeration",
+          "enum": [
+            "Registration",
+            "Loan"
+          ],
+          "x-nullable": true
+        },
+        "organisationFIFAId": {
+          "type": "string",
+          "description": "The worldwide unique FIFA id of the club or organisation the person is registered for.",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "description": "The status of the registration.",
+          "format": "Enumeration",
+          "enum": [
+            "active",
+            "inactive",
+            "pending"
+          ]
+        },
+        "systemId": {
+          "type": "string",
+          "description": "The identifier of the system to which the registration belongs",
+          "x-nullable": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "RegisterPersonRequestType": {
+      "type": "object",
+      "required": [
+        "nameHashes",
+        "person"
+      ],
+      "properties": {
+        "nameHashes": {
+          "type": "array",
+          "description": "A list of hashes generated by the FIFA hashing service",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/HashedNameType"
+          }
+        },
+        "person": {
+          "description": "A person data that can be stored in central system",
+          "allOf": [
+            {
+              "$ref": "#/definitions/PersonType"
+            }
+          ]
+        },
+        "localId": {
+          "type": "string",
+          "description": "Local identifier of person",
+          "x-nullable": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "RegisterResponseType": {
+      "type": "object",
+      "required": [
+        "uniqueFifaId"
+      ],
+      "properties": {
+        "uniqueFifaId": {
+          "type": "string",
+          "description": "FIFA Unique Identifier",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "RegistrationType": {
+      "type": "object",
+      "required": [
+        "organisationFIFAId",
+        "status"
+      ],
+      "properties": {
+        "organisationFIFAId": {
+          "type": "string",
+          "description": "The worldwide unique FIFA id of the club or organisation the person is registered for.",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "description": "The status of the registration.",
+          "format": "Enumeration",
+          "enum": [
+            "active",
+            "inactive",
+            "pending"
+          ]
+        },
+        "systemId": {
+          "type": "string",
+          "description": "The identifier of the system to which the registration belongs",
+          "x-nullable": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "ReloadPersonRequestType": {
+      "type": "object",
+      "required": [
+        "nameHashes",
+        "person",
+        "personFIFAId"
+      ],
+      "properties": {
+        "personFIFAId": {
+          "type": "string",
+          "description": "The worldwide unique FIFA id of the person.",
+          "minLength": 1
+        },
+        "nameHashes": {
+          "type": "array",
+          "description": "A list of hashes generated by the FIFA hashing service",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/HashedNameType"
+          }
+        },
+        "person": {
+          "description": "A person data that can be stored in central system",
+          "allOf": [
+            {
+              "$ref": "#/definitions/PersonType"
+            }
+          ]
+        },
+        "localId": {
+          "type": "string",
+          "description": "Local identifier of person",
+          "x-nullable": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "SearchAddressType": {
+      "type": "object",
+      "properties": {
+        "country": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "region": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "postalCode": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "town": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "address": {
+          "type": "string",
+          "x-nullable": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "SupportedDisciplineType": {
+      "type": "object",
+      "properties": {
+        "discipline": {
+          "type": "string",
+          "enum": [
+            "Football",
+            "Futsal",
+            "BeachSoccer"
+          ],
+          "x-nullable": true
+        },
+        "gender": {
+          "type": "string",
+          "enum": [
+            "male",
+            "female"
+          ],
+          "x-nullable": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "TeamOfficialRegistrationType": {
+      "type": "object",
+      "description": "This represents a team official registration (e.g. Coach) and its attributes. A team official registration is assigned to a person. A team official registration marks a person as a team official for an organisation and the given validity period.",
+      "required": [
+        "discipline",
+        "organisationFIFAId",
+        "status",
+        "teamOfficialRole"
+      ],
+      "properties": {
+        "teamOfficialRole": {
+          "type": "string",
+          "description": "The team official role type, e.g. Coach or Team Doctor.",
+          "format": "Enumeration",
+          "enum": [
+            "AssistantCoach",
+            "Coach",
+            "GoalkeeperCoach",
+            "PhysicalTrainer",
+            "Physiotherapist",
+            "TeamDoctor",
+            "Other"
+          ]
+        },
+        "discipline": {
+          "type": "string",
+          "description": "The sport/discipline this registration is for, e.g. a futsal coach registration is distinct from a football coach registration.",
+          "format": "Enumeration",
+          "enum": [
+            "Football",
+            "Futsal",
+            "BeachSoccer"
+          ]
+        },
+        "organisationFIFAId": {
+          "type": "string",
+          "description": "The worldwide unique FIFA id of the club or organisation the person is registered for.",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "description": "The status of the registration.",
+          "format": "Enumeration",
+          "enum": [
+            "active",
+            "inactive",
+            "pending"
+          ]
+        },
+        "systemId": {
+          "type": "string",
+          "description": "The identifier of the system to which the registration belongs",
+          "x-nullable": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "TooManyRequestsResponseType": {
+      "type": "object",
+      "properties": {
+        "statusCode": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "message": {
+          "type": "string",
+          "x-nullable": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "UnmergeOrganisationsRequestType": {
+      "type": "object",
+      "required": [
+        "primaryOrganisationFIFAId",
+        "secondaryOrganisationFIFAId"
+      ],
+      "properties": {
+        "secondaryOrganisationFIFAId": {
+          "type": "string",
+          "description": "Secondary organisation FIFA Unique Identifier",
+          "minLength": 1
+        },
+        "primaryOrganisationFIFAId": {
+          "type": "string",
+          "description": "Primary organisation FIFA Unique Identifier",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "UnmergePersonsRequestType": {
+      "type": "object",
+      "required": [
+        "primaryPersonFIFAId",
+        "secondaryPersonFIFAId"
+      ],
+      "properties": {
+        "secondaryPersonFIFAId": {
+          "type": "string",
+          "description": "Secondary person FIFA Unique Identifier",
+          "minLength": 1
+        },
+        "primaryPersonFIFAId": {
+          "type": "string",
+          "description": "Primary person FIFA Unique Identifier",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "UpdatePersonRequestType": {
+      "type": "object",
+      "required": [
+        "personId"
+      ],
+      "properties": {
+        "personId": {
+          "type": "string",
+          "description": "FIFA Unique Identifier",
+          "minLength": 1
+        },
+        "nameHashes": {
+          "type": "array",
+          "description": "A list of hashes generated by the FIFA hashing service.",
+          "items": {
+            "$ref": "#/definitions/HashedNameType"
+          },
+          "x-nullable": true
+        },
+        "dateOfBirth": {
+          "type": "string",
+          "description": "The date of birth of a person.",
+          "format": "date",
+          "x-nullable": true
+        },
+        "gender": {
+          "type": "string",
+          "description": "The sex of the person.",
+          "enum": [
+            "male",
+            "female"
+          ],
+          "x-nullable": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "UpdateRegistrationsRequestType": {
+      "type": "object",
+      "required": [
+        "newRegistrations",
+        "oldRegistrations",
+        "personId"
+      ],
+      "properties": {
+        "personId": {
+          "type": "string",
+          "description": "FIFA Unique Identifier",
+          "minLength": 1
+        },
+        "oldRegistrations": {
+          "description": "Old registrations to be updated",
+          "allOf": [
+            {
+              "$ref": "#/definitions/PersonRegistrationsType"
+            }
+          ]
+        },
+        "newRegistrations": {
+          "description": "New registrations that will replace the old ones",
+          "allOf": [
+            {
+              "$ref": "#/definitions/PersonRegistrationsType"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "securityDefinitions": {
+    "Bearer": {
+      "type": "oauth2",
+      "flow": "implicit",
+      "authorizationUrl": "https://login.microsoftonline.com/2219c2c6-7493-4866-bd3b-0e5a8eaf6d13/oauth2/authorize",
+      "scopes": {
+        "user_impersonation": "Service Access"
+      }
+    }
+  },
+  "security": [
+    {
+      "Bearer": [ ]
+    }
+  ],
+  "tags": [
+    {
+      "name": "DataHolder"
+    },
+    {
+      "name": "Facility"
+    },
+    {
+      "name": "Organisation"
+    },
+    {
+      "name": "Person"
+    }
+  ]
+}

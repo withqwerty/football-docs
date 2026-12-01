@@ -1,0 +1,439 @@
+{
+  "provider": "fifa-connect-id",
+  "kind": "openapi",
+  "source": {
+    "specs": [
+      {
+        "spec": "specs/fifa-connect-id/hashing.json",
+        "title": "FIFA Connect ID - Hashing V6",
+        "version": "v6"
+      },
+      {
+        "spec": "specs/fifa-connect-id/iddirectory.json",
+        "title": "FIFA Connect ID - ID Directory V6",
+        "version": "v6"
+      },
+      {
+        "spec": "specs/fifa-connect-id/servicebus.json",
+        "title": "FIFA Connect Service Bus - V3",
+        "version": "v3"
+      }
+    ],
+    "generated_at": "2026-11-30"
+  },
+  "basePaths": [],
+  "paths": {
+    "/api/v3/certificate/download": [
+      "GET"
+    ],
+    "/api/v3/certificate/upload": [
+      "POST"
+    ],
+    "/api/v3/message/delete": [
+      "DELETE"
+    ],
+    "/api/v3/message/peeklock": [
+      "POST"
+    ],
+    "/api/v3/message/send": [
+      "POST"
+    ],
+    "/api/v3/message/unlock": [
+      "PUT"
+    ],
+    "/api/v6/dataholder/claim": [
+      "PUT"
+    ],
+    "/api/v6/dataholder/get": [
+      "GET"
+    ],
+    "/api/v6/facility/find": [
+      "POST"
+    ],
+    "/api/v6/facility/get": [
+      "GET"
+    ],
+    "/api/v6/facility/getduplicates": [
+      "POST"
+    ],
+    "/api/v6/facility/register": [
+      "POST"
+    ],
+    "/api/v6/facility/update": [
+      "POST"
+    ],
+    "/api/v6/hash/compute": [
+      "POST"
+    ],
+    "/api/v6/organisation/find": [
+      "POST"
+    ],
+    "/api/v6/organisation/get": [
+      "GET"
+    ],
+    "/api/v6/organisation/getactingorganisations": [
+      "GET"
+    ],
+    "/api/v6/organisation/getall": [
+      "POST"
+    ],
+    "/api/v6/organisation/getduplicates": [
+      "POST"
+    ],
+    "/api/v6/organisation/getmemberassociationforfifaid": [
+      "GET"
+    ],
+    "/api/v6/organisation/getmemberassociationsonboardedstatus": [
+      "POST"
+    ],
+    "/api/v6/organisation/merge": [
+      "POST"
+    ],
+    "/api/v6/organisation/register": [
+      "POST"
+    ],
+    "/api/v6/organisation/unmerge": [
+      "POST"
+    ],
+    "/api/v6/organisation/update": [
+      "POST"
+    ],
+    "/api/v6/person/addregistrations": [
+      "POST"
+    ],
+    "/api/v6/person/bulkdeactivateregistrations": [
+      "POST"
+    ],
+    "/api/v6/person/forceregister": [
+      "POST"
+    ],
+    "/api/v6/person/get": [
+      "GET"
+    ],
+    "/api/v6/person/getduplicates": [
+      "POST"
+    ],
+    "/api/v6/person/getduplicatesbyfifaid": [
+      "POST"
+    ],
+    "/api/v6/person/getmergedsecondaryfifaids": [
+      "GET"
+    ],
+    "/api/v6/person/getprimarydataproviderregistration": [
+      "GET"
+    ],
+    "/api/v6/person/merge": [
+      "POST"
+    ],
+    "/api/v6/person/register": [
+      "POST"
+    ],
+    "/api/v6/person/reload": [
+      "POST"
+    ],
+    "/api/v6/person/unmerge": [
+      "POST"
+    ],
+    "/api/v6/person/updateperson": [
+      "POST"
+    ],
+    "/api/v6/person/updateregistrations": [
+      "POST"
+    ]
+  },
+  "parameters": [
+    "X-Action",
+    "X-ActorDetails",
+    "X-Properties",
+    "body",
+    "facilityFifaId",
+    "firstName",
+    "force",
+    "lastName",
+    "lockToken",
+    "messageId",
+    "organisationFifaId",
+    "personFifaId",
+    "prefer",
+    "queueIdentifier",
+    "recipient",
+    "timeout"
+  ],
+  "schemas": [
+    "AddRegistrationsRequestType",
+    "AddressType",
+    "BadRequestResponseType",
+    "BulkDeactivateRegistrationsRequestType",
+    "BulkDeactivateRegistrationsResponseType",
+    "BulkDeactivateRegistrationsResult",
+    "ComplianceAndPaymentManagerType",
+    "ConflictResponseType",
+    "DeliveryRestrictedResponseType",
+    "DetailsItemType",
+    "FacilityLocalType",
+    "FieldType",
+    "FindFacilitiesRequestType",
+    "FindFacilitiesResponseType",
+    "FindOrganisationsRequestType",
+    "FindOrganisationsResponseType",
+    "FoundFacilityLocalType",
+    "FoundOrganisationLocalType",
+    "GetActingOrganisationsResponseType",
+    "GetAllOrganisationsRequestType",
+    "GetAllOrganisationsResponseType",
+    "GetDuplicatesByFIFAIdRequestType",
+    "GetDuplicatesOfRegisteredPersonResponseType",
+    "GetDuplicatesRequestType",
+    "GetDuplicatesResponseType",
+    "GetFacilityDuplicatesResponseType",
+    "GetOrganisationDuplicatesResponseType",
+    "HashedNameType",
+    "LocalNameType",
+    "MatchOfficialRegistrationType",
+    "MemberAssociationResponseType",
+    "MergeOrganisationsRequestType",
+    "MergePersonsRequestType",
+    "NationalAssociationOnboardedStatusType",
+    "NationalAssociationsOnboardedRequestType",
+    "NationalAssociationsOnboardedResponseType",
+    "NationalIdentifierType",
+    "OrganisationLocalType",
+    "OrganisationOfficialRegistrationType",
+    "PersonDeactivateType",
+    "PersonDuplicateMatchType",
+    "PersonDuplicateType",
+    "PersonRegistrationContextType",
+    "PersonRegistrationsType",
+    "PersonType",
+    "PictureEmbeddedType",
+    "PictureLinkType",
+    "PictureType",
+    "PlayerRegistrationType",
+    "RegisterPersonRequestType",
+    "RegisterResponseType",
+    "RegistrationType",
+    "ReloadPersonRequestType",
+    "SearchAddressType",
+    "SupportedDisciplineType",
+    "TeamOfficialRegistrationType",
+    "TooManyRequestsResponseType",
+    "UnmergeOrganisationsRequestType",
+    "UnmergePersonsRequestType",
+    "UpdatePersonRequestType",
+    "UpdateRegistrationsRequestType"
+  ],
+  "fields": [
+    "address",
+    "batchSize",
+    "capacity",
+    "clubTrainingCategory",
+    "complianceAndPaymentManager",
+    "contentType",
+    "country",
+    "dateFrom",
+    "dateOfBirth",
+    "dateTo",
+    "description",
+    "details",
+    "discipline",
+    "dissolutionDate",
+    "duplicateMatchType",
+    "duplicates",
+    "email",
+    "exception",
+    "facilities",
+    "facilityFIFAId",
+    "fax",
+    "field",
+    "fifaId",
+    "foundationDate",
+    "gender",
+    "groundNature",
+    "hash",
+    "id",
+    "identifier",
+    "includeMergedAndDeleted",
+    "internationalName",
+    "internationalShortName",
+    "isOnboarded",
+    "key",
+    "language",
+    "latitude",
+    "length",
+    "level",
+    "localCountry",
+    "localFacilityName",
+    "localId",
+    "localLanguage",
+    "localName",
+    "localOrganisationName",
+    "localShortName",
+    "localSystemMAId",
+    "logo",
+    "longitude",
+    "matchOfficialRegistrations",
+    "matchOfficialRole",
+    "matchScore",
+    "matchedDateOfBirth",
+    "matchedHash",
+    "message",
+    "mimeType",
+    "modifiedAt",
+    "modifiedFromDateTime",
+    "modifiedToDateTime",
+    "name",
+    "nameHashes",
+    "nationalAssociationsFifaIds",
+    "nationalIdentifier",
+    "nationalIdentifierNature",
+    "newRegistrations",
+    "nextBatchToken",
+    "numberOfResults",
+    "officialAddress",
+    "oldRegistrations",
+    "onboardedStatuses",
+    "orderNumber",
+    "organisationFIFAId",
+    "organisationId",
+    "organisationNature",
+    "organisationOfficialRegistrations",
+    "organisationOfficialRole",
+    "organisations",
+    "organisationsFIFAIds",
+    "parentFacilityFIFAId",
+    "parentOrganisationFIFAId",
+    "person",
+    "personFIFAId",
+    "personFifaId",
+    "personId",
+    "personRegistrationContext",
+    "persons",
+    "phone",
+    "pictureEmbedded",
+    "pictureLink",
+    "playerRegistrations",
+    "postalCode",
+    "primaryDataProviderRegistrationType",
+    "primaryOrganisationFIFAId",
+    "primaryPersonFIFAId",
+    "proximityScore",
+    "queriedDateOfBirth",
+    "queriedHash",
+    "region",
+    "registrationDate",
+    "registrationNature",
+    "registrations",
+    "requestedPersonRegistrationContext",
+    "results",
+    "secondaryOrganisationFIFAId",
+    "secondaryPersonFIFAId",
+    "shortName",
+    "status",
+    "statusCode",
+    "success",
+    "supportedDiscipline",
+    "systemId",
+    "teamOfficialRegistrations",
+    "teamOfficialRole",
+    "totalHits",
+    "town",
+    "trustedOrganisationsFIFAIds",
+    "type",
+    "uniqueFifaId",
+    "value",
+    "webAddress",
+    "width"
+  ],
+  "enums": {
+    "clubTrainingCategory": [
+      "Category1",
+      "Category2",
+      "Category3",
+      "Category4"
+    ],
+    "discipline": [
+      "BeachSoccer",
+      "Football",
+      "Futsal"
+    ],
+    "gender": [
+      "female",
+      "male"
+    ],
+    "groundNature": [
+      "grass",
+      "hard pitch",
+      "turf",
+      "turf1star",
+      "turf2star",
+      "unknown"
+    ],
+    "level": [
+      "Amateur",
+      "Pro"
+    ],
+    "matchOfficialRole": [
+      "AVAR",
+      "Delegate",
+      "Observer",
+      "Other",
+      "Referee",
+      "RefereeAssistant",
+      "VAR"
+    ],
+    "nationalIdentifierNature": [
+      "BirthCertificate",
+      "ContinentalSystemID",
+      "NationalSystemID",
+      "PassportNumber",
+      "PersonalID",
+      "SocialSecurityNumber",
+      "TaxID"
+    ],
+    "organisationNature": [
+      "Club",
+      "College",
+      "Confederation",
+      "Grassroot Programme",
+      "MA Academy",
+      "NationalAssociation",
+      "Other",
+      "Private Academy",
+      "RegionalAssociation",
+      "School",
+      "Team",
+      "University",
+      "WorldFederation"
+    ],
+    "organisationOfficialRole": [
+      "BoardChairman",
+      "BoardMember",
+      "GeneralSecretary",
+      "MediaOfficer",
+      "Other",
+      "Owner",
+      "President",
+      "SportsDirector",
+      "TechnicalDirector",
+      "VicePresident"
+    ],
+    "registrationNature": [
+      "Loan",
+      "Registration"
+    ],
+    "status": [
+      "active",
+      "inactive",
+      "pending"
+    ],
+    "teamOfficialRole": [
+      "AssistantCoach",
+      "Coach",
+      "GoalkeeperCoach",
+      "Other",
+      "PhysicalTrainer",
+      "Physiotherapist",
+      "TeamDoctor"
+    ]
+  }
+}

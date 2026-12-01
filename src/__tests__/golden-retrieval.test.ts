@@ -1194,6 +1194,11 @@ describe("golden retrieval evals", () => {
       expected: ["`trimp`", "The TRIMP sum from the past 7 days.", "`acwr`"],
     },
     {
+      id: "fifa-connect-id-fifa-id-format",
+      args: { query: "FIFA ID format control digit", provider: "fifa-connect-id", max_results: 3 },
+      expected: ["`fc:FIFAIdentifier`", "[0123456789ABCDEFGHIJKLMNPQRSTU]", "control digit"],
+    },
+    {
       id: "vald-forcedecks-tests-by-modified-date",
       args: { query: "ForceDecks test summaries ModifiedFromUtc TenantId", provider: "vald", max_results: 3 },
       expected: ["VALD ForceDecks: `GET /tests`", "`ModifiedFromUtc`", "`GetCursorPagedTestsResponse`"],
@@ -1301,6 +1306,11 @@ describe("golden retrieval evals", () => {
       query: "Firstbeat",
       provider: "firstbeat",
       expected: ["**Display name:** Firstbeat Sports", "**Indexed:** yes", "firstbeat-sports"],
+    },
+    {
+      query: "FIFA Connect",
+      provider: "fifa-connect-id",
+      expected: ["**Display name:** FIFA Connect ID", "**Indexed:** yes", "fifa-id"],
     },
     {
       query: "Hawkin",
