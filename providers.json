@@ -621,6 +621,40 @@
         }
       ],
       "last_crawled": "2026-11-30"
+    },
+    "polar-team-pro": {
+      "description": "Team heart-rate and GPS sensors (Polar Team Pro system); TeamPro API for a team's roster, sport profiles, team training sessions and each player's session summaries, zones and time series samples",
+      "display_name": "Polar Team Pro",
+      "aliases": [
+        "polar",
+        "polar-teampro",
+        "teampro",
+        "polar-team-pro-api",
+        "teampro-api"
+      ],
+      "access_level": "public-api-docs",
+      "licence_status": "The TeamPro API documentation page is public and needs no login (checked 2026-11-30). Its licence link goes to the Polar API Limited License Agreement (latest update 22 August 2025), which governs use of the API and grants no licence to republish the documentation; the docs here are fact tables written from the page. Polar publishes no OpenAPI file. Data access needs an OAuth2 client registered at admin.polaraccesslink.com and a team coach's authorisation (scope team_read).",
+      "public_safety_notes": "The API returns personal and health data about a team's players (names, heart rate, RR intervals, RMSSD, training and recovery loads, fat, carbohydrate and protein percentages, GPS location samples). Document field names and types only; never include athlete payloads or sample values, including the page's own example values. Endpoint and field claims are validated in CI against data/provider-truth/polar-team-pro.openapi.json, which scripts/gen_slate_truth.py derives from the public page.",
+      "version": "TeamPro API v1.1.0",
+      "package": null,
+      "sources": [
+        {
+          "url": "https://www.polar.com/teampro-api/",
+          "type": "curated",
+          "note": "TeamPro API v1.1.0 documentation page (a Slate rendering of an OpenAPI document; no spec file is served). Access, endpoint, data-model and identity docs written from it on 2026-11-30."
+        },
+        {
+          "url": "https://www.polar.com/en/legal/polar-api-agreement",
+          "type": "curated",
+          "note": "Polar API Limited License Agreement, latest update 22 August 2025: terms, data controller roles, and the statement that AccessLink and the Team Pro API are separate APIs. Read 2026-11-30."
+        },
+        {
+          "url": "https://www.polar.com/en/developers",
+          "type": "curated",
+          "note": "Polar developers page: the Team Pro API provides data from the Polar Team Pro system. Read 2026-11-30."
+        }
+      ],
+      "last_crawled": "2026-11-30"
     }
   },
   "not_indexed": {

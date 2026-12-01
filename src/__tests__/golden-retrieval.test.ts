@@ -1203,6 +1203,11 @@ describe("golden retrieval evals", () => {
       args: { query: "ForceDecks test summaries ModifiedFromUtc TenantId", provider: "vald", max_results: 3 },
       expected: ["VALD ForceDecks: `GET /tests`", "`ModifiedFromUtc`", "`GetCursorPagedTestsResponse`"],
     },
+    {
+      id: "polar-team-pro-player-session-samples",
+      args: { query: "Polar Team Pro player training session samples rr_intervals", provider: "polar-team-pro", max_results: 3 },
+      expected: ["`GET /v1/training_sessions/{player_session_id}`", "`forward_acceleration`", "`rr_intervals`"],
+    },
   ])("answers $id from sourced docs", ({ args, expected, expectedProvider }) => {
     const result = searchDocs(db, args);
     const text = result.content[0].text;
@@ -1308,6 +1313,11 @@ describe("golden retrieval evals", () => {
       expected: ["**Display name:** Firstbeat Sports", "**Indexed:** yes", "firstbeat-sports"],
     },
     {
+      query: "TeamPro",
+      provider: "polar-team-pro",
+      expected: ["**Display name:** Polar Team Pro", "**Indexed:** yes", "polar-teampro"],
+    },
+    {
       query: "Hawkin",
       provider: "hawkin-dynamics",
       expected: ["**Display name:** Hawkin Dynamics", "**Indexed:** yes", "hawkin"],
@@ -1400,6 +1410,12 @@ describe("golden retrieval evals", () => {
       topic: "usage limits daily quota",
       expectedProvider: "firstbeat",
       expected: ["5000 requests / day", "ThrottledException"],
+    },
+    {
+      provider: "Polar Team Pro",
+      topic: "rate limit burst bucket",
+      expectedProvider: "polar-team-pro",
+      expected: ["burst bucket", "TOO_MANY_REQUESTS"],
     },
   ])("gets provider docs for $provider", ({ provider, topic, expectedProvider, expected }) => {
     const result = getProviderDocs(db, { provider, topic, max_results: 5 });

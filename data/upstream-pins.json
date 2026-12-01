@@ -236,6 +236,21 @@
       "note": "cited by docs/skillcorner/api-access.md in PR #131, which is not merged into this branch yet; pinned ahead of it",
       "kind": "html",
       "sha256": "c8dd85e688e01b993d0c213a5399ee0f4d7d620d224fd95d2c1653b39cba6ae8"
+    },
+    {
+      "url": "https://www.polar.com/en/developers",
+      "kind": "html",
+      "sha256": "987cad42efaca3139326e3c231ea97fbe8985ae8c4814f1227c622a18d5937a4"
+    },
+    {
+      "url": "https://www.polar.com/en/legal/polar-api-agreement",
+      "docs": [
+        "docs/polar-team-pro/api-access.md",
+        "docs/polar-team-pro/data-provenance.md"
+      ],
+      "note": "cited in the body of the Polar Team Pro docs (terms, data controller roles, AccessLink vs Team Pro API), not as a source_url",
+      "kind": "html",
+      "sha256": "395817eebceb8d0643c1e0ee177da9e054cfc991d2b17610d26df46b6939b69e"
     }
   ]
 }
