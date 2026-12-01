@@ -1194,6 +1194,11 @@ describe("golden retrieval evals", () => {
       expected: ["`trimp`", "The TRIMP sum from the past 7 days.", "`acwr`"],
     },
     {
+      id: "kitman-labs-injury-endpoints",
+      args: { query: "Kitman Labs injuries endpoint athlete_id", provider: "kitman-labs", max_results: 3 },
+      expected: ["/api/external/organisations/{organisation_id}/athlete_users/{athlete_id}/injuries", "List injuries"],
+    },
+    {
       id: "vald-forcedecks-tests-by-modified-date",
       args: { query: "ForceDecks test summaries ModifiedFromUtc TenantId", provider: "vald", max_results: 3 },
       expected: ["VALD ForceDecks: `GET /tests`", "`ModifiedFromUtc`", "`GetCursorPagedTestsResponse`"],
@@ -1316,6 +1321,11 @@ describe("golden retrieval evals", () => {
       query: "Hawkin",
       provider: "hawkin-dynamics",
       expected: ["**Display name:** Hawkin Dynamics", "**Indexed:** yes", "hawkin"],
+    },
+    {
+      query: "Kitman",
+      provider: "kitman-labs",
+      expected: ["**Display name:** Kitman Labs", "**Indexed:** yes", "kitman"],
     },
     {
       query: "ForceDecks",
