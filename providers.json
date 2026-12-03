@@ -368,6 +368,22 @@
       ],
       "last_crawled": null
     },
+    "sofascore": {
+      "description": "Consumer-facing football scores, fixtures, teams, competitions, player profiles, statistics, and algorithmic Sofascore Ratings",
+      "display_name": "Sofascore",
+      "aliases": ["sofa-score"],
+      "access_level": "public-web",
+      "licence_status": "No official public developer API or open-data licence (checked 2026-12-03). Sofascore states it does not share data sources via public API endpoints due to agreements with upstream data providers; verify Sofascore terms before reuse.",
+      "public_safety_notes": "Public help-centre facts, identity surfaces, and dated HTTP access observations only. Do not include raw scraped payloads, betting/odds content, or recipes to bypass server blocks. Unofficial web endpoints can change without notice.",
+      "version": null,
+      "package": null,
+      "sources": [
+        { "url": "https://sofascore.helpscoutdocs.com/article/129-sports-data-api-availability", "type": "curated", "note": "Official Sofascore FAQ confirming no public developer API endpoints and pointing media sites to official widgets; checked 2026-12-03." },
+        { "url": "https://sofascore.helpscoutdocs.com/article/50-sofascore-statistical-ratings-explained", "type": "curated", "note": "Official Sofascore explanation of the algorithmic Sofascore Rating across five action categories; checked 2026-12-03." },
+        { "url": "https://sofascore.helpscoutdocs.com/article/176-player-stats-and-ratings-availability", "type": "curated", "note": "Official Sofascore note on delayed or missing player stats/ratings depending on upstream data providers and video coverage; checked 2026-12-03." }
+      ],
+      "last_crawled": "2026-12-03"
+    },
     "fmdb-pro": {
       "description": "Sports Interactive commercial football database API for clubs, players, people, competitions, geography, values, appearances, and GBE-related fields",
       "display_name": "FMDB Pro",
@@ -450,7 +466,7 @@
     "soccerdata": {
       "description": "Python library for scraping football data from popular websites",
       "display_name": "soccerdata",
-      "aliases": ["soccer-data", "sofascore", "sofa-score"],
+      "aliases": ["soccer-data"],
       "access_level": "open-source",
       "licence_status": "Open-source library documentation; upstream site terms vary.",
       "public_safety_notes": "Describe supported public sources and avoid private scraper state.",

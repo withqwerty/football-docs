@@ -166,7 +166,7 @@ reconnect football-docs).
 | `forget_paper` | Remove one paper from your library. |
 | `purge_cache` | Delete your whole paper library (needs `confirm: true`). |
 
-Provider filters use the indexed provider keys shown by `list_providers`, but common aliases are accepted. Examples: `fbref`, `understat`, `ClubElo`, `football-data.co.uk`, and `engsoccerdata` search `free-sources`; `Sofascore` searches `soccerdata`; `ESPN`, `ESPN FC`, and `espn-soccer` search `espn`; `FPL` and `Fantasy Premier League` search `fantasy-premier-league`; `FMDB` searches `fmdb-pro`; `Transfer Room` searches `transferroom`; `Hudl Wyscout` searches `wyscout`; `Stats Perform` / `Opta F24` / `WhoScored` search `opta`; `Metrica`, `Sportec` / `DFL`, and `TRACAB` search `databallpy`; `Second Spectrum` searches `kloppy`; `Hawk-Eye`, `SciSports`, `Signality`, `Respovision`, `GradientSports` and `OptaVision` search `fast-forward`; `unravel` searches `unravelsports`; `SportRadar API` / `Soccer Extended` search `sportradar`; `Sonra` / `Apex` search `statsports`; `OpenField` / `Catapult Connect` search `catapult`; `Hawkin` searches `hawkin-dynamics`; `ForceDecks` / `NordBord` / `ForceFrame` search `vald`; `Polar` / `TeamPro` search `polar-team-pro`; `Smartabase` searches `teamworks-ams`; `The Sports DB` / `TSDB` search `thesportsdb`; `StatsBomb Open Data` searches `statsbomb`; `Sportscode` / `Sportscode XML` search `hudl-sportscode`.
+Provider filters use the indexed provider keys shown by `list_providers`, but common aliases are accepted. Examples: `fbref`, `understat`, `ClubElo`, `football-data.co.uk`, and `engsoccerdata` search `free-sources`; `sofa-score` searches `sofascore`; `ESPN`, `ESPN FC`, and `espn-soccer` search `espn`; `FPL` and `Fantasy Premier League` search `fantasy-premier-league`; `FMDB` searches `fmdb-pro`; `Transfer Room` searches `transferroom`; `Hudl Wyscout` searches `wyscout`; `Stats Perform` / `Opta F24` / `WhoScored` search `opta`; `Metrica`, `Sportec` / `DFL`, and `TRACAB` search `databallpy`; `Second Spectrum` searches `kloppy`; `Hawk-Eye`, `SciSports`, `Signality`, `Respovision`, `GradientSports` and `OptaVision` search `fast-forward`; `unravel` searches `unravelsports`; `SportRadar API` / `Soccer Extended` search `sportradar`; `Sonra` / `Apex` search `statsports`; `OpenField` / `Catapult Connect` search `catapult`; `Hawkin` searches `hawkin-dynamics`; `ForceDecks` / `NordBord` / `ForceFrame` search `vald`; `Polar` / `TeamPro` search `polar-team-pro`; `Smartabase` searches `teamworks-ams`; `The Sports DB` / `TSDB` search `thesportsdb`; `StatsBomb Open Data` searches `statsbomb`; `Sportscode` / `Sportscode XML` search `hudl-sportscode`.
 
 ## How the index stays current
 
@@ -375,6 +375,7 @@ metrics:sources` re-checks every card quote against its live source.
 | FIFA Football Language | 105 | overview, in-possession, out-of-possession, in-contest, goalkeeping, possession-outcomes, efi-metrics, data-provenance |
 | TheSportsDB | 20 | api-access, api-endpoints, livescore, identity-surfaces, data-provenance |
 | FotMob | 5 | identity-surfaces, data-provenance |
+| Sofascore | 13 | api-access, identity-surfaces, data-provenance |
 | Soccerdonna | 5 | identity-surfaces, data-provenance |
 | Transfermarkt | 10 | identity-surfaces, data-provenance, transfermarkt-datasets |
 | STATSports | 71 | api-access, api-endpoints, data-model, drill-kpi-metrics (all 319 DrillKpiV7 fields), identity-surfaces, data-provenance |
@@ -387,7 +388,7 @@ metrics:sources` re-checks every card quote against its live source.
 | Catapult | 148 | api-access, api-endpoints, data-model, sensor-events-efforts, parameters (144 athlete threshold slugs), identity-surfaces, data-provenance |
 | Metric cards | 101 | xg, npxg, xg_assisted, xa, ppda, progressive_passes, progressive_carries, xt, vaep, field_tilt, pass_completion; see [Metric cards](#metric-cards) |
 
-**4,233 searchable chunks** across 40 providers and tools (the metric cards count as one).
+**4,246 searchable chunks** across 41 providers and tools (the metric cards count as one).
 
 STATSports, Firstbeat, Hawkin Dynamics, VALD, Polar and Catapult sell wearables and testing devices.
 Their APIs return a customer's own athlete data, which includes personal and health
