@@ -499,28 +499,26 @@ describe("golden retrieval evals", () => {
       ],
     },
     {
-      id: "sofascore-soccerdata-alias",
+      id: "sofascore-provider-docs",
       args: {
-        query: "Sofascore match summary public API schedule teams score status",
+        query: "Sofascore official API policy HTTP 403 unofficial endpoints uniqueTournament",
         provider: "Sofascore",
         max_results: 5,
       },
-      expectedProvider: "soccerdata",
-      expected: ["Sofascore (soccerdata)", "**Provider:** soccerdata", "sd.Sofascore", "read_schedule"],
+      expectedProvider: "sofascore",
+      expected: ["**Provider:** sofascore", "HTTP 403", "uniqueTournament"],
     },
     {
-      // Previously asserted a raw Sofascore status/payload taxonomy that the
-      // soccerdata reader never exposes. That section was fabricated and has
-      // been removed, so this now pins the reader's real surface instead.
+      // Pins the soccerdata Sofascore reader's real surface directly under soccerdata.
       id: "sofascore-reader-surface",
       args: {
         query: "Sofascore soccerdata reader league table schedule seasons",
-        provider: "Sofascore",
+        provider: "soccerdata",
         max_results: 5,
       },
       expectedProvider: "soccerdata",
       expected: [
-        "Sofascore (soccerdata)",
+        "**Provider:** soccerdata",
         "read_leagues()",
         "read_seasons()",
         "read_league_table()",
@@ -1315,7 +1313,9 @@ describe("golden retrieval evals", () => {
     expect(text).toContain("event-types (6)");
     expect(text).toContain("aliases: statsperform, stats-perform, opta-f24, whoscored, who-scored");
     expect(text).toContain("**soccerdata** (40 chunks)");
-    expect(text).toContain("aliases: soccer-data, sofascore, sofa-score");
+    expect(text).toContain("aliases: soccer-data");
+    expect(text).toContain("**sofascore** (13 chunks)");
+    expect(text).toContain("aliases: sofa-score");
     expect(text).toContain("**espn** (21 chunks)");
     expect(text).toContain("aliases: espn-soccer, espn-fc");
     expect(text).toContain("**databallpy** (63 chunks)");
@@ -1612,37 +1612,33 @@ describe("golden retrieval evals", () => {
     expect(text).toContain("request_update");
   });
 
-  it("compares ESPN endpoint notes with the soccerdata Sofascore reader", () => {
+  it("compares ESPN endpoint notes with Sofascore access and identity docs", () => {
     const result = compareProviders(db, {
-      topic: "public API match summary schedule team scores lineups",
+      topic: "public API match schedule team scores lineups",
       providers: ["Sofascore", "ESPN"],
     });
     const text = result.content[0].text;
 
     expect(result.isError).toBeUndefined();
     expect(text).toContain("across 2 provider(s)");
-    expect(text).toContain("## soccerdata");
-    expect(text).toContain("Sofascore (sd.Sofascore)");
+    expect(text).toContain("## sofascore");
+    expect(text).toContain("official developer API");
     expect(text).toContain("## espn");
     expect(text).toContain("site.api.espn.com");
     expect(text).not.toContain("No matching docs found for requested provider(s): sofascore");
     expect(text).not.toContain("No matching docs found for requested provider(s): espn");
   });
 
-  // This case used to assert a Sofascore status taxonomy that soccerdata does not
-  // expose - fabricated content the test was holding in place. It now checks the
-  // routing behaviour it was really for, against the reader's documented surface.
-  it("routes match-status comparisons to soccerdata and free-sources", () => {
+  it("routes match-surface comparisons to sofascore and free-sources", () => {
     const result = compareProviders(db, {
-      topic: "match summary schedule scores league table season",
+      topic: "match schedule scores league table season",
       providers: ["Sofascore", "FBref", "Understat"],
     });
     const text = result.content[0].text;
 
     expect(result.isError).toBeUndefined();
     expect(text).toContain("across 2 provider(s)");
-    expect(text).toContain("## soccerdata");
-    expect(text).toContain("read_schedule()");
+    expect(text).toContain("## sofascore");
     expect(text).toContain("## free-sources");
   });
 
