@@ -157,43 +157,58 @@ export function createFootballDocsServer(): McpServer {
     version: PKG_VERSION,
   });
 
-  server.tool(
+  server.registerTool(
     SEARCH_DOCS.name,
-    SEARCH_DOCS.description,
-    SEARCH_DOCS.inputShape,
-    SEARCH_DOCS.annotations,
+    {
+      title: SEARCH_DOCS.title,
+      description: SEARCH_DOCS.description,
+      inputSchema: SEARCH_DOCS.inputShape,
+      annotations: SEARCH_DOCS.annotations,
+    },
     async (args) => install.wrap(() => withDocsDb((db) => searchDocs(db, args))),
   );
 
-  server.tool(
+  server.registerTool(
     RESOLVE_PROVIDER_ID.name,
-    RESOLVE_PROVIDER_ID.description,
-    RESOLVE_PROVIDER_ID.inputShape,
-    RESOLVE_PROVIDER_ID.annotations,
+    {
+      title: RESOLVE_PROVIDER_ID.title,
+      description: RESOLVE_PROVIDER_ID.description,
+      inputSchema: RESOLVE_PROVIDER_ID.inputShape,
+      annotations: RESOLVE_PROVIDER_ID.annotations,
+    },
     async (args) => install.wrap(() => withDocsDb((db) => resolveProviderId(db, args))),
   );
 
-  server.tool(
+  server.registerTool(
     GET_PROVIDER_DOCS.name,
-    GET_PROVIDER_DOCS.description,
-    GET_PROVIDER_DOCS.inputShape,
-    GET_PROVIDER_DOCS.annotations,
+    {
+      title: GET_PROVIDER_DOCS.title,
+      description: GET_PROVIDER_DOCS.description,
+      inputSchema: GET_PROVIDER_DOCS.inputShape,
+      annotations: GET_PROVIDER_DOCS.annotations,
+    },
     async (args) => install.wrap(() => withDocsDb((db) => getProviderDocs(db, args))),
   );
 
-  server.tool(
+  server.registerTool(
     LIST_PROVIDERS.name,
-    LIST_PROVIDERS.description,
-    LIST_PROVIDERS.inputShape,
-    LIST_PROVIDERS.annotations,
+    {
+      title: LIST_PROVIDERS.title,
+      description: LIST_PROVIDERS.description,
+      inputSchema: LIST_PROVIDERS.inputShape,
+      annotations: LIST_PROVIDERS.annotations,
+    },
     async () => install.wrap(() => withDocsDb((db) => listProviders(db, { source: currentSelection().source }))),
   );
 
-  server.tool(
+  server.registerTool(
     COMPARE_PROVIDERS.name,
-    COMPARE_PROVIDERS.description,
-    COMPARE_PROVIDERS.inputShape,
-    COMPARE_PROVIDERS.annotations,
+    {
+      title: COMPARE_PROVIDERS.title,
+      description: COMPARE_PROVIDERS.description,
+      inputSchema: COMPARE_PROVIDERS.inputShape,
+      annotations: COMPARE_PROVIDERS.annotations,
+    },
     async (args) => install.wrap(() => withDocsDb((db) => compareProviders(db, args))),
   );
 
@@ -226,19 +241,25 @@ export function createFootballDocsServer(): McpServer {
     async (args) => install.wrap(() => withQueueDb((db) => requestUpdate(db, args))),
   );
 
-  server.tool(
+  server.registerTool(
     GET_METRIC.name,
-    GET_METRIC.description,
-    GET_METRIC.inputShape,
-    GET_METRIC.annotations,
+    {
+      title: GET_METRIC.title,
+      description: GET_METRIC.description,
+      inputSchema: GET_METRIC.inputShape,
+      annotations: GET_METRIC.annotations,
+    },
     async (args) => install.wrap(() => withDocsDb((db) => getMetric(db, args))),
   );
 
-  server.tool(
+  server.registerTool(
     LIST_METRICS.name,
-    LIST_METRICS.description,
-    LIST_METRICS.inputShape,
-    LIST_METRICS.annotations,
+    {
+      title: LIST_METRICS.title,
+      description: LIST_METRICS.description,
+      inputSchema: LIST_METRICS.inputShape,
+      annotations: LIST_METRICS.annotations,
+    },
     async () => install.wrap(() => withDocsDb((db) => listMetrics(db))),
   );
 

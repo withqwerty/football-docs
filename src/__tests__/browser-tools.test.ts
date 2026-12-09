@@ -4,7 +4,13 @@ import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 import sqlite3InitModule from "@sqlite.org/sqlite-wasm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { createFootballDocs, type FootballDocs, type ModelContextLike, registerTools } from "../browser/webmcp.js";
+import {
+  type AgentCall,
+  createFootballDocs,
+  type FootballDocs,
+  type ModelContextLike,
+  registerTools,
+} from "../browser/webmcp.js";
 import { DOCS_TOOL_SPECS } from "../docs-tool-specs.js";
 import { getMetric, listMetrics } from "../metrics.js";
 import { type Database, openDatabase } from "../sqlite.js";
@@ -73,6 +79,15 @@ describe("football-docs in the browser", () => {
   it("offers every read-only docs tool, with the server's names and descriptions", () => {
     expect(docs.tools.map((tool) => tool.name)).toEqual(DOCS_TOOL_SPECS.map((spec) => spec.name));
     expect(docs.tools.map((tool) => tool.description)).toEqual(DOCS_TOOL_SPECS.map((spec) => spec.description));
+    expect(docs.tools.map((tool) => tool.title)).toEqual([
+      "Search the docs",
+      "Find a provider",
+      "Read a provider's docs",
+      "List providers",
+      "Compare providers",
+      "Read a metric card",
+      "List metric cards",
+    ]);
     for (const tool of docs.tools) expect(TOOL_NAMES).toContain(tool.name);
     expect(new Set(CASES.map((c) => c.name))).toEqual(new Set(docs.tools.map((tool) => tool.name)));
   });
@@ -82,7 +97,11 @@ describe("football-docs in the browser", () => {
     expect(search?.inputSchema).toMatchObject({
       type: "object",
       required: ["query"],
-      properties: { query: { type: "string" }, provider: { type: "string" }, max_results: { type: "number", default: 10 } },
+      properties: {
+        query: { type: "string", title: "Search for" },
+        provider: { type: "string", title: "Provider" },
+        max_results: { type: "number", default: 10, title: "Results" },
+      },
     });
   });
 
@@ -108,9 +127,13 @@ describe("football-docs in the browser", () => {
         return indexBytes;
       },
     });
-    await expect(counting.call("search_docs", {})).rejects.toThrow(/search_docs/);
-    await expect(counting.call("search_docs", { query: 7 })).rejects.toThrow(/query/);
-    await expect(counting.call("request_update", {})).rejects.toThrow(/unknown tool/);
+    await expect(counting.call("search_docs", {})).rejects.toThrow(/^search_docs did not run: query is required\.\n\nCall it again with these fields:\n- query \(string, required\): Search query\./);
+    await expect(counting.call("search_docs", { query: 7 })).rejects.toThrow(/query is not valid \(.*expected string/);
+    await expect(counting.call("compare_providers", { topic: "xG", providers: "opta" })).rejects.toThrow(
+      /providers is not valid[\s\S]*- providers \(list of strings, optional\)/,
+    );
+    await expect(counting.call("get_metric", "ppda")).rejects.toThrow(/the input must be an object of named fields/);
+    await expect(counting.call("request_update", {})).rejects.toThrow(/There is no tool request_update\. The tools are: search_docs, /);
     expect(loads).toBe(0);
   });
 
@@ -128,19 +151,27 @@ describe("football-docs in the browser", () => {
     await expect(flaky.call("list_metrics")).resolves.toContain("ppda");
   });
 
-  it("registers every tool with WebMCP, and each runs through execute()", async () => {
+  it("registers every tool with WebMCP, with its title, and each runs through execute()", async () => {
     const registered: Array<Parameters<ModelContextLike["registerTool"]>> = [];
     const context: ModelContextLike = { registerTool: (tool, options) => void registered.push([tool, options]) };
     const controller = new AbortController();
+    const calls: AgentCall[] = [];
 
-    await registerTools(context, docs, controller.signal);
+    await registerTools(context, docs, { signal: controller.signal, onCall: (call) => calls.push(call) });
 
     expect(registered.map(([tool]) => tool.name)).toEqual(docs.tools.map((tool) => tool.name));
     for (const [tool, options] of registered) {
+      expect(tool.title).toBe(docs.tools.find((t) => t.name === tool.name)?.title);
       expect(tool.annotations).toEqual({ readOnlyHint: true });
       expect(options?.signal).toBe(controller.signal);
     }
     const metric = registered.find(([tool]) => tool.name === "get_metric")?.[0];
-    await expect(metric?.execute({ id: "ppda" })).resolves.toContain("PPDA");
+    const answer = await metric?.execute({ id: "ppda" });
+    expect(answer).toContain("PPDA");
+
+    // The page hears about the agent's call, with the same result the agent gets.
+    expect(calls).toHaveLength(1);
+    expect(calls[0]).toMatchObject({ name: "get_metric", input: { id: "ppda" } });
+    await expect(calls[0].result).resolves.toBe(answer);
   });
 });

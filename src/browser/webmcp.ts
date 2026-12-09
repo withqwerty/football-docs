@@ -50,6 +50,8 @@ const TOOLS: Array<{ spec: DocsToolSpec; run: Handler }> = [
 
 export type BrowserTool = {
   name: string;
+  /** For people: the label a browser or page shows. */
+  title: string;
   description: string;
   /** JSON Schema for the input, as WebMCP and MCP clients expect. */
   inputSchema: Record<string, unknown>;
@@ -70,6 +72,9 @@ export type FootballDocs = {
   /** Runs a tool. Resolves to the text an MCP client would see; rejects on bad input or a tool error. */
   call(name: string, input?: unknown): Promise<string>;
 };
+
+/** A call from the browser's agent, so the page can show it (WebMCP: keep the page in step with the agent). */
+export type AgentCall = { name: string; input: unknown; result: Promise<string> };
 
 /** The subset of WebMCP's ModelContext this module uses. */
 export type ModelContextLike = {
@@ -106,23 +111,25 @@ export function createFootballDocs(options: FootballDocsOptions = {}): FootballD
     return opening;
   };
 
+  const tools: BrowserTool[] = TOOLS.map(({ spec }) => ({
+    name: spec.name,
+    title: spec.title,
+    description: spec.description,
+    inputSchema: z.toJSONSchema(z.object(spec.inputShape), { io: "input" }) as Record<string, unknown>,
+    annotations: { readOnlyHint: true },
+  }));
   const byName = new Map(
-    TOOLS.map(({ spec, run }) => [spec.name, { input: z.object(spec.inputShape), run }] as const),
+    TOOLS.map(({ spec, run }, index) => [spec.name, { input: z.object(spec.inputShape), run, tool: tools[index] }] as const),
   );
 
   return {
-    tools: TOOLS.map(({ spec }) => ({
-      name: spec.name,
-      description: spec.description,
-      inputSchema: z.toJSONSchema(z.object(spec.inputShape), { io: "input" }) as Record<string, unknown>,
-      annotations: { readOnlyHint: true },
-    })),
+    tools,
 
     async call(name, input) {
       const tool = byName.get(name);
-      if (!tool) throw new Error(`unknown tool ${name}`);
+      if (!tool) throw new Error(`There is no tool ${name}. The tools are: ${tools.map((t) => t.name).join(", ")}.`);
       const parsed = tool.input.safeParse(input ?? {});
-      if (!parsed.success) throw new Error(`${name}: ${z.prettifyError(parsed.error)}`);
+      if (!parsed.success) throw new Error(inputError(tool.tool, input, parsed.error));
       const response = tool.run(await database(), parsed.data as never);
       const text = response.content.map((part) => part.text).join("\n");
       if (response.isError) throw new Error(text);
@@ -131,15 +138,57 @@ export function createFootballDocs(options: FootballDocsOptions = {}): FootballD
   };
 }
 
-/** Registers every tool with WebMCP. Abort the signal to unregister them. */
+type JsonSchemaField = { type?: string; description?: string; items?: { type?: string } };
+
+/**
+ * An input error an agent can act on: what is wrong with which field, then
+ * every field with its type and description, so it can correct the call.
+ */
+export function inputError(tool: BrowserTool, input: unknown, error: z.ZodError): string {
+  const given = input && typeof input === "object" ? (input as Record<string, unknown>) : {};
+  const problems = error.issues.map((issue) => {
+    const field = issue.path[0];
+    if (field === undefined) return "the input must be an object of named fields";
+    return field in given ? `${String(field)} is not valid (${issue.message})` : `${String(field)} is required`;
+  });
+  const schema = tool.inputSchema as { properties?: Record<string, JsonSchemaField>; required?: string[] };
+  const fields = Object.entries(schema.properties ?? {}).map(([field, spec]) => {
+    const type = spec.type === "array" ? `list of ${spec.items?.type ?? "value"}s` : (spec.type ?? "value");
+    const need = schema.required?.includes(field) ? "required" : "optional";
+    return `- ${field} (${type}, ${need}): ${spec.description ?? ""}`.trimEnd();
+  });
+  return [
+    `${tool.name} did not run: ${problems.join("; ")}.`,
+    fields.length ? `Call it again with these fields:\n${fields.join("\n")}` : "It takes no fields.",
+  ].join("\n\n");
+}
+
+export type RegisterOptions = {
+  /** Abort to unregister every tool. */
+  signal?: AbortSignal;
+  /** Called when the browser's agent runs a tool, so the page can show the call and its result. */
+  onCall?: (call: AgentCall) => void;
+};
+
+/** Registers every tool with WebMCP. */
 export async function registerTools(
   context: ModelContextLike,
   docs: FootballDocs,
-  signal?: AbortSignal,
+  options: RegisterOptions = {},
 ): Promise<void> {
   await Promise.all(
     docs.tools.map((tool) =>
-      context.registerTool({ ...tool, execute: (input) => docs.call(tool.name, input) }, { signal }),
+      context.registerTool(
+        {
+          ...tool,
+          execute: (input) => {
+            const result = docs.call(tool.name, input);
+            options.onCall?.({ name: tool.name, input, result });
+            return result;
+          },
+        },
+        { signal: options.signal },
+      ),
     ),
   );
 }
