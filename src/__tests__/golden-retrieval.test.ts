@@ -1286,14 +1286,14 @@ describe("golden retrieval evals", () => {
     const result = listProviders(db);
     const text = result.content[0].text;
 
-    expect(text).toContain("**statsbomb** (292 chunks)");
+    expect(text).toContain("**statsbomb** (298 chunks)");
     expect(text).toContain("charting-lineups (6)");
     expect(text).toContain("aliases: stats-bomb, statsbomb-open-data, statsbomb-open");
     expect(text).toContain("**wyscout** (165 chunks)");
     expect(text).toContain("api-endpoints (13)");
     expect(text).toContain("charting-analysis-metrics (7)");
     expect(text).toContain("aliases: hudl, hudl-wyscout");
-    expect(text).toContain("**sportmonks** (578 chunks)");
+    expect(text).toContain("**sportmonks** (577 chunks)");
     expect(text).toContain("charting-season-stories (7)");
     expect(text).toContain("**fmdb-pro** (39 chunks)");
     expect(text).toContain("aliases: fmdb");
@@ -1328,7 +1328,7 @@ describe("golden retrieval evals", () => {
     expect(text).toContain("event-derived-metrics (13)");
     expect(text).toContain("tracking-rendering (13)");
     expect(text).toContain("aliases: secondspectrum, second-spectrum");
-    expect(text).toContain("**sportradar** (482 chunks)");
+    expect(text).toContain("**sportradar** (507 chunks)");
     expect(text).toContain(
       "aliases: sport-radar, sportradar-api, soccer-extended, sportradar-soccer",
     );
@@ -1738,9 +1738,10 @@ describe("golden retrieval evals", () => {
     expect(text).toContain("/livescores/inplay");
     expect(text).toContain("/livescores/latest");
     expect(text).toContain("## sportradar");
-    // Sportradar's reference pages answer "event status" with the status table;
-    // the polling feeds themselves are checked by sportradar-live-polling-feeds.
-    expect(text).toContain("Sport Event Status");
+    // Sportradar answers "event status" with its sport_event_status model: the
+    // reference status table, or (since its 2026-12 guide rewrite) the match-status
+    // walkthrough. The polling feeds themselves are checked by sportradar-live-polling-feeds.
+    expect(text).toContain("`sport_event_status`");
   });
 
   it("compares event-timeline game state with live-score providers", () => {

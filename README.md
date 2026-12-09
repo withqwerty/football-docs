@@ -358,13 +358,13 @@ metrics:sources` re-checks every card quote against its live source.
 | Provider | Chunks | Categories |
 |----------|--------|------------|
 | fast-forward | 255 | overview, getting-started, data-model, coordinate-system, orientations, layouts, transformations, distributed-compute, api-reference, 12 provider format pages |
-| StatsBomb | 292 | event-types, data-model, coordinate-system, api-access, api-endpoints, live-data, charting-lineups, xg-model, iq-metrics, player/team stats, player-mapping, identity-surfaces, data-provenance |
+| StatsBomb | 298 | event-types, data-model, coordinate-system, api-access, api-endpoints, live-data, charting-lineups, xg-model, iq-metrics, player/team stats, player-mapping, identity-surfaces, data-provenance |
 | unravelsports | 202 | overview, installation, quickstart, concepts, graph converters, pressing intensity, formation detection, models, utils, american-football |
 | Wyscout | 165 | event-types, data-model, coordinate-system, api-access, api-endpoints, charting-analysis-metrics, glossary, identity-surfaces, data-provenance |
 | Hudl Sportscode | 45 | overview, xml-format, import-export, third-party-data, open-source-tools, identity-surfaces, data-provenance |
 | kloppy | 125 | data-model, usage, provider-mapping, tracking-rendering, event-derived-metrics |
 | floodlight | 144 | core data objects, io parsers (Tracab, DFL, Kinexon, Opta, SkillCorner, StatsBomb, StatsPerform, Second Spectrum), transforms, metrics, models, visualisation, guides |
-| SportMonks | 578 | full v3 endpoint reference (fixtures, livescores, leagues, seasons, states, types, statistics, brackets), syntax and includes, filtering, rate limits, error codes, changelog, plus curated event-types, data-model, api-access, charting-season-stories, identity-surfaces, data-provenance |
+| SportMonks | 577 | full v3 endpoint reference (fixtures, livescores, leagues, seasons, states, types, statistics, brackets), syntax and includes, filtering, rate limits, error codes, changelog, plus curated event-types, data-model, api-access, charting-season-stories, identity-surfaces, data-provenance |
 | databallpy | 63 | data-model, overview, usage |
 | mplsoccer | 65 | overview, pitch-types, visualizations |
 | Impect | 83 | overview, data-model, event-types, coordinate-system, concepts, kpi-definitions, identity-surfaces, data-provenance |
@@ -374,13 +374,13 @@ metrics:sources` re-checks every card quote against its live source.
 | TransferRoom | 45 | api-access, api-endpoints, charting-availability, data-model, identity-surfaces, data-provenance |
 | Opta | 73 | event-types, qualifiers, coordinate-system, api-access, charting-game-state, charting-lineups, charting-passmaps, charting-set-pieces, charting-shot-placement, identity-surfaces, data-provenance |
 | FMDB Pro | 39 | api-access, api-endpoints, data-model, identity-surfaces, data-provenance |
-| Sportradar | 482 | integration guide (API basics, coverage tiers, ID handling, match status, update frequencies, push, historical data), Soccer Extended v4 endpoint reference with data-point tables, FAQ, plus curated api-access, api-endpoints, data-model, charting-and-stories, integration-notes, data-provenance |
+| Sportradar | 507 | integration guide (API basics, coverage tiers, ID handling, match status, update frequencies, push, historical data), Soccer Extended v4 endpoint reference with data-point tables, FAQ, plus curated api-access, api-endpoints, data-model, charting-and-stories, integration-notes, data-provenance |
 | socceraction | 34 | SPADL format, VAEP, Expected Threat |
 | BeSoccer | 16 | api-access, api-endpoints, data-provenance |
 | Driblab | 34 | api-access, api-endpoints, data-model, data-provenance |
 | API-Football | 29 | api-access, data-model, identity-surfaces |
 | ESPN | 21 | api-access, scoreboard, match-summary, teams-and-standings, identity-and-coverage |
-| Fantasy Premier League | 42 | api-access, bootstrap-static, players, fixtures-and-gameweeks, managers-and-leagues, identity-and-ids, data-provenance |
+| Fantasy Premier League | 43 | api-access, bootstrap-static, players, fixtures-and-gameweeks, managers-and-leagues, identity-and-ids, data-provenance |
 | Reep | 35 | overview, identity-and-ids, download-duckdb-csv, api, data-provenance |
 | FIFA Connect ID | 62 | overview, identity-surfaces (FIFA ID format, merges, System IDs), registration-data, duplicates-and-merging, api-and-sdks, clearing-house-tms, release-history, data-provenance |
 | FIFA Football Language | 105 | overview, in-possession, out-of-possession, in-contest, goalkeeping, possession-outcomes, efi-metrics, data-provenance |
@@ -398,7 +398,7 @@ metrics:sources` re-checks every card quote against its live source.
 | Catapult | 148 | api-access, api-endpoints, data-model, sensor-events-efforts, parameters (144 athlete threshold slugs), identity-surfaces, data-provenance |
 | Metric cards | 101 | xg, npxg, xg_assisted, xa, ppda, progressive_passes, progressive_carries, xt, vaep, field_tilt, pass_completion; see [Metric cards](#metric-cards) |
 
-**4,236 searchable chunks** across 40 providers and tools (the metric cards count as one).
+**4,267 searchable chunks** across 40 providers and tools (the metric cards count as one).
 
 STATSports, Firstbeat, Hawkin Dynamics, VALD, Polar and Catapult sell wearables and testing devices.
 Their APIs return a customer's own athlete data, which includes personal and health
