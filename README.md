@@ -268,7 +268,7 @@ it asked.
 | arXiv | Search (title, abstract, authors); arXiv ID lookups with the paper's licence; the paper's HTML or PDF | One request every three seconds to the API; the tool waits its turn. |
 | SportRxiv | Search in a local copy of its OAI feed; preprint PDFs | The first search downloads the feed (under 1000 records); after a week, the next search asks only for changes. |
 | Crossref | DOI lookups that OpenAlex does not know | |
-| Wayback Machine | The earliest and latest snapshot of a web page; the archived copy when the live page fails | The tool never asks it to save a page. |
+| Wayback Machine | The earliest and latest snapshot of a web page; the archived copy when the live page fails | The tool never asks it to save a page. Requests wait about four seconds between them, because the Wayback Machine blocks clients that send more than about 15 a minute. |
 | The host of an open copy or web page | The text | Bot checks stop the tool. |
 
 ### Your library
@@ -339,7 +339,10 @@ For maintainers: cards are written in `metrics/cards/<id>.toml`.
 index for `get_metric`) and `docs/metric-cards/<id>.md` (for search); CI fails if they
 are out of date. `python3 -m pytest metrics/tests` checks every reference
 implementation against its card's test values. Before a release, `pnpm
-metrics:sources` re-checks every card quote against its live source.
+metrics:sources` re-checks every card quote against its live source. When a site
+answers with a bot check (The Analyst and Stats Perform do), the check reads the
+latest Wayback Machine copy instead and shows its date. A copy older than six
+months does not count. The MCP tools themselves still stop at a bot check.
 
 ## Example queries
 

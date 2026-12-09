@@ -6,7 +6,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { resetRateLimits } from "../papers/core.js";
 import { FORMAT, passageChars, resetZoteroRoutes } from "../papers/library.js";
 import { findQuote, normalise, passages, stripMarkdown } from "../papers/text.js";
-import { addLocalPaper, forgetPaper, getPaper, matchQuote, purgeCache, readPaper, searchPapers } from "../papers/tools.js";
+import { addLocalPaper, archivedCopyDate, forgetPaper, getPaper, matchQuote, purgeCache, readPaper, searchPapers } from "../papers/tools.js";
 import { samplePaper } from "./fixtures-pdf.js";
 import { options, type Route, text } from "./papers-helpers.js";
 
@@ -182,6 +182,40 @@ describe("match_quote", () => {
     ]);
     const out = text(await matchQuote({ source: url, quote: "It is inherently designed to capture a notion of ‘threat’" }, opts));
     expect(out).toMatch(/Result: normalised\./);
+  });
+
+  describe("at a bot check", () => {
+    const url = "https://theanalyst.example/articles/definitions";
+    const challenge = "<html><head><title>Just a moment...</title></head><body><script src='/cdn-cgi/challenge-platform/x.js'></script></body></html>";
+    const archived = `<html><head><title>Opta definitions</title></head><body><article><p>${"Intro text about definitions. ".repeat(20)}</p><p>A progressive carry moves the ball at least 10 metres towards the goal.</p></article></body></html>`;
+    const routes = (calls?: string[]) =>
+      options(
+        [
+          [`https://web.archive.org/web/1id_/${url}`, { status: 302, headers: { location: `https://web.archive.org/web/20250101000000id_/${url}` } }],
+          [`https://web.archive.org/web/3000id_/${url}`, { status: 302, headers: { location: `https://web.archive.org/web/20261024125648id_/${url}` } }],
+          [`https://web.archive.org/web/20261024125648id_/${url}`, { body: archived, headers: { "content-type": "text/html" } }],
+          [url, { status: 403, body: challenge, headers: { "cf-mitigated": "challenge" } }],
+        ],
+        calls,
+      );
+    const quote = "A progressive carry moves the ball at least 10 metres towards the goal.";
+
+    it("stops by default: the MCP tool never reads around a bot check", async () => {
+      const result = await matchQuote({ source: url, quote }, routes());
+      expect(result.isError).toBe(true);
+      expect(text(result)).toMatch(/bot check .*does not try to get past/);
+      expect(archivedCopyDate(text(result))).toBeNull();
+    });
+
+    it("checks the latest archived copy when archiveAtBotCheck is set, and names its date", async () => {
+      const calls: string[] = [];
+      const out = text(await matchQuote({ source: url, quote }, { ...routes(calls), web: { archiveAtBotCheck: true } }));
+      expect(out).toMatch(/Result: exact\./);
+      expect(out).toContain("**Archived copy:** 2026-10-24, read because theanalyst.example answered with a bot check");
+      expect(archivedCopyDate(out)).toBe("2026-10-24");
+      // One request to the live page; it is never retried.
+      expect(calls.filter((call) => call === `GET ${url}`)).toHaveLength(1);
+    });
   });
 
   it("says when a quote is not in the source", async () => {

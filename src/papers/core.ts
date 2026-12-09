@@ -181,16 +181,19 @@ const lastCallAt = new Map<string, number>();
 
 /**
  * arXiv asks for no more than one request every three seconds from one client.
+ * The Wayback Machine allows about 15 requests a minute; above that it answers
+ * 429 and then refuses connections from the address for a while.
  * Calls to a host with an interval wait their turn.
  */
 const MIN_INTERVAL_MS: Record<string, number> = {
   "export.arxiv.org": 3100,
   "oaipmh.arxiv.org": 3100,
+  "web.archive.org": 4100,
 };
 
 let queue: Promise<unknown> = Promise.resolve();
 
-async function waitForTurn(ctx: PaperContext, host: string): Promise<void> {
+export async function waitForTurn(ctx: PaperContext, host: string): Promise<void> {
   const interval = MIN_INTERVAL_MS[host];
   if (!interval) return;
   const turn = queue.then(async () => {

@@ -436,6 +436,21 @@ describe("get_web_source", () => {
     expect(out).toMatch(/karun\.in \(failed: HTTP 404\)/);
   });
 
+  it("spaces Wayback Machine requests about four seconds apart", async () => {
+    const waits: number[] = [];
+    let now = 1_000_000;
+    const opts = options([...waybackRoutes(XT), [XT, { body: XT_PAGE, headers: { "content-type": "text/html" } }]], [], {
+      now: () => now,
+      sleep: async (ms) => {
+        waits.push(ms);
+        now += ms;
+      },
+    });
+    await getWebSource({ url: XT }, opts);
+    // Two snapshot lookups: the second waits its turn. The live page does not wait.
+    expect(waits).toEqual([4100]);
+  });
+
   it("stops at a bot check and does not try to get past it", async () => {
     const calls: string[] = [];
     const challenge = "<html><head><title>Just a moment...</title></head><body><script src='/cdn-cgi/challenge-platform/x.js'></script></body></html>";
