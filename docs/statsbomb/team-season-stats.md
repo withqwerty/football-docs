@@ -2,7 +2,7 @@
 source_type: curated
 source_url: https://support.hudl.com/s/article/data-specifications
 archived_url: https://web.archive.org/web/20261130174448/https://support.hudl.com/s/article/data-specifications?language=en_US
-upstream_version: "4.0.0"
+upstream_version: "5.0.0"
 crawled_at: null
 ---
 
@@ -11,11 +11,12 @@ crawled_at: null
 Pre-computed per-team, per-competition-season metrics as found in
 StatsBomb-IQ. **Commercial API only** — not available in Open Data.
 
-- Endpoint: `GET https://data.statsbombservices.com/api/v4/competitions/{competition_id}/seasons/{season_id}/team-stats` (v4).
-  Note the host: Team Match Stats is on `data.statsbomb.com`.
+- Endpoint: `GET https://data.statsbomb.com/api/v5/competitions/{competition_id}/seasons/{season_id}/team-stats` (v5).
+  The v4.0.0 specification gave the host as `data.statsbombservices.com`.
 - Source: "StatsBomb API Season Team Stats Structure and Data Specification
-  v4.0.0" PDF (last updated 29 July 2026), linked from Hudl's data
-  specifications article.
+  v5.0.0" PDF (last updated 2 December 2026), linked from Hudl's data
+  specifications article. The new version was published under the same Drive file as the previous one; on
+  2026-12-09 the article still showed the previous version in the link label.
 - Response: JSON array, one object per team in the competition-season.
 
 This is the season analogue of `team-match-stats.md`. Most counting metrics
@@ -251,3 +252,20 @@ Added in v4.0.0. See `team-match-stats.md` for the match-level definitions.
 | `team_season_avg_team_possession_directness_in_transition` | double | The same, transitional possessions (`is_transition` = true) |
 
 Team Season Stats v4.0.0 has no aerial (HOPS) fields and no 360-minutes field.
+
+## Players bypassed
+
+Built on the per-event `players_bypassed` and `defenders_bypassed` fields (Events
+v12.0.0; see `event-types.md`), which come from broadcast tracking data and are
+only present for games with tracking data. They summarise what the team's
+completed passes and carries did to the opposition's defence. Added in v5.0.0. The three totals are per game; the four averages are per action.
+
+| Column | Type | Description |
+|---|---|---|
+| `team_season_total_players_bypassed_pg` | float | The sum of `players_bypassed` over the team's qualifying passes and carries, per game. Backward and sideways actions add 0 |
+| `team_season_total_defenders_bypassed_pg` | float | The sum of `defenders_bypassed` over the same actions, per game. Counts only the last 5 opposition field players plus the goalkeeper |
+| `team_season_total_players_bypassed_by_pass_pg` | float | The sum of `players_bypassed` over qualifying passes only, per game. Backward and sideways passes add 0 |
+| `team_season_players_bypassed_per_pass` | float | Average `players_bypassed` per qualifying pass by the team across the season. Backward and sideways passes score 0 but still count as passes |
+| `team_season_players_bypassed_per_forward_pass` | float | Average per qualifying forward pass; only forward passes are included |
+| `team_season_players_bypassed_per_ground_pass` | float | Average per qualifying ground pass; only passes with a Ground Pass height are included |
+| `team_season_players_bypassed_per_carry` | float | Average per qualifying carry. Carries that do not move the ball closer to the opponent's goal score 0 but still count as carries |

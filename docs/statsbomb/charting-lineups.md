@@ -22,7 +22,7 @@ formation and explicit lineup-change events.
 
 Open Data and the commercial API use the same conceptual split for these core
 entities. Open Data stores them as files; the commercial API exposes lineups via
-`/api/v5/lineups/{mid}` and events via `/api/v11/events/{mid}`.
+`/api/v5/lineups/{mid}` and events via `/api/v12/events/{mid}`.
 
 ## Building starters, bench, and formation
 
@@ -135,7 +135,7 @@ Differences from the open-data lineups to allow for:
 - The specification says Secondary Striker (position 25) "has been deprecated
   as a position for future matches".
 
-## What not to infer
+## What not to infer from lineups
 
 Keep these boundaries explicit:
 

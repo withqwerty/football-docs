@@ -2,7 +2,7 @@
 source_type: curated
 source_url: https://support.hudl.com/s/article/data-specifications
 archived_url: https://web.archive.org/web/20261130174448/https://support.hudl.com/s/article/data-specifications?language=en_US
-upstream_version: "4.0.0"
+upstream_version: "5.0.0"
 crawled_at: null
 ---
 
@@ -11,12 +11,12 @@ crawled_at: null
 Pre-computed per-team, per-match metrics as found in StatsBomb-IQ.
 **Commercial API only** — not available in Open Data.
 
-- Endpoint: `GET https://data.statsbomb.com/api/v4/matches/{match_id}/team-stats` (v4).
-  Note the host: Team Season Stats is on `data.statsbombservices.com`.
+- Endpoint: `GET https://data.statsbomb.com/api/v5/matches/{match_id}/team-stats` (v5).
 - Source: "StatsBomb API Match Team Stats Structure and Data Specification
-  v4.0.0" PDF (last updated 29 July 2026), linked from Hudl's data
-  specifications article. The v1.0.0 PDF printed the host as
-  `data.statsbom.com`; v4.0.0 prints it correctly.
+  v5.0.0" PDF (last updated 2 December 2026), linked from Hudl's data
+  specifications article. The new version was published under the same Drive file as the previous one; on
+  2026-12-09 the article still showed the previous version in the link label. The v1.0.0 PDF printed the host as
+  `data.statsbom.com`; v4.0.0 and v5.0.0 print it correctly.
 - Response: JSON array, one object per team in the match (includes the
   opposition's id/name on each row).
 
@@ -265,3 +265,20 @@ Added in v4.0.0. Built on the per-event `control_degree`, `is_transition` and
 
 `team_match_directness` (above) is a different, older metric: distance towards
 goal divided by total build-up distance, for shot-ending possessions only.
+
+## Players bypassed
+
+Built on the per-event `players_bypassed` and `defenders_bypassed` fields (Events
+v12.0.0; see `event-types.md`), which come from broadcast tracking data and are
+only present for games with tracking data. They summarise what the team's
+completed passes and carries did to the opposition's defence. Added in v5.0.0.
+
+| Column | Type | Description |
+|---|---|---|
+| `team_match_total_players_bypassed` | integer | The sum of `players_bypassed` over the team's qualifying passes and carries in the match. Backward and sideways actions add 0 |
+| `team_match_total_defenders_bypassed` | integer | The sum of `defenders_bypassed` over the same actions. Counts only the last 5 opposition field players plus the goalkeeper |
+| `team_match_total_players_bypassed_by_pass` | integer | The sum of `players_bypassed` over the team's qualifying passes only. Backward and sideways passes add 0 |
+| `team_match_players_bypassed_per_pass` | float | Average `players_bypassed` per qualifying pass by the team. Backward and sideways passes score 0 but still count as passes |
+| `team_match_players_bypassed_per_forward_pass` | float | Average per qualifying forward pass; only forward passes are included |
+| `team_match_players_bypassed_per_ground_pass` | float | Average per qualifying ground pass; only passes with a Ground Pass height are included |
+| `team_match_players_bypassed_per_carry` | float | Average per qualifying carry. Carries that do not move the ball closer to the opponent's goal score 0 but still count as carries |
