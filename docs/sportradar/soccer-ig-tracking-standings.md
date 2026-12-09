@@ -3,7 +3,7 @@ source_url: https://developer.sportradar.com/soccer/docs/soccer-ig-tracking-stan
 archived_url: https://web.archive.org/web/20261129014233/https://developer.sportradar.com/soccer/docs/soccer-ig-tracking-standings
 source_type: llms_txt
 upstream_version: Soccer v4 / Soccer Extended v4
-crawled_at: 2026-11-30T18:16:45.736Z
+crawled_at: 2026-12-09T11:47:35.257Z
 ---
 # Tracking Standings
 
@@ -105,8 +105,6 @@ GET https://api.sportradar.com/soccer/trial/v4/en/seasons/sr:season:118689/stand
 x-api-key: YOUR_API_KEY
 ```
 
-Trial keys are rate-limited (about one request per second) and expose a limited set of competitions and seasons; use a production key with `access_level` set to `production` for full coverage.
-
 <br />
 
 ***
@@ -184,20 +182,14 @@ The `standings` coverage flag tells you how standings are produced: `live` means
 Choose the feed based on the UI you are building:
 
 * Season Standings for full tables and record context (points, W/D/L, goals, goal difference, position change, qualification outcome)
-
-  ```http
-  GET https://api.sportradar.com/soccer/{access_level}/v4/{language_code}/seasons/{season_id}/standings.{format}
-  ```
-
-  <br />
 * Season Form Standings for lightweight form-guide components where you only need recent W/D/L results
-  ```http
-  GET https://api.sportradar.com/soccer/{access_level}/v4/{language_code}/seasons/{season_id}/form_standings.{format}
-  ```
-  <br />
 
 **Season Standings** is the default choice for most standings pages because it already includes qualification outcome and position-change fields in addition to records. Ensure you pull standings according to the feed's [update frequencies](https://developer.sportradar.com/soccer/docs/soccer-ig-update-frequencies).
 
+```http
+GET https://api.sportradar.com/soccer/trial/v4/en/seasons/sr:season:118689/standings.xml
+x-api-key: YOUR_API_KEY
+```
 ```xml Season Standings Snippet (xml)
 <?xml version="1.0" ?>
 <season_standings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://schemas.sportradar.com/sportsapi/soccer/v4" generated_at="2026-06-04T21:21:57+00:00" xsi:schemaLocation="http://schemas.sportradar.com/sportsapi/soccer/v4 https://schemas.sportradar.com/sportsapi/soccer/v4/schemas/season_standings.xsd">
@@ -225,62 +217,9 @@ Choose the feed based on the UI you are building:
             <competitor id="sr:competitor:39" name="Newcastle United" country="England" country_code="ENG" abbreviation="NEW" gender="male" form="WDWLL"/>
           </standing>
           <standing rank="6" played="38" win="19" loss="10" draw="9" goals_for="58" goals_against="51" goals_diff="7" points="66" current_outcome="UEFA Europa League" change="0" points_per_game="1.74">
-            <competitor id="sr:competitor:40" name="Aston Villa" country="England" country_code="ENG" abbreviation="AVL" gender="male" form="LWWWL"/>
-          </standing>
-          <standing rank="7" played="38" win="19" loss="11" draw="8" goals_for="58" goals_against="46" goals_diff="12" points="65" current_outcome="UEFA Europa League" change="0" points_per_game="1.71">
-            <competitor id="sr:competitor:14" name="Nottingham Forest" country="England" country_code="ENG" abbreviation="NFO" gender="male" form="LDDWL"/>
-          </standing>
-          <standing rank="8" played="38" win="16" loss="9" draw="13" goals_for="66" goals_against="59" goals_diff="7" points="61" change="0" points_per_game="1.61">
-            <competitor id="sr:competitor:30" name="Brighton &amp; Hove Albion" country="England" country_code="ENG" abbreviation="BRI" gender="male" form="WDWWW"/>
-          </standing>
-          <standing rank="9" played="38" win="15" loss="12" draw="11" goals_for="58" goals_against="46" goals_diff="12" points="56" change="2" points_per_game="1.47">
-            <competitor id="sr:competitor:60" name="AFC Bournemouth" country="England" country_code="ENG" abbreviation="BOU" gender="male" form="DWLLW"/>
-          </standing>
-          <standing rank="10" played="38" win="16" loss="14" draw="8" goals_for="66" goals_against="57" goals_diff="9" points="56" change="-1" points_per_game="1.47">
-            <competitor id="sr:competitor:50" name="Brentford FC" country="England" country_code="ENG" abbreviation="BRE" gender="male" form="WWWLD"/>
-          </standing>
-          <standing rank="11" played="38" win="15" loss="14" draw="9" goals_for="54" goals_against="54" goals_diff="0" points="54" change="-1" points_per_game="1.42">
-            <competitor id="sr:competitor:43" name="Fulham FC" country="England" country_code="ENG" abbreviation="FUL" gender="male" form="WLLWL"/>
-          </standing>
-          <standing rank="12" played="38" win="13" loss="11" draw="14" goals_for="51" goals_against="51" goals_diff="0" points="53" current_outcome="Conference League Qualification" change="0" points_per_game="1.39">
-            <competitor id="sr:competitor:7" name="Crystal Palace" country="England" country_code="ENG" abbreviation="CRY" gender="male" form="DDWWD"/>
-          </standing>
-          <standing rank="13" played="38" win="11" loss="12" draw="15" goals_for="42" goals_against="44" goals_diff="-2" points="48" change="0" points_per_game="1.26">
-            <competitor id="sr:competitor:48" name="Everton FC" country="England" country_code="ENG" abbreviation="EVE" gender="male" form="LDWWW"/>
-          </standing>
-          <standing rank="14" played="38" win="11" loss="17" draw="10" goals_for="46" goals_against="62" goals_diff="-16" points="43" change="1" points_per_game="1.13">
-            <competitor id="sr:competitor:37" name="West Ham United" country="England" country_code="ENG" abbreviation="WHU" gender="male" form="LDWLW"/>
-          </standing>
-          <standing rank="15" played="38" win="11" loss="18" draw="9" goals_for="44" goals_against="54" goals_diff="-10" points="42" change="1" points_per_game="1.11">
-            <competitor id="sr:competitor:35" name="Manchester United" country="England" country_code="ENG" abbreviation="MUN" gender="male" form="DLLLW"/>
-          </standing>
-          <standing rank="16" played="38" win="12" loss="20" draw="6" goals_for="54" goals_against="69" goals_diff="-15" points="42" change="-2" points_per_game="1.11">
-            <competitor id="sr:competitor:3" name="Wolverhampton Wanderers" country="England" country_code="ENG" abbreviation="WOL" gender="male" form="WLLLD"/>
-          </standing>
-          <standing rank="17" played="38" win="11" loss="22" draw="5" goals_for="64" goals_against="65" goals_diff="-1" points="38" current_outcome="Champions League" change="0" points_per_game="1">
-            <competitor id="sr:competitor:33" name="Tottenham Hotspur" country="England" country_code="ENG" abbreviation="TOT" gender="male" form="LDLLL"/>
-          </standing>
-          <standing rank="18" played="38" win="6" loss="25" draw="7" goals_for="33" goals_against="80" goals_diff="-47" points="25" current_outcome="Relegation" change="0" points_per_game="0.66">
-            <competitor id="sr:competitor:31" name="Leicester City" country="England" country_code="ENG" abbreviation="LEI" gender="male" form="LWDWL"/>
-          </standing>
-          <standing rank="19" played="38" win="4" loss="24" draw="10" goals_for="36" goals_against="82" goals_diff="-46" points="22" current_outcome="Relegation" change="0" points_per_game="0.58">
-            <competitor id="sr:competitor:32" name="Ipswich Town" country="England" country_code="ENG" abbreviation="IPS" gender="male" form="LDLLL"/>
-          </standing>
-          <standing rank="20" played="38" win="2" loss="30" draw="6" goals_for="26" goals_against="86" goals_diff="-60" points="12" current_outcome="Relegation" change="0" points_per_game="0.32">
-            <competitor id="sr:competitor:45" name="Southampton FC" country="England" country_code="ENG" abbreviation="SOU" gender="male" form="LLDLL"/>
-          </standing>
-        </standings>
-      </group>
-    </groups>
-  </season_standing>
-  <!-- home, away, first_half_total, first_half_home, first_half_away, second_half_total, second_half_home and second_half_away splits omitted for brevity -->
-</season_standings>
+            <competitor id="sr:competitor:40" name="Aston
+... (example cut here; 8 KB in the source page)
 ```
-
-<br />
-
-Set `format` to `json` for the same data as JSON. The structure mirrors the XML, with `standings[].groups[].standings[]` and a nested `competitor` object (trimmed here to the top three of the `total` split):
-
 ```json Season Standings Snippet (json)
 {
   "generated_at": "2026-06-04T23:10:26+00:00",
@@ -381,8 +320,14 @@ Set `format` to `json` for the same data as JSON. The structure mirrors the XML,
 
 <br />
 
+Set `format` to `json` for the same data as JSON. The structure mirrors the XML, with `standings[].groups[].standings[]` and a nested `competitor` object (the JSON sample is trimmed to the top three of the `total` split).
+
 For lightweight form-guide widgets, **Season Form Standings** returns a recent-results table. Each `<season_form_standing>` covers a split (`full_time_total`, `full_time_home`, `full_time_away`, and the half-time variants).
 
+```http
+GET https://api.sportradar.com/soccer/trial/v4/en/seasons/sr:season:118689/form_standings.xml
+x-api-key: YOUR_API_KEY
+```
 ```xml Season Form Standings Snippet (xml)
 <?xml version="1.0" ?>
 <season_form_standings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://schemas.sportradar.com/sportsapi/soccer/v4" generated_at="2026-06-04T21:27:39+00:00" xsi:schemaLocation="http://schemas.sportradar.com/sportsapi/soccer/v4 https://schemas.sportradar.com/sportsapi/soccer/v4/schemas/season_form_standings.xsd">
@@ -500,7 +445,7 @@ If two teams are tied on points, goals scored, and goals conceded, and they play
 
 Standings expose post-table context through outcome and movement fields:
 
-* `current_outcome` for qualification and relegation status (real values include `Champions League`, `UEFA Europa League`, `Conference League Qualification`, and `Relegation`). It is present **only on rows that have an outcome**; mid-table rows omit it, so guard for its absence. It also reflects *actual* qualification, which can sit outside league order: in the 24/25 sample, 17th-placed Tottenham carries `current_outcome="Champions League"` after winning the Europa League, so never infer it from `rank`.
+* `current_outcome` for qualification and relegation status (values include `Champions League`, `UEFA Europa League`, `Conference League Qualification`, and `Relegation`). It is present **only on rows that have an outcome**; mid-table rows omit it, so guard for its absence. It also reflects *actual* qualification, which can sit outside league order: in the 24/25 sample, 17th-placed Tottenham carries `current_outcome="Champions League"` after winning the Europa League, so never infer it from `rank`.
 * `rank` for placement within the group (the response attribute is `rank`)
 * `change` for movement since the previous round (positive, negative, or no change)
 * Record fields like `points`, `points_per_game`, `goals_diff`, `win`, `draw`, and `loss` for the competitive ordering
@@ -689,11 +634,9 @@ To fold the rankings into your display:
 
 ## Errors & Rate Limits
 
-**Authentication failures** return `403` with an HTML body, not a JSON error object, so branch on the status code rather than parsing the response. A missing, invalid, or wrong-tier `x-api-key` returns:
+**Authentication failures** return `403` with an HTML body, not a JSON error object, so branch on the status code rather than parsing the response. A missing or invalid `x-api-key`, or a key that does not match the `access_level` in the path, returns:
 
-```http
-HTTP/1.1 403 Forbidden
-
+```html 403 Response
       <!DOCTYPE html>
       <html lang="en">
         <head>
@@ -708,7 +651,7 @@ HTTP/1.1 403 Forbidden
 
 A couple of other failure modes to handle:
 
-* **Rate limits** apply per key; trial keys allow roughly one request per second. Exceeding the limit returns `429 Too Many Requests`, so space out calls and retry with exponential backoff.
+* **Rate limits** apply per key. Exceeding the limit returns `429 Too Many Requests`, so space out calls and retry with an increasing delay.
 * **Unsupported standings** are not an error. If a competition's Season Info omits a `standings` coverage value, expect an empty `standings` set rather than a table, so confirm coverage (Step 1) and guard for missing data before rendering.
 
 <br />

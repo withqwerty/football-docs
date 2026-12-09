@@ -1,15 +1,18 @@
 ---
 source_url: https://docs.sportmonks.com/football/llms-full.txt
-archived_url: https://web.archive.org/web/20261130182242/https://docs.sportmonks.com/v3/llms-full.txt
 source_type: llms_txt
 upstream_version: v3
-crawled_at: 2026-11-30T18:17:11.842Z
+crawled_at: 2026-12-09T11:48:26.276Z
 ---
 # Changelog
 
 Since the release of API3 and onwards, we will list any additions and changes made in the API on this page, in chronological order (YYYY-MM-DD format)
 
-### 2026-10-15
+### 2026-12-02
+
+**Player Rating breakdown**
+
+Every Player Rating now includes a RATING\_BREAKDOWN detail (type 172863), showing how performance categories contribute to the rating. To request the breakdown with fixture lineups, use include=lineups.details. Availability depends on competition coverage and detailed player-stat coverage.
 
 **xG coverage expanded**
 
@@ -34,7 +37,7 @@ At the default `per_page` of 25, the cap is reached at page 801. At the maximum 
 {% hint style="warning" %}
 If your integration hits this limit, switch to cursor-based pagination. Every paginated response already includes a `next_cursor` field - follow it to traverse results beyond the cap. Cursor pagination has no depth limit and is faster under load.
 
-For full documentation and code examples, see [Pagination](https://docs.sportmonks.com/v3/tutorials-and-guides/tutorials/introduction/pagination).&#x20;
+For full documentation and code examples, see [Pagination](https://docs.sportmonks.com/v3/tutorials-and-guides/tutorials/introduction/pagination).
 {% endhint %}
 
 Cursor-based pagination was introduced on [2026-06-05](https://docs.sportmonks.com/v3/changelog/changelog#id-2026-06-05). The `next_cursor` field is present in all paginated responses. Pass it as a `cursor` parameter in your next request and repeat until `has_more` is `false`.
@@ -202,7 +205,7 @@ The key difference between plans is **scale**, not feature access. Plans determi
 * Your API call capacity
 * Support level and flexibility
 
-All plans come with a **14-day free trial**, and yearly billing includes a **20% discount**. For more information please refer to our [blog](https://www.sportmonks.com/blogs/introducing-our-new-pricing-setup/).&#x20;
+All plans come with a **14-day free trial**, and yearly billing includes a **20% discount**. For more information please refer to our [blog](https://www.sportmonks.com/blogs/introducing-our-new-pricing-setup/).
 
 ### 2026-01-28
 
@@ -215,7 +218,7 @@ With this update:
 * Brackets can be visualised clearly in front-end applications
 * Placeholder fixtures automatically resolve as results become available
 
-This makes it easier to build accurate bracket views, follow tournament progression, and react to results in real time.&#x20;
+This makes it easier to build accurate bracket views, follow tournament progression, and react to results in real time.
 
 {% hint style="info" %}
 Note that this functionality is only available for eligible leagues. It is not available for every domestic or international cup at this moment.
@@ -359,7 +362,7 @@ For example, if the start and end dates of the injury are not available (which i
 
 ### 2025-08-19
 
-We’ve expanded match facts to include more granular statistics and standardised naming across categories. Since we are still in the beta phase, this change only applies to the upcoming matches. \
+We’ve expanded match facts to include more granular statistics and standardised naming across categories. Since we are still in the beta phase, this change only applies to the upcoming matches.\
 Category `h2h`
 
 * **Added:** `MATCH_FACT_LAST_5_{STAT}`, `MATCH_FACT_LAST_10_{STAT}`, `MATCH_FACT_LAST_15_{STAT}`, `MATCH_FACT_LAST_25_{STAT}`
@@ -430,7 +433,7 @@ We've introduced a new field, *rescinded*, to the [Event](https://docs.sportmonk
 
 ### 2025-03-10
 
-Two new filters have been added to the API for enhanced flexibility and customization:&#x20;
+Two new filters have been added to the API for enhanced flexibility and customization:
 
 * **HavingPremiumOdds** filter\
   Allows users to filter out any fixtures not having premium odds available. Similar to the *havingOdds* filter for out default odds field. The filter can be applied on fixture entities.
@@ -462,9 +465,6 @@ In addition, **events** now include a `detailed_period_id`, which points to the 
 We strongly encourage all users to adopt this new structure to ensure greater consistency and accuracy in your applications.\
 \
 In the near future, we will make every effort to back populate historical fixtures with these detailed periods, to provide a more seamless experience with periods.
-
-{% tabs %}
-{% tab title="DetailedPeriods" %}
 
 ```json
 "detailedperiods": [
@@ -535,10 +535,6 @@ In the near future, we will make every effort to back populate historical fixtur
 ],
 ```
 
-{% endtab %}
-
-{% tab title="Periods (legacy)" %}
-
 ```json
 "periods": [
     {
@@ -592,10 +588,6 @@ In the near future, we will make every effort to back populate historical fixtur
 ]
 ```
 
-{% endtab %}
-
-{% tab title="Updated Event Object" %}
-
 ```json
 {
     "id": 148734119,
@@ -621,9 +613,6 @@ In the near future, we will make every effort to back populate historical fixtur
     "sort_order": 9
 }
 ```
-
-{% endtab %}
-{% endtabs %}
 
 ### 2024-11-04
 
@@ -658,7 +647,7 @@ If the model can't make accurate fixture predictions, the value of *predictable*
 
 ### 2024-09-30
 
-A new include call ***rankings*** has been added to the API. You may use this include on a Team to get information about the coefficient rankings for the desired team. We continue to expand our coverage regarding these rankings.&#x20;
+A new include call ***rankings*** has been added to the API. You may use this include on a Team to get information about the coefficient rankings for the desired team. We continue to expand our coverage regarding these rankings.
 
 <pre class="language-json"><code class="lang-json"><strong>// https://api.sportmonks.com/v3/football/teams/8?include=rankings
 </strong>
@@ -676,7 +665,7 @@ A new include call ***rankings*** has been added to the API. You may use this in
 
 ### 2024-09-10
 
-We've introduced a new field, *sort\_order*, to the [Event](https://docs.sportmonks.com/v3/definitions/types/events) entity. This field provides a numerical ranking system to determine the chronological order of events within a specific type.&#x20;
+We've introduced a new field, *sort\_order*, to the [Event](https://docs.sportmonks.com/v3/definitions/types/events) entity. This field provides a numerical ranking system to determine the chronological order of events within a specific type.
 
 {% tabs %}
 {% tab title="Updated response" %}
@@ -745,7 +734,7 @@ We're excited to announce new enhancements to our xG statistics, now available a
 
 For both [players](https://docs.sportmonks.com/v3/tutorials-and-guides/tutorials/statistics/players-statistics) and [teams](https://docs.sportmonks.com/v3/tutorials-and-guides/tutorials/statistics/team-statistics), you can now track their xG Over/Under performance throughout the entire season. This feature reveals how teams and players are actually performing compared to their expected goals (xG) :bar\_chart:
 
-Additionally, we've introduced the Expected Points table to our [standings details](https://docs.sportmonks.com/v3/tutorials-and-guides/tutorials/standings/season-standings). This new feature lets you compare a team's overall performance against their expected points, offering deeper insights into their season  :eyes:\
+Additionally, we've introduced the Expected Points table to our [standings details](https://docs.sportmonks.com/v3/tutorials-and-guides/tutorials/standings/season-standings). This new feature lets you compare a team's overall performance against their expected points, offering deeper insights into their season :eyes:\
 \
 These new features are available for all of our customers having an xG standard or advanced package in their subscription :fire::soccer:
 
@@ -764,23 +753,23 @@ We're excited to announce the launch of Expected Goals (xG) metrics in the Sport
 
 ### 2024-03-21
 
-* Periods now show the elapsed *minute* and *seconds* even though a period is no longer *ticking*.&#x20;
+* Periods now show the elapsed *minute* and *seconds* even though a period is no longer *ticking*.
 
 ### 2024-02-26
 
 * Introducing the ability to perform custom sorting on Sportmonks API3 endpoints! With this enhancement, users can now include the `sortBy` parameter to sort base entities in ascending or descending order. The feature supports sorting on fields like `starting_at` and `name` for fixtures, providing users with greater flexibility in organising and retrieving data.
 
-  You can find more information on the dedicated [sorting](https://docs.sportmonks.com/v3/api/request-options/ordering-and-sorting#custom-sorting) page.&#x20;
+  You can find more information on the dedicated [sorting](https://docs.sportmonks.com/v3/api/request-options/ordering-and-sorting#custom-sorting) page.
 
 ### 2023-11-27
 
-* An endpoint to retrieve [extended squad details](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/team-squads/get-extended-team-squad-by-team-id) has been added. This endpoint shows all players  that were active in the current seasons for the team. If a player is no longer part of the squad or is currently a youth team player, the *in\_squad* field is marked false.
-* Periods now contain a *has\_timer* attribute. It marks whether we have detailed timer information for *minutes* and *seconds* attributes available.&#x20;
-* Minor updates and optimisations to our back-end infrastructure.&#x20;
+* An endpoint to retrieve [extended squad details](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/team-squads/get-extended-team-squad-by-team-id) has been added. This endpoint shows all players that were active in the current seasons for the team. If a player is no longer part of the squad or is currently a youth team player, the *in\_squad* field is marked false.
+* Periods now contain a *has\_timer* attribute. It marks whether we have detailed timer information for *minutes* and *seconds* attributes available.
+* Minor updates and optimisations to our back-end infrastructure.
 
 ### 2023-11-13
 
-* Historical records and value changes are now available for the Premium Odds Feed. They are available via the *history* include (updates since 5 minutes ago) on PremiumOdd records, or via the respective [All](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/premium-odds-feed/premium-pre-match-odds/get-all-historical-odds) and [Updated](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/premium-odds-feed/premium-pre-match-odds/get-updated-historical-odds-between-time-range) endpoints (all updates).&#x20;
+* Historical records and value changes are now available for the Premium Odds Feed. They are available via the *history* include (updates since 5 minutes ago) on PremiumOdd records, or via the respective [All](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/premium-odds-feed/premium-pre-match-odds/get-all-historical-odds) and [Updated](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/premium-odds-feed/premium-pre-match-odds/get-updated-historical-odds-between-time-range) endpoints (all updates).
 * An endpoint that lists all the [supported timezones](https://docs.sportmonks.com/v3/core-api/endpoints/timezones/get-all-supported-time-zones) has been added.
 * Passing your preferred time zone now also has direct effect on the query results on the [League By Date](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/leagues/get-leagues-by-fixture-date) endpoint.
 
@@ -832,7 +821,7 @@ We're excited to announce the launch of Expected Goals (xG) metrics in the Sport
 
 ### 2023-09-13
 
-* An endpoint for insights into your [API usage](https://docs.sportmonks.com/v3/core-api/my-sportmonks/get-my-usage) has been added. This endpoint will return your usage aggregated per endpoint per 5 minutes. \
+* An endpoint for insights into your [API usage](https://docs.sportmonks.com/v3/core-api/my-sportmonks/get-my-usage) has been added. This endpoint will return your usage aggregated per endpoint per 5 minutes.\
   \
   You may for example use this endpoint to build your own monitoring dashboards, or to gain insights into how you can optimize your traffic to our API by spreading your usage. 📊💻
 
@@ -842,11 +831,11 @@ We're excited to announce the launch of Expected Goals (xG) metrics in the Sport
 
 ### 2023-09-04
 
-* When available, a *code* field has been added to the API error response, these errors include a link to our documentation pages where the errors are explained more briefly. The *code* corresponds to one of the entries in the listed table.      &#x20;
+* When available, a *code* field has been added to the API error response, these errors include a link to our documentation pages where the errors are explained more briefly. The *code* corresponds to one of the entries in the listed table.
 
 <div align="center"><figure><img src="https://3469464275-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2F9zsNGu3HAzSnl5DWBD3Y%2Fuploads%2FnHqlOGN2b7e6Be2kVuZa%2Fimage.png?alt=media&amp;token=b437fe8e-6273-4872-8cb8-47eb7da013b1" alt="" width="563"><figcaption><p>Errors now contain a <em>code</em> attribute when available.</p></figcaption></figure></div>
 
-* When using the *statistics* include on a Season, using the nested Type include caused the original *type* field for the object to be overridden. To prevent this behaviour from happening, the relational Type object will now be available under the *statistic\_type* attribute. <br>
+* When using the *statistics* include on a Season, using the nested Type include caused the original *type* field for the object to be overridden. To prevent this behaviour from happening, the relational Type object will now be available under the *statistic\_type* attribute.<br>
 
   <figure><img src="https://3469464275-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2F9zsNGu3HAzSnl5DWBD3Y%2Fuploads%2FmKK11bS9Sdb08cx5siZ4%2Fimage.png?alt=media&amp;token=dca08a55-36a5-471b-a30b-3e431e8c061a" alt=""><figcaption><p>Type object now available under <em>statistic_type</em> attribute.</p></figcaption></figure>
 
@@ -862,7 +851,7 @@ We're excited to announce the launch of Expected Goals (xG) metrics in the Sport
 * We have added the possibility to filter on active seasons when requesting statistics. You can pass the *currentSeasons* filter to leverage this functionality, make sure to pass the desired Entity to apply the filter on as well, check the example below for reference, this will only return. you statistics for current / active seasons that belong to players in the response:\
   <https://api.sportmonks.com/v3/football/players?api_token=TOKEN&include=statistics&filters=currentSeasons:playerStatistic><br>
 * An *is\_captain* indicator has been added for Squads. Showing *true* if the player is currently the default captain for the regarding squad.
-* Using filters that allow you to pass id's, now support a maximum of 50 records. This reflects the maximums (*per\_page)* we allow on default paginated endpoints.&#x20;
+* Using filters that allow you to pass id's, now support a maximum of 50 records. This reflects the maximums (*per\_page)* we allow on default paginated endpoints.
 
 ### 2023-06-08
 
@@ -885,7 +874,7 @@ A tutorial which covers all the new features added with this release
 
 ### 2023-05-17
 
-* The [Multiple Fixtures by Id](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/fixtures/get-fixtures-by-multiple-ids) endpoint now allows a maximum of 50 unique id's, this reflects the maximums (*per\_page)* we allow on default paginated endpoints.&#x20;
+* The [Multiple Fixtures by Id](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/fixtures/get-fixtures-by-multiple-ids) endpoint now allows a maximum of 50 unique id's, this reflects the maximums (*per\_page)* we allow on default paginated endpoints.
 
 ### 2023-04-28
 
@@ -919,4 +908,4 @@ https://api.sportmonks.com/v3/football/fixtures?api_token=YOUR_TOKEN&page=2&orde
 
 **Threshold adjustments:**
 
-* The threshold of the [Latest Updated Fixtures ](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/fixtures/get-latest-updated-fixtures)endpoint was lowered from 5 minutes, to 10 seconds. The previous threshold of 5 minutes fetched too much results at times, causing requests to time out.&#x20;
+* The threshold of the [Latest Updated Fixtures ](https://docs.sportmonks.com/v3/endpoints-and-entities/endpoints/fixtures/get-latest-updated-fixtures)endpoint was lowered from 5 minutes, to 10 seconds. The previous threshold of 5 minutes fetched too much results at times, causing requests to time out.

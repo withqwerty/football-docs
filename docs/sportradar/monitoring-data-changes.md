@@ -1,9 +1,9 @@
 ---
 source_url: https://developer.sportradar.com/soccer/docs/monitoring-data-changes
-archived_url: https://web.archive.org/web/20261130181813/https://developer.sportradar.com/soccer/docs/monitoring-data-changes
+archived_url: https://web.archive.org/web/20261204021411/https://developer.sportradar.com/soccer/docs/monitoring-data-changes
 source_type: llms_txt
 upstream_version: Soccer v4 / Soccer Extended v4
-crawled_at: 2026-11-30T18:16:45.737Z
+crawled_at: 2026-12-09T11:47:35.257Z
 ---
 # Monitoring Data Changes
 
@@ -54,12 +54,12 @@ The following feeds are commonly used when monitoring Soccer data changes:
 | ------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
 | Sport Events Created | Identify newly added matches                                          |
 | Sport Events Updated | Detect updates to existing matches (time, status, participants)       |
-| [Sport Events Removed](https://developer.sportradar.com/soccer/reference/soccer-sport-events-removed)                                                                   | Detect removed or canceled matches                                    |
-| [Season Schedule](https://developer.sportradar.com/soccer/reference/soccer-season-schedule)                                                                             | Retrieve full fixture list for a season                               |
-| [Sport Event Summary](https://developer.sportradar.com/soccer/reference/soccer-sport-event-summary)                                                                     | Retrieve match details and status                                     |
-| [Sport Event Timeline](https://developer.sportradar.com/soccer/reference/soccer-sport-event-timeline)                                                                   | Retrieve play-by-play updates for matches                             |
-| [Season Links](https://developer.sportradar.com/soccer/reference/soccer-season-links)                                                                                   | Maintain tournament structure and match relationships                 |
-| [Seasons Disabled](https://developer.sportradar.com/soccer/reference/soccer-seasons-disabled)                                                                           | Identify disabled seasons, including upcoming seasons not yet enabled |
+| Sport Events Removed | Detect removed or canceled matches                                    |
+| Season Schedule                | Retrieve full fixture list for a season                               |
+| Sport Event Summary    | Retrieve match details and status                                     |
+| Sport Event Timeline | Retrieve play-by-play updates for matches                             |
+| Season Links                         | Maintain tournament structure and match relationships                 |
+| Seasons Disabled             | Identify disabled seasons, including upcoming seasons not yet enabled |
 
 <br />
 
@@ -89,7 +89,7 @@ Start by polling the following endpoints:
 
 * **Sport Events Created**
 * **Sport Events Updated**
-* [**Sport Events Removed**](https://developer.sportradar.com/soccer/reference/soccer-sport-events-removed)
+* **Sport Events Removed**
 
 Each response includes:
 
@@ -100,51 +100,57 @@ These feeds indicate **what changed**, not the full updated data.
 
 ```json Sport Events Created (json)
 {
-  "generated_at": "2026-04-08T11:13:58+00:00",
+  "generated_at": "2026-12-06T12:27:47+00:00",
   "sport_events_created": [
     {
-      "id": "sr:sport_event:70636272",
-      "created_at": "2026-04-07T11:30:55+00:00"
+      "id": "sr:sport_event:77529062",
+      "created_at": "2026-12-05T12:47:02+00:00"
     },
     {
-      "id": "sr:sport_event:70636274",
-      "created_at": "2026-04-07T11:31:13+00:00"
+      "id": "sr:sport_event:77529064",
+      "created_at": "2026-12-05T12:47:03+00:00"
     },
     {
-      "id": "sr:sport_event:70636276",
-      "created_at": "2026-04-07T11:31:25+00:00"
-    },
+      "id": "sr:sport_event:77529140",
+      "created_at": "2026-12-05T13:03:39+00:00"
+    }
+  ]
+}
 ```
 ```json Sports Events Updated (json)
 {
-  "generated_at": "2026-04-08T11:23:48+00:00",
+  "generated_at": "2026-12-06T12:27:00+00:00",
   "sport_events_updated": [
     {
-      "id": "sr:sport_event:69283622",
-      "updated_at": "2026-04-08T11:23:16+00:00"
+      "id": "sr:sport_event:72230912",
+      "updated_at": "2026-12-06T12:26:29+00:00"
     },
     {
-      "id": "sr:sport_event:70408532",
-      "updated_at": "2026-04-08T11:23:06+00:00"
+      "id": "sr:sport_event:73492988",
+      "updated_at": "2026-12-06T12:26:29+00:00"
     },
     {
-      "id": "sr:sport_event:69280534",
-      "updated_at": "2026-04-08T11:23:05+00:00"
-    },
+      "id": "sr:sport_event:71925120",
+      "updated_at": "2026-12-06T12:26:29+00:00"
+    }
+  ]
+}
 ```
 ```json Sports Events Removed (json)
 {
-  "generated_at": "2026-04-06T01:22:40+00:00",
+  "generated_at": "2026-12-06T12:27:51+00:00",
   "sport_events_removed": [
     {
-      "id": "sr:sport_event:45756218"
+      "id": "sr:sport_event:72177008"
     },
     {
-      "id": "sr:sport_event:45756220"
+      "id": "sr:sport_event:74037464"
     },
     {
-      "id": "sr:sport_event:45756222"
-    },
+      "id": "sr:sport_event:77099904"
+    }
+  ]
+}
 ```
 
 <br />
@@ -231,7 +237,7 @@ After major updates (especially match completion), re-pull **Season Links** to e
 
 ### 5. Track Season Availability
 
-The change feeds above cover sport events in seasons that already exist. To see which seasons are loaded but not yet active, call [Seasons Disabled](https://developer.sportradar.com/soccer/reference/soccer-seasons-disabled): it lists currently disabled seasons, including future editions of covered competitions that have not yet been enabled. The response below is trimmed to its first three entries:
+The change feeds above cover sport events in seasons that already exist. To see which seasons are loaded but not yet active, call Seasons Disabled: it lists currently disabled seasons, including future editions of covered competitions that have not yet been enabled. The response below is trimmed to its first three entries:
 
 ```json Seasons Disabled (json)
 {
