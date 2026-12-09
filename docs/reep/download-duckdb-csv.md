@@ -15,8 +15,9 @@ DuckDB file a convenience build of the same rows. Written from reep.football and
 release `2026-11-23.1`, the current download, on 2026-11-24.
 
 From release `2026-11-23.1` a release publishes a mapping and nothing else: Reep
-IDs, names, provider IDs, redirects, Wikidata links and aliases. The site says it
-"carries no scores, grades, evidence or provider-private values". Code written
+IDs, names, provider IDs, redirects, Wikidata links and aliases. The "Mapping only"
+section of reep.football/data/ says it "carries no scores, grades, evidence or
+provider-private values". Code written
 for the earlier layouts needs changes; see "Earlier layouts" below.
 
 ## Stable download links

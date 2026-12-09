@@ -96,7 +96,7 @@
     {
       "url": "https://developer.sportradar.com/soccer/reference/soccer-overview",
       "kind": "html",
-      "sha256": "c7250b9f8d4372b5d71d0464d61101f7af41c5136466876b354efd7b273ac86f"
+      "sha256": "5f7764f14c0a66a75dfba85323d2823bb84a8a92e46d186a90f087555f81881e"
     },
     {
       "url": "https://docs.sportmonks.com/v3",
@@ -128,7 +128,7 @@
     {
       "url": "https://kloppy.pysport.org/user-guide/getting-started/",
       "kind": "html",
-      "sha256": "9213c0e3ebbf09011e41db9bfd0c3ab92076f3c938c2eca3cf46dd77d21f95c9"
+      "sha256": "4d3b41aa336c29fbb098bed53b6f60573a752de98ae198e9822abca9bcbdab33"
     },
     {
       "url": "https://mplsoccer.readthedocs.io/en/latest/",
@@ -157,27 +157,27 @@
     {
       "url": "https://reep.football/api",
       "kind": "html",
-      "sha256": "cf337a13b508a0406d993a1a6eea0eadbe45202c2ee036839ebdcc31d2023d1b"
+      "sha256": "db65ef40a62fb5a801d8c1e033ff494bd28134e4b873a247059f5daf3738c0c3"
     },
     {
       "url": "https://reep.football/coverage",
       "kind": "html",
-      "sha256": "9e20b24ddf476527f488a00816e2f5d88945e355e6cbd2e2532aa6c48aaf11b9"
+      "sha256": "6a5d0826de69f15d460569b2481d75218cd5957d7c6cea06cfa217e02706aefa"
     },
     {
       "url": "https://reep.football/data/",
       "kind": "html",
-      "sha256": "cf337a13b508a0406d993a1a6eea0eadbe45202c2ee036839ebdcc31d2023d1b"
+      "sha256": "db65ef40a62fb5a801d8c1e033ff494bd28134e4b873a247059f5daf3738c0c3"
     },
     {
       "url": "https://reep.football/get-started",
       "kind": "html",
-      "sha256": "c267551e747f560a770f38574b5138cb61f2730e9eb69dbe515d84160913addd"
+      "sha256": "9dcb35bae057d2efb930d1353f8d7da2ebd4e176f9add289bf4bc0cc3395afcf"
     },
     {
       "url": "https://reep.football/id-policy",
       "kind": "html",
-      "sha256": "91614198c33fabb98e5d06a02428d3a67d392c414309d0fe1f2c271cdfecbdc0"
+      "sha256": "172e9756d6c4dc284be6f307c65e237d95b9720935ade8e91099ca6709fd55b1"
     },
     {
       "url": "https://socceraction.readthedocs.io/en/stable/documentation/spadl/spadl.html",
@@ -205,12 +205,12 @@
     {
       "url": "https://www.kitmanlabs.com/blog/api-intelligence-platform/",
       "kind": "html",
-      "sha256": "92d91cabc3a5e434367b4dc9a4fb27a781204334e8fe5d51ce1af6b4f8b28ffe"
+      "sha256": "93d627eeff00abb1da178f69ca72d6d70e134ad59fe937f8ecd507593d75ed84"
     },
     {
       "url": "https://www.kitmanlabs.com/platform/sports-data-integration-api/",
       "kind": "html",
-      "sha256": "7d5d0989bd413c256b2672f684c389eeac23744bcf3c8fc1727b112efff8a53c"
+      "sha256": "4ad62ece00fffd8f6fbcd517041d97b2f5ed75fb7f125dea325efa975eaa17b6"
     },
     {
       "url": "https://www.kitmanlabs.com/wp-content/uploads/2025/05/KL_API_Endpoints_2.pdf",
@@ -230,7 +230,7 @@
     {
       "url": "https://www.transferroom.com/api-docs",
       "kind": "html",
-      "sha256": "f07bf00b2cb10fd85801947001a6fbacdcb3a0691ae9a67bc1fe3a2b6503e261"
+      "sha256": "37e302ff0f0cd8e0d25b3515fee84f09e6417d05a474bfc9e5baa4988f82e1d5"
     },
     {
       "url": "https://skillcorner.crunch.help/en/product-updates-1/skill-corner-v4-api-migration",
@@ -239,7 +239,7 @@
       ],
       "note": "cited by docs/skillcorner/api-access.md in PR #131, which is not merged into this branch yet; pinned ahead of it",
       "kind": "html",
-      "sha256": "c8dd85e688e01b993d0c213a5399ee0f4d7d620d224fd95d2c1653b39cba6ae8"
+      "sha256": "d60dd35b4ca81eb7aacd18272c6fb55cc0aa42abcef057102077956bb0751bda"
     },
     {
       "url": "https://docs.connect.catapultsports.com/reference/authentication-1",
@@ -253,7 +253,7 @@
       "fetch": "https://docs.connect.catapultsports.com/reference/getallactivities.md",
       "note": "the .md form of the page, as llms.txt lists it",
       "kind": "text",
-      "sha256": "aad513f54ec08eb33c6e35c66ffbd745add66eb2c7db0e6b48bc82e288cc8c1e"
+      "sha256": "4291565229d50f8a8052d580ec7d945aa4e34fc88e766a89a8ab99bc18a2d0d8"
     },
     {
       "url": "https://docs.connect.catapultsports.com/reference/sensor-data-10hz",
@@ -480,7 +480,7 @@
     {
       "url": "https://support.id.ma.services/support/solutions/articles/7000096937-using-fifa-connect-ida-for-assigning-fifa-ids-to-football-stakeholder-records",
       "kind": "html",
-      "sha256": "f05a032dc284b4157767abef7a42f1fb68201c095e80f9be556a6bea516c8039"
+      "sha256": "08ca90e567489e921555cb11ce41f830b73802dba5738385773dedda6c51e67f"
     },
     {
       "url": "https://support.id.ma.services/support/solutions/articles/7000084378-data-exchange-platform-dxp-a-tool-for-fixing-duplicate-cases",
@@ -1800,7 +1800,7 @@
     {
       "url": "https://docs.ams.teamworksapp.com/recipes/managing-user-accounts-at-scale.md",
       "kind": "text",
-      "sha256": "ef9fb901f08552fa288caa68b45be5008a746f94113b485e0540295ee08d3bf2"
+      "sha256": "868e2c2ea65aa9831d29788359393e80e339e44dad057460d96b3905ac3499fe"
     },
     {
       "url": "https://docs.ams.teamworksapp.com/recipes/pushing-data-to-ams.md",
@@ -1830,7 +1830,7 @@
     {
       "url": "https://www.polar.com/en/developers",
       "kind": "html",
-      "sha256": "987cad42efaca3139326e3c231ea97fbe8985ae8c4814f1227c622a18d5937a4"
+      "sha256": "cce013961ba47d089f2484e87b73fcba81012b216bd06e14b25e60bcf429f562"
     },
     {
       "url": "https://www.polar.com/en/legal/polar-api-agreement",
@@ -1840,7 +1840,7 @@
       ],
       "note": "cited in the body of the Polar Team Pro docs (terms, data controller roles, AccessLink vs Team Pro API), not as a source_url",
       "kind": "html",
-      "sha256": "395817eebceb8d0643c1e0ee177da9e054cfc991d2b17610d26df46b6939b69e"
+      "sha256": "15ac59e8a5e837091ac768b1713a3870f0625c3a4084d322f063f2223d80353f"
     }
   ]
 }

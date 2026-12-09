@@ -176,7 +176,7 @@ The page documents no error response body.
 
 The page's "License" link goes to the Polar API Limited License Agreement
 (https://www.polar.com/en/legal/polar-api-agreement, latest update 22 August 2025,
-checked 2026-11-30). A developer accepts it by using the API. It gives a limited
+checked 2026-12-09). A developer accepts it by using the API. It gives a limited
 licence to use the API for application development. It says the Polar Team Pro
 system user is the data controller and Polar is the data processor, and that data
 shown in an application must credit the Polar Ecosystem as its source. Polar says

@@ -1,6 +1,7 @@
 ---
 source_type: curated
 source_url: https://prd-euw-api-externalforceframe.valdperformance.com/openapi/v1.json
+archived_url: https://web.archive.org/web/20261209120357/https://prd-euw-api-externalforceframe.valdperformance.com/openapi/v1.json
 upstream_version: VALD Performance External ForceFrame API v1 (OpenAPI 3.1.1)
 crawled_at: 2026-12-09
 ---

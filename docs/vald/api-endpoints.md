@@ -1,6 +1,7 @@
 ---
 source_type: curated
 source_url: https://prd-euw-api-extforcedecks.valdperformance.com/openapi/v2019q3.json
+archived_url: https://web.archive.org/web/20261209120341/https://prd-euw-api-extforcedecks.valdperformance.com/openapi/v2019q3.json
 upstream_version: VALD external APIs, eight specifications (OpenAPI 3.0.4; ForceFrame 3.1.1)
 crawled_at: 2026-12-09
 ---

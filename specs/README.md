@@ -17,7 +17,7 @@ anyone can re-fetch and diff.
 | `fmdb-pro/openapi.json` | https://api.fmdb.pro/api/openapi | 2026-12-09 | 2026-12-09 |
 | `sportradar/soccer-v4-openapi.yaml` | https://api.sportradar.com/soccer/trial/v4/openapi/openapi.yaml | 2026-11-03 | 2026-11-03 |
 | `sportradar/soccer-extended-v4-openapi.yaml` | https://api.sportradar.com/soccer-extended/trial/v4/openapi/openapi.yaml | 2026-11-03 | 2026-11-03 |
-| `reep/openapi.yaml` | https://reep.football/openapi.yaml | 2026-11-24 | 2026-11-24 |
+| `reep/openapi.yaml` | https://reep.football/openapi.yaml | 2026-12-09 | 2026-12-09 |
 | `reep/release.json` | https://data.reep.football/releases/2026-11-23.1/release.json (via `latest.json`) | 2026-11-24 | 2026-11-24 |
 | `reep/manifest.json` | the `manifest.json` that `reep/release.json` lists | 2026-11-24 | 2026-11-24 |
 | `reep/columns.json` | derived: the header line of each table's `.csv.gz` that `reep/release.json` lists | 2026-11-24 | 2026-11-24 |
