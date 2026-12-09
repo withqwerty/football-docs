@@ -8,7 +8,7 @@
       "family": "bootstrap",
       "endpoint": "/api/bootstrap-static/",
       "url": "https://fantasy.premierleague.com/api/bootstrap-static/",
-      "observed_at": "2026-11-30T23:48:18.502340+00:00",
+      "observed_at": "2026-12-09T11:58:40.753068+00:00",
       "http_status": 200,
       "top_level_type": "object",
       "top_level_fields": [
@@ -66,6 +66,33 @@
         ],
         "contests": [
           "array"
+        ],
+        "contests[]": [
+          "object"
+        ],
+        "contests[].id": [
+          "number"
+        ],
+        "contests[].league": [
+          "number"
+        ],
+        "contests[].name": [
+          "string"
+        ],
+        "contests[].order": [
+          "number"
+        ],
+        "contests[].phase": [
+          "number"
+        ],
+        "contests[].show_from_event": [
+          "number"
+        ],
+        "contests[].show_to_event": [
+          "number"
+        ],
+        "contests[].slug": [
+          "string"
         ],
         "element_stats": [
           "array"
@@ -1345,21 +1372,20 @@
           "ui_currency_multiplier": 10,
           "timezone": "UTC"
         },
-        "phase_count": 11,
+        "phase_count": 12,
         "event_count": 38,
-        "current_event": 12,
+        "current_event": 14,
         "team_count": 20,
-        "element_count": 675,
+        "element_count": 679,
         "element_id_range": [
           1,
-          675
+          679
         ],
         "status_counts": {
-          "a": 477,
-          "d": 20,
-          "i": 64,
-          "n": 1,
-          "s": 7,
+          "a": 479,
+          "d": 22,
+          "i": 66,
+          "s": 6,
           "u": 106
         },
         "status_chance_next_round": {
@@ -1373,9 +1399,6 @@
             75
           ],
           "i": [
-            0
-          ],
-          "n": [
             0
           ],
           "s": [
@@ -1395,9 +1418,6 @@
           "i": [
             true
           ],
-          "n": [
-            true
-          ],
           "s": [
             true
           ],
@@ -1413,9 +1433,6 @@
             true
           ],
           "i": [
-            true
-          ],
-          "n": [
             true
           ],
           "s": [
@@ -1439,7 +1456,7 @@
       "family": "fixtures",
       "endpoint": "/api/fixtures/",
       "url": "https://fantasy.premierleague.com/api/fixtures/",
-      "observed_at": "2026-11-30T23:48:18.534360+00:00",
+      "observed_at": "2026-12-09T11:58:42.340754+00:00",
       "http_status": 200,
       "top_level_type": "array",
       "top_level_fields": [],
@@ -1589,11 +1606,11 @@
       }
     },
     {
-      "name": "fixtures-event-12",
+      "name": "fixtures-event-14",
       "family": "fixtures",
       "endpoint": "/api/fixtures/",
-      "url": "https://fantasy.premierleague.com/api/fixtures/?event=12",
-      "observed_at": "2026-11-30T23:48:18.546107+00:00",
+      "url": "https://fantasy.premierleague.com/api/fixtures/?event=14",
+      "observed_at": "2026-12-09T11:58:43.899543+00:00",
       "http_status": 200,
       "top_level_type": "array",
       "top_level_fields": [],
@@ -1686,7 +1703,7 @@
       "facts": {
         "fixture_count": 10,
         "events": [
-          12
+          14
         ]
       }
     },
@@ -1695,7 +1712,7 @@
       "family": "fixtures",
       "endpoint": "/api/fixtures/",
       "url": "https://fantasy.premierleague.com/api/fixtures/?future=1",
-      "observed_at": "2026-11-30T23:48:18.548442+00:00",
+      "observed_at": "2026-12-09T11:58:45.443529+00:00",
       "http_status": 200,
       "top_level_type": "array",
       "top_level_fields": [],
@@ -1756,7 +1773,7 @@
         ]
       },
       "facts": {
-        "fixture_count": 260,
+        "fixture_count": 240,
         "finished_values": [
           false
         ]
@@ -1767,7 +1784,7 @@
       "family": "element-summary",
       "endpoint": "/api/element-summary/{element_id}/",
       "url": "https://fantasy.premierleague.com/api/element-summary/1/",
-      "observed_at": "2026-11-30T23:48:18.549964+00:00",
+      "observed_at": "2026-12-09T11:58:46.988329+00:00",
       "http_status": 200,
       "top_level_type": "object",
       "top_level_fields": [
@@ -2060,11 +2077,11 @@
       }
     },
     {
-      "name": "event-12-live",
+      "name": "event-14-live",
       "family": "event-live",
       "endpoint": "/api/event/{event_id}/live/",
-      "url": "https://fantasy.premierleague.com/api/event/12/live/",
-      "observed_at": "2026-11-30T23:48:18.553348+00:00",
+      "url": "https://fantasy.premierleague.com/api/event/14/live/",
+      "observed_at": "2026-12-09T11:58:48.584400+00:00",
       "http_status": 200,
       "top_level_type": "object",
       "top_level_fields": [
@@ -2208,7 +2225,7 @@
         ]
       },
       "facts": {
-        "element_count": 675,
+        "element_count": 679,
         "explain_identifiers": [
           "assists",
           "bonus",
@@ -2217,7 +2234,6 @@
           "goals_conceded",
           "goals_scored",
           "minutes",
-          "own_goals",
           "red_cards",
           "saves",
           "yellow_cards"
@@ -2229,7 +2245,7 @@
       "family": "event-status",
       "endpoint": "/api/event-status/",
       "url": "https://fantasy.premierleague.com/api/event-status/",
-      "observed_at": "2026-11-30T23:48:18.563506+00:00",
+      "observed_at": "2026-12-09T11:58:50.128955+00:00",
       "http_status": 200,
       "top_level_type": "object",
       "top_level_fields": [
@@ -2269,11 +2285,11 @@
       }
     },
     {
-      "name": "dream-team-12",
+      "name": "dream-team-14",
       "family": "dream-team",
       "endpoint": "/api/dream-team/{event_id}/",
-      "url": "https://fantasy.premierleague.com/api/dream-team/12/",
-      "observed_at": "2026-11-30T23:48:18.563674+00:00",
+      "url": "https://fantasy.premierleague.com/api/dream-team/14/",
+      "observed_at": "2026-12-09T11:58:51.703962+00:00",
       "http_status": 200,
       "top_level_type": "object",
       "top_level_fields": [
@@ -2328,7 +2344,7 @@
       "family": "set-piece-notes",
       "endpoint": "/api/team/set-piece-notes/",
       "url": "https://fantasy.premierleague.com/api/team/set-piece-notes/",
-      "observed_at": "2026-11-30T23:48:18.563897+00:00",
+      "observed_at": "2026-12-09T11:58:54.325486+00:00",
       "http_status": 200,
       "top_level_type": "object",
       "top_level_fields": [
@@ -2373,7 +2389,7 @@
       "family": "regions",
       "endpoint": "/api/regions/",
       "url": "https://fantasy.premierleague.com/api/regions/",
-      "observed_at": "2026-11-30T23:48:18.564287+00:00",
+      "observed_at": "2026-12-09T11:58:55.949473+00:00",
       "http_status": 200,
       "top_level_type": "array",
       "top_level_fields": [],
@@ -2406,7 +2422,7 @@
       "family": "entry",
       "endpoint": "/api/entry/{entry_id}/",
       "url": "https://fantasy.premierleague.com/api/entry/1/",
-      "observed_at": "2026-11-30T23:48:18.564904+00:00",
+      "observed_at": "2026-12-09T11:58:57.485473+00:00",
       "http_status": 200,
       "top_level_type": "object",
       "top_level_fields": [
@@ -2486,9 +2502,11 @@
           "object"
         ],
         "leagues.classic[].active_phases[].contest": [
-          "null"
+          "null",
+          "number"
         ],
         "leagues.classic[].active_phases[].entry_percentile_rank": [
+          "null",
           "number"
         ],
         "leagues.classic[].active_phases[].last_rank": [
@@ -2504,6 +2522,7 @@
           "number"
         ],
         "leagues.classic[].active_phases[].rank_count": [
+          "null",
           "number"
         ],
         "leagues.classic[].active_phases[].rank_sort": [
@@ -2523,9 +2542,11 @@
           "string"
         ],
         "leagues.classic[].cup_league": [
-          "null"
+          "null",
+          "number"
         ],
         "leagues.classic[].cup_qualified": [
+          "boolean",
           "null"
         ],
         "leagues.classic[].entry_can_admin": [
@@ -2662,7 +2683,7 @@
       "family": "entry",
       "endpoint": "/api/entry/{entry_id}/history/",
       "url": "https://fantasy.premierleague.com/api/entry/1/history/",
-      "observed_at": "2026-11-30T23:48:18.565514+00:00",
+      "observed_at": "2026-12-09T11:58:59.051964+00:00",
       "http_status": 200,
       "top_level_type": "object",
       "top_level_fields": [
@@ -2759,11 +2780,11 @@
       }
     },
     {
-      "name": "entry-picks-12",
+      "name": "entry-picks-14",
       "family": "entry",
       "endpoint": "/api/entry/{entry_id}/event/{event_id}/picks/",
-      "url": "https://fantasy.premierleague.com/api/entry/1/event/12/picks/",
-      "observed_at": "2026-11-30T23:48:18.565660+00:00",
+      "url": "https://fantasy.premierleague.com/api/entry/1/event/14/picks/",
+      "observed_at": "2026-12-09T11:59:00.619031+00:00",
       "http_status": 200,
       "top_level_type": "object",
       "top_level_fields": [
@@ -2886,7 +2907,7 @@
       "family": "entry",
       "endpoint": "/api/entry/{entry_id}/transfers/",
       "url": "https://fantasy.premierleague.com/api/entry/1/transfers/",
-      "observed_at": "2026-11-30T23:48:18.565963+00:00",
+      "observed_at": "2026-12-09T11:59:02.202909+00:00",
       "http_status": 200,
       "top_level_type": "array",
       "top_level_fields": [],
@@ -2922,7 +2943,7 @@
       "family": "league",
       "endpoint": "/api/leagues-classic/{league_id}/standings/",
       "url": "https://fantasy.premierleague.com/api/leagues-classic/314/standings/?page_standings=1",
-      "observed_at": "2026-11-30T23:48:18.566198+00:00",
+      "observed_at": "2026-12-09T11:59:03.774341+00:00",
       "http_status": 200,
       "top_level_type": "object",
       "top_level_fields": [
@@ -2951,7 +2972,7 @@
           "string"
         ],
         "league.cup_league": [
-          "null"
+          "number"
         ],
         "league.has_cup": [
           "boolean"
@@ -3039,7 +3060,7 @@
         "result_count": 50,
         "rank_range": [
           1,
-          49
+          50
         ],
         "league_type": "s",
         "scoring": "c",
@@ -3051,7 +3072,7 @@
       "family": "league",
       "endpoint": "/api/leagues-classic/{league_id}/standings/",
       "url": "https://fantasy.premierleague.com/api/leagues-classic/314/standings/?page_standings=2",
-      "observed_at": "2026-11-30T23:48:18.566618+00:00",
+      "observed_at": "2026-12-09T11:59:05.362306+00:00",
       "http_status": 200,
       "top_level_type": "object",
       "top_level_fields": [
@@ -3080,7 +3101,7 @@
           "string"
         ],
         "league.cup_league": [
-          "null"
+          "number"
         ],
         "league.has_cup": [
           "boolean"
@@ -3168,7 +3189,7 @@
         "result_count": 50,
         "rank_range": [
           51,
-          96
+          100
         ],
         "league_type": "s",
         "scoring": "c",
@@ -3180,7 +3201,7 @@
       "family": "stats",
       "endpoint": "/api/stats/most-valuable-teams/",
       "url": "https://fantasy.premierleague.com/api/stats/most-valuable-teams/",
-      "observed_at": "2026-11-30T23:48:18.566985+00:00",
+      "observed_at": "2026-12-09T11:59:06.950251+00:00",
       "http_status": 200,
       "top_level_type": "array",
       "top_level_fields": [],
@@ -3213,7 +3234,7 @@
       "family": "stats",
       "endpoint": "/api/stats/best-classic-private-leagues/",
       "url": "https://fantasy.premierleague.com/api/stats/best-classic-private-leagues/",
-      "observed_at": "2026-11-30T23:48:18.567164+00:00",
+      "observed_at": "2026-12-09T11:59:08.518518+00:00",
       "http_status": 200,
       "top_level_type": "array",
       "top_level_fields": [],
@@ -3243,7 +3264,7 @@
       "family": "login-required",
       "endpoint": "/api/my-team/{entry_id}/",
       "url": "https://fantasy.premierleague.com/api/my-team/1/",
-      "observed_at": "2026-11-30T23:48:18.567357+00:00",
+      "observed_at": "2026-12-09T11:59:10.060103+00:00",
       "http_status": 403,
       "top_level_type": "object",
       "top_level_fields": [
@@ -3260,7 +3281,7 @@
       "family": "login-required",
       "endpoint": "/api/me/",
       "url": "https://fantasy.premierleague.com/api/me/",
-      "observed_at": "2026-11-30T23:48:18.567505+00:00",
+      "observed_at": "2026-12-09T11:59:11.639053+00:00",
       "http_status": 200,
       "top_level_type": "object",
       "top_level_fields": [

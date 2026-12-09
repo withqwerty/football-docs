@@ -196,9 +196,11 @@ describe("Fantasy Premier League docs match dated public-endpoint observations",
     expect(fixtures.fixture_count).toBe(380);
     expect(Object.keys(fixtures.fixtures_per_event)).toHaveLength(38);
     expect(new Set(Object.values(fixtures.fixtures_per_event))).toEqual(new Set([10]));
-    expect(sample("fixtures-event-12").facts?.events).toEqual([12]);
+    // The observer samples the current gameweek, so the names follow current_event.
+    const gameweek = bootstrap.current_event;
+    expect(sample(`fixtures-event-${gameweek}`).facts?.events).toEqual([gameweek]);
     expect(sample("fixtures-future").facts?.finished_values).toEqual([false]);
-    expect(sample("entry-picks-12").facts).toMatchObject({
+    expect(sample(`entry-picks-${gameweek}`).facts).toMatchObject({
       pick_count: 15, captain_multipliers: [2], starter_multipliers: [1], bench_multipliers: [0],
     });
     const pages = observations.filter((o) => o.family === "league");

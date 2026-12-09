@@ -3,13 +3,13 @@ source_url: https://fantasy.premierleague.com/api/bootstrap-static/
 archived_url: https://web.archive.org/web/20261130000010/https://fantasy.premierleague.com/api/bootstrap-static/
 source_type: curated
 upstream_version: null
-crawled_at: 2026-11-30
+crawled_at: 2026-12-09
 ---
 
 # Fantasy Premier League API access
 
 Curated observations of the JSON endpoints behind the Fantasy Premier League (FPL)
-game, requested on 2026-11-30 during the 2026/27 season (gameweek 12 was the
+game, requested on 2026-12-09 during the 2026/27 season (gameweek 14 was the
 current gameweek). FPL publishes no API reference, schema or changelog. The API is
 unofficial in that sense: it serves the FPL web app and promises nothing to other
 clients. Field names, endpoints and IDs can change at any time, and most of all at
