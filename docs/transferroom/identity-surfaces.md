@@ -1,9 +1,9 @@
 ---
 source_url: https://proud-island-049eed003.2.azurestaticapps.net/
-archived_url: https://web.archive.org/web/20261125135808/https://proud-island-049eed003.2.azurestaticapps.net/
+archived_url: https://web.archive.org/web/20261209145916/https://proud-island-049eed003.2.azurestaticapps.net/
 source_type: crawled
 upstream_version: null
-crawled_at: 2026-08-31
+crawled_at: 2026-12-09
 ---
 
 # TransferRoom Identity Surfaces
@@ -21,7 +21,7 @@ Some endpoint-specific fields use entity-specific names:
 
 - `CompetitionId` or `Id` for competitions.
 - `PlayerId` for player references in transfers, pitches, and injury records.
-- `HeadCoachID` or `HeadCoachId` for coach references.
+- `HeadCoachID` for the head coach of a team.
 - `TeamId`, `FromTeamId`, `ToTeamId`, `PitchedByTeamID`, and similar fields for team references.
 - `RequirementID` for linking a pitch to a posted recruitment requirement.
 
@@ -100,15 +100,17 @@ Use `PlayerId`, `FromTeamId`, and `ToTeamId` for identity joins. Team and player
 
 ## Pitch and requirement linkage
 
-Pitches can link back to requirements and to the pitched subject:
+Pitches can link back to requirements, to the pitched player and to the sender:
 
-- `RequirementID`
-- `PlayerId`
-- `HeadCoachId`
-- `PitchedByTeamID`
-- `PitchedByAgencyID`
+- `RequirementID`: the requirement the pitch responds to, if any
+- `PlayerId`: the pitched player
+- `StaffId`: the pitching staff member
+- `PitchedByTeamID`: the pitching team
+- `PitchedbyAgencyID`: the pitching agency, if any (note the lower-case `b`)
 
-If `RequirementID` is null, the pitch was not tied to a posted requirement in the public sample. A pitch may concern either a player or a head coach, so code should tolerate one subject being null.
+`HeadCoach` is the name of the pitching club's head coach, not a pitched coach.
+If `RequirementID` is null, the pitch was not tied to a posted requirement. Agency
+fields are null when a team, not an agency, sent the pitch.
 
 ## Injury identity fields
 
@@ -128,6 +130,38 @@ Player injury records use:
 
 For injury joins, prefer `TR_ID`/`PlayerId` over names. Injury records include current team context at the time of injury, which can differ from current club context in `/players`.
 
-## Cross-provider caveat
+## Recruitment Intelligence IDs
 
-The public docs do not show explicit third-party IDs such as Wyscout, StatsBomb, Transfermarkt, or Football Manager IDs. Treat TransferRoom identity as its own namespace and build cross-provider matches from names, birth dates, team history, nationality, competition context, and dates unless TransferRoom provides additional private mapping fields under contract.
+Recruitment Intelligence (`api.intelligence.transferroom.com`) spells the primary
+key `TR_id`, not `TR_ID`, on competitions and players. A player's `TR_id` is the
+`playerId` filter and the `PlayerId` field on its `/transfers` endpoint. Team
+references are `CurrentSquadId` and `ParentSquadId` on players, and `TR_id`
+objects inside the competition `Teams` list. Transfers have their own
+`TransferId`.
+
+## Contingency AI and Scout IDs
+
+- Contingency AI: `playerId` ("Unique TransferRoom player ID"), squad IDs
+  (`masterSquadId`, `squadId`, `fromSquadId`, `toSquadId`), and its own
+  `contractId` and `salaryContractId`. See [contingency-ai.md](contingency-ai.md).
+- Scout: `playerId`, or `customPlayerId` for a player the club created that is not
+  in the TransferRoom database; `fixtureId` (null for a custom fixture);
+  `scoutId` and `scoutEmail`. The docs say to match scouts on `scoutEmail`
+  because "two scouts can share a name". See [scout.md](scout.md).
+
+## Cross-provider IDs
+
+Recruitment Intelligence `/players` returns two third-party IDs:
+
+| Field | Meaning |
+|---|---|
+| `wyscout_id` | The player's Wyscout ID, integer or null. |
+| `trmarkt_id` | The player's Transfermarkt ID, integer or null. |
+
+These are the only third-party IDs in the public docs. The `apiprod` endpoints
+(Data Partners, Advanced Injury Data, Legacy) do not show them, and no endpoint
+shows StatsBomb, Opta or Football Manager IDs. Without Recruitment Intelligence,
+treat TransferRoom identity as its own namespace and build cross-provider matches
+from names, birth dates, team history, nationality, competition context and
+dates. Both fields can be null, so keep the same fallback for players without
+them.

@@ -66,6 +66,21 @@ describe("golden retrieval evals", () => {
       expected: ["bearer token", "apiprod.transferroom.com"],
     },
     {
+      id: "transferroom-contingency-fee-likelihood",
+      args: { query: "TransferRoom contingency fee trigger likelihood", provider: "transferroom", max_results: 5 },
+      expected: ["n30", "`likelihoods`"],
+    },
+    {
+      id: "transferroom-scout-incremental-pull",
+      args: { query: "TransferRoom Scout deleted reports incremental pull", provider: "transferroom", max_results: 5 },
+      expected: ["updatedAtFrom", "deletedAt"],
+    },
+    {
+      id: "transferroom-wyscout-transfermarkt-ids",
+      args: { query: "TransferRoom Wyscout Transfermarkt player ID", provider: "transferroom", max_results: 5 },
+      expected: ["wyscout_id", "trmarkt_id"],
+    },
+    {
       id: "transferroom-availability-story",
       args: {
         query:
@@ -1297,7 +1312,7 @@ describe("golden retrieval evals", () => {
     expect(text).toContain("charting-season-stories (7)");
     expect(text).toContain("**fmdb-pro** (39 chunks)");
     expect(text).toContain("aliases: fmdb");
-    expect(text).toContain("**transferroom** (45 chunks)");
+    expect(text).toContain("**transferroom** (75 chunks)");
     expect(text).toContain("charting-availability (5)");
     expect(text).toContain("aliases: transfer-room");
     expect(text).toContain("**free-sources** (70 chunks)");
