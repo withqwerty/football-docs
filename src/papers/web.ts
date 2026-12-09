@@ -27,6 +27,7 @@ import {
   reason,
   type ServiceLog,
   USER_AGENT,
+  waitForTurn,
 } from "./core.js";
 import { licenceName } from "./records.js";
 import { isPdf, pdfSections, readPdf, renderFull, type Section, splitSections } from "./text.js";
@@ -126,6 +127,7 @@ export class BotChallengeError extends Error {}
 export async function fetchPage(ctx: PaperContext, start: URL, lookup: Lookup = defaultLookup): Promise<FetchedPage> {
   let url = start;
   for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
+    await waitForTurn(ctx, url.host);
     let response: Response;
     try {
       response = await ctx.fetchImpl(url.href, {
@@ -173,6 +175,7 @@ export function snapshotDate(timestamp: string): string {
  * latest. This answers in under a second; the CDX API can take 25.
  */
 async function closestSnapshot(ctx: PaperContext, url: string, timestamp: string): Promise<Snapshot | undefined> {
+  await waitForTurn(ctx, "web.archive.org");
   const response = await ctx.fetchImpl(`https://web.archive.org/web/${timestamp}id_/${url}`, {
     method: "HEAD",
     redirect: "manual",
@@ -358,18 +361,30 @@ export type LoadedWebSource = {
   snapshots: Snapshots;
   snapshotError: unknown;
   fromArchive: boolean;
+  /** The live page answered with a bot check, and the archived copy was read instead. */
+  botCheck: boolean;
+};
+
+export type LoadWebOptions = {
+  /**
+   * At a bot check, read the latest Wayback copy instead of stopping. Only the
+   * maintainers' metric source check sets this; the MCP tools never do. The
+   * copy comes from the Internet Archive, so nothing tries to get past the check.
+   */
+  archiveAtBotCheck?: boolean;
 };
 
 /**
  * Fetch a public page with its Wayback snapshots. When the live page fails
- * (but not at a bot check), read the latest archived copy instead. Returns an
- * error message instead of throwing.
+ * (but not at a bot check, unless archiveAtBotCheck is set), read the latest
+ * archived copy instead. Returns an error message instead of throwing.
  */
 export async function loadWebSource(
   ctx: PaperContext,
   rawUrl: string,
   log: ServiceLog,
   lookup: Lookup = defaultLookup,
+  options: LoadWebOptions = {},
 ): Promise<LoadedWebSource | { error: string }> {
   let url: URL;
   try {
@@ -395,10 +410,11 @@ export async function loadWebSource(
   else log.ok("Wayback Machine");
 
   let fromArchive = false;
+  const botCheck = pageError instanceof BotChallengeError;
   if (page) {
     log.ok(url.host);
   } else {
-    if (pageError instanceof BotChallengeError) {
+    if (pageError instanceof BotChallengeError && !(options.archiveAtBotCheck && snapshots.latest)) {
       log.failed(url.host, "bot check");
       return {
         error: [
@@ -410,7 +426,7 @@ export async function loadWebSource(
           .join("\n"),
       };
     }
-    log.failed(url.host, reason(pageError));
+    log.failed(url.host, botCheck ? "bot check" : reason(pageError));
     if (snapshots.latest) {
       const raw = snapshots.latest.url.replace(/\/web\/(\d+)\//, "/web/$1id_/");
       try {
@@ -425,7 +441,7 @@ export async function loadWebSource(
   if (!page) return { error: `Could not read ${url.href}: the page and any archived copy failed to load.` };
 
   try {
-    return { url, page, content: await pageText(page), snapshots, snapshotError, fromArchive };
+    return { url, page, content: await pageText(page), snapshots, snapshotError, fromArchive, botCheck: botCheck && fromArchive };
   } catch (error) {
     return { error: `Could not read the text of ${url.href}: ${reason(error)}.` };
   }

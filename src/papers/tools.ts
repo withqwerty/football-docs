@@ -36,7 +36,7 @@ import { entryHeader, loadPaper, quoteReport, type Resolved, recordFromEntry, re
 import { formatHit, formatRecord, formatSummary, identityKeys, type PaperRecord, type PaperSource, parsePaperId, SOURCE_NAMES } from "./records.js";
 import { loadMirror, searchMirror } from "./sportrxiv.js";
 import { outline, renderFull } from "./text.js";
-import { type Lookup, loadWebSource, readWebSource, type WebSourceArgs } from "./web.js";
+import { type LoadWebOptions, type Lookup, loadWebSource, readWebSource, snapshotDate, type WebSourceArgs } from "./web.js";
 
 export const SEARCH_SOURCES = ["openalex", "arxiv", "sportrxiv", "zotero"] as const;
 export type SearchSource = (typeof SEARCH_SOURCES)[number];
@@ -273,7 +273,15 @@ export async function readPaper(args: ReadPaperArgs, options: PaperOptions & { l
 
 export type MatchQuoteArgs = { source: string; quote: string };
 
-export async function matchQuote(args: MatchQuoteArgs, options: PaperOptions & { lookup?: Lookup } = {}): Promise<ToolResponse> {
+/** The date (YYYY-MM-DD) of the archived copy a match_quote reply was checked against, or null for the live page. */
+export function archivedCopyDate(reply: string): string | null {
+  return reply.match(/\*\*Archived copy:\*\* (\d{4}-\d{2}-\d{2})/)?.[1] ?? null;
+}
+
+export async function matchQuote(
+  args: MatchQuoteArgs,
+  options: PaperOptions & { lookup?: Lookup; web?: LoadWebOptions } = {},
+): Promise<ToolResponse> {
   const ctx = contextFrom(options);
   const log = new ServiceLog();
   const quote = args.quote.trim();
@@ -282,10 +290,14 @@ export async function matchQuote(args: MatchQuoteArgs, options: PaperOptions & {
 
   if (/^https?:\/\//i.test(args.source.trim())) {
     if (papersDisabled(ctx.env)) return textResult(DISABLED_MESSAGE);
-    const loaded = await loadWebSource(ctx, args.source, log, options.lookup);
+    const loaded = await loadWebSource(ctx, args.source, log, options.lookup, options.web);
     if ("error" in loaded) return withFooter(loaded.error, log, true);
     const lines = [`# Quote check: ${loaded.content.title ?? loaded.url.href}`, "", `- **Source:** ${loaded.url.href}`];
     if (loaded.snapshots.latest) lines.push(`- **Wayback snapshot:** ${loaded.snapshots.latest.url}`);
+    if (loaded.fromArchive && loaded.snapshots.latest) {
+      const why = loaded.botCheck ? `${loaded.url.host} answered with a bot check` : "the live page did not load";
+      lines.push(`- **Archived copy:** ${snapshotDate(loaded.snapshots.latest.timestamp)}, read because ${why}`);
+    }
     lines.push("", ...quoteReport(loaded.content.sections, quote, "open", cap));
     return withFooter(lines.join("\n"), log);
   }
