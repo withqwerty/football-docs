@@ -2,12 +2,12 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { SCHEMA_SQL } from "../ingest.js";
+import { resolveEntity } from "../reep.js";
 import { type Database, openDatabase } from "../sqlite.js";
 import {
   compareProviders,
   getProviderDocs,
   listProviders,
-  resolveEntity,
   resolveProviderId,
   searchDocs,
 } from "../tools.js";

@@ -4,8 +4,6 @@ import { fileURLToPath } from "node:url";
 import { type ProviderRegistryEntry, type ProvidersFile, providersFileSchema, readArchivedUrls, readMeta } from "./data-format.js";
 import type { Database } from "./sqlite.js";
 
-export { type ResolveEntityArgs, resolveEntity } from "./reep.js";
-
 export const TOOL_NAMES = [
   "search_docs",
   "resolve_provider_id",

@@ -1,0 +1,11 @@
+{
+  // The browser build (src/browser/, bundled by scripts/build-browser.mjs).
+  // Type-checked only: esbuild writes the output, so tsc emits nothing here.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "noEmit": true
+  },
+  "include": ["src/browser"],
+  "exclude": []
+}
