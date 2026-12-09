@@ -144,6 +144,17 @@ start with a note: "football-docs on disk is now vX, but this server is still
 running vY". Reconnect the server to fix it (in Claude Code: `/mcp`, then
 reconnect football-docs).
 
+### In the browser
+
+[docs.football](https://docs.football) runs the read-only docs tools
+(`search_docs`, `resolve_provider_id`, `get_provider_docs`, `list_providers`,
+`compare_providers`, `get_metric` and `list_metrics`) in the page, over the same
+index, so you can try them before you install anything. It also registers them
+with [WebMCP](https://github.com/webmachinelearning/webmcp)
+(`document.modelContext`), so an agent in a browser that supports WebMCP can
+call them. Nothing leaves your browser: the page downloads the index (about
+2.8 MB) on the first call and searches it locally.
+
 ## Tools
 
 | Tool | Description |

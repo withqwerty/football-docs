@@ -14,7 +14,8 @@
   "scripts": {
     "build": "tsc",
     "prebuild": "pnpm check",
-    "check": "tsc --noEmit",
+    "check": "tsc --noEmit && tsc -p tsconfig.browser.json",
+    "build:browser": "node scripts/build-browser.mjs",
     "dev": "tsx src/index.ts",
     "ingest": "tsx src/ingest.ts",
     "permalinks": "tsx scripts/permalinks.mts",
@@ -69,8 +70,10 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.4",
+    "@sqlite.org/sqlite-wasm": "3.54.1-build1",
     "@types/node": "^22.20.5",
     "@types/turndown": "^5.0.6",
+    "esbuild": "0.28.1",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",
     "vitest": "^4.1.12"

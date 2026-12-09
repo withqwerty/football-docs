@@ -165,6 +165,18 @@ jobs:
           pnpm -s site:stats --out /tmp/site-stats.json
           gh release upload "$GITHUB_REF_NAME" /tmp/site-stats.json --clobber
 
+      # docs.football runs the read-only docs tools in the browser (WebMCP and
+      # its Try it panel) from this bundle: the module, SQLite as WebAssembly
+      # and the same index the package ships, gzipped. nutmeg-site copies it
+      # from the latest release with pnpm football-docs:sync.
+      - name: Attach the browser build
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          pnpm -s build:browser
+          tar -czf /tmp/football-docs-browser.tgz -C dist-browser .
+          gh release upload "$GITHUB_REF_NAME" /tmp/football-docs-browser.tgz --clobber
+
       # No token. npm's trusted publishing authenticates this workflow to the
       # registry over OIDC, and the trust configuration on the package names
       # this repository and this file - so publishing rights are bound to this

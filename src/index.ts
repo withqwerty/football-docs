@@ -21,6 +21,15 @@ import { z } from "zod";
 import { hardenConnection } from "./data-format.js";
 import { cleanDataDir, dataModeFor, defaultDataDir, IndexChooser } from "./data-source.js";
 import { checkForUpdate } from "./data-update.js";
+import {
+  COMPARE_PROVIDERS,
+  GET_METRIC,
+  GET_PROVIDER_DOCS,
+  LIST_METRICS,
+  LIST_PROVIDERS,
+  RESOLVE_PROVIDER_ID,
+  SEARCH_DOCS,
+} from "./docs-tool-specs.js";
 import { getMetric, listMetrics } from "./metrics.js";
 import {
   addLocalPaper,
@@ -33,7 +42,7 @@ import {
   SEARCH_SOURCES,
   searchPapers,
 } from "./papers/tools.js";
-import { ENTITY_TYPES } from "./reep.js";
+import { ENTITY_TYPES, resolveEntity } from "./reep.js";
 import { type Database, openDatabase } from "./sqlite.js";
 import { InstallWatch } from "./stale-install.js";
 import {
@@ -41,7 +50,6 @@ import {
   getProviderDocs,
   listProviders,
   requestUpdate,
-  resolveEntity,
   resolveProviderId,
   searchDocs,
 } from "./tools.js";
@@ -149,86 +157,58 @@ export function createFootballDocsServer(): McpServer {
     version: PKG_VERSION,
   });
 
-  server.tool(
-    "search_docs",
-    "Search football data provider documentation. Use for finding event types, qualifier IDs, API endpoints, coordinate systems, data models, and cross-provider mappings. Returns the most relevant documentation chunks. Results that do not contain every query term are marked \"partial\", and the reply names any query term that no indexed doc mentions: if the question is about that term, it is not indexed. It also says when the query names a provider that is not indexed, and why.",
+  server.registerTool(
+    SEARCH_DOCS.name,
     {
-      query: z.string().describe(
-        "Search query. Examples: 'Opta goal qualifier', 'StatsBomb shot event type', 'coordinate system differences', 'xG qualifier ID', 'SportMonks fixture endpoint', 'FMDB Pro players endpoint'",
-      ),
-      provider: z
-        .string()
-        .optional()
-        .describe(
-          "Optional provider filter. Use list_providers for indexed provider keys. Common aliases such as fbref, understat, ClubElo, football-data.co.uk, engsoccerdata, Sofascore, ESPN, FMDB, TransferRoom, Hudl Wyscout, Stats Perform, Opta F24, WhoScored, Metrica, Sportec/DFL, TRACAB, Second Spectrum, SportRadar API, Soccer Extended, TheSportsDB, and TSDB are accepted.",
-        ),
-      max_results: z
-        .number()
-        .optional()
-        .default(10)
-        .describe("Maximum number of results to return (default 10)"),
+      title: SEARCH_DOCS.title,
+      description: SEARCH_DOCS.description,
+      inputSchema: SEARCH_DOCS.inputShape,
+      annotations: SEARCH_DOCS.annotations,
     },
-    { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
     async (args) => install.wrap(() => withDocsDb((db) => searchDocs(db, args))),
   );
 
-  server.tool(
-    "resolve_provider_id",
-    "Resolve a football data provider name or alias to the canonical football-docs provider key before searching. Use when users mention brands, vendors, products, or aliases such as Stats Perform, Opta F24, Hudl Wyscout, Second Spectrum, FMDB, Transfer Room, FBref, Sofascore, or TheSportsDB.",
+  server.registerTool(
+    RESOLVE_PROVIDER_ID.name,
     {
-      query: z
-        .string()
-        .describe("Provider name, brand, product, or alias to resolve to a canonical provider key."),
+      title: RESOLVE_PROVIDER_ID.title,
+      description: RESOLVE_PROVIDER_ID.description,
+      inputSchema: RESOLVE_PROVIDER_ID.inputShape,
+      annotations: RESOLVE_PROVIDER_ID.annotations,
     },
-    { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
     async (args) => install.wrap(() => withDocsDb((db) => resolveProviderId(db, args))),
   );
 
-  server.tool(
-    "get_provider_docs",
-    "Retrieve documentation for a resolved provider, optionally filtered by topic or indexed category. Use after resolve_provider_id when you know which provider to inspect and want provenance-bearing docs.",
+  server.registerTool(
+    GET_PROVIDER_DOCS.name,
     {
-      provider: z
-        .string()
-        .describe("Provider key or alias. Use resolve_provider_id first when the provider name is ambiguous."),
-      topic: z.string().optional().describe("Optional topic to search within this provider's docs."),
-      category: z
-        .string()
-        .optional()
-        .describe("Optional indexed category to restrict results, such as api-endpoints, qualifiers, identity-surfaces, or tracking-rendering."),
-      max_results: z
-        .number()
-        .optional()
-        .default(10)
-        .describe("Maximum number of provider docs to return (default 10)."),
+      title: GET_PROVIDER_DOCS.title,
+      description: GET_PROVIDER_DOCS.description,
+      inputSchema: GET_PROVIDER_DOCS.inputShape,
+      annotations: GET_PROVIDER_DOCS.annotations,
     },
-    { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
     async (args) => install.wrap(() => withDocsDb((db) => getProviderDocs(db, args))),
   );
 
-  server.tool(
-    "list_providers",
-    "List all indexed football data providers, their document count, and coverage categories. Use to understand what documentation is available. Call this first to see what providers are indexed before searching.",
-    {},
-    { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  server.registerTool(
+    LIST_PROVIDERS.name,
+    {
+      title: LIST_PROVIDERS.title,
+      description: LIST_PROVIDERS.description,
+      inputSchema: LIST_PROVIDERS.inputShape,
+      annotations: LIST_PROVIDERS.annotations,
+    },
     async () => install.wrap(() => withDocsDb((db) => listProviders(db, { source: currentSelection().source }))),
   );
 
-  server.tool(
-    "compare_providers",
-    "Compare what two or more providers offer for a specific data type or concept. For example: 'How do Opta and StatsBomb represent shot events differently?'",
+  server.registerTool(
+    COMPARE_PROVIDERS.name,
     {
-      topic: z.string().describe(
-        "The concept to compare across providers. Examples: 'shot events', 'coordinate systems', 'xG', 'pass types'",
-      ),
-      providers: z
-        .array(z.string())
-        .optional()
-        .describe(
-          "Providers to compare. If omitted, compares all indexed providers. Use list_providers for indexed keys; common aliases such as ClubElo, football-data.co.uk, engsoccerdata, Sofascore, ESPN, StatsBomb Open Data, Opta F24, WhoScored, SkillCorner, Metrica, Sportec/DFL, TRACAB, Second Spectrum, SportRadar API, Soccer Extended, TheSportsDB, and TSDB are accepted.",
-        ),
+      title: COMPARE_PROVIDERS.title,
+      description: COMPARE_PROVIDERS.description,
+      inputSchema: COMPARE_PROVIDERS.inputShape,
+      annotations: COMPARE_PROVIDERS.annotations,
     },
-    { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
     async (args) => install.wrap(() => withDocsDb((db) => compareProviders(db, args))),
   );
 
@@ -261,26 +241,25 @@ export function createFootballDocsServer(): McpServer {
     async (args) => install.wrap(() => withQueueDb((db) => requestUpdate(db, args))),
   );
 
-  server.tool(
-    "get_metric",
-    [
-      "Read a metric card: one checked definition of a football metric (for example PPDA), with every published",
-      "variant under its own ID (ppda.statsbomb-hudl, ppda.trainor-2014 ...), its formula, zone, source and a checked",
-      "quote, reference code with test values on public open data where it exists, and caveats. Values from different",
-      "variants are not comparable, so cite the exact variant ID. Use list_metrics to see the cards.",
-    ].join(" "),
+  server.registerTool(
+    GET_METRIC.name,
     {
-      id: z.string().describe("A card ID (ppda), a variant ID (ppda.statsbomb-hudl), or a metric name or alias (passes per defensive action)."),
+      title: GET_METRIC.title,
+      description: GET_METRIC.description,
+      inputSchema: GET_METRIC.inputShape,
+      annotations: GET_METRIC.annotations,
     },
-    { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
     async (args) => install.wrap(() => withDocsDb((db) => getMetric(db, args))),
   );
 
-  server.tool(
-    "list_metrics",
-    "List the metric cards and their variant IDs, with which variants have reference code. Read one with get_metric.",
-    {},
-    { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  server.registerTool(
+    LIST_METRICS.name,
+    {
+      title: LIST_METRICS.title,
+      description: LIST_METRICS.description,
+      inputSchema: LIST_METRICS.inputShape,
+      annotations: LIST_METRICS.annotations,
+    },
     async () => install.wrap(() => withDocsDb((db) => listMetrics(db))),
   );
 

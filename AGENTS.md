@@ -28,6 +28,8 @@ regenerated on each release and this file is not kept in lockstep with it.
 |------|---------|
 | `src/index.ts` | MCP server entry (stdio transport) |
 | `src/tools.ts` | Tool implementations |
+| `src/docs-tool-specs.ts` | Names, descriptions and input shapes of the seven read-only docs tools, shared by the server and the browser build |
+| `src/browser/` | The browser build: the docs tools over SQLite WebAssembly, registered with WebMCP (`document.modelContext`) for docs.football. Type-checked by `tsconfig.browser.json`, bundled by `scripts/build-browser.mjs` into `dist-browser/`, attached to each release as `football-docs-browser.tgz` |
 | `src/data-format.ts` | Index schema, `meta` table, validation, `DATA_SCHEMA_VERSION` and `MIN_SERVER_VERSION` |
 | `src/data-source.ts` | Chooses the index to open: bundled, downloaded or pinned |
 | `src/data-update.ts` | Daily background check for a newer index on the `data-latest` release |
@@ -60,6 +62,7 @@ regenerated on each release and this file is not kept in lockstep with it.
 ```bash
 pnpm dev                              # run MCP server via tsx (local dev)
 pnpm build                            # tsc -> dist/ (runs check first)
+pnpm build:browser                    # dist-browser/: the WebMCP module, sqlite3.wasm, docs.db.gz (run ingest first)
 pnpm check                            # tsc --noEmit
 pnpm test                             # vitest run
 pnpm lint                             # biome check src/

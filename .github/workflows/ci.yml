@@ -39,6 +39,8 @@ jobs:
       - run: pnpm run build
       # The release job attaches this file; a broken script should fail here first.
       - run: pnpm -s site:stats > /dev/null
+      # So is the browser build, which also fails on a Node import with no browser stub.
+      - run: pnpm run build:browser
 
   # Metric card reference code, checked against each card's test values on
   # StatsBomb open data (downloaded at a pinned commit and SHA-256, cached).
