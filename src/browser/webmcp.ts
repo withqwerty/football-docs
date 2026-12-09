@@ -170,7 +170,11 @@ export type RegisterOptions = {
   onCall?: (call: AgentCall) => void;
 };
 
-/** Registers every tool with WebMCP. */
+/**
+ * Registers every tool with WebMCP. An input or tool error is returned as the
+ * tool's result, not thrown; onCall still sees the call's own promise, which
+ * rejects on an error.
+ */
 export async function registerTools(
   context: ModelContextLike,
   docs: FootballDocs,
@@ -184,7 +188,10 @@ export async function registerTools(
           execute: (input) => {
             const result = docs.call(tool.name, input);
             options.onCall?.({ name: tool.name, input, result });
-            return result;
+            // WebMCP hands the agent only a generic OperationError when execute
+            // rejects (the reason goes to the console at most), so an error comes
+            // back as the result: the agent reads what to correct and calls again.
+            return result.catch((error: unknown) => (error instanceof Error ? error.message : String(error)));
           },
         },
         { signal: options.signal },

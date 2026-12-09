@@ -174,4 +174,19 @@ describe("football-docs in the browser", () => {
     expect(calls[0]).toMatchObject({ name: "get_metric", input: { id: "ppda" } });
     await expect(calls[0].result).resolves.toBe(answer);
   });
+
+  it("gives the agent errors as the result, because WebMCP hides a rejection's reason", async () => {
+    const registered: Array<Parameters<ModelContextLike["registerTool"]>[0]> = [];
+    const calls: AgentCall[] = [];
+    await registerTools({ registerTool: (tool) => void registered.push(tool) }, docs, { onCall: (call) => calls.push(call) });
+    const tool = (name: string) => registered.find((t) => t.name === name);
+
+    await expect(tool("search_docs")?.execute({})).resolves.toMatch(/^search_docs did not run: query is required\./);
+    // A tool's own error (an unknown metric) comes back the same way.
+    const unknown = await tool("get_metric")?.execute({ id: "no-such-metric" });
+    expect(unknown).toBe(await docs.call("get_metric", { id: "no-such-metric" }).catch((error: Error) => error.message));
+    // The page still sees both calls fail, to show them as errors.
+    await expect(calls[0].result).rejects.toThrow(/query is required/);
+    await expect(calls[1].result).rejects.toThrow();
+  });
 });
