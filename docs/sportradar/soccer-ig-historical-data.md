@@ -3,9 +3,15 @@ source_url: https://developer.sportradar.com/soccer/docs/soccer-ig-historical-da
 archived_url: https://web.archive.org/web/20261126073128/https://developer.sportradar.com/soccer/docs/soccer-ig-historical-data
 source_type: llms_txt
 upstream_version: Soccer v4 / Soccer Extended v4
-crawled_at: 2026-11-30T18:16:45.737Z
+crawled_at: 2026-12-09T11:47:35.258Z
 ---
 # Historical Data
+
+This page covers how far back historical Soccer data reaches, how it updates, and how to retrieve the statistics of past seasons and matches.
+
+<br />
+
+***
 
 ## Prerequisite: Confirm Season Availability and Coverage
 
@@ -25,15 +31,62 @@ Validating coverage and season availability early can help prevent errors and st
 
 **Rule of Thumb**: The Soccer API provides data for the current season plus the two previous seasons for each competition. However, data can extend as far back as 2007, depending on the competition and coverage level.
 
+The Competition Seasons feed returns the seasons available for one competition, here the Premier League:
+
+```http
+GET https://api.sportradar.com/soccer/trial/v4/en/competitions/sr:competition:17/seasons.json
+x-api-key: YOUR_API_KEY
+```
+```json Competition Seasons (json)
+{
+  "generated_at": "2026-12-05T07:06:21+00:00",
+  "seasons": [
+    {
+      "id": "sr:season:118689",
+      "name": "Premier League 24/25",
+      "start_date": "2024-08-16",
+      "end_date": "2025-05-25",
+      "year": "24/25",
+      "competition_id": "sr:competition:17"
+    },
+    {
+      "id": "sr:season:130281",
+      "name": "Premier League 25/26",
+      "start_date": "2025-08-15",
+      "end_date": "2026-05-24",
+      "year": "25/26",
+      "competition_id": "sr:competition:17"
+    },
+    {
+      "id": "sr:season:140756",
+      "name": "Premier League 26/27",
+      "start_date": "2026-08-21",
+      "end_date": "2027-05-30",
+      "year": "26/27",
+      "competition_id": "sr:competition:17"
+    }
+  ]
+}
+```
+```xml Competition Seasons (xml)
+<?xml version="1.0" encoding="UTF-8"?>
+<competition_seasons xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://schemas.sportradar.com/sportsapi/soccer/v4" generated_at="2026-12-06T12:23:55+00:00" xsi:schemaLocation="http://schemas.sportradar.com/sportsapi/soccer/v4 https://schemas.sportradar.com/sportsapi/soccer/v4/schemas/competition_seasons.xsd">
+  <season id="sr:season:118689" name="Premier League 24/25" start_date="2024-08-16" end_date="2025-05-25" year="24/25" competition_id="sr:competition:17"/>
+  <season id="sr:season:130281" name="Premier League 25/26" start_date="2025-08-15" end_date="2026-05-24" year="25/26" competition_id="sr:competition:17"/>
+  <season id="sr:season:140756" name="Premier League 26/27" start_date="2026-08-21" end_date="2027-05-30" year="26/27" competition_id="sr:competition:17"/>
+</competition_seasons>
+```
+
 Soccer data is primarily collected by Sportradar.
 
 <br />
 
-### Data Updates
+***
 
-We are always enhancing our datasets, and as a result, you may notice certain stats are unavailable in past years or versions.
+## Data Updates
 
-When new data points are added, they are typically available in the most recent API version from that point going forward. Reference the [Soccer API Change Log](https://developer.sportradar.com/soccer/reference/soccer-change-log) for more specifics on added data.
+* The datasets are always being enhanced, and as a result, certain stats may be unavailable in past years or versions
+* When new data points are added, they are typically available in the most recent API version from that point going forward. Reference the Soccer API Change Log for more specifics on added data
 
 <br />
 
@@ -43,98 +96,56 @@ When new data points are added, they are typically available in the most recent 
 
 Historical Soccer statistics are available within the Soccer API. There is no separate API or add-on package at this time.
 
-The following Soccer API feeds can be used to retrieve historical statistics by leveraging the `competition_id`, `season_id`, or `player_id parameters`:
+The following Soccer API feeds can be used to retrieve historical statistics by leveraging the `competition_id`, `season_id`, or `player_id` parameters:
 
-* [Competition Seasons](https://developer.sportradar.com/soccer/reference/soccer-competition-seasons)
-* [Player Profile](https://developer.sportradar.com/soccer/reference/soccer-player-profile)
-* [Season Form Standings](https://developer.sportradar.com/soccer/reference/soccer-season-form-standings)
-* [Season Leaders](https://developer.sportradar.com/soccer/reference/soccer-season-leaders)
-* [Season Lineups](https://developer.sportradar.com/soccer/reference/soccer-season-lineups)
-* [Season Links](https://developer.sportradar.com/soccer/reference/soccer-season-links)
-* [Season Missing Players](https://developer.sportradar.com/soccer/reference/soccer-season-missing-players)
-* [Season Over/Under Statistics](https://developer.sportradar.com/soccer/reference/soccer-season-overunder-statistics)
-* [Season Players](https://developer.sportradar.com/soccer/reference/soccer-season-players)
-* [Season Probabilities](https://developer.sportradar.com/soccer/reference/soccer-season-probabilities)
-* [Season Schedule](https://developer.sportradar.com/soccer/reference/soccer-season-schedule)
-* [Season Standings](https://developer.sportradar.com/soccer/reference/soccer-season-standings)
-* [Season Summaries](https://developer.sportradar.com/soccer/reference/soccer-season-summaries)
-* [Season Transfers](https://developer.sportradar.com/soccer/reference/soccer-season-transfers)
-* [Season Competitor Players](https://developer.sportradar.com/soccer/reference/soccer-seasonal-competitor-players)
-* [Seasonal Competitor Statistics](https://developer.sportradar.com/soccer/reference/soccer-seasonal-competitor-statistics)
-* [Seasons](https://developer.sportradar.com/soccer/reference/soccer-seasons)
+* Competition Seasons
+* Player Profile
+* Season Form Standings
+* Season Leaders
+* Season Lineups
+* Season Links
+* Season Missing Players
+* Season Over/Under Statistics
+* Season Players
+* Season Probabilities
+* Season Schedule
+* Season Standings
+* Season Summaries
+* Season Transfers
+* Season Competitor Players
+* Seasonal Competitor Statistics
+* Seasons
 
-Use the below data retrieval samples as a starting point to obtain your historical stats.
+Use the data retrieval samples below as a starting point to obtain your historical stats.
 
 <br />
 
 ### Seasonal Stats by Team
 
-To retrieve team seasonal stats we'll want to access the [Seasonal Competitor Statistics](https://developer.sportradar.com/soccer/reference/soccer-seasonal-competitor-statistics) feed. This feed provides complete team and player seasonal statistics for a given season. Let's look at the syntax below and retrieve 2023 season stats for Manchester City
+To retrieve team seasonal stats, use the Seasonal Competitor Statistics feed. It provides complete team and player seasonal statistics for a given season:
 
-https://api.sportradar.com/soccer/{access_level}/v4/{language_code}/seasons/ {season_id}/competitors/{competitor_id}/statistics.{format}
+`https://api.sportradar.com/soccer/{access_level}/v4/{language_code}/seasons/{season_id}/competitors/{competitor_id}/statistics.{format}`
 
-<br />
+The example below retrieves Aston Villa's stats for the Premier League 25/26 season. To build the request, you need two IDs:
 
-To start building this request, you can access the unique 2023 `season_id`for the Premier League—the league Manchester City competes in.  Here are two example workflows for navigating the endpoints to obtain the desired ID:
+* The unique `season_id` of the 25/26 season of the Premier League, the league Aston Villa competes in. Read the `season.id` from the Seasons feed
+* The `competitor.id` of Aston Villa. Use the `season.id` to call the Season Competitors feed and read it there
 
-<br />
+Once you have the Premier League 25/26 `season.id` and the Aston Villa `competitor.id`, use both to call Seasonal Competitor Statistics:
 
-Use the unique `season.id` obtained from the [Seasons](https://developer.sportradar.com/soccer/reference/soccer-seasons) feed to call the [Season Competitors](https://developer.sportradar.com/soccer/reference/soccer-season-competitors) feed and retrieve the `competitor.id` for Manchester City.
-
-Once you have your 2023 Premier League  `season.id` and Manchester City `competitor.id` you can use both to call the [Seasonal Competitor Statistics](https://developer.sportradar.com/soccer/reference/soccer-seasonal-competitor-statistics) feed.  Here's how your final call should look: `https://api.sportradar.com/soccer/trial/v4/en/seasons/sr:season:105353/competitors/sr:competitor:17/statistics.xml`
-
-This call will return 2023 seasonal stats for Manchester City. Stats are also further broken down by players. You can find all of the data points available in Seasonal Competitor Statistics feed [here](https://developer.sportradar.com/soccer/reference/soccer-seasonal-competitor-statistics#data-points).
-
-```xml Seasonal Competitor Stats Snippet (xml)
-<?xml version="1.0" encoding="UTF-8"?>
-<season_competitor_statistics
-	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" generated_at="2025-06-30T14:45:26+00:00"
-	xmlns="http://schemas.sportradar.com/sportsapi/soccer/v4" xsi:schemaLocation="http://schemas.sportradar.com/sportsapi/soccer/v4 https://schemas.sportradar.com/sportsapi/soccer/v4/schemas/season_competitor_statistics.xsd">
-	<season id="sr:season:105353" name="Premier League 23/24" start_date="2023-08-11" end_date="2024-05-19" year="23/24" competition_id="sr:competition:17">
-		<sport id="sr:sport:1" name="Soccer"/>
-	</season>
-	<competitor id="sr:competitor:17" name="Manchester City" country="England" country_code="ENG" abbreviation="MCI" gender="male">
-		<statistics average_ball_possession="65.53" cards_given="55" corner_kicks="286" free_kicks="501" goals_by_foot="83" goals_by_head="11" goals_conceded="34" goals_conceded_first_half="16" goals_conceded_second_half="18" goals_scored="96" goals_scored_first_half="40" goals_scored_second_half="56" matches_played="38" offsides="42" penalties_missed="1" red_cards="1" shots_blocked="177" shots_off_target="193" shots_on_bar="3" shots_on_post="3" shots_on_target="261" shots_total="631" yellow_cards="53" yellow_red_cards="1"/>
-		<players>
-			<player id="sr:player:44614" name="Walker, Kyle">
-				<statistics assists="4" cards_given="2" goals_by_head="0" goals_by_penalty="0" goals_conceded="29" goals_scored="0" matches_played="32" offsides="7" own_goals="0" penalties_missed="0" red_cards="0" shots_blocked="7" shots_off_target="6" shots_on_target="3" substituted_in="2" substituted_out="3" yellow_cards="2" yellow_red_cards="0"/>
-			</player>
-			<player id="sr:player:70996" name="De Bruyne, Kevin">
-				<statistics assists="10" cards_given="2" corner_kicks="66" goals_by_head="1" goals_by_penalty="0" goals_conceded="8" goals_scored="4" matches_played="18" offsides="1" own_goals="0" penalties_missed="0" red_cards="0" shots_blocked="14" shots_off_target="13" shots_on_target="14" substituted_in="3" substituted_out="10" yellow_cards="2" yellow_red_cards="0"/>
-			</player>
-			<player id="sr:player:125274" name="Ortega, Stefan">
-				<statistics assists="0" goals_by_head="0" goals_by_penalty="0" goals_conceded="7" goals_scored="0" matches_played="9" own_goals="0" penalties_missed="0" red_cards="0" substituted_in="4" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-			</player>
-			<player id="sr:player:136710" name="Kovacic, Mateo">
-				<statistics assists="0" cards_given="4" corner_kicks="4" goals_by_head="0" goals_by_penalty="0" goals_conceded="14" goals_scored="1" matches_played="30" own_goals="0" penalties_missed="0" red_cards="0" shots_blocked="6" shots_off_target="5" shots_on_target="5" substituted_in="14" substituted_out="9" yellow_cards="4" yellow_red_cards="0"/>
-			</player>
-			<player id="sr:player:149663" name="Ake, Nathan">
-				<statistics assists="1" goals_by_head="2" goals_by_penalty="0" goals_conceded="20" goals_scored="2" matches_played="29" own_goals="0" penalties_missed="0" red_cards="0" shots_blocked="4" shots_off_target="7" shots_on_target="4" substituted_in="5" substituted_out="5" yellow_cards="0" yellow_red_cards="0"/>
-			</player>
-			<player id="sr:player:149734" name="Laporte, Aymeric">
-				<statistics assists="0" goals_by_head="0" goals_by_penalty="0" goals_conceded="0" goals_scored="0" matches_played="1" own_goals="0" penalties_missed="0" red_cards="0" shots_on_target="1" substituted_in="1" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-			</player>
-			<player id="sr:player:152077" name="Stones, John">
-				<statistics assists="0" cards_given="2" goals_by_head="0" goals_by_penalty="0" goals_conceded="10" goals_scored="1" matches_played="16" own_goals="0" penalties_missed="0" red_cards="0" shots_blocked="1" shots_on_target="1" substituted_in="4" substituted_out="3" yellow_cards="2" yellow_red_cards="0"/>
-			</player>
-			<player id="sr:player:189061" name="Grealish, Jack">
-				<statistics assists="3" cards_given="7" corner_kicks="6" goals_by_head="0" goals_by_penalty="0" goals_conceded="13" goals_scored="3" matches_played="20" offsides="1" own_goals="0" penalties_missed="0" red_cards="0" shots_blocked="5" shots_off_target="3" shots_on_target="6" substituted_in="10" substituted_out="3" yellow_cards="7" yellow_red_cards="0"/>
-			</player>
-			<player id="sr:player:254491" name="Ederson">
-				<statistics assists="0" cards_given="5" goals_by_head="0" goals_by_penalty="0" goals_conceded="27" goals_scored="0" matches_played="33" own_goals="0" penalties_missed="0" red_cards="0" substituted_in="0" substituted_out="4" yellow_cards="5" yellow_red_cards="0"/>
-			</player>
-	</competitor>
-</season_competitor_statistics>
+```http
+GET https://api.sportradar.com/soccer/trial/v4/en/seasons/sr:season:130281/competitors/sr:competitor:40/statistics.json
+x-api-key: YOUR_API_KEY
 ```
-```json Seasonal Competitor Stats Snippet (json)
+```json Seasonal Competitor Statistics (json)
 {
-  "generated_at": "2025-06-30T14:51:05+00:00",
+  "generated_at": "2026-11-27T23:22:57+00:00",
   "season": {
-    "id": "sr:season:105353",
-    "name": "Premier League 23/24",
-    "start_date": "2023-08-11",
-    "end_date": "2024-05-19",
-    "year": "23/24",
+    "id": "sr:season:130281",
+    "name": "Premier League 25/26",
+    "start_date": "2025-08-15",
+    "end_date": "2026-05-24",
+    "year": "25/26",
     "competition_id": "sr:competition:17",
     "sport": {
       "id": "sr:sport:1",
@@ -142,456 +153,331 @@ This call will return 2023 seasonal stats for Manchester City. Stats are also fu
     }
   },
   "competitor": {
-    "id": "sr:competitor:17",
-    "name": "Manchester City",
+    "id": "sr:competitor:40",
+    "name": "Aston Villa",
     "country": "England",
     "country_code": "ENG",
-    "abbreviation": "MCI",
+    "abbreviation": "AVL",
     "gender": "male",
     "statistics": {
-      "average_ball_possession": 65.53,
-      "cards_given": 55,
-      "corner_kicks": 286,
-      "free_kicks": 501,
-      "goals_by_foot": 83,
-      "goals_by_head": 11,
-      "goals_conceded": 34,
-      "goals_conceded_first_half": 16,
-      "goals_conceded_second_half": 18,
-      "goals_scored": 96,
-      "goals_scored_first_half": 40,
-      "goals_scored_second_half": 56,
+      "average_ball_possession": 53.89,
+      "cards_given": 59,
+      "corner_kicks": 199,
+      "free_kicks": 471,
+      "goals_by_foot": 48,
+      "goals_by_head": 8,
+      "goals_conceded": 49,
+      "goals_conceded_first_half": 23,
+      "goals_conceded_second_half": 26,
+      "goals_scored": 56,
+      "goals_scored_first_half": 20,
+      "goals_scored_second_half": 36,
       "matches_played": 38,
-      "offsides": 42,
-      "penalties_missed": 1,
+      "offsides": 44,
+      "penalties_missed": 0,
       "red_cards": 1,
-      "shots_blocked": 177,
-      "shots_off_target": 193,
-      "shots_on_bar": 3,
-      "shots_on_post": 3,
-      "shots_on_target": 261,
-      "shots_total": 631,
-      "yellow_cards": 53,
-      "yellow_red_cards": 1
+      "shots_blocked": 125,
+      "shots_off_target": 143,
+      "shots_on_bar": 6,
+      "shots_on_post": 4,
+      "shots_on_target": 170,
+      "shots_total": 438,
+      "yellow_cards": 58,
+      "yellow_red_cards": 0
     },
     "players": [
       {
-        "id": "sr:player:44614",
-        "name": "Walker, Kyle",
+        "id": "sr:player:96538",
+        "name": "Digne, Lucas",
         "statistics": {
-          "assists": 4,
-          "cards_given": 2,
+          "assists": 6,
+          "cards_given": 3,
+          "corner_kicks": 39,
           "goals_by_head": 0,
           "goals_by_penalty": 0,
-          "goals_conceded": 29,
+          "goals_conceded": 23,
           "goals_scored": 0,
-          "matches_played": 32,
-          "offsides": 7,
+          "matches_played": 31,
+          "offsides": 2,
           "own_goals": 0,
           "penalties_missed": 0,
           "red_cards": 0,
-          "shots_blocked": 7,
-          "shots_off_target": 6,
-          "shots_on_target": 3,
-          "substituted_in": 2,
-          "substituted_out": 3,
-          "yellow_cards": 2,
+          "shots_blocked": 5,
+          "shots_off_target": 2,
+          "shots_on_target": 7,
+          "substituted_in": 10,
+          "substituted_out": 11,
+          "yellow_cards": 3,
           "yellow_red_cards": 0
         }
       },
       {
-        "id": "sr:player:70996",
-        "name": "De Bruyne, Kevin",
+        "id": "sr:player:98435",
+        "name": "Barkley, Ross",
         "statistics": {
-          "assists": 10,
-          "cards_given": 2,
-          "corner_kicks": 66,
-          "goals_by_head": 1,
+          "assists": 1,
+          "cards_given": 1,
+          "corner_kicks": 1,
+          "goals_by_head": 2,
           "goals_by_penalty": 0,
-          "goals_conceded": 8,
-          "goals_scored": 4,
-          "matches_played": 18,
-          "offsides": 1,
+          "goals_conceded": 15,
+          "goals_scored": 3,
+          "matches_played": 21,
+          "offsides": 0,
           "own_goals": 0,
           "penalties_missed": 0,
           "red_cards": 0,
-          "shots_blocked": 14,
-          "shots_off_target": 13,
-          "shots_on_target": 14,
-          "substituted_in": 3,
-          "substituted_out": 10,
-          "yellow_cards": 2,
+          "shots_blocked": 3,
+          "shots_off_target": 5,
+          "shots_on_target": 8,
+          "substituted_in": 14,
+          "substituted_out": 8,
+          "yellow_cards": 1,
           "yellow_red_cards": 0
         }
-      },
-      {
-        "id": "sr:player:125274",
-        "name": "Ortega, Stefan",
-        "statistics": {
-          "assists": 0,
-          "goals_by_head": 0,
-          "goals_by_penalty": 0,
-          "goals_conceded": 7,
-          "goals_scored": 0,
-          "matches_played": 9,
-          "own_goals": 0,
-          "penalties_missed": 0,
-          "
-... (example cut here; 7 KB in the source page)
+      }
+    ]
+  }
+}
 ```
+```xml Seasonal Competitor Statistics (xml)
+<?xml version="1.0" encoding="UTF-8"?>
+<season_competitor_statistics xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://schemas.sportradar.com/sportsapi/soccer/v4" generated_at="2026-12-06T12:26:45+00:00" xsi:schemaLocation="http://schemas.sportradar.com/sportsapi/soccer/v4 https://schemas.sportradar.com/sportsapi/soccer/v4/schemas/season_competitor_statistics.xsd">
+  <season id="sr:season:130281" name="Premier League 25/26" start_date="2025-08-15" end_date="2026-05-24" year="25/26" competition_id="sr:competition:17">
+    <sport id="sr:sport:1" name="Soccer"/>
+  </season>
+  <competitor id="sr:competitor:40" name="Aston Villa" country="England" country_code="ENG" abbreviation="AVL" gender="male">
+    <statistics average_ball_possession="53.89" cards_given="59" corner_kicks="199" free_kicks="471" goals_by_foot="48" goals_by_head="8" goals_conceded="49" goals_conceded_first_half="23" goals_conceded_second_half="26" goals_scored="56" goals_scored_first_half="20" goals_scored_second_half="36" matches_played="38" offsides="44" penalties_missed="0" red_cards="1" shots_blocked="125" shots_off_target="143" shots_on_bar="6" shots_on_post="4" shots_on_target="170" shots_total="438" yellow_cards="58" yellow_red_cards="0"/>
+    <players>
+      <player id="sr:player:96538" name="Digne, Lucas">
+        <statistics assists="6" cards_given="3" corner_kicks="39" goals_by_head="0" goals_by_penalty="0" goals_conceded="23" goals_scored="0" matches_played="31" offsides="2" own_goals="0" penalties_missed="0" red_cards="0" shots_blocked="5" shots_off_target="2" shots_on_target="7" substituted_in="10" substituted_out="11" yellow_cards="3" yellow_red_cards="0"/>
+      </player>
+      <player id="sr:player:98435" name="Barkley, Ross">
+        <statistics assists="1" cards_given="1" corner_kicks="1" goals_by_head="2" goals_by_penalty="0" goals_conceded="15" goals_scored="3" matches_played="21" offsides="0" own_goals="0" penalties_missed="0" red_cards="0" shots_blocked="3" shots_off_target="5" shots_on_target="8" substituted_in="14" substituted_out="8" yellow_cards="1" yellow_red_cards="0"/>
+      </player>
+      <!-- ... omitted for brevity -->
+    </players>
+  </competitor>
+</season_competitor_statistics>
+```
+
+This call returns Aston Villa's seasonal stats for the Premier League 25/26 season. Stats are also broken down by player. The samples are reduced to a selection of the team's statistics and two of its players. You can find all of the data points available in the Seasonal Competitor Statistics feed here.
 
 <br />
 
 ### Seasonal Stats by Match
 
-To retrieve historical match statistics we'll want to access the "Sport Event" feeds. Depending on your use case, you may want the [Sport Event Lineups](https://developer.sportradar.com/soccer/reference/soccer-sport-event-lineups), [Sport Event Summary](https://developer.sportradar.com/soccer/reference/soccer-sport-event-summary), or [Sport Event Timeline](https://developer.sportradar.com/soccer/reference/soccer-sport-event-timeline) feeds.
+To retrieve historical match statistics, use the "Sport Event" feeds. Depending on your use case, you may want the Sport Event Lineups, Sport Event Summary, or Sport Event Timeline feeds.
 
-Let's say we want to retrieve the match statistics for the entire Premier League 2023 season. For this, we'll need to parse the [Sport Event Summary](https://developer.sportradar.com/soccer/reference/soccer-sport-event-summary) feed.
+To retrieve the match statistics for the entire Premier League 25/26 season, request the Sport Event Summary of every match in it:
 
-https://api.sportradar.com/soccer/{access_level}/v4/{language_code}/ sport_events/{sport_event_id}/summary.{format}
+`https://api.sportradar.com/soccer/{access_level}/v4/{language_code}/sport_events/{sport_event_id}/summary.{format}`
 
-To build this request, we will need the unique `sport_event_id` for each game in the 2023 season, which we can locate in the [Season Schedule](https://developer.sportradar.com/soccer/reference/soccer-season-schedule) feed.
+The request needs the unique `sport_event_id` of each match in the season, which the Season Schedule feed lists. Season Schedule requires the `season_id`, which you can read from the Seasons feed. The Premier League 25/26 Season Schedule, reduced to its first two matches and their core fields:
 
-Season Schedule requires the `season_id` which we can access from the [Seasons](https://developer.sportradar.com/soccer/reference/soccer-seasons) feed.
-
-2023 Premier League Season Schedule: `https://api.sportradar.com/soccer/trial/v4/en/seasons/sr:season:105353/schedules.xml`
-
-```xml 2023 Season Schedule Snippet
-<season_schedules
-	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" generated_at="2025-06-30T15:19:49+00:00"
-	xmlns="http://schemas.sportradar.com/sportsapi/soccer/v4" xsi:schemaLocation="http://schemas.sportradar.com/sportsapi/soccer/v4 https://schemas.sportradar.com/sportsapi/soccer/v4/schemas/season_schedules.xsd">
-	<schedule>
-		<sport_event id="sr:sport_event:41762837" start_time="2023-08-11T19:00:00+00:00" start_time_confirmed="true">
-			<sport_event_context>
-				<sport id="sr:sport:1" name="Soccer"/>
-				<category id="sr:category:1" name="England" country_code="ENG"/>
-				<competition id="sr:competition:17" name="Premier League" gender="men"/>
-				<season id="sr:season:105353" name="Premier League 23/24" start_date="2023-08-11" end_date="2024-05-19" year="23/24" competition_id="sr:competition:17"/>
-				<stage order="1" type="league" phase="regular season" start_date="2023-08-11" end_date="2024-05-19" year="23/24"/>
-				<round number="1"/>
-				<groups>
-					<group id="sr:league:74627" name="Premier League 23/24"/>
-				</groups>
-			</sport_event_context>
-			<coverage type="sport_event">
-				<sport_event_properties lineups="true" formations="false" venue="true" extended_play_by_play="true" extended_player_stats="true" extended_team_stats="true" basic_play_by_play="true" basic_player_stats="true" basic_team_stats="true"/>
-			</coverage>
-			<competitors>
-				<competitor id="sr:competitor:6" name="Burnley FC" country="England" country_code="ENG" abbreviation="BUR" qualifier="home" gender="male"/>
-				<competitor id="sr:competitor:17" name="Manchester City" country="England" country_code="ENG" abbreviation="MCI" qualifier="away" gender="male"/>
-			</competitors>
-			<venue id="sr:venue:806" name="Turf Moor" capacity="22546" city_name="Burnley" country_name="England" map_coordinates="53.789167,-2.230278" country_code="ENG" timezone="Europe/London"/>
-		</sport_event>
-		<sport_event_status status="closed" match_status="ended" home_score="0" away_score="3" winner_id="sr:competitor:17">
-			<period_scores>
-				<period_score home_score="0" away_score="2" type="regular_period" number="1"/>
-				<period_score home_score="0" away_score="1" type="regular_period" number="2"/>
-			</period_scores>
-		</sport_event_status>
-	</schedule>
-	<schedule>
-		<sport_event id="sr:sport_event:41762839" start_time="2023-08-12T12:00:00+00:00" start_time_confirmed="true">
-			<sport_event_context>
-				<sport id="sr:sport:1" name="Soccer"/>
-				<category id="sr:category:1" name="England" country_code="ENG"/>
-				<competition id="sr:competition:17" name="Premier League" gender="men"/>
-				<season id="sr:season:105353" name="Premier League 23/24" start_date="2023-08-11" end_date="2024-05-19" year="23/24" competition_id="sr:competition:17"/>
-				<stage order="1" type="league" phase="regular season" start_date="2023-08-11" end_date="2024-05-19" year="23/24"/>
-				<round number="1"/>
-				<groups>
-					<group id="sr:league:74627" name="Premier League 23/24"/>
-				</groups>
-			</sport_event_context>
-			<coverage type="sport_event">
-				<sport_event_properties lineups="true" formations="false" venue="true" extended_play_by_play="true" extended_player_stats="true" extended_team_stats="true" basic_play_by_play="true" basic_player_stats="true" basic_team_stats="true"/>
-			</coverage>
-			<competitors>
-				<competitor id="sr:competitor:42" name="Arsenal FC" country="England" country_code="ENG" abbreviation="ARS" qualifier="home" gender="male"/>
-				<competitor id="sr:competitor:14" name="Nottingham Forest" country="England" country_code="ENG" abbreviation="NFO" qualifier="away" gender="male"/>
-			</competitors>
-			<venue id="sr:venue:624" name="Emirates Stadium" capacity="60704" city_name="London" country_name="England" map_coordinates="51.555050,-0.108046" country_code="ENG" timezone="Europe/London"/>
-		</sport_event>
-		<sport_event_status status="closed" match_status="ended" home_score="2" away_score="1" winner_id="sr:competitor:42">
-			<period_scores>
-				<period_score home_score="2" away_score="0" type="regular_period" number="1"/>
-				<period_score home_score="0" away_score="1" type="regular_period" number="2"/>
-			</period_scores>
-		</sport_event_status>
-	</schedule>
-	<schedule>
-		<sport_event id="sr:sport_event:41762841" start_time="2023-08-12T14:00:00+00:00" start_time_confirmed="true">
-			<sport_event_context>
-				<sport id="sr:sport:1" name="Soccer"/>
-				<category id="sr:category:1" name="England" country_code="ENG"/>
-				<competition id="sr:competition:17" name="Premier League" gender="men"/>
-				<season id="sr:season:105353" name="Premier League 23/24" start_date="2023-08-11" end_date="2024-05-19" year="23/24" competition_id="sr:competition:17"/>
-				<stage order="1" type="league" phase="regular season" start_date="2023-08-11" end_date="2024-05-19" year="23/24"/>
-				<round number="1"/>
-				<groups>
-					<group id="sr:league:74627" name="Premier League 23/24"/>
-				</groups>
-			</sport_event_context>
-			<coverage type="sport_event">
-				<sport_event_properties lineups="true" formations="false" venue="true" extended_play_by_play="true" extended_player_stats="true" extended_team_stats="true" basic_play_by_play="true" basic_player_stats="true" basic_team_stats="true"/>
-			</coverage>
-			<competitors>
-				<competitor id="sr:competitor:60" name="AFC Bournemouth" country="England" country_code="ENG" abbreviation="BOU" qualifier="home" gender="male"/>
-				<competitor id="sr:competitor:37" name="West Ham United" country="England" country_code="ENG" abbreviation="WHU" qualifier="away" gender="male"/>
-			</competitors>
-			<venue id="sr:venue:2990" name="Vitality Stadium" capacity="11307" city_name="Bournemouth" country_name="England" map_coordinates="50.735278, -1.838333" country_code="ENG" timezone="Europe/London"/>
-		</sport_event>
-		<sport_event_status status="closed" match_status="ended" home_score="1" away_score="1" match_tie="true">
-			<period_scores>
-				<period_score home_score="0" away_score="0" type="regular_period" number="1"/>
-				<period_score home_score="1" away_score="1" type="regular_period" number="2"/>
-			</period_scores>
-		</sport_event_status>
-	</schedule>
-	<schedule>
-		<sport_event id="sr:sport_event:41762843" start_time="2023-08-12T14:00:00+00:00" start_time_confirmed="true">
-			<sport_event_context>
-				<sport id="sr:sport:1" name="Soccer"/>
-				<category id="sr:category:1" name="England" country_code="ENG"/>
-				<competition id="sr:competition:17" name="Premier League" gender="men"/>
-				<season id="sr:season:105353" name="Premier League 23/24" start_date="2023-08-11" end_date="2024-05-19" year="23/24" competition_id="sr:competition:17"/>
-				<stage order="1" type="league" phase="regular season" start_date="2023-08-11" end_date="2024-05-19" year="23/24"/>
-				<round number="1"/>
-				<groups>
-					<group id="sr:league:74627" name="Premier League 23/24"/>
-				</groups>
-			</sport_event_context>
-			<coverage type="sport_event">
-				<sport_event_properties lineups="true" formations="false" venue="true" extended_play_by_play="true" extended_player_stats="true" extended_team_stats="true" basic_play_by_play="true" basic_player_stats="true" basic_team_stats="true"/>
-			</coverage>
-			<competitors>
-				<competitor id="sr:competitor:30" name="Brighton &amp; Hove Albion" country="England" country_code="ENG" abbreviation="BRI" qualifier="home" gender="male"/>
-				<competitor id="sr:competitor:72" name="Luton Town" country="England" country_code="ENG" abbreviation="LUT" qualifier="away" gender="male"/>
-			</competitors>
-			<venue id="sr:venue:2443" name="American Express Community Stadium" capacity="31876" city_name="Falmer" country_name="England" map_coordinates="50.861822,-0.083278" country_code="ENG" timezone="Europe/London"/>
-		</sport_event>
-		<sport_event_status status="closed" match_status="ended" home_score="4" away_score="1" winner_id="sr:competitor:30">
-			<period_scores>
-				<period_score home_score="1" away_score="0" type="regular_period" number="1"/>
-				<period_score home_score="3" away_score="1" type="regular_period" number="2"/>
-			</period_scores>
-		</sport_event_status>
-	</schedule>
-	<schedule>
-		<sport_event id="sr:sport_event:41762845" start_time="2023-08-12T14:00:00+00:00" start_time_confirmed="true">
-			<sport_event_context>
-				<sport id="sr:sport:1" name="Soccer"/>
-				<category id="sr:category:1" name="England" country_code="ENG"/>
-				<competition id="sr:competition:17" name="Premier League" gender="men"/>
-				<season id="sr:season:105353" name="Premier League 23/24" start_date="2023-08-11" end_date="2024-05-19" year="23/24" competition_id="sr:competition:17"/>
-				<stage order="1" type="league" phase="regular season" start_date="2023-08-11" end_date="2024-05-19" year="23/24"/>
-				<round number="1"/>
-				<groups>
-					<group id="sr:league:74627" name="Premier League 23/24"/>
-				</groups>
-			</sport_event_context>
-			<coverage type="sport_event">
-				<sport_event_properties lineups="true" formations="false" venue="true" extended_play_by_play="true" extended_player_stats="true" extended_team_stats="true" basic_play_by_play="true" basic_player_stats="true" basic_team_stats="true"/>
-			</coverage>
-			<competitors>
-				<competitor id="sr:competitor:48" name="Everton FC" country="England" country_code="ENG" abbreviation="EVE" qualifier="home" gender="male"/>
-				<competitor id="sr:competitor:43" name="Fulham FC" country="England" country_code="ENG" abbreviation="FUL" qualifier="away" gender="male"/>
-			</competitors>
-			<venue id="sr:venue:12" name="Goodison Park" capacity="39572" city_name="Liverpool" country_name="England" map_coordinates="53.439255,-2.967065" country_code="ENG" timezone="Europe/London"/>
-		</sport_event>
-		<sport_event_status status="closed" match_status="ended" home_score="0" away_score="1" winner_id="sr:competitor:43">
-			<period_scores>
-				<period_score home_score="0" away_score="0" type="regular_period" number="1"/>
-				<period_score home_score="0" away_score="1" type="regular_period" number="2"/>
-			</period_scores>
-		</sport_event_status>
-	</schedule>
-	<schedule>
-		<sport_event id="sr:sport_event:41762847" start_time="2023-08-12T14:00:00+00:00" start_time_confirmed="true">
-			<sport_event_context>
-				<sport id="sr:sport:1" name="Soccer"/>
-				<category id="sr:category:1" name="England" country_code="ENG"/>
-				<competition id="sr:competition:17" name="Premier League" gender="men"/>
-				<season id="sr:season:105353" name="Premier League 23/24" start_date="2023-08-11" end_date="2024-05-19" year="23/24" competition_id="sr:competition:17"/>
-				<stage order="1" type="league" phase="regular season" start_date="2023-08-11" end_date="2024-05-19" year="23/24"/>
-				<round number="1"/>
-				<groups>
-					<group id="sr:league:74627" name="Premier League 23/24"/>
-				</groups>
-			</sport_event_context>
-			<coverage type="sport_event">
-				<sport_event_properties lineups="true" formations="false" venue="true" extended_play_by_play="true" extended_player_stats="true" extended_team_stats="true" basic_play_by_play="true" basic_player_stats="true" basic_team_stats="true"/>
-			</coverage>
-			<competitors>
-				<competitor id="sr:competitor:15" name="Sheffield United" country="England" country_code="ENG" abbreviation="SHU" qualifier="home" gender="male"/>
-				<competitor id="sr:competitor:7" name="Crystal Palace" country="England" country_code="ENG" abbreviation="CRY" qualifier="away" gender="male"/>
-			</competitors>
-			<venue id="sr:venue:598" name="Bramall Lane" capacity="32050" city_name="Sheffield" country_name="England" map_coordinates="53.370278,-1.470833" country_code="ENG" timezone="Europe/London"/>
-		</sport_event>
-		<sport_event_status status="closed" match_status="ended" home_score="0" away_score="1" winner_id="sr:competitor:7">
-			<period_scores>
-				<period_score home_score="0" away_score="0" type="regular_period" number="1"/>
-				<period_score home_score="0" away_score="1" type="regular_period" number="2"/>
-			</period_scores>
-		</sport_event_status>
-	</schedule>
-	<schedule>
-		<sport_event id="sr:sport_event:41762849" start_time="2023-08-12T16:30:00+00:00" start_time_confirmed="true">
-			<sport_event_context>
-				<sport id="sr:sport:1" name="Soccer"/>
-				<category id="sr:category:1" name="England" country_code="ENG"/>
-				<competition id="sr:competition:17" name="Premier League" gender="men"/>
-				<season id="sr:season:105353" name="Premier League 23/24" start_date="2023-08-11" end_date="2024-05-19" year="23/24" competition_id="sr:competition:17"/>
-				<stage order="1" type="league" phase="regular season" start_date="2023-08-11" end_date="2024-05-19" year="23/24"/>
-				<round number="1"/>
-				<groups>
-					<group id="sr:league:74627" name="Premier League 23/24"/>
-				</groups>
-			</sport_event_context>
-			<coverage type="sport_event">
-				<sport_event_properties lineups="true" formations="false" venue="true" extended_play_by_play="true" extended_player_stats="true" extended_team_stats="true" basic_play_by_play="true" basic_player_stats="true" basic_team_stats="true"/>
-			</coverage>
-			<competitors>
-				<competitor id="sr:competitor:39" name="Newcastle United" country="England" country_code="ENG" abbreviation="NEW" qualifier="home" gender="male"/>
-				<competitor id="sr:competitor:40" name="Aston Villa" country="England" country_code="ENG" abbreviation="AVL" qualifier="away" gender="male"/>
-			</competitors>
-			<venue id="sr:venue:765" name="St. James' Park" capacity="52258" city_name="Newcastle upon Tyne" country_name="England" map_coordinates="54.975577, -1.621659" country_code="ENG" timezone="Europe/London"/>
-		</sport_event>
-		<sport_event_status status="closed" match_status="ended" home_score="5" away_score="1" winner_id="sr:competitor:39">
-			<period_scores>
-				<period_score home_score="2" away_score="1" type="regular_period" number="1"/>
-				<period_score home_score="3" away_score="0" type="regular_period" number="2"/>
-			</period_scores>
-		</sport_event_status>
-	</schedule>
-	<schedule>
-		<sport_event id="sr:sport_event:41762851" start_time="2023-08-13T13:00:00+00:00" start_time_confirmed="true">
-			<sport_event_context>
-				<sport id="sr:sport:1" name="Soccer"/>
-				<category id="sr:category:1" name="England" country_code="ENG"/>
-				<competition id="sr:competition:17" name="Premier League" gender="men"/>
-				<season id="sr:season:105353" name="Premier League 23/24" start_date="2023-08-11" end_date="2024-05-19" year="23/24" competition_id="sr:competition:17"/>
-				<stage order="1" type="league" phase="regular season" start_date="2023-08-11" end_date="2024-05-19" year="23/24"/>
-				<round number="1"/>
-				<groups>
-					<group id="sr:league:74627" name="Premier League 23/24"/>
-				</groups>
-			</sport_event_context>
-			<coverage type="sport_event">
-				<sport_event_properties lineups="true" formations="false" venue="true" extended_play_by_play="true" extended_player_stats="true" extended_team_stats="true" basic_play_by_play="true" basic_player_stats="true" basic_team_stats="true"/>
-			</coverage>
-			<competitors>
-				<competitor id="sr:competitor:50" name="Brentford FC" country="England" country_code="ENG" abbreviation="BRE" qualifier="home" gender="male"/>
-				<competitor id="sr:competitor:33" name="Tottenham Hotspur" country="England" country_code="ENG" abbreviation="TOT" qualifier="away" gender="male"/>
-			</competitors>
-			<venue id="sr:venue:53349" name="Brentford Community Stadium" capacity="17250" city_name="London" country_name="England" map_coordinates="51.4907295,-0.2891696" country_code="ENG" timezone="Europe/London"/>
-		</sport_event>
-		<sport_event_status status="closed" match_status="ended" home_score="2" away_score="2" match_tie="true">
-			<period_scores>
-				<period_score home_score="2" away_score="2" type="regular_period" number="1"/>
-				<period_score home_score="0" away_score="0" type="regular_period" number="2"/>
-			</period_scores>
-		</sport_event_status>
-	</schedule>
-	<schedule>
-		<sport_event id="sr:sport_event:41762853" start_time="2023-08-13T15:30:00+00:00" start_time_confirmed="true">
-			<sport_event_context>
-				<sport id="sr:sport:1" name="Soccer"/>
-				<category id="sr:category:1" name="England" country_code="ENG"/>
-				<competition id="sr:competition:17" name="Premier League" gender="men"/>
-				<season id="sr:season:105353" name="Premier League 23/24" start_date="2023-08-11" end_date="2024-05-19" year="23/24" competition_id="sr:competition:17"/>
-				<stage order="1" type="league" phase="regular season" start_date="2023-08-11" end_date="2024-05-19" year="23/24"/>
-				<round number="1"/>
-				<groups>
-					<group id="sr:league:74627" name="Premier League 23/24"/>
-				</groups>
-			</sport_event_context>
-			<coverage type="sport_event">
-				<sport_event_properties lineups="true" formations="false" venue="true" extended_play_by_play="true" extended_player_stats="true" extended_team_stats="true" basic_play_by_play="true" basic_player_stats="true" basic_team_stats="true"/>
-			</coverage>
-			<competitors>
-				<competitor id="sr:competitor:38" name="Chelsea FC" country="England" country_code="ENG" abbreviation="CHE" qualifier="home" gender="male"/>
-				<competitor id="sr:competitor:44" name="Liverpool FC" country="England" country_code="ENG" abbreviation="LFC" qualifier="away" gender="male"/>
-			</competitors>
-			<venue id="sr:venue:799" name="Stamford Bridge" capacity="40341" city_name="London" country_name="England" map_coordinates="51.481579,-0.191094" country_code="ENG" timezone="Europe/London"/>
-		</sport_event>
-		<sport_event_status status="closed" match_status="ended" home_score="1" away_score="1" match_tie="true">
-			<period_scores>
-				<period_score home_score="1" away_score="1" type="regular_period" number="1"/>
-				<period_score home_score="0" away_score="0" type="regular_period" number="2"/>
-			</period_scores>
-		</sport_event_status>
-	</schedule>
-	<schedule>
-		<sport_event id="sr:sport_event:41762855" start_time="2023-08-14T19:00:00+00:00" start_time_confirmed="true">
-			<sport_event_context>
-				<sport id="sr:sport:1" name="Soccer"/>
-				<category id="sr:category:1" name="England" country_code="ENG"/>
-				<competition id="sr:competition:17" name="Premier League" gender="men"/>
-				<season id="sr:season:105353" name="Premier League 23/24" start_date="2023-08-11" end_date="2024-05-19" year="23/24" competition_id="sr:competition:17"/>
-				<stage order="1" type="league" phase="regular season" start_date="2023-08-11" end_date="2024-05-19" year="23/24"/>
-				<round number="1"/>
-				<groups>
-					<group id="sr:league:74627" name="Premier League 23/24"/>
-				</groups>
-			</sport_event_context>
-			<coverage type="sport_event">
-				<sport_event_properties lineups="true" formations="false" venue="true" extended_play_by_play="true" extended_player_stats="true" extended_team_stats="true" basic_play_by_play="true" basic_player_stats="true" basic_team_stats="true"/>
-			</coverage>
-			<competitors>
-				<competitor id="sr:competitor:35" name="Manchester United" country="England" country_code="ENG" abbreviation="MUN" qualifier="home" gender="male"/>
-				<competitor id="sr:competitor:3" name="Wolverhampton Wanderers" country="England" country_code="ENG" abbreviation="WOL" qualifier="away" gender="male"/>
-			</competitors>
-			<venue id="sr:venue:9" name="Old Trafford" capacity="75635" city_name="Manchester" country_name="England" map_coordinates="53.463150,-2.291444" country_code="ENG" timezone="Europe/London"/>
-		</sport_event>
-		<sport_event_status status="closed" match_status="ended" home_score="1" away_score="0" winner_id="sr:competitor:35">
-			<period_scores>
-				<period_score home_score="0" away_score="0" type="regular_period" number="1"/>
-				<period_score home_score="1" away_score="0" type="regular_period" number="2"/>
-			</period_scores>
-		</sport_event_status>
-	</schedule>
-	<schedule>
-		<sport_event id="sr:sport_event:41762869" start_time="2023-08-18T18:45:00+00:00" start_time_confirmed="true">
-			<sport_event_context>
-				<sport id="sr:sport:1" name="Soccer"/>
-				<category id="sr:category:1" name="England" country_code="ENG"/>
-				<competition id="sr:competition:17" name="Premier League" gender="men"/>
-				<season id="sr:season:105353" name="Premier League 23/24" start_date="2023-08-11" end_date="2024-05-19" year="23/24" competition_id="sr:competition:17"/>
-				<stage order="1" type="league" phase="regular season" start_date="2023-08-11" end_date="2024-05-19" year="23/24"/>
-				<round number="2"/>
-				<groups>
-					<group id="sr:league:74627" name="Premier League 23/24"/>
-				</groups>
-			</sport_event_context>
-			<coverage type="sport_event">
-				<sport_event_properties lineups="true" formations="false" venue="true" extended_play_by_play="true" extended_player_stats="true" extended_team_stats="true" basic_play_by_play="true" basic_player_stats="true" basic_team_stats="true"/>
-			</coverage>
-			<competitors>
-				<competitor id="sr:competitor:14" name="Nottingham Forest" country="England" country_code="ENG" abbreviation="NFO" qualifier="home" gender="male"/>
-				<competitor id="sr:competitor:15" name="Sheffield United" country="England" country_code="ENG" abbreviation="SHU" qualifier="away" gender="male"/>
-			</competitors>
-			<venue id="sr:venue:2230" name="City Ground" capacity="30404" city_name="Nottingham" country_name="England" map_coordinates="52.940000,-1.132778" country_code="ENG" timezone="Europe/London"/>
-		</sport_event>
-		<sport_event_status status="closed" match_status="ended" home_score="2" away_score="1" winner_id="sr:competitor:14">
-			<period_scores>
-				<period_score home_score="1" away_score="0" type="regular_period" number="1"/>
-				<period_score home_score="1" away_score="1" type="regular_period" number="2"/>
-			</period_scores>
-		</sport_event_status>
-	</schedule>
-  </season_schedules>
+```http
+GET https://api.sportradar.com/soccer/trial/v4/en/seasons/sr:season:130281/schedules.json
+x-api-key: YOUR_API_KEY
+```
+```json Season Schedule (json)
+{
+  "generated_at": "2026-12-06T12:21:37+00:00",
+  "schedules": [
+    {
+      "sport_event": {
+        "id": "sr:sport_event:61300505",
+        "start_time": "2025-08-15T19:00:00+00:00",
+        "start_time_confirmed": true,
+        "date_confirmed": true,
+        "competitors": [
+          {
+            "id": "sr:competitor:44",
+            "name": "Liverpool FC",
+            "country": "England",
+            "country_code": "ENG",
+            "abbreviation": "LFC",
+            "qualifier": "home",
+            "gender": "male"
+          },
+          {
+            "id": "sr:competitor:60",
+            "name": "AFC Bournemouth",
+            "country": "England",
+            "country_code": "ENG",
+            "abbreviation": "BOU",
+            "qualifier": "away",
+            "gender": "male"
+          }
+        ]
+      },
+      "sport_event_status": {
+        "status": "closed",
+        "match_status": "ended",
+        "home_score": 4,
+        "away_score": 2,
+        "winner_id": "sr:competitor:44",
+        "period_scores": [
+          {
+            "home_score": 1,
+            "away_score": 0,
+            "type": "regular_period",
+            "number": 1
+          },
+          {
+            "home_score": 3,
+            "away_score": 2,
+            "type": "regular_period",
+            "number": 2
+          }
+        ]
+      }
+    },
+    {
+      "sport_event": {
+        "id": "sr:sport_event:61300507",
+        "start_time": "2025-08-16T11:30:00+00:00",
+        "start_time_confirmed": true,
+        "date_confirmed": true,
+        "competitors": [
+          {
+            "id": "sr:competitor:40",
+            "name": "Aston Villa",
+            "country": "England",
+            "country_code": "ENG",
+            "abbreviation": "AVL",
+            "qualifier": "home",
+            "gender": "male"
+          },
+          {
+            "id": "sr:competitor:39",
+            "name": "Newcastle United",
+            "country": "England",
+            "country_code": "ENG",
+            "abbreviation": "NEW",
+            "qualifier": "away",
+            "gender": "male"
+          }
+        ]
+      },
+      "sport_event_status": {
+        "status": "closed",
+        "match_status": "ended",
+        "home_score": 0,
+        "away_score": 0,
+        "period_scores": [
+          {
+            "home_score": 0,
+            "away_score": 0,
+            "type": "regular_period",
+            "number": 1
+          },
+          {
+            "home_score": 0,
+            "away_score": 0,
+            "type": "regular_period",
+            "number": 2
+          }
+        ],
+        "match_tie": true
+      }
+    }
+  ]
+}
+```
+```xml Season Schedule (xml)
+<?xml version="1.0" encoding="UTF-8"?>
+<season_schedules xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://schemas.sportradar.com/sportsapi/soccer/v4" generated_at="2026-12-06T12:24:04+00:00" xsi:schemaLocation="http://schemas.sportradar.com/sportsapi/soccer/v4 https://schemas.sportradar.com/sportsapi/soccer/v4/schemas/season_schedules.xsd">
+  <schedule>
+    <sport_event id="sr:sport_event:61300505" start_time="2025-08-15T19:00:00+00:00" start_time_confirmed="true" date_confirmed="true">
+      <!-- ... omitted for brevity -->
+      <competitors>
+        <competitor id="sr:competitor:44" name="Liverpool FC" country="England" country_code="ENG" abbreviation="LFC" qualifier="home" gender="male"/>
+        <competitor id="sr:competitor:60" name="AFC Bournemouth" country="England" country_code="ENG" abbreviation="BOU" qualifier="away" gender="male"/>
+      </competitors>
+      <!-- ... omitted for brevity -->
+    </sport_event>
+    <sport_event_status status="closed" match_status="ended" home_score="4" away_score="2" winner_id="sr:competitor:44">
+      <period_scores>
+        <period_score home_score="1" away_score="0" type="regular_period" number="1"/>
+        <period_score home_score="3" away_score="2" type="regular_period" number="2"/>
+      </period_scores>
+    </sport_event_status>
+  </schedule>
+  <schedule>
+    <sport_event id="sr:sport_event:61300507" start_time="2025-08-16T11:30:00+00:00" start_time_confirmed="true" date_confirmed="true">
+      <!-- ... omitted for brevity -->
+      <competitors>
+        <competitor id="sr:competitor:40" name="Aston Villa" country="England" country_code="ENG" abbreviation="AVL" qualifier="home" gender="male"/>
+        <competitor id="sr:competitor:39" name="Newcastle United" country="England" country_code="ENG" abbreviation="NEW" qualifier="away" gender="male"/>
+      </competitors>
+      <!-- ... omitted for brevity -->
+    </sport_event>
+    <sport_event_status status="closed" match_status="ended" home_score="0" away_score="0" match_tie="true">
+      <period_scores>
+        <period_score home_score="0" away_score="0" type="regular_period" number="1"/>
+        <period_score home_score="0" away_score="0" type="regular_period" number="2"/>
+      </period_scores>
+    </sport_event_status>
+  </schedule>
+  <!-- ... omitted for brevity -->
+</season_schedules>
 ```
 
-Use each `sport_event.id` instance in the 2023 Schedule to retrieve the individual [match statistics](https://developer.sportradar.com/soccer/reference/soccer-sport-event-summary) for every match in that season.
+Use each `sport_event.id` in the schedule to retrieve the individual match statistics for every match in that season. The request for the first match above:
 
-Sport Event Summary Sample Request: `https://api.sportradar.com/soccer/trial/v4/en/sport_events/sr:sport_event:41762841/summary.xml`
+```http
+GET https://api.sportradar.com/soccer/trial/v4/en/sport_events/sr:sport_event:61300505/summary.json
+x-api-key: YOUR_API_KEY
+```
 
 Use this same retrieval method for all Soccer seasons and competitions, and interchange the "Sport Event" feed as necessary depending on your need.
 
 <br />
 
-<br />
+***
+
+## Historical Retrieval Workflow
+
+  
+    Historical Retrieval Workflow
+    Find the season, then pull team stats or every match
+  
+  
+    
+      Season ID
+      Seasons
+      or Competition Seasons for one competition
+    
+    
+      Team season
+      Season Competitors
+      →
+      Seasonal Competitor Statistics
+      season_id + competitor_id
+    
+    
+      Per match
+      Season Schedule
+      →
+      Sport Event Summary
+      one request per sport_event.id in the season
+    
+    
+      Match depth
+      Sport Event Lineups
+      Sport Event Timeline
+      interchange the Sport Event feed as needed
+    
+  
+  Dashed pills = optional depth. Use the same retrieval method for all Soccer seasons and competitions.
 
 <br />
 
-<br />
+***
+
+## Best Practices
+
+* Confirm which seasons are available, and the coverage of the target competition, before you build historical requests
+* Read each ID from its feed: the `season.id` from Seasons or Competition Seasons, the `competitor.id` from Season Competitors, and each `sport_event.id` from Season Schedule
+* Request one "Sport Event" feed per `sport_event.id`, and interchange Sport Event Summary, Sport Event Lineups, and Sport Event Timeline depending on your need
+* Certain stats may be unavailable in past years: check the Soccer API Change Log for the data points added over time

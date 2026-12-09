@@ -1,19 +1,139 @@
 ---
 source_url: https://developer.sportradar.com/soccer/docs/soccer-ig-live-match-retrieval
-archived_url: https://web.archive.org/web/20261130182152/https://developer.sportradar.com/soccer/docs/soccer-ig-live-match-retrieval
+archived_url: https://web.archive.org/web/20261201063837/https://developer.sportradar.com/soccer/docs/soccer-ig-live-match-retrieval
 source_type: llms_txt
 upstream_version: Soccer v4 / Soccer Extended v4
-crawled_at: 2026-11-30T18:16:45.734Z
+crawled_at: 2026-12-09T11:47:35.256Z
 ---
 # Live Match Updates
+
+This integration scenario explains how to follow soccer matches as they are played, using the Soccer v4 API and the Soccer Extended v4 API. It covers finding the match, following the timeline (play-by-play), tracking substitutions and VAR reviews, reading match statistics, and retrieving lineups and formations.
+
+This scenario is commonly used to:
+
+* Follow a match event by event on a play-by-play timeline
+* Track substitutions on the pitch and in the bench list
+* Display live match statistics for teams and players
+* Show lineups and formations
+* Surface VAR reviews and their outcomes
+* Enrich event timelines, tickers, and broadcast graphics with fun facts, insights, and momentum
+
+<br />
+
+***
+
+## Overview
+
+Live match data is available in three forms. **Sport Event feeds** return one match, requested by its `sport_event_id`. **Live feeds** cover all live matches in one response. **Push feeds** deliver timeline events and statistics by push; see [Push Feeds](https://developer.sportradar.com/soccer/docs/soccer-ig-push).
 
 > ⚠️ Live Coverage Requirement
 >
 > The workflows described in this documentation apply only to matches with **live coverage**. Matches in lower tiers, such as **Tier 9**, do not receive live updates and are therefore excluded from these workflows. Always check the coverage level before applying event-based logic.
 >
-> See **[Data Coverage and Tiers](http://developer.sportradar.com/soccer/docs/soccer-ig-data-coverage-tiers)** for more information on coverage levels.
+> See **[Data Coverage and Tiers](https://developer.sportradar.com/soccer/docs/soccer-ig-data-coverage-tiers)** for more information on coverage levels.
 
-## Accessing Available Seasons (Prerequisite)
+The match feeds carry a `sport_event_status`. [Match Status Workflow](https://developer.sportradar.com/soccer/docs/soccer-ig-match-status-workflow) explains its `status` and `match_status` values.
+
+<br />
+
+***
+
+## Relevant Feeds
+
+| Feed                                                                                                                                    | Purpose                                                                   |
+| --------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Seasons                                                      | The seasons available for each competition                                |
+| Season Info                                          | The data available for a season of a competition                          |
+| Competitor Schedules               | The `sport_event_id` of a competitor's matches                            |
+| Competitor vs. Competitor | The `sport_event_id` of matches between two competitors                   |
+| Daily Schedules                              | The `sport_event_id` of the matches on a date                             |
+| Live Schedules                                 | All live matches, with the coverage level of each                         |
+| Season Schedule                              | The `sport_event_id` of the matches of a season                           |
+| Sport Event Timeline               | Timeline (play-by-play) data and substitutions for one match              |
+| Live Timelines                                 | Timeline (play-by-play) data and substitutions for all live matches       |
+| Live Timelines Delta               | The most recent timeline changes for all live matches                     |
+| Sport Event Summary                  | Match statistics for one match                                            |
+| Live Summaries                                 | Match statistics for all live matches                                     |
+| Sport Event Lineups                  | Lineups and formations for one match                                      |
+| Sport Event Fun Facts            | Fun facts about a match                                                   |
+| Insights                              | AI-generated pre-match and live insights (Soccer Extended API)            |
+| Momentum                              | Momentum values for a graphical timeline of a match (Soccer Extended API) |
+| Push Events                                          | Timeline (play-by-play) data and substitutions by push                    |
+| Push Statistics                              | Match statistics by push                                                  |
+
+Insights and Momentum are part of the **Soccer Extended API**, so their requests go to the `soccer-extended` base URL instead of the base URL used elsewhere in this scenario.
+
+<br />
+
+***
+
+## High-Level Workflow
+
+  
+    Live Match Workflow
+    Find the match, follow the timeline, read the statistics, show the lineups
+  
+  
+    
+      Prerequisite
+      Seasons
+      Season Info
+      →
+      confirm seasons and coverage
+    
+    
+      Find the match
+      Daily Schedules
+      Live Schedules
+      →
+      sport_event_id
+      or another schedule feed from step 2
+    
+    
+      Timeline
+      Sport Event Timeline
+      Live Timelines
+      Live Timelines Delta
+      play-by-play, substitutions, VAR reviews
+    
+    
+      Enrichment
+      Sport Event Fun Facts
+      Insights
+      Momentum
+      Insights and Momentum: Soccer Extended API
+    
+    
+      Statistics
+      Sport Event Summary
+      Live Summaries
+      team and player statistics
+    
+    
+      Lineups
+      Sport Event Lineups
+      lineups and formations
+    
+    
+      Push
+      Push Events
+      Push Statistics
+      timeline and statistics by push
+    
+  
+  Check the coverage level before applying event-based logic. Cadences come from Update Frequencies.
+
+<br />
+
+***
+
+## Integration Steps
+
+<br />
+
+### 1. Confirm Available Seasons and Coverage
+
+This step is a prerequisite for the rest of the scenario.
 
 Understanding which seasons are available—and what [level of data coverage is provided](https://developer.sportradar.com/soccer/docs/soccer-ig-data-availability-coverage)—is essential for making reliable and accurate API calls.
 
@@ -25,186 +145,124 @@ Validating coverage and season availability early can help prevent errors and st
 
 <br />
 
-***
+### 2. Find the Match
 
-## Access Match Fixtures (Getting Started)
+Access the matches you want to track. Find the `sport_event_id` by querying one of the following schedule feeds:
 
-Access the matches you want to track:
+* Competitor Schedules
+* Competitor vs. Competitor
+* Daily Schedules
+* Live Schedules: You can use the Live Schedules endpoint to check coverage levels for all live matches, helping you understand what data is available before making additional calls.
+* Season Schedule
 
-1. Find the `sport_event_id` by querying one of the following Schedule feeds:
+For more information on accessing fixture data, see the [Fixtures (Schedules)](https://developer.sportradar.com/soccer/docs/soccer-ig-fixtures) integration scenario.
 
-   * [Competitor Schedules](https://developer.sportradar.com/soccer/reference/soccer-competitor-schedules)
-   * [Competitor vs. Competitor](https://developer.sportradar.com/soccer/reference/soccer-competitor-vs-competitor)
-   * [Daily Schedules](https://developer.sportradar.com/soccer/reference/soccer-daily-schedules)
-   * [Live Schedules](https://developer.sportradar.com/soccer/reference/soccer-live-schedules) - You can use the Live Schedules endpoint to check coverage levels for all live matches, helping you understand what data is available before making additional calls.
-   * [Season Schedule](https://developer.sportradar.com/soccer/reference/soccer-season-schedule) For more information on accessing fixture data, see the [Fixtures (Schedules) ](https://developer.sportradar.com/soccer/docs/soccer-ig-fixtures) integration scenario.
+Live Schedules lists each match with its `coverage` object and its `sport_event_status`. The response below is shortened to one match in its first half, with the `sport_event` reduced to its ID, start time, coverage, and competitors:
 
-2. Use the `sport_event_id` to access live data from any of the following push and RESTful feeds when the game is about to start or live. The table below shows which feeds correspond to each data type:
-
-   <Table align={["left","left","left","left"]}>
-     <thead>
-       <tr>
-         <th style={{ textAlign: "left" }}>
-           Data Type
-         </th>
-
-         <th style={{ textAlign: "left" }}>
-           Sport Event Feeds (RESTful)
-         </th>
-
-         <th style={{ textAlign: "left" }}>
-           Live Feeds (RESTful)
-         </th>
-
-         <th style={{ textAlign: "left" }}>
-           Push Feeds
-         </th>
-       </tr>
-     </thead>
-
-     <tbody>
-       <tr>
-         <td style={{ textAlign: "left" }}>
-           Timeline (Play-by-Play) Data and Substitutions
-         </td>
-
-         <td style={{ textAlign: "left" }}>
-           [Sport Event Timeline](https://developer.sportradar.com/soccer/reference/soccer-sport-event-timeline)
-         </td>
-
-         <td style={{ textAlign: "left" }}>
-           * [Live Timelines](https://developer.sportradar.com/soccer/reference/soccer-live-timelines)<br />- [Live Timelines Delta](https://developer.sportradar.com/soccer/reference/soccer-live-timelines-delta)
-
-           <br />
-         </td>
-
-         <td style={{ textAlign: "left" }}>
-           [Push Events](https://developer.sportradar.com/soccer/reference/soccer-push-events)
-         </td>
-       </tr>
-
-       <tr>
-         <td style={{ textAlign: "left" }}>
-           Game Statistics
-         </td>
-
-         <td style={{ textAlign: "left" }}>
-           [Sport Event Summary](https://developer.sportradar.com/soccer/reference/soccer-sport-event-summary)
-         </td>
-
-         <td style={{ textAlign: "left" }}>
-           [Live Summaries](https://developer.sportradar.com/soccer/reference/soccer-live-summaries)
-         </td>
-
-         <td style={{ textAlign: "left" }}>
-           [Push Statistics](https://developer.sportradar.com/soccer/reference/soccer-push-statistics)
-         </td>
-       </tr>
-
-       <tr>
-         <td style={{ textAlign: "left" }}>
-           Match Lineups and Formations
-         </td>
-
-         <td style={{ textAlign: "left" }}>
-           [Sport Event Lineups](https://developer.sportradar.com/soccer/reference/soccer-sport-event-lineups)
-         </td>
-
-         <td style={{ textAlign: "left" }}>
-           N/A
-         </td>
-
-         <td style={{ textAlign: "left" }}>
-           N/A
-         </td>
-       </tr>
-     </tbody>
-   </Table>
-
-   **Note:** All feeds including scoring updates.
-
-   
-     ### Check Update Frequencies for REST Endpoints
-
-     The [**Update Frequencies**](https://developer.sportradar.com/soccer/docs/soccer-ig-update-frequencies) page outlines how often data is refreshed and provides recommended call intervals for each REST endpoint. Use it to optimize your polling strategy before, during, and after matches while avoiding unnecessary requests.
-   
-
-   > 👍 Understand Every Data Point
-   >
-   > To view all possible data fields returned by an endpoint, including definitions, refer to the Data Points table for that specific endpoint. For example, see the data points for the **[Sport Event Timeline](https://developer.sportradar.com/soccer/reference/soccer-sport-event-timeline)** endpoint. These tables are especially helpful for understanding the full range of values you may encounter and for planning your integration accordingly.
-   >
-   > For a complete view of all data fields available across the API, visit the Statistics Summary page for your chosen API. See statistics summaries for:
-   >
-   > * **[Soccer](https://developer.sportradar.com/soccer/reference/soccer-statistics-summary)**
-   > * **[Soccer Extended](https://developer.sportradar.com/soccer/reference/soccer-extended-statistics-summary)**
-
-<br />
-
-***
-
-## Live Data Types
-
-<br />
-
-### Timeline (Play-by-Play) Data
-
-Play-by-Play data provides a detailed, sequential account of every action that occurs during a game, including all plays, events, and substitutions. This data type is beneficial for analyzing game flow, player performance, and tactical decisions in real-time.
-
-You can use the following feeds to access play-by-play data:
-
-* [Sport Event Timeline](https://developer.sportradar.com/soccer/reference/soccer-sport-event-timeline)
-* [Live Timelines](https://developer.sportradar.com/soccer/reference/soccer-live-timelines)
-* [Live Timelines Delta](https://developer.sportradar.com/soccer/reference/soccer-live-timelines-delta)
-* [Push Events](https://developer.sportradar.com/soccer/reference/soccer-push-events)
-
-<details>
-  <summary>Sport Event Timeline - Response Snippets</summary>
-
-```xml Sport Event Timeline (XML)
-<timeline>
-		<event id="2091765092" type="match_started" time="2025-07-12T23:55:09+00:00"/>
-		<event id="2091765090" type="period_start" time="2025-07-12T23:55:09+00:00" period="1" period_type="regular_period" period_name="regular_period"/>
-		<event id="2091765286" type="throw_in" time="2025-07-12T23:55:25+00:00" match_time="1" match_clock="0:16" competitor="away" x="45" y="100" period="1" period_type="regular_period">
-			<commentaries>
-				<commentary text="Filip Dujic signals a Nashville throw-in in Miami's half."/>
-			</commentaries>
-		</event>
-		<event id="2091766364" type="free_kick" time="2025-07-12T23:57:35+00:00" match_time="3" match_clock="2:23" competitor="home" x="34" y="79" period="1" period_type="regular_period">
-			<players>
-				<player id="sr:player:2134036" name="Yazbek, Patrick"/>
-			</players>
-			<commentaries>
-				<commentary text="Filip Dujic signals a free kick to Miami in their own half."/>
-			</commentaries>
-		</event>
-		<event id="2091766706" type="throw_in" time="2025-07-12T23:58:22+00:00" match_time="4" match_clock="3:10" competitor="home" x="61" y="100" period="1" period_type="regular_period">
-			<commentaries>
-				<commentary text="Can Miami get the ball into an attacking position from this throw-in in Nashville's half?"/>
-			</commentaries>
-		</event>
-		<event id="2091766782" type="throw_in" time="2025-07-12T23:58:34+00:00" match_time="4" match_clock="3:22" competitor="away" x="58" y="0" period="1" period_type="regular_period">
-			<commentaries>
-				<commentary text="Throw-in for Nashville in their own half."/>
-			</commentaries>
-		</event>
-		<event id="2091767006" type="free_kick" time="2025-07-12T23:59:04+00:00" match_time="4" match_clock="3:52" competitor="away" x="56" y="78" period="1" period_type="regular_period">
-			<players>
-				<player id="sr:player:1630482" name="Weigandt, Marcelo"/>
-			</players>
-			<commentaries>
-				<commentary text="Nashville awarded a free kick in their own half."/>
-			</commentaries>
-		</event>
-		<event id="2091767338" type="goal_kick" time="2025-07-12T23:59:49+00:00" match_time="5" match_clock="4:37" competitor="home" x="5" y="50" period="1" period_type="regular_period">
-			<commentaries>
-				<commentary text="Miami have a goal kick."/>
-			</commentaries>
-		</event>
-	</timeline>
+```http
+GET https://api.sportradar.com/soccer/trial/v4/en/schedules/live/schedules.json
+x-api-key: YOUR_API_KEY
 ```
-```json Sport Event Timeline (JSON)
+```json Live Schedules (json)
 {
-"timeline": [
+  "generated_at": "2026-12-06T12:27:08+00:00",
+  "schedules": [
+    {
+      "sport_event": {
+        "id": "sr:sport_event:72340108",
+        "start_time": "2026-12-06T12:00:00+00:00",
+        "start_time_confirmed": true,
+        "coverage": {
+          "type": "sport_event",
+          "sport_event_properties": {
+            "lineups": true,
+            "formations": true,
+            "venue": true,
+            "lineups_availability": "pre",
+            "ballspotting": true,
+            "commentary": true,
+            "fun_facts": true,
+            "game_clock": true,
+            "goal_scorers": true,
+            "goal_scorers_live": true,
+            "scores": "live",
+            "basic_play_by_play": true,
+            "basic_player_stats": true,
+            "basic_team_stats": true,
+            "deeper_play_by_play": true,
+            "deeper_player_stats": true,
+            "deeper_team_stats": true,
+            "extended_play_by_play": true,
+            "extended_player_stats": true,
+            "extended_team_stats": true
+          }
+        },
+        "competitors": [
+          {
+            "id": "sr:competitor:6",
+            "name": "Burnley FC",
+            "country": "England",
+            "country_code": "ENG",
+            "abbreviation": "BUR",
+            "qualifier": "home",
+            "gender": "male"
+          },
+          {
+            "id": "sr:competitor:21",
+            "name": "Preston North End",
+            "country": "England",
+            "country_code": "ENG",
+            "abbreviation": "PNE",
+            "qualifier": "away",
+            "gender": "male"
+          }
+        ]
+      },
+      "sport_event_status": {
+        "status": "live",
+        "match_status": "1st_half",
+        "home_score": 1,
+        "away_score": 0,
+        "clock": {
+          "played": "25:36"
+        }
+      }
+    }
+  ]
+}
+```
+
+Read `coverage.sport_event_properties` before you request more. This match reports `scores` as `live`, and its play-by-play, statistics, and lineups properties are `true`. Take the `id` under `sport_event` as the `sport_event_id` for the steps that follow.
+
+<br />
+
+### 3. Choose the Feeds for Each Data Type
+
+Use the `sport_event_id` to access live data from any of the following Push and RESTful feeds when the match is about to start or live. The table below shows which feeds correspond to each data type:
+
+| Data Type                                      | Sport Event Feeds (RESTful)                                                                                               | Live Feeds (RESTful)                                                                                                                                                                                                               | Push Feeds                                                                                                 |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Timeline (Play-by-Play) Data and Substitutions | Sport Event Timeline | Live Timelines, Live Timelines Delta | Push Events             |
+| Game Statistics                                | Sport Event Summary    | Live Summaries                                                                                                                            | Push Statistics |
+| Match Lineups and Formations                   | Sport Event Lineups    | N/A                                                                                                                                                                                                                                | N/A                                                                                                        |
+
+**Note:** All of these feeds include scoring updates.
+
+  ### Check Update Frequencies for REST Endpoints
+
+  The [**Update Frequencies**](https://developer.sportradar.com/soccer/docs/soccer-ig-update-frequencies) page outlines how often data is refreshed and provides recommended call intervals for each REST endpoint. Use it to optimize your polling strategy before, during, and after matches while avoiding unnecessary requests.
+
+> 👍 Understand Every Data Point
+>
+> To view all possible data fields returned by an endpoint, including definitions, refer to the Data Points table for that specific endpoint. For example, see the data points for the **Sport Event Timel
+... (example cut here; 4 KB in the source page)
+```http
+GET https://api.sportradar.com/soccer/trial/v4/en/sport_events/sr:sport_event:56690877/timeline.json
+x-api-key: YOUR_API_KEY
+```
+```json Sport Event Timeline (json)
+{
+  "timeline": [
     {
       "id": 2091765092,
       "type": "match_started",
@@ -259,63 +317,6 @@ You can use the following feeds to access play-by-play data:
       ]
     },
     {
-      "id": 2091766706,
-      "type": "throw_in",
-      "time": "2025-07-12T23:58:22+00:00",
-      "match_time": 4,
-      "match_clock": "3:10",
-      "competitor": "home",
-      "x": 61,
-      "y": 100,
-      "period": 1,
-      "period_type": "regular_period",
-      "commentaries": [
-        {
-          "text": "Can Miami get the ball into an attacking position from this throw-in in Nashville's half?"
-        }
-      ]
-    },
-    {
-      "id": 2091766782,
-      "type": "throw_in",
-      "time": "2025-07-12T23:58:34+00:00",
-      "match_time": 4,
-      "match_clock": "3:22",
-      "competitor": "away",
-      "x": 58,
-      "y": 0,
-      "period": 1,
-      "period_type": "regular_period",
-      "commentaries": [
-        {
-          "text": "Throw-in for Nashville in their own half."
-        }
-      ]
-    },
-    {
-      "id": 2091767006,
-      "type": "free_kick",
-      "time": "2025-07-12T23:59:04+00:00",
-      "match_time": 4,
-      "match_clock": "3:52",
-      "competitor": "away",
-      "players": [
-        {
-          "id": "sr:player:1630482",
-          "name": "Weigandt, Marcelo"
-        }
-      ],
-      "x": 56,
-      "y": 78,
-      "period": 1,
-      "period_type": "regular_period",
-      "commentaries": [
-        {
-          "text": "Nashville awarded a free kick in their own half."
-        }
-      ]
-    },
-    {
       "id": 2091767338,
       "type": "goal_kick",
       "time": "2025-07-12T23:59:49+00:00",
@@ -329,33 +330,144 @@ You can use the following feeds to access play-by-play data:
       "commentaries": [
         {
           "text": "Miami have a goal kick."
-... (example cut here; 3 KB in the source page)
+        }
+      ]
+    }
+  ]
+}
+```
+```xml Sport Event Timeline (xml)
+<timeline>
+  <event id="2091765092" type="match_started" time="2025-07-12T23:55:09+00:00"/>
+  <event id="2091765090" type="period_start" time="2025-07-12T23:55:09+00:00" period="1" period_type="regular_period" period_name="regular_period"/>
+  <event id="2091765286" type="throw_in" time="2025-07-12T23:55:25+00:00" match_time="1" match_clock="0:16" competitor="away" x="45" y="100" period="1" period_type="regular_period">
+    <commentaries>
+      <commentary text="Filip Dujic signals a Nashville throw-in in Miami's half."/>
+    </commentaries>
+  </event>
+  <event id="2091766364" type="free_kick" time="2025-07-12T23:57:35+00:00" match_time="3" match_clock="2:23" competitor="home" x="34" y="79" period="1" period_type="regular_period">
+    <players>
+      <player id="sr:player:2134036" name="Yazbek, Patrick"/>
+    </players>
+    <commentaries>
+      <commentary text="Filip Dujic signals a free kick to Miami in their own half."/>
+    </commentaries>
+  </event>
+  <!-- ... omitted for brevity -->
+  <event id="2091767338" type="goal_kick" time="2025-07-12T23:59:49+00:00" match_time="5" match_clock="4:37" competitor="home" x="5" y="50" period="1" period_type="regular_period">
+    <commentaries>
+      <commentary text="Miami have a goal kick."/>
+    </commentaries>
+  </event>
+</timeline>
 ```
 
-This Sport Event Timeline entry shows a free kick awarded to Miami, taken by Patrick Yazbek. It includes key details like match time (2:23), player name, field position (x: 34, y: 79), and a short commentary—“Filip Dujic signals a free kick to Miami in their own half.” These timeline updates help track the flow of the match in real time.
-
-</details>
+The `free_kick` entry in this Sport Event Timeline shows a free kick awarded to Miami (`competitor` is `home`), with Patrick Yazbek listed in `players`. It includes key details like the match clock (`2:23`), the player name, the field position (`x` of 34, `y` of 79), and a short commentary: "Filip Dujic signals a free kick to Miami in their own half." These timeline updates help track the flow of the match in real time.
 
 You could visualize timeline data by charting a sequence of play-by-play events such as throw-ins, free kicks, and goal kicks. This allows you to illustrate tempo, possession trends, and territorial shifts as they unfold in real time.
 
-![](https://files.readme.io/6e551ad5fd75747cbe9bb48b9df63c3c383cc7f2dd6728c7cb26d0801530fcb4-image.png)
+Live Timelines and Live Timelines Delta cover all live matches in one response. A Live Timelines Delta entry carries the match's current `sport_event_status` and its most recent timeline changes. The response below is shortened to one match, with the status reduced to the status values, score, and clock:
+
+```http
+GET https://api.sportradar.com/soccer/trial/v4/en/schedules/live/timelines_delta.json
+x-api-key: YOUR_API_KEY
+```
+```json Live Timelines Delta (json)
+{
+  "generated_at": "2026-12-06T12:27:23+00:00",
+  "sport_event_timeline_deltas": [
+    {
+      "sport_event_timeline": {
+        "id": "sr:sport_event:72340108",
+        "start_time": "2026-12-06T12:00:00+00:00",
+        "sport_event_status": {
+          "status": "live",
+          "match_status": "1st_half",
+          "home_score": 1,
+          "away_score": 0,
+          "clock": {
+            "played": "25:51"
+          }
+        },
+        "timeline": [
+          {
+            "id": 3017312940,
+            "type": "injury",
+            "time": "2026-12-06T12:25:53+00:00",
+            "match_time": 25,
+            "match_clock": "24:21",
+            "competitor": "home",
+            "period": 1,
+            "period_type": "regular_period",
+            "commentaries": [
+              {
+                "text": "Play has been interrupted briefly in Burnley to check on Hjalmar Ekdal, who is grimacing with pain."
+              }
+            ]
+          },
+          {
+            "id": 3017313168,
+            "type": "substitution",
+            "time": "2026-12-06T12:27:04+00:00",
+            "match_time": 26,
+            "match_clock": "25:32",
+            "competitor": "home",
+            "period": 1,
+            "period_type": "regular_period",
+            "commentaries": [
+              {
+                "text": "It seems as if Hjalmar Ekdal is unable to continue. Bashir Humphreys replaces him for the home team."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
+```
+
+Here the latest changes are an `injury` stoppage and a `substitution`. An entry can also carry `sport_event_status` alone, with no `timeline` array, so guard for its absence.
 
 <br />
 
-#### Fun Facts, Insights, and Momentum
+### 5. Enrich the Timeline with Fun Facts, Insights, and Momentum
 
-Enrich your timeline with contextual pre-match and live insights and momentum swings. Perfect for event timelines, tickers, or broadcast graphics.
+Enrich your timeline with contextual pre-match and live insights and momentum swings. They are well suited to event timelines, tickers, or broadcast graphics.
 
-🧠 **Fun Facts:**
+**Fun Facts**
 
-The fun facts in the above illustration are powered by the Sport Event Fun Facts endpoint.
+Fun facts are powered by the Sport Event Fun Facts endpoint.
 
 Examples:
 
 * Nashville haven't won any of their last 3 games against Miami
 * When playing at home, Miami have not lost to Nashville in their last 4 encounters
 
-💡 **Insights:**
+The response is a `facts` array of `statement` strings. The sample below keeps three of the facts returned for a Premier League match between Aston Villa and Nottingham Forest:
+
+```http
+GET https://api.sportradar.com/soccer/trial/v4/en/sport_events/sr:sport_event:61300899/fun_facts.json
+x-api-key: YOUR_API_KEY
+```
+```json Sport Event Fun Facts (json)
+{
+  "generated_at": "2026-12-06T12:26:00+00:00",
+  "facts": [
+    {
+      "statement": "Nottingham Forest's last away win against Aston Villa was in 1994."
+    },
+    {
+      "statement": "Last season's matches: 2-1 (Aston Villa at home) and 2-1 (Nottingham Forest at home)."
+    },
+    {
+      "statement": "Aston Villa have a winning streak of 8 matches in Premier League."
+    }
+  ]
+}
+```
+
+**Insights**
 
 Use the Insights endpoint (*Soccer Extended only*) for AI-generated pre-match and live insights.
 
@@ -364,13 +476,64 @@ Examples:
 * In their last 5 matches, Liverpool FC have received an average of 1.6 cards per match, while AFC Bournemouth have averaged 3 cards.
 * The match is still tied after the first half. In their last 9 home matches in the J.League when that happened, Sanfrecce Hiroshima have won 5 times.
 
-⚡ **Momentum:**
+Each insight carries its `text`, a `type` of `prematch` or `live`, and the `related_ids` of the teams and competition it refers to. The sample below keeps one insight of each type for the same match:
+
+```http
+GET https://api.sportradar.com/soccer-extended/trial/v4/en/sport_events/sr:sport_event:61300899/insights.json
+x-api-key: YOUR_API_KEY
+```
+```json Insights (json)
+{
+  "generated_at": "2026-12-04T17:16:53+00:00",
+  "insights": [
+    {
+      "related_ids": [
+        {
+          "id": "sr:competitor:40",
+          "name": "Aston Villa"
+        },
+        {
+          "id": "sr:competitor:14",
+          "name": "Nottingham Forest"
+        },
+        {
+          "id": "sr:tournament:17",
+          "name": "Premier League"
+        }
+      ],
+      "text": "In the last 19 matches of the Premier League, Aston Villa conceded on average 1.2 goals per match while Nottingham Forest conceded on average 1.5 goals per match.",
+      "type": "prematch"
+    },
+    {
+      "related_ids": [
+        {
+          "id": "sr:competitor:40",
+          "name": "Aston Villa"
+        },
+        {
+          "id": "sr:tournament:17",
+          "name": "Premier League"
+        }
+      ],
+      "text": "Following a yellow card in the second half, Aston Villa were not able to score a goal in the last 5 similar situations in the Premier League.",
+      "type": "live"
+    }
+  ]
+}
+```
+
+**Momentum**
 
 Leverage the Momentum endpoint (*Soccer Extended only*) to make a graphical timeline of events in a given match.
 
 In this endpoint, each timeline event includes a momentum value (-50 to 50) indicating an advantage for the home or away team.
 
-<br />
+Request the feed with the match's `sport_event_id`:
+
+```http
+GET https://api.sportradar.com/soccer-extended/trial/v4/en/sport_events/sr:sport_event:61300899/momentum.json
+x-api-key: YOUR_API_KEY
+```
 
   ### Enhance Visuals with the Images API
 
@@ -378,372 +541,327 @@ In this endpoint, each timeline event includes a momentum value (-50 to 50) indi
 
 <br />
 
-### Substitutions
+### 6. Track Substitutions
 
-You can also use the use the same endpoints that provide live timeline data to track substitutions during a match:
+You can also use the same endpoints that provide live timeline data to track substitutions during a match:
 
-* [Sport Event Timeline](https://developer.sportradar.com/soccer/reference/soccer-sport-event-timeline)
-* [Live Timelines](https://developer.sportradar.com/soccer/reference/soccer-live-timelines)
-* [Live Timelines Delta](https://developer.sportradar.com/soccer/reference/soccer-live-timelines-delta)
-* [Push Events](https://developer.sportradar.com/soccer/reference/soccer-push-events)
+* Sport Event Timeline
+* Live Timelines
+* Live Timelines Delta
+* Push Events
 
 The datapoint `type="substitution"` identifies a player substitution event. Inside the `players` node, players are listed with their `type` attributes set to either `substituted_in` or `substituted_out`, indicating who entered and exited the match.
 
-```xml Substitution Event Sample (XML)
-  <event id="2092556686" type="substitution" time="2025-07-13T20:55:23+00:00" match_time="77" match_clock="76:53" competitor="home" period="2" period_type="regular_period">
-            <players>
-                <player id="sr:player:1140070" name="James, Reece" type="substituted_out"/>
-                <player id="sr:player:1055173" name="Dewsbury-Hall, Kiernan" type="substituted_in"/>
-            </players>
-            <commentaries>
-                <commentary text="Enzo Maresca (Chelsea) is making a fourth change, with Kiernan Dewsbury-Hall replacing the possibly injured Reece James."/>
-            </commentaries>
-        </event>
+The sample below is one substitution event from a timeline response, requested as in step 4:
+
+```xml Substitution Event (xml)
+<event id="2092556686" type="substitution" time="2025-07-13T20:55:23+00:00" match_time="77" match_clock="76:53" competitor="home" period="2" period_type="regular_period">
+  <players>
+    <player id="sr:player:1140070" name="James, Reece" type="substituted_out"/>
+    <player id="sr:player:1055173" name="Dewsbury-Hall, Kiernan" type="substituted_in"/>
+  </players>
+  <commentaries>
+    <commentary text="Enzo Maresca (Chelsea) is making a fourth change, with Kiernan Dewsbury-Hall replacing the possibly injured Reece James."/>
+  </commentaries>
+</event>
 ```
 
-You can use substitution events from the Sport Event Timeline feed to visually indicate changes on the pitch (field) and in the bench list. In this example, player **#29 Julian Gaines** is highlighted to reflect his substitution for **#37 Ahmed Qasem**, clearly linking the active player on the field with the replaced player from the starting lineup.
-
-![](https://files.readme.io/31e7f062a3a826b6c92717017f3955b38133ab0565313c9083c35acc3bd4335c-image.png)
+You can use substitution events from the Sport Event Timeline feed to visually indicate changes on the pitch (field) and in the bench list. In this sample, Kiernan Dewsbury-Hall (`substituted_in`) replaces Reece James (`substituted_out`). Highlight the incoming player to link the active player on the field with the player who was replaced.
 
 <br />
 
-### Match Statistics
+### 7. Read Match Statistics
 
 Match statistics include quantifiable data points from a soccer match, such as goals, assists, tackles, passes completed, and team performance comparisons.
 
 You can use the following feeds to access match statistics:
 
-* [Sport Event Summary](https://developer.sportradar.com/soccer/reference/soccer-sport-event-summary)
-* [Live Summaries](https://developer.sportradar.com/soccer/reference/soccer-live-summaries)
-* [Push Statistics](https://developer.sportradar.com/soccer/reference/soccer-push-statistics)
+* Sport Event Summary
+* Live Summaries
+* Push Statistics
 
-<details>
-  <summary>Sport Event Summary - Response Example</summary>
+Request the Sport Event Summary with the match's `sport_event_id`. The response below is shortened: it keeps the match ID, the status and score, both teams' statistics, and one goal scorer per team.
 
-```xml Sport Event Timeline (XML)
-<?xml version="1.0" encoding="UTF-8"?>
-<sport_event_summary
-	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" generated_at="2025-07-17T12:16:57+00:00"
-	xmlns="http://schemas.sportradar.com/sportsapi/soccer/v4" xsi:schemaLocation="http://schemas.sportradar.com/sportsapi/soccer/v4 https://schemas.sportradar.com/sportsapi/soccer/v4/schemas/sport_event_summary.xsd">
-	<sport_event id="sr:sport_event:56690877" start_time="2025-07-12T23:45:00+00:00" start_time_confirmed="true">
-		<sport_event_context>
-			<sport id="sr:sport:1" name="Soccer"/>
-			<category id="sr:category:26" name="USA" country_code="USA"/>
-			<competition id="sr:competition:242" name="MLS" gender="men"/>
-			<season id="sr:season:127179" name="MLS 2025" start_date="2025-02-22" end_date="2025-12-08" year="2025" competition_id="sr:competition:242"/>
-			<stage order="1" type="league" phase="regular season" start_date="2025-02-22" end_date="2025-10-20" year="2025"/>
-			<round/>
-			<groups>
-				<group id="sr:league:89897" name="MLS 2025"/>
-				<group id="sr:league:89899" name="MLS 2025, Eastern Conference" group_name="Eastern Conference"/>
-			</groups>
-		</sport_event_context>
-		<coverage type="sport_event">
-			<sport_event_properties lineups="true" formations="false" venue="true" extended_play_by_play="true" extended_player_stats="true" extended_team_stats="true" lineups_availability="pre" ballspotting="true" commentary="true" fun_facts="true" goal_scorers="true" goal_scorers_live="true" scores="live" game_clock="true" deeper_play_by_play="true" deeper_player_stats="true" deeper_team_stats="true" basic_play_by_play="true" basic_player_stats="true" basic_team_stats="true"/>
-		</coverage>
-		<competitors>
-			<competitor id="sr:competitor:659691" name="Inter Miami CF" country="USA" country_code="USA" abbreviation="MIA" qualifier="home" gender="male"/>
-			<competitor id="sr:competitor:668063" name="Nashville SC" country="USA" country_code="USA" abbreviation="NSH" qualifier="away" gender="male"/>
-		</competitors>
-		<venue id="sr:venue:51991" name="Chase Stadium" capacity="21550" city_name="Fort Lauderdale, FL" country_name="USA" map_coordinates="26.193056, -80.161111" country_code="USA" timezone="America/New_York"/>
-		<channels>
-			<channel name="Fox Sports 1" url="https://www.foxsports.com/presspass/latest-news/weekly-schedule" country="United States" country_code="USA"/>
-			<channel name="Fox Deportes" url="https://www.foxsports.com/presspass/latest-news/weekly-schedule/" country="United States" country_code="USA"/>
-			<channel name="Fubo TV" url="https://www.livesoccertv.com/channels/fubo-tv/" country="United States" country_code="USA"/>
-			<channel name="Apple TV" country="United States" country_code="USA"/>
-		</channels>
-		<sport_event_conditions>
-			<referees>
-				<referee id="sr:referee:2311821" name="Dujic, Filip" nationality="USA" country_code="USA" type="main_referee"/>
-				<referee id="sr:referee:1006797" name="White, Jason" nationality="USA" country_code="USA" type="first_assistant_referee"/>
-				<referee id="sr:referee:2169170" name="Nickerson, Michael" nationality="USA" country_code="USA" type="second_assistant_referee"/>
-				<referee id="sr:referee:1740253" name="Lauziere, Pierre-Luc" nationality="USA" country_code="USA" type="fourth_official"/>
-				<referee id="sr:referee:1011991" name="Marrakchi, Younes" nationality="USA" country_code="USA" type="video_assistant_referee"/>
-			</referees>
-			<attendance count="23108"/>
-			<weather pitch_conditions="good" overall_conditions="good"/>
-			<ground neutral="false"/>
-			<lineups confirmed="true"/>
-		</sport_event_conditions>
-	</sport_event>
-	<sport_event_status status="closed" match_status="ended" home_score="2" away_score="1" winner_id="sr:competitor:659691">
-		<period_scores>
-			<period_score home_score="1" away_score="0" type="regular_period" number="1"/>
-			<period_score home_score="1" away_score="1" type="regular_period" number="2"/>
-		</period_scores>
-		<ball_locations>
-			<ball_location order="4" x="39" y="48" qualifier="home"/>
-			<ball_location order="3" x="56" y="84" qualifier="home"/>
-			<ball_location order="2" x="45" y="84" qualifier="home"/>
-			<ball_location order="1" x="43" y="69" qualifier="home"/>
-		</ball_locations>
-		<match_situation status="safe" qualifier="home" updated_at="2025-07-13T01:50:45+00:00"/>
-	</sport_event_status>
-	<statistics>
-		<totals>
-			<competitors>
-				<competitor id="sr:competitor:659691" name="Inter Miami CF" abbreviation="MIA" qualifier="home">
-					<statistics ball_possession="53" cards_given="2" corner_kicks="0" fouls="11" free_kicks="17" goal_kicks="6" injuries="0" offsides="2" red_cards="0" shots_blocked="1" shots_off_target="3" shots_on_target="4" shots_saved="2" shots_total="8" substitutions="4" throw_ins="10" yellow_cards="2" yellow_red_cards="0"/>
-					<players>
-						<player id="sr:player:12994" name="Messi, Lionel" starter="true">
-							<statistics assists="0" corner_kicks="0" goals_scored="2" offsides="0" own_goals="0" red_cards="0" shots_blocked="1" shots_off_target="0" shots_on_target="2" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-						</player>
-						<player id="sr:player:15525" name="Ustari, Oscar" starter="true">
-							<statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-						</player>
-						<player id="sr:player:16943" name="Suarez, Luis" starter="true">
-							<statistics assists="0" corner_kicks="0" goals_scored="0" offsides="1" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="2" shots_on_target="1" substituted_in="0" substituted_out="1" yellow_cards="0" yellow_red_cards="0"/>
-						</player>
-						<player id="sr:player:35199" name="Alba, Jordi" starter="true">
-							<statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-						</player>
-						<player id="sr:player:39433" name="Busquets, Sergio" starter="true">
-							<statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-						</player>
-						<player id="sr:player:246097" name="Yarbrough, William" starter="false">
-							<statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-						</player>
-						<player id="sr:player:608742" name="Picault, Fafa" starter="false">
-							<statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-						</player>
-						<player id="sr:player:871084" name="Falcon, Maximiliano" starter="true">
-							<statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-						</player>
-						<player id="sr:player:918922" name="Martinez, David" starter="true">
-							<statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-						</player>
-						<player id="sr:player:1630482" name="Weigandt, Marcelo" starter="true">
-							<statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="1" yellow_cards="1" yellow_red_cards="0"/>
-						</player>
-						<player id="sr:player:2133062" name="Segovia, Telasco" starter="true">
-							<statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="1" shots_on_target="0" substituted_in="0" substituted_out="1" yellow_cards="1" yellow_red_cards="0"/>
-						</player>
-						<player id="sr:player:2148390" name="Redondo, Federico" starter="false">
-							<statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="1" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-						</player>
-						<player id="sr:player:2285547" name="Sailor, Ryan" starter="false">
-							<statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="1" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-						</player>
-						<player id="sr:player:2291935" name="Allende, Tadeo" starter="true">
-							<statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="1" yellow_cards="0" yellow_red_cards="0"/>
-						</player>
-						<player id="sr:player:2343043" name="Rodriguez, Baltasar" starter="false">
-							<statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="1" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-						</player>
-						<player id="sr:player:2343061" name="Rios Novo, Rocco" starter="false">
-							<statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-						</player>
-						<player id="sr:player:2551443" name="Cremaschi, Benjamin" starter="true">
-							<statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="1" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-						</player>
-						<player id="sr:player:2552313" name="Aviles, Tomas" starter="false">
-							<statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="1" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-						</player>
-						<player id="sr:player:2686219" name="Morales, Santiago" starter="false">
-							<statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-						</player>
-						<player id="sr:player:2750869" name="Afonso, Leo" starter="false">
-							<statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-						</player>
-					</players>
-				</competitor>
-				<competitor id="sr:competitor:668063" name="Nashville SC" abbreviation="NSH" qualifier="away">
-					<statistics ball_possession="47" cards_given="2" corner_kicks="4" fouls="13" free_kicks="13" goal_kicks="4" injuries="0" offsides="4" red_cards="0" shots_blocked="3" shots_off_target="2" shots_on_target="3" shots_saved="2" shots_total="8" substitutions="5" throw_ins="11" yellow_cards="2" yellow_red_cards="0"/>
-					<players>
-						<player id="sr:player:111293" name="Bunbury, Teal" starter="false">
-							<statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-						</player>
-						<player id="sr:player:118178" name="Najar, Andy" starter="true">
-							<statistics assists="1" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-						</player>
-						<player id="sr:player:147269" name="Brugman, Gaston" starter="false">
-							<statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="1" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-						</player>
-						<player id="sr:player:150047" name="Willis, Joe" starter="true">
-							<statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-						</player>
-						<player id="sr:player:221350" name="Mukhtar, Hany" starter="true">
-							<statistics assists="0" corner_kicks="4" goals_by_head="1" goals_scored="1" offsides="0" own_goals="0" red_cards="0" shots_blocked="1" shots_off_target="0" shots_on_target="2" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-						</player>
-						<player id="sr:player:314128" name="Zimmerman, Walker" starter="false">
-							<statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="1" substituted_in="1" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-						</player>
-						<player id="sr:player:558698" name="Lovitz, Daniel" starter="true">
-							<statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-						</player>
-						<player id="sr:player:590832" name="Acosta, Bryan" starter="false">
-							<statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-						</player>
-						<player id="sr:player:940680" name="Surridge, Sam" starter="true">
-							<statistics assists="0" corner_kicks="0" goals_scored="0" offsides="2" own_goals="0" red_cards="0" shots_blocked="1" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-						</player>
-						<player id="sr:player:951366" name="Muyl, Alex" starter="false">
-							<statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="1" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-						</player>
-						<player id="sr:player:1114897" name="Palacios Murillo, Jeisson Andres" starter="true">
-							<statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="1" yellow_cards="0" yellow_red_cards="0"/>
-						</player>
-						<player id="sr:player:1129495" name="Maher, Jack" starter="true">
-							<statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="1" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="1" yellow_red_cards="0"/>
-						</player>
-						<player id="sr:player:1132195" name="Tagseth, Edvard" starter="true">
-							<statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="1" yellow_cards="0" yellow_red_cards="0"/>
-						</player>
-						<player id="sr:player:1708595" name="Shaffelburg, Jacob" starter="true">
-							<statistics assists="0" corner_kicks="0" goals_scored="0" offsides="1" own_goals="0" red_cards="0" shots_blocked="1" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="1" yellow_cards="0" yellow_red_cards="0"/>
-						</player>
-						<player id="sr:player:1796354" name="Qasem, Ahmed" starter="true">
-							<statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="1" shots_on_target="0" substituted_in="0" substituted_out="1" yellow_cards="0" yellow_red_cards="0"/>
-						</player>
-						<player id="sr:player:2054309" name="Schwake, Brian" starter="false">
-							<statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-						</player>
-						<player id="sr:player:2127564" name="Bauer, Josh" starter="false">
-							<statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-						</player>
-						<player id="sr:player:2134036" name="Yazbek, Patrick" starter="true">
-							<statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="1" yellow_cards="1" yellow_red_cards="0"/>
-						</player>
-						<player id="sr:player:2205696" name="Gaines, Julian" starter="false">
-							<statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="1" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-						</player>
-						<player id="sr:player:2717258" name="Corcoran, Matthew" starter="false">
-							<statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="1" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-						</player>
-					</players>
-				</competitor>
-			</competitors>
-		</totals>
-	</statistics>
-</sport_event_summary>
-
+```http
+GET https://api.sportradar.com/soccer/trial/v4/en/sport_events/sr:sport_event:56690877/summary.json
+x-api-key: YOUR_API_KEY
 ```
-```json Sport Event Timeline (JSON)
+```json Sport Event Summary (json)
 {
   "generated_at": "2025-07-17T11:59:10+00:00",
   "sport_event": {
     "id": "sr:sport_event:56690877",
     "start_time": "2025-07-12T23:45:00+00:00",
-    "start_time_confirmed": true,
-    "sport_event_context": {
-      "sport": {
-        "id": "sr:sport:1",
-        "name": "Soccer"
+    "start_time_confirmed": true
+  },
+  "sport_event_status": {
+    "status": "closed",
+    "match_status": "ended",
+    "home_score": 2,
+    "away_score": 1,
+    "winner_id": "sr:competitor:659691",
+    "period_scores": [
+      {
+        "home_score": 1,
+        "away_score": 0,
+        "type": "regular_period",
+        "number": 1
       },
-      "category": {
-        "id": "sr:category:26",
-        "name": "USA",
-        "country_code": "USA"
-      },
-      "competition": {
-        "id": "sr:competition:242",
-        "name": "MLS",
-        "gender": "men"
-      },
-      "season": {
-        "id": "sr:season:127179",
-        "name": "MLS 2025",
-        "start_date": "2025-02-22",
-        "end_date": "2025-12-08",
-        "year": "2025",
-        "competition_id": "sr:competition:242"
-      },
-      "stage": {
-        "order": 1,
-        "type": "league",
-        "phase": "regular season",
-        "start_date": "2025-02-22",
-        "end_date": "2025-10-20",
-        "year": "2025"
-      },
-      "round": {},
-      "groups": [
+      {
+        "home_score": 1,
+        "away_score": 1,
+        "type": "regular_period",
+        "number": 2
+      }
+    ]
+  },
+  "statistics": {
+    "totals": {
+      "competitors": [
         {
-          "id": "sr:league:89897",
-          "name": "MLS 2025"
+          "id": "sr:competitor:659691",
+          "name": "Inter Miami CF",
+          "abbreviation": "MIA",
+          "qualifier": "home",
+          "statistics": {
+            "ball_possession": 53,
+            "cards_given": 2,
+            "corner_kicks": 0,
+            "fouls": 11,
+            "free_kicks": 17,
+            "goal_kicks": 6,
+            "injuries": 0,
+            "offsides": 2,
+            "red_cards": 0,
+            "shots_blocked": 1,
+            "shots_off_target": 3,
+            "shots_on_target": 4,
+            "shots_saved": 2,
+            "shots_total": 8,
+            "substitutions": 4,
+            "throw_ins": 10,
+            "yellow_cards": 2,
+            "yellow_red_cards": 0
+          },
+          "players": [
+            {
+              "statistics": {
+                "assists": 0,
+                "corner_kicks": 0,
+                "goals_scored": 2,
+                "offsides": 0,
+                "own_goals": 0,
+                "red_cards": 0,
+                "shots_blocked": 1,
+                "shots_off_target": 0,
+                "shots_on_target": 2,
+                "substituted_in": 0,
+                "substituted_out": 0,
+                "yellow_cards": 0,
+                "yellow_red_cards": 0
+              },
+              "id": "sr:player:12994",
+              "name": "Messi, Lionel",
+              "starter": true
+            }
+          ]
         },
         {
-          "id": "sr:league:89899",
-          "name": "MLS 2025, Eastern Conference",
-          "group_name": "Eastern Conference"
-        }
-      ]
-    },
-    "coverage": {
-      "type": "sport_event",
-      "sport_event_properties": {
-        "lineups": true,
-        "formations": false,
-        "venue": true,
-        "extended_play_by_play": true,
-        "extended_player_stats": true,
-        "extended_team_stats": true,
-        "lineups_availability": "pre",
-        "ballspotting": true,
-        "commentary": true,
-        "fun_facts": true,
-        "goal_scorers": true,
-        "goal_scorers_live": true,
-        "scores": "live",
-        "game_clock": true,
-        "deeper_play_by_play": true,
-        "deeper_player_stats": true,
-        "deeper_team_stats": true,
-        "basic_play_by_play": true,
-        "basic_player_stats": true,
-        "basic_team_stats": true
-      }
-    },
-    "competitors": [
-      {
-        "id": "sr:competitor:659691",
-        "name": "Inter Miami CF",
-        "country": "USA",
-        "country_code": "USA",
-        "abbreviation": "MIA",
-        "qualifier": "home",
-        "gender": "male"
-      },
-      {
-        "id": "sr:competitor:668063",
-        "name": "Nashville SC",
-        "country": "USA",
-        "country_code": "USA",
-        "abbreviation": "NSH",
-        "qualifier": "away",
-        "gender": "male"
-      }
-    ],
-    "venue": {
-      "id": "sr:venue:51991",
-      "name": "Chase Stadium",
-      "capacity": 21550,
-      "city_name": "Fort Lauderdale, FL",
-      "country_name": "USA",
-      "map_coordinates": "26.193056, -80.161111",
-      "country_code": "USA",
-      "timezone": "America/New_York"
-    },
-    "channels": [
-      {
-        "name": "Fox Sports 1",
-        "url": "https://www.foxsports.com/presspass/latest-news/weekly-schedule",
-        "country": "United States",
-        "country_
-... (example cut here; 32 KB in the source page)
+          "id": "sr:competitor:668063",
+          "name": "Nashville SC",
+          "abbreviation": "NSH",
+          "qualifier": "away",
+          "statistics": {
+            "ball_possession": 47,
+            "cards_given": 2,
+            "corner_kicks": 4,
+            "fouls": 13,
+            "free_kicks": 13,
+            "goal_kicks": 4,
+            "injuries": 0,
+            "offsides": 4,
+            "red_cards": 0,
+            "shots_blocked": 3,
+            "shots_off_target": 2,
+            "shots_on_target": 3,
+            "shots_saved": 2,
+            "shots_total": 8,
+            "substitutions": 5,
+            "throw_ins": 11,
+            "yellow_cards": 2,
+            "yellow_red_cards": 0
+          },
+          "players": [
+            {
+              "statistics": {
+                "assists": 0,
+                "corn
+... (example cut here; 4 KB in the source page)
+```
+```xml Sport Event Summary (xml)
+<?xml version="1.0" encoding="UTF-8"?>
+<sport_event_summary xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://schemas.sportradar.com/sportsapi/soccer/v4" generated_at="2025-07-17T12:16:57+00:00" xsi:schemaLocation="http://schemas.sportradar.com/sportsapi/soccer/v4 https://schemas.sportradar.com/sportsapi/soccer/v4/schemas/sport_event_summary.xsd">
+  <sport_event id="sr:sport_event:56690877" start_time="2025-07-12T23:45:00+00:00" start_time_confirmed="true">
+    <!-- ... omitted for brevity -->
+  </sport_event>
+  <sport_event_status status="closed" match_status="ended" home_score="2" away_score="1" winner_id="sr:competitor:659691">
+    <period_scores>
+      <period_score home_score="1" away_score="0" type="regular_period" number="1"/>
+      <period_score home_score="1" away_score="1" type="regular_period" number="2"/>
+    </period_scores>
+    <!-- ... omitted for brevity -->
+  </sport_event_status>
+  <statistics>
+    <totals>
+      <competitors>
+        <competitor id="sr:competitor:659691" name="Inter Miami CF" abbreviation="MIA" qualifier="home">
+          <statistics ball_possession="53" cards_given="2" corner_kicks="0" fouls="11" free_kicks="17" goal_kicks="6" injuries="0" offsides="2" red_cards="0" shots_blocked="1" shots_off_target="3" shots_on_target="4" shots_saved="2" shots_total="8" substitutions="4" throw_ins="10" yellow_cards="2" yellow_red_cards="0"/>
+          <players>
+            <player id="sr:player:12994" name="Messi, Lionel" starter="true">
+              <statistics assists="0" corner_kicks="0" goals_scored="2" offsides="0" own_goals="0" red_cards="0" shots_blocked="1" shots_off_target="0" shots_on_target="2" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
+            </player>
+            <!-- ... omitted for brevity -->
+          </players>
+        </competitor>
+        <competitor id="sr:competitor:668063" name="Nashville SC" abbreviation="NSH" qualifier="away">
+          <statistics ball_possession="47" cards_given="2" corner_kicks="4" fouls="13" free_kicks="13" goal_kicks="4" injuries="0" offsides="4" red_cards="0" shots_blocked="3" shots_off_target="2" shots_on_target="3" shots_saved="2" shots_total="8" substitutions="5" throw_ins="11" yellow_cards="2" yellow_red_cards="0"/>
+          <players>
+            <!-- ... omitted for brevity -->
+            <player id="sr:player:221350" name="Mukhtar, Hany" starter="true">
+              <statistics assists="0" corner_kicks="4" goals_by_head="1" goals_scored="1" offsides="0" own_goals="0" red_cards="0" shots_blocked="1" shots_off_target="0" shots_on_target="2" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
+            </player>
+            <!-- ... omitted for brevity -->
+          </players>
+        </competitor>
+      </competitors>
+    </totals>
+  </statistics>
+</sport_event_summary>
 ```
 
-This Sport Event Summary feed delivers a full statistical profile of the match, including team totals and individual player stats. You can surface metrics like ball possession (Inter Miami 53%, Nashville 47%), shots on and off target, fouls, cards, and substitutions. Player-level stats include goals, assists, shot accuracy, and discipline—such as Messi’s 2 goals on 2 shots on target.
+This Sport Event Summary feed delivers a full statistical profile of the match, including team totals and individual player stats. You can surface metrics like ball possession (Inter Miami 53%, Nashville 47%), shots on and off target, fouls, cards, and substitutions. Player-level stats include goals, assists, shot accuracy, and discipline, such as Messi's 2 goals on 2 shots on target.
 
-</details>
+You can visually represent key soccer statistics in your applications, highlighting data such as ball possession, conversion rates, cards, fouls, and shot accuracy. The card below lays out team totals from the sample above:
 
-You can visually represent key soccer statistics in your applications using a layout like the following graphic, highlighting data such as ball possession, conversion rates, cards, fouls, and shot accuracy.
+  
+    Match Statistics
+    ENDED
+  
+  
+    
+      Inter Miami CF
+      2 : 1
+      Nashville SC
+    
+    
+      53%
+      Ball possession
+      47%
+    
+    
+      4
+      Shots on target
+      3
+    
+    
+      3
+      Shots off target
+      2
+    
+    
+      11
+      Fouls
+      13
+    
+    
+      2
+      Yellow cards
+      2
+    
+    
+      4
+      Substitutions
+      5
+    
+  
+  Every value above comes from the sample: sport_event_status for the score and status, statistics.totals.competitors for the team rows.
 
-![](https://files.readme.io/6931684f514ace4bc8daad72b382a2962909c6832ca8e54822ac337544a4293d-image.png)
+During a match, Live Summaries returns a summary for all live matches in one response. The response below is shortened to one match in its first half, with each team's statistics reduced to six fields:
+
+```http
+GET https://api.sportradar.com/soccer/trial/v4/en/schedules/live/summaries.json
+x-api-key: YOUR_API_KEY
+```
+```json Live Summaries (json)
+{
+  "generated_at": "2026-12-06T12:27:12+00:00",
+  "summaries": [
+    {
+      "sport_event": {
+        "id": "sr:sport_event:72340108",
+        "start_time": "2026-12-06T12:00:00+00:00"
+      },
+      "sport_event_status": {
+        "status": "live",
+        "match_status": "1st_half",
+        "home_score": 1,
+        "away_score": 0,
+        "period_scores": [
+          {
+            "home_score": 1,
+            "away_score": 0,
+            "type": "regular_period",
+            "number": 1
+          }
+        ],
+        "clock": {
+          "played": "25:40"
+        }
+      },
+      "statistics": {
+        "totals": {
+          "competitors": [
+            {
+              "id": "sr:competitor:6",
+              "name": "Burnley FC",
+              "abbreviation": "BUR",
+              "qualifier": "home",
+              "statistics": {
+                "ball_possession": 56,
+                "corner_kicks": 1,
+                "fouls": 1,
+                "shots_on_target": 2,
+                "shots_total": 4,
+                "yellow_cards": 0
+              }
+            },
+            {
+              "id": "sr:competitor:21",
+              "name": "Preston North End",
+              "abbreviation": "PNE",
+              "qualifier": "away",
+              "statistics": {
+                "ball_possession": 44,
+                "corner_kicks": 3,
+                "fouls": 3,
+                "shots_on_target": 2,
+                "shots_total": 5,
+                "yellow_cards": 1
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
+```
+
+`sport_event_status` shows the match in play: `status` is `live`, `match_status` is `1st_half`, and `clock.played` holds the match clock.
 
 <br />
 
-### Match Lineups and Formations
+### 8. Retrieve Lineups and Formations
 
 Match lineup data captures all team formations and player participation, including starting lineups, and bench assignments. This data is valuable for tracking player availability, tactical adjustments, and team strategy throughout the match.
 
@@ -1004,76 +1122,131 @@ You can use the Sport Event Lineups endpoint to display starting formations, pla
 
 VAR activity is tracked through the same live timeline feeds used for play-by-play updates: **Sport Event Timeline**, **Live Timelines**, **Live Timelines Delta**, and **Push Events**.
 
-VAR reviews use two event types: `video_assistant_referee` marks the start of a review, and `video_assistant_referee_over` marks its conclusion. Both events include a `description` value that identifies what is under review and, on the closing event, the outcome.
+VAR reviews use two event types: `video_assistant_referee` marks the start of a review, and `video_assistant_referee_over` marks its conclusion. Both events include a `description` value that identifies what is being reviewed and, on the closing event, the outcome.
 
-> ⚠️ This workflow applies only to matches with live play-by-play coverage, indicated by `deeper_play_by_play="true"`.
+> ⚠️ Play-by-Play Coverage Requirement
+>
+> This workflow applies only to matches with live play-by-play coverage, indicated by `deeper_play_by_play="true"`.
 
-***
+<br />
 
-### Integration Flow
+##### Integration Flow
 
-1. When `video_assistant_referee` appears, a VAR review has begun. Check its `description` to identify what is being reviewed — for example, `goal`, `penalty`, or `red_card`.
-2. When `video_assistant_referee_over` appears, the review has concluded. Check its `description` for the outcome — for example, `call_stands`, `call_overturned`, `no_penalty`, or `no_goal`.
+1. When `video_assistant_referee` appears, a VAR review has begun. Check its `description` to identify what is being reviewed, for example `goal`, `penalty`, or `red_card`.
+2. When `video_assistant_referee_over` appears, the review has concluded. Check its `description` for the outcome, for example `call_stands`, `call_overturned`, `no_penalty`, or `no_goal`.
 3. Continue processing subsequent timeline events to determine the final match impact, such as a confirmed goal, penalty awarded, or no further action.
 
-***
+<br />
 
-### Example
+##### Example
 
 Note that other timeline events, such as `dribble`, may appear between the opening and closing VAR events.
 
-```xml
-        <event id="3000032774" type="video_assistant_referee" time="2026-04-29T01:07:33+00:00" match_time="50" match_clock="49:14" competitor="away" period="2" period_type="regular_period" description="penalty"/>
-        <event id="3000032899" type="dribble" time="2026-04-29T01:10:21+00:00" match_time="52" match_clock="51:17" competitor="away" x="8" y="72" period="2" period_type="regular_period" outcome="successful">
-            <players>
-                <player id="sr:player:2150446" name="Veliz, Alejo" competitor_id="sr:competitor:3217"/>
-            </players>
-        </event>
-        <event id="3000032882" type="video_assistant_referee_over" time="2026-04-29T01:09:38+00:00" match_time="52" match_clock="51:19" competitor="away" period="2" period_type="regular_period" description="penalty"/>
+The response below is a Live Timelines response shortened to one match and three consecutive events of its `timeline`:
+
+```http
+GET https://api.sportradar.com/soccer/trial/v4/en/schedules/live/timelines.json
+x-api-key: YOUR_API_KEY
+```
+```json Live Timelines: VAR Review (json)
+{
+  "generated_at": "2026-07-26T02:46:59+00:00",
+  "sport_event_timelines": [
+    {
+      "id": "sr:sport_event:71935984",
+      "start_time": "2026-07-26T01:00:00+00:00",
+      "timeline": [
+        {
+          "id": 3005474444,
+          "type": "video_assistant_referee",
+          "time": "2026-07-26T02:17:36+00:00",
+          "match_time": 59,
+          "match_clock": "58:38",
+          "competitor": "home",
+          "period": 2,
+          "period_type": "regular_period",
+          "description": "penalty",
+          "players": [
+            {
+              "id": "sr:player:1145006",
+              "name": "Silva, Cristiano"
+            }
+          ]
+        },
+        {
+          "id": 3005474507,
+          "type": "video_assistant_referee_over",
+          "time": "2026-07-26T02:18:27+00:00",
+          "match_time": 60,
+          "match_clock": "59:29",
+          "competitor": "home",
+          "period": 2,
+          "period_type": "regular_period",
+          "description": "penalty",
+          "players": [
+            {
+              "id": "sr:player:1145006",
+              "name": "Silva, Cristiano"
+            }
+          ]
+        },
+        {
+          "id": 3005474532,
+          "type": "penalty_awarded",
+          "time": "2026-07-26T02:18:46+00:00",
+          "match_time": 60,
+          "match_clock": "59:48",
+          "competitor": "home",
+          "period": 2,
+          "period_type": "regular_period",
+          "players": [
+            {
+              "id": "sr:player:1145006",
+              "name": "Silva, Cristiano"
+            }
+          ],
+          "commentaries": [
+            {
+              "text": "FBC Melgar have been awarded a penalty in Arequipa..."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
 ```
 
-The away team triggers a VAR review for a possible penalty. A `dribble` event occurs during the review period. The review closes with `description="penalty"` confirming that the original penalty call stands.
-
-***
-
-### Supported Values
-
-<Table align={["left","left","left"]}>
-  <thead>
-    <tr>
-      <th>
-        Field
-      </th>
-
-      <th>
-        Event Type
-      </th>
-
-      <th>
-        Supported Values
-      </th>
-    </tr>
-  </thead>
-
-  <tbody>
-    <tr>
-      <td>
-        `description`
-      </td>
-
-      <td>
-        `video_assistant_referee`
-
-        `video_assistant_referee_over`
-      </td>
-
-      <td>
-        `goal`, `penalty`, `red_card`, `no_goal`, `no_penalty`, `no_red_card`, `corner`, `no_corner`, `mistaken_identity`, `no_mistaken_identity`
-      </td>
-    </tr>
-  </tbody>
-</Table>
-
-***
+A VAR review opens for a possible penalty, with `competitor` set to `home`. The review closes with a `description` of `penalty`, so the outcome of the review is a penalty. The next event, `penalty_awarded`, shows the match impact described in step 3 of the flow.
 
 <br />
+
+##### Supported Values
+
+| Field         | Event Type                                                | Supported Values                                                                                                                          |
+| ------------- | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `description` | `video_assistant_referee`, `video_assistant_referee_over` | `goal`, `penalty`, `red_card`, `no_goal`, `no_penalty`, `no_red_card`, `corner`, `no_corner`, `mistaken_identity`, `no_mistaken_identity` |
+
+<br />
+
+***
+
+## Common Use Cases
+
+* **Event timelines and tickers**: chart play-by-play events such as throw-ins, free kicks, and goal kicks to show tempo, possession trends, and territorial shifts.
+* **Broadcast graphics**: layer fun facts, pre-match and live insights, and momentum swings over the timeline.
+* **Lineup and bench displays**: pair Sport Event Lineups with substitution events to show who is on the pitch and who was replaced.
+* **Match statistics panels**: show ball possession, shots, fouls, and cards for both teams, with player-level goals and assists.
+* **VAR review indicators**: show a review as open from `video_assistant_referee` until `video_assistant_referee_over`, then show its outcome.
+
+<br />
+
+***
+
+## Best Practices
+
+* Check the coverage level of a match before applying event-based logic. Matches without live coverage are outside these workflows; see [Data Coverage and Tiers](https://developer.sportradar.com/soccer/docs/soccer-ig-data-coverage-tiers).
+* Use Live Schedules to see what data is available for all live matches before making additional calls.
+* Plan for the full range of values a feed can return: the Data Points table of each endpoint and the Statistics Summary pages list every field.
+* Process VAR events in sequence. Other timeline events can sit between the opening and closing events, and the events after `video_assistant_referee_over` carry the final match impact.
+* Follow the [Update Frequencies](https://developer.sportradar.com/soccer/docs/soccer-ig-update-frequencies) page for how often data is refreshed and for the recommended call intervals before, during, and after matches.

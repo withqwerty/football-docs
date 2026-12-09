@@ -2256,6 +2256,9 @@
             "$ref": "#/components/parameters/QueryCompetitionType"
           },
           {
+            "$ref": "#/components/parameters/QueryCompetitionClassification"
+          },
+          {
             "$ref": "#/components/parameters/QueryStartDate"
           },
           {
@@ -2378,6 +2381,9 @@
           },
           {
             "$ref": "#/components/parameters/QueryThirdCountryName"
+          },
+          {
+            "$ref": "#/components/parameters/QueryIsEuCitizen"
           },
           {
             "$ref": "#/components/parameters/QueryDeclaredNationId"
@@ -13316,6 +13322,10 @@
         "type": "string",
         "nullable": true
       },
+      "ResponseCompetitionClassification": {
+        "type": "string",
+        "nullable": true
+      },
       "ResponseAppearances": {
         "type": "number",
         "nullable": true
@@ -13458,6 +13468,10 @@
             "$ref": "#/components/schemas/ResponseType"
           }
         }
+      },
+      "ResponseIsEuCitizen": {
+        "type": "boolean",
+        "nullable": true
       },
       "ResponseNamePlayersDeclaredNation": {
         "type": "string",
@@ -20625,6 +20639,7 @@
                     "thirdCountry.id",
                     "thirdCountry.name",
                     "thirdNationalityInfo",
+                    "isEUCitizen",
                     "declaredNation.id",
                     "declaredNation.name",
                     "cityOfBirth",
@@ -23737,6 +23752,9 @@
                       "competitionType": {
                         "$ref": "#/components/schemas/ResponseCompetitionType"
                       },
+                      "competitionClassification": {
+                        "$ref": "#/components/schemas/ResponseCompetitionClassification"
+                      },
                       "startDate": {
                         "$ref": "#/components/schemas/ResponseStartDate"
                       },
@@ -23847,6 +23865,9 @@
                       },
                       "thirdNationalityInfo": {
                         "$ref": "#/components/schemas/ResponseThirdNationalityInfo"
+                      },
+                      "isEUCitizen": {
+                        "$ref": "#/components/schemas/ResponseIsEuCitizen"
                       },
                       "declaredNation": {
                         "$ref": "#/components/schemas/ResponseDeclaredNationPlayers"
@@ -29115,6 +29136,7 @@
             "teamName",
             "competitionName",
             "competitionType",
+            "competitionClassification",
             "startDate",
             "endDate",
             "appearances",
@@ -29146,6 +29168,7 @@
               "teamName",
               "competitionName",
               "competitionType",
+              "competitionClassification",
               "startDate",
               "endDate",
               "appearances",
@@ -29178,6 +29201,7 @@
               "teamName",
               "competitionName",
               "competitionType",
+              "competitionClassification",
               "startDate",
               "endDate",
               "appearances",
@@ -29239,6 +29263,14 @@
           "type": "string"
         },
         "description": "Filters the list based on whether the `competitionType` field value matches the specified value."
+      },
+      "QueryCompetitionClassification": {
+        "name": "competitionClassification",
+        "in": "query",
+        "schema": {
+          "type": "string"
+        },
+        "description": "Filters the list based on whether the `competitionClassification` field value matches the specified value."
       },
       "QueryStartDate": {
         "name": "startDate",
@@ -29333,6 +29365,7 @@
             "secondCountry.name",
             "thirdCountry.id",
             "thirdCountry.name",
+            "isEUCitizen",
             "declaredNation.id",
             "declaredNation.name",
             "cityOfBirth",
@@ -29823,6 +29856,7 @@
               "country",
               "secondCountry",
               "thirdCountry",
+              "isEUCitizen",
               "declaredNation",
               "cityOfBirth",
               "regionOfBirth",
@@ -29907,6 +29941,7 @@
               "country",
               "secondCountry",
               "thirdCountry",
+              "isEUCitizen",
               "declaredNation",
               "cityOfBirth",
               "regionOfBirth",
@@ -29977,6 +30012,14 @@
           "type": "string"
         },
         "description": "Filters the list based on whether the `name` field value matches the specified value."
+      },
+      "QueryIsEuCitizen": {
+        "name": "isEUCitizen",
+        "in": "query",
+        "schema": {
+          "type": "boolean"
+        },
+        "description": "Filters the list based on whether the `isEUCitizen` field value matches the specified value."
       },
       "QueryInBasedClubFirstTeam": {
         "name": "inBasedClubFirstTeam",

@@ -9,7 +9,7 @@
         "version": "1.0.0"
       }
     ],
-    "generated_at": "2026-11-30"
+    "generated_at": "2026-12-09"
   },
   "basePaths": [
     "/{amsAppName}"
@@ -79,6 +79,9 @@
       "POST"
     ],
     "/api/v2/person/delete": [
+      "POST"
+    ],
+    "/api/v2/person/get": [
       "POST"
     ],
     "/api/v2/person/save": [
@@ -185,19 +188,27 @@
     "ErrorV3",
     "EventRow",
     "GroupSummary",
+    "PersonV2",
     "PhoneNumber",
+    "RpcErrorV2",
     "SuccessMessage"
   ],
   "fields": [
+    "__is_rpc_exception__",
+    "__mtime__",
+    "active",
     "address",
     "city",
     "country",
     "countryCode",
+    "emailAddress",
     "errorCode",
     "errors",
+    "firstName",
     "href",
     "id",
     "key",
+    "lastName",
     "message",
     "metaData",
     "name",
@@ -210,6 +221,7 @@
     "status",
     "suburb",
     "type",
+    "username",
     "value"
   ],
   "enums": {}

@@ -51,25 +51,31 @@ StatsBomb uses named event types with numeric IDs. Every event in a match has a 
 The two specifications number the camera deprecation differently. The Open Data
 Events v4.0.0 change log, which uses the match `metadata.data_version` numbers,
 puts it in data version 1.0.3. The change log in the commercial API Events
-v11.0.0 specification puts the same change ("off_camera variable added.
-camera_on and camera_off event-types are now deprecated") under "Data Version
-1.4.0". The v11.0.0 log numbers its entries differently throughout (for example,
-it puts Carry in "Data Version 4.0.0", where the open-data log has 1.1.0), so
-read its numbers as a separate scheme. The v11.0.0 type list does not include 29.
+specification (v11.0.0, and v12.0.0, which keeps the same log) puts the same change
+("off_camera variable added. camera_on and camera_off event-types are now
+deprecated") under "Data Version 1.4.0". That log numbers its entries differently
+throughout (for example, it puts Carry in "Data Version 4.0.0", where the
+open-data log has 1.1.0), so read its numbers as a separate scheme. Neither
+commercial type list includes 29.
 
-## Commercial API: Events v11.0.0
+## Commercial API: Events v12.0.0
 
 The ID tables on this page are the vocabulary the open data carries, and the
 test suite checks them against it. The field lists also describe the commercial
-**Events API v11.0.0** feed (`GET https://data.statsbombservices.com/api/v11/events/{match_id}`),
-from the "StatsBomb API Events Structure and Data Specification v11.0.0" PDF
-(last updated 29 July 2026), linked from
+**Events API v12.0.0** feed (`GET https://data.statsbomb.com/api/v12/events/{match_id}`),
+from the "StatsBomb API Events Structure and Data Specification v12.0.0" PDF
+(last updated 2 December 2026), linked from
 [Hudl's data specifications article](https://support.hudl.com/s/article/data-specifications).
-The specification says earlier versions are reached at `/api/v10/events/{match_id}`.
+Hudl published v12.0.0 under the same Drive file as v11.0.0, and on 2026-12-09 the
+article still labelled the link "v11.0.0". The specification says earlier
+versions are reached at `/api/v11/events/{match_id}`. The v11.0.0 specification
+gave the host as `data.statsbombservices.com`; v12.0.0 gives `data.statsbomb.com`.
 
-Fields marked *(API v11)* are in that specification and not in the open-data
-specification. The v11.0.0 release itself added the Phases of Play fields, the
-`advantage` attribute on Offside events and foul type 25 (8 Seconds). Each
+Fields marked *(API v11)* are in the commercial specification and not in the
+open-data specification; v12.0.0 keeps all of them ("All nested data frames are
+unchanged from v11.0.0"). Fields marked *(API v12)* were added in v12.0.0. The
+v11.0.0 release added the Phases of Play fields, the `advantage` attribute on
+Offside events and foul type 25 (8 Seconds). Each
 match also carries a `metadata.data_version` string (see `data-model.md`); the
 exact set of fields on a given match depends on the data version it was
 collected under.
@@ -120,6 +126,7 @@ Every event shares these base fields:
 - `attacking_direction` *(API v11)* -- `"left_to_right"` or `"right_to_left"`: the direction of play for the event's team relative to the camera. Present only when the event has a `team`
 - `set_piece_phase` *(API v11)* -- integer, `1` or `2`: which set-piece phase the event is part of. Absent unless the event happened during a set piece. The specification does not define the phases
 - `defensive_responsibility` *(API v11)* -- see below
+- `players_bypassed`, `defenders_bypassed`, `defenders_bypassed_id` *(API v12)* -- see below
 
 ### Phases of Play fields *(API v11)*
 
@@ -138,6 +145,26 @@ out of scope.
 The specification is not consistent: its summary of changes and its field table
 list all six fields, but its data-version change log (Appendix 9) lists five and
 leaves out `location_bucket`.
+
+### Players bypassed *(API v12)*
+
+Added in Events v12.0.0 as top-level fields. The specification says they show
+"what a completed pass or carry does to the opposition's defence". They are
+calculated from broadcast tracking data, so they are only present for games with
+tracking data, and are available with 360.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `players_bypassed` | integer | The number of opponents the event bypassed. An opponent is bypassed if, after the event, they are further from their own goal than the ball, so they can no longer defend the goal directly. Off-camera players are included. A pass or carry that does not move the ball closer to the opponent's goal has 0 |
+| `defenders_bypassed` | integer | The number of defenders the event bypassed. Defenders are the last 5 opposition field players in the game situation, plus the goalkeeper |
+| `defenders_bypassed_id` | array | The defenders counted in `defenders_bypassed`, one element per defender, each with `player_id` and `team_id` (integers) |
+
+`players_bypassed` is added to completed passes (including passes from corners
+and free kicks) and to carries of 2 yards or more, where the end of the pass or
+carry can be located in tracking data. It is not added to goal kicks, goalkeeper
+throws or goalkeeper carries. The two `defenders_bypassed` fields are added under
+the same conditions. The stats endpoints aggregate them; see
+`player-match-stats.md`.
 
 ### Defensive responsibility *(API v11)*
 

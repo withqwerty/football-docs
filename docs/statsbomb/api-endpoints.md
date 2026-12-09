@@ -14,11 +14,11 @@ single global API version or base path.
 
 > This page describes these endpoint versions, from the specification PDFs
 > linked from [Hudl's data specifications article](https://support.hudl.com/s/article/data-specifications)
-> (read 30 November 2026): Competitions v4.0.0 (19 August 2021), Matches v6.0.0
-> (10 July 2023), Lineups v5.0.0 (9 March 2026), Events v11.0.0 (29 July 2026),
-> 360 Frames v3.0.0 (28 October 2026), Player Mapping v1.0.0 (5 August 2022),
-> Player Match Stats v8.0.0, Player Season Stats v7.0.0, Team Match Stats
-> v4.0.0 and Team Season Stats v4.0.0 (all 29 July 2026). StatsBomb increments
+> (read 9 December 2026): Competitions v4.0.0 (19 August 2021), Matches v6.0.0
+> (10 July 2023), Lineups v5.0.0 (9 March 2026), 360 Frames v3.0.0 (28 October
+> 2026), Player Mapping v1.0.0 (5 August 2022), and Events v12.0.0, Player Match
+> Stats v9.0.0, Player Season Stats v8.0.0, Team Match Stats v5.0.0 and Team
+> Season Stats v5.0.0 (all 2 December 2026). StatsBomb increments
 > the version segment per resource when the response shape changes, so the URL
 > itself tells you which version a feed is; a higher version than listed here
 > may carry additional fields not described on this page.
@@ -49,27 +49,29 @@ return data.
 | Competitions | `GET /api/v4/competitions` | `data.statsbombservices.com` | v4.0.0 |
 | Matches | `GET /api/v6/competitions/{cid}/seasons/{sid}/matches` | `data.statsbombservices.com` | v6.0.0 |
 | Lineups | `GET /api/v5/lineups/{mid}` | `data.statsbomb.com` | v5.0.0 |
-| Events | `GET /api/v11/events/{mid}` | `data.statsbombservices.com` | v11.0.0 |
+| Events | `GET /api/v12/events/{mid}` | `data.statsbomb.com` | v12.0.0 |
 | 360 Frames | `GET /api/v3/360-frames/{mid}` | `data.statsbombservices.com` | v3.0.0 |
 | Player Mapping | `GET /api/v1/player-mapping?<params>` | `data.statsbomb.com` | v1.0.0 |
-| Player Match Stats | `GET /api/v8/matches/{mid}/player-stats` | `data.statsbombservices.com` | v8.0.0 |
-| Player Season Stats | `GET /api/v7/competitions/{cid}/seasons/{sid}/player-stats` | `data.statsbombservices.com` | v7.0.0 |
-| Team Match Stats | `GET /api/v4/matches/{mid}/team-stats` | `data.statsbomb.com` | v4.0.0 |
-| Team Season Stats | `GET /api/v4/competitions/{cid}/seasons/{sid}/team-stats` | `data.statsbombservices.com` | v4.0.0 |
+| Player Match Stats | `GET /api/v9/matches/{mid}/player-stats` | `data.statsbomb.com` | v9.0.0 |
+| Player Season Stats | `GET /api/v8/competitions/{cid}/seasons/{sid}/player-stats` | `data.statsbomb.com` | v8.0.0 |
+| Team Match Stats | `GET /api/v5/matches/{mid}/team-stats` | `data.statsbomb.com` | v5.0.0 |
+| Team Season Stats | `GET /api/v5/competitions/{cid}/seasons/{sid}/team-stats` | `data.statsbomb.com` | v5.0.0 |
 
 Older versions of a resource are generally reachable by lowering the version
-segment (e.g. `/api/v10/events/{mid}`), subject to StatsBomb retaining them.
+segment (e.g. `/api/v11/events/{mid}`), subject to StatsBomb retaining them.
 
 ### Host caveats
 
-- **Two active hosts.** Most resources are on `data.statsbombservices.com`;
-  Lineups, Player Mapping and Team Match Stats are documented on
-  `data.statsbomb.com`. Team Season Stats stays on `data.statsbombservices.com`,
-  so the two team-stats endpoints use different hosts. The hosts are not
-  interchangeable in the specs — use the one documented per resource and verify
-  against live behaviour.
+- **Two active hosts.** Competitions, Matches and 360 Frames are documented on
+  `data.statsbombservices.com`. Lineups, Player Mapping, Events and the four stats
+  endpoints are documented on `data.statsbomb.com`. The specifications published
+  on 2 December 2026 (Events v12.0.0, Player Match Stats v9.0.0, Player Season
+  Stats v8.0.0, Team Match and Team Season Stats v5.0.0) moved Events, Player
+  Match, Player Season and Team Season Stats from `data.statsbombservices.com`
+  to `data.statsbomb.com`. The hosts are not interchangeable in the specs — use
+  the one documented per resource and verify against live behaviour.
 - The Team Match Stats v1.0.0 PDF printed the host as `data.statsbom.com`
-  (missing a `b`). The v4.0.0 PDF prints `data.statsbomb.com`.
+  (missing a `b`). The v4.0.0 and v5.0.0 PDFs print `data.statsbomb.com`.
 
 ## Response format
 

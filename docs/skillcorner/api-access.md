@@ -75,7 +75,7 @@ The spec fetched on 2026-11-24 adds a version 4 for tracking and physical data:
 
 ### Migrating from v3 to v4
 
-The spec does not give these dates or rules. They come from SkillCorner's [v4 API migration note](https://skillcorner.crunch.help/en/product-updates-1/skill-corner-v4-api-migration) (changelog entry of 2026-11-19, read on 2026-11-30):
+The spec does not give these dates or rules. They come from SkillCorner's [v4 API migration note](https://skillcorner.crunch.help/en/product-updates-1/skill-corner-v4-api-migration) (changelog entry of 2026-11-19, read on 2026-12-09):
 
 - **Schedule:** v4 becomes the default for tracking and physical data in the week of 8 February 2027. SkillCorner retires v3 in June–July 2027. Until then, v3 and v4 run in parallel, and both cover all historical seasons.
 - **No fallback:** a request for a version that a match does not have returns an error. The API does not serve an older version in its place.

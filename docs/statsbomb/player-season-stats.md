@@ -2,7 +2,7 @@
 source_type: curated
 source_url: https://support.hudl.com/s/article/data-specifications
 archived_url: https://web.archive.org/web/20261130174448/https://support.hudl.com/s/article/data-specifications?language=en_US
-upstream_version: "7.0.0"
+upstream_version: "8.0.0"
 crawled_at: null
 ---
 
@@ -11,10 +11,12 @@ crawled_at: null
 Pre-computed per-player, per-competition-season metrics as found in
 StatsBomb-IQ. **Commercial API only** — not available in Open Data.
 
-- Endpoint: `GET https://data.statsbombservices.com/api/v7/competitions/{competition_id}/seasons/{season_id}/player-stats` (v7)
+- Endpoint: `GET https://data.statsbomb.com/api/v8/competitions/{competition_id}/seasons/{season_id}/player-stats` (v8).
+  The v7.0.0 specification gave the host as `data.statsbombservices.com`.
 - Source: "StatsBomb API Season Player Stats Structure and Data Specification
-  v7.0.0" PDF (last updated 29 July 2026), linked from Hudl's data
-  specifications article.
+  v8.0.0" PDF (last updated 2 December 2026), linked from Hudl's data
+  specifications article. The new version was published under the same Drive file as the previous one; on
+  2026-12-09 the article still showed the previous version in the link label.
 - Response: JSON array, one object per player in the competition-season.
 
 See `iq-metrics-glossary.md` for concept definitions. This is the season analogue
@@ -302,10 +304,28 @@ Added in v7.0.0. See `event-types.md` for the per-event fields.
 | `player_season_avg_player_possession_directness_in_control` | double | The same, on events at `control_degree` = 1 (settled play) |
 | `player_season_avg_player_possession_directness_in_transition` | double | The same, on events where `is_transition` = true |
 
+## Players bypassed
+
+Built on the per-event `players_bypassed` and `defenders_bypassed` fields (Events
+v12.0.0; see `event-types.md`), which come from broadcast tracking data and are
+only present for games with tracking data. They summarise what the player's
+completed passes and carries did to the opposition's defence. Added in v8.0.0. The three totals are per 90 minutes; the four averages are per action, so they have no `_90` suffix.
+
+| Column | Type | Description |
+|---|---|---|
+| `player_season_total_players_bypassed_90` | float | The sum of `players_bypassed` over the player's qualifying passes and carries, per 90 minutes. Backward and sideways actions add 0 |
+| `player_season_total_defenders_bypassed_90` | float | The sum of `defenders_bypassed` over the same actions, per 90 minutes. Counts only the last 5 opposition field players plus the goalkeeper |
+| `player_season_total_players_bypassed_by_pass_90` | float | The sum of `players_bypassed` over qualifying passes only, per 90 minutes. Backward and sideways passes add 0 |
+| `player_season_players_bypassed_per_pass` | float | Average `players_bypassed` per qualifying pass across the season. Backward and sideways passes score 0 but still count as passes |
+| `player_season_players_bypassed_per_forward_pass` | float | Average per qualifying forward pass; only forward passes are included |
+| `player_season_players_bypassed_per_ground_pass` | float | Average per qualifying ground pass; only passes with a Ground Pass height are included |
+| `player_season_players_bypassed_per_carry` | float | Average per qualifying carry. Carries that do not move the ball closer to the opponent's goal score 0 but still count as carries |
+
 ## Version history
 
 | Version | Added |
 |---|---|
+| 8.0.0 | The seven players-bypassed fields |
 | 7.0.0 | The six transition and possession-directness fields |
 | 6.0.0 | `obv_conceded_responsibility_weighted_90`, `predicted_headers_90` |
 | 5.0.0 | `defensive_responsibility_actions_90`, `expected_defensive_actions` (and `_90`), `defensive_actions_above_expectation` (and `_90`) |

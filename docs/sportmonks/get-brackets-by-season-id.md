@@ -1,9 +1,8 @@
 ---
 source_url: https://docs.sportmonks.com/football/llms-full.txt
-archived_url: https://web.archive.org/web/20261130182242/https://docs.sportmonks.com/v3/llms-full.txt
 source_type: llms_txt
 upstream_version: v3
-crawled_at: 2026-11-30T18:17:11.855Z
+crawled_at: 2026-12-09T11:48:26.288Z
 ---
 # GET Brackets by Season ID
 
@@ -898,3 +897,10 @@ console.log(`Rate limit remaining: ${remaining}`);
 
 The Tournament Brackets endpoint is a new addition to Sportmonks API v3. Feedback and suggestions are welcome at <support@sportmonks.com>.
 {% endhint %}
+
+
+
+
+---
+
+[Next Page](https://docs.sportmonks.com/v3/llms-full.txt/1)

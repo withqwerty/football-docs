@@ -2,7 +2,7 @@
 source_type: curated
 source_url: https://support.hudl.com/s/article/data-specifications
 archived_url: https://web.archive.org/web/20261130174448/https://support.hudl.com/s/article/data-specifications?language=en_US
-upstream_version: "8.0.0"
+upstream_version: "9.0.0"
 crawled_at: null
 ---
 
@@ -11,10 +11,12 @@ crawled_at: null
 Pre-computed per-player, per-match metrics as found in StatsBomb-IQ.
 **Commercial API only** — not available in Open Data.
 
-- Endpoint: `GET https://data.statsbombservices.com/api/v8/matches/{match_id}/player-stats` (v8)
+- Endpoint: `GET https://data.statsbomb.com/api/v9/matches/{match_id}/player-stats` (v9).
+  The v8.0.0 specification gave the host as `data.statsbombservices.com`.
 - Source: "StatsBomb API Match Player Stats Structure and Data Specification
-  v8.0.0" PDF (last updated 29 July 2026), linked from Hudl's data
-  specifications article.
+  v9.0.0" PDF (last updated 2 December 2026), linked from Hudl's data
+  specifications article. The new version was published under the same Drive file as the previous one; on
+  2026-12-09 the article still showed the previous version in the link label.
 - Response: JSON array, one object per player who featured in the match.
 - Wrappers: `statsbombpy`, `StatsBombR`.
 
@@ -271,12 +273,30 @@ Built on the per-event Phases of Play fields (`control_degree`, `is_transition`,
 | `player_match_avg_player_possession_directness_in_control` | double | The same average, on events where the possession has reached `control_degree` = 1 (settled play) |
 | `player_match_avg_player_possession_directness_in_transition` | double | The same average, on events where `is_transition` = true (unsettled play) |
 
+## Players bypassed
+
+Built on the per-event `players_bypassed` and `defenders_bypassed` fields (Events
+v12.0.0; see `event-types.md`), which come from broadcast tracking data and are
+only present for games with tracking data. They summarise what the player's
+completed passes and carries did to the opposition's defence. Added in v9.0.0.
+
+| Column | Type | Description |
+|---|---|---|
+| `player_match_total_players_bypassed` | integer | The sum of `players_bypassed` over the player's qualifying passes and carries in the match. Backward and sideways actions add 0 |
+| `player_match_total_defenders_bypassed` | integer | The sum of `defenders_bypassed` over the same actions. Counts only the last 5 opposition field players plus the goalkeeper |
+| `player_match_total_players_bypassed_by_pass` | integer | The sum of `players_bypassed` over the player's qualifying passes only. Backward and sideways passes add 0 |
+| `player_match_players_bypassed_per_pass` | float | Average `players_bypassed` per qualifying pass. Backward and sideways passes score 0 but still count as passes |
+| `player_match_players_bypassed_per_forward_pass` | float | Average per qualifying forward pass; only forward passes are included |
+| `player_match_players_bypassed_per_ground_pass` | float | Average per qualifying ground pass; only passes with a Ground Pass height are included |
+| `player_match_players_bypassed_per_carry` | float | Average per qualifying carry. Carries that do not move the ball closer to the opponent's goal score 0 but still count as carries |
+
 ## Version history
 
 The specification's change log ("Data Version") for this endpoint:
 
 | Version | Added |
 |---|---|
+| 9.0.0 | The seven players-bypassed fields |
 | 8.0.0 | The six transition and possession-directness fields |
 | 7.0.0 | `obv_conceded_responsibility_weighted`, `predicted_headers` |
 | 6.0.0 | `defensive_responsibility_actions`, `expected_defensive_actions`, `defensive_actions_above_expectation` |
@@ -289,4 +309,4 @@ The specification has no entry for 5.0.0. Older matches, or feeds requested at
 an older version, may omit the fields added later.
 
 `player_match_blocks_per_shot` was listed on this page before; it is not in the
-v8.0.0 specification (the season endpoint has `player_season_blocks_per_shot`).
+v8.0.0 or v9.0.0 specification (the season endpoint has `player_season_blocks_per_shot`).

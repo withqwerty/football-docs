@@ -52,6 +52,9 @@ PERSONAL = "**Personal data.**"
 # Fields the docs mark as personal data, as "Schema.field". Editorial: no spec
 # says which of its fields identify a person.
 PERSONAL_FIELDS: dict[str, set[str]] = {
+    # The login name on a person record. Not flagged by name everywhere: the v1 and
+    # v2 login bodies use `username` for the caller's own credentials.
+    "teamworks-ams": {"PersonV2.username"},
     "statsports": {
         *(
             f"{schema}.{field}"
@@ -160,10 +163,41 @@ PERSONAL_FIELDS: dict[str, set[str]] = {
 }
 
 
+def nullable_as_30(node: Any) -> Any:
+    """Rewrite OpenAPI 3.1 nullability into the 3.0 form the tables read.
+
+    3.1 drops `nullable` and writes `type: ["null", "string"]`, or a `oneOf`/`anyOf`
+    with a `{"type": "null"}` branch. Both become the remaining type plus
+    `nullable: true`, so a 3.1 spec renders as its 3.0 copy did. Anything else is
+    left as it is."""
+    if isinstance(node, list):
+        return [nullable_as_30(item) for item in node]
+    if not isinstance(node, dict):
+        return node
+    node = {key: nullable_as_30(value) for key, value in node.items()}
+    kind = node.get("type")
+    if isinstance(kind, list) and "null" in kind:
+        rest = [k for k in kind if k != "null"]
+        node["type"] = rest[0] if len(rest) == 1 else rest
+        node["nullable"] = True
+    for key in ("oneOf", "anyOf"):
+        options = node.get(key)
+        if isinstance(options, list) and {"type": "null"} in options:
+            rest = [o for o in options if o != {"type": "null"}]
+            del node[key]
+            if len(rest) == 1:
+                node = {**rest[0], **node}
+            else:
+                node[key] = rest
+            node["nullable"] = True
+    return node
+
+
 @functools.cache
 def load(path: str) -> dict[str, Any]:
-    """A spec under specs/. Cached and shared, so callers must not modify it."""
-    return json.loads((SPECS / path).read_text(encoding="utf-8"))
+    """A spec under specs/, with 3.1 nullability in the 3.0 form. Cached and shared, so
+    callers must not modify it."""
+    return nullable_as_30(json.loads((SPECS / path).read_text(encoding="utf-8")))
 
 
 def ref_name(ref: str) -> str:

@@ -27,10 +27,10 @@
       "label": "Events in Match",
       "drive_id": "1GbXe5IOn3b0T0VYxjvdTLFwjPA_e2vOU",
       "title": "API Events",
-      "version": "11.0.0",
-      "updated": "2026-07-29",
+      "version": "12.0.0",
+      "updated": "2026-12-02",
       "doc": "docs/statsbomb/event-types.md",
-      "sha256": "b9a47394936c79cf9ee4c539f55a9a6c51646dbc598e4a9932aff94671806fb4"
+      "sha256": "0bbbe46e1c7a00b94369f5f281315c42345f0452decb425c5a6b2b7e6299b9d1"
     },
     {
       "label": "360 Frames",
@@ -45,37 +45,37 @@
       "label": "Player Match Stats",
       "drive_id": "1AVSqDw-wPC8ZdOCHFeW5ioOyX8SvLSMM",
       "title": "API Player Match Stats",
-      "version": "8.0.0",
-      "updated": "2026-07-29",
+      "version": "9.0.0",
+      "updated": "2026-12-02",
       "doc": "docs/statsbomb/player-match-stats.md",
-      "sha256": "69f5c8ba51c1c4b6c7c44641ee4f20f3995499513ea4135444d8f926d406151c"
+      "sha256": "bd5af551e838c15225b01b2109f28ac2a23dbdf219803161704e878cc15a33a7"
     },
     {
       "label": "Player Season Stats",
       "drive_id": "1C0u1eXK-iqkPiZTZCHC-EohX2W6wyNwg",
       "title": "API Player Season Stats",
-      "version": "7.0.0",
-      "updated": "2026-07-29",
+      "version": "8.0.0",
+      "updated": "2026-12-02",
       "doc": "docs/statsbomb/player-season-stats.md",
-      "sha256": "b37fcf00ab03c59b12eee48da78c9712f82b2cd2ff0f50925f81876c20b993f1"
+      "sha256": "fd2477dd441b60887925c81677219a22690f2a9bd6e2df56f04af358218dd8b5"
     },
     {
       "label": "Team Match Stats",
       "drive_id": "1ZzT6Almd8mhcyfwMJL2a1N9MdHaW8MgF",
       "title": "API Team Match Stats",
-      "version": "4.0.0",
-      "updated": "2026-07-29",
+      "version": "5.0.0",
+      "updated": "2026-12-02",
       "doc": "docs/statsbomb/team-match-stats.md",
-      "sha256": "e8a3b2a20c32c7eb5e846274552823cd489c5bcd2ee355ad0941104d4e9deff9"
+      "sha256": "8a9b5ba7f62a900f900ce640cb92fb4ee2eab7d509f6fe3caa286029b120e1c5"
     },
     {
       "label": "Team Season Stats",
       "drive_id": "1HBUPMPpm5Hdzj2ORw2ejjJfhyRiEfFqE",
       "title": "API Team Season Stats",
-      "version": "4.0.0",
-      "updated": "2026-07-29",
+      "version": "5.0.0",
+      "updated": "2026-12-02",
       "doc": "docs/statsbomb/team-season-stats.md",
-      "sha256": "7e6c2b248f35a8c82e76b35d45c409050205ae2d6dae5618119c8e746a325527"
+      "sha256": "6c169d07e725fe99fb6d4ae26055c53451a14ec3518d8944b9c0deee59d40ea7"
     },
     {
       "label": "Player Mapping",

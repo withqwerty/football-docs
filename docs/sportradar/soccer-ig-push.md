@@ -3,87 +3,81 @@ source_url: https://developer.sportradar.com/soccer/docs/soccer-ig-push
 archived_url: https://web.archive.org/web/20261126062022/https://developer.sportradar.com/soccer/docs/soccer-ig-push
 source_type: llms_txt
 upstream_version: Soccer v4 / Soccer Extended v4
-crawled_at: 2026-11-30T18:16:45.734Z
+crawled_at: 2026-12-09T11:47:35.256Z
 ---
 # Push Feeds
 
-## Intro
+With our RESTful endpoints, you make an API request each time you want new data. Push feeds let you open a connection with a single call and receive continuous live updates. Once this connection opens, it remains open indefinitely.
 
-With our RESTful endpoints, you'll make API requests when you want to receive new data. But our Push feeds allow you to open a connection with a single call to receive continuous live updates. Once this connection opens, it will remain open indefinitely.
+Push feeds are an efficient option to retrieve live Soccer match data. You need not worry about API pull frequency: you only need to "listen" for match updates.
 
-Thus, Push feeds are an efficient option to retrieve live Soccer match data. You need not worry about API pull frequency, but need only to "listen" for game updates.
+  ### Access
 
-<br />
-
-***
-
-## RESTful & Push
-
-Each Push update comes in the form of a **JSON or XML** payload, which will mimic the structure of a similar RESTful Soccer API endpoint. Payloads are delivered for **changes to events and statistics**, but **not match status updates**.
-
-Below are the Push endpoints alongside their RESTful counterparts.
-
-| Push Feed                                                                                       | RESTful Counterparts                                                                                                                                                                                     |
-| :---------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **[Push Events](https://developer.sportradar.com/soccer/reference/soccer-push-events)**         | -[Live Timelines](https://developer.sportradar.com/soccer/reference/soccer-live-timelines) <br /> -[Sport Event Timeline](https://developer.sportradar.com/soccer/reference/soccer-sport-event-timeline) |
-| **[Push Statistics](https://developer.sportradar.com/soccer/reference/soccer-push-statistics)** | -[Live Summaries](https://developer.sportradar.com/soccer/reference/soccer-live-summaries) <br /> -[Sport Event Summary](https://developer.sportradar.com/soccer/reference/soccer-sport-event-summary)   |
-
-It's important to note that our Push service is not meant to replace our RESTful API, but to complement it. Push does not provide a "stateful session". There is no memory or method to access data sent previously. If you are disconnected from a Push session, use the corresponding RESTful API feed to catch up or recover from the disconnection. For example, if you experience a disconnection from a game while using **Push Events**, request the RESTful **Live Timelines**  or **Sport Event Timeline** endpoints to capture the plays missed during the disconnection.
-
-Additionally, it is important to note that Push feeds correlate to RESTful endpoints, but are not necessarily a 1:1 parity for all Soccer data. For a complete Soccer experience, you will need to make use of RESTful endpoints.
+  Soccer Push feeds are available for Sportradar _Realtime_ customers only. They are an add-on service, available exclusively for **Realtime plans**, and are not part of the self-issued Soccer trial within [your account](https://console.sportradar.com/). Reach out to a [sales representative](mailto:sales@sportradar.com) for trial access or for more information.
 
 <br />
 
 ***
 
-## Access
+## Push and RESTful Together
 
-Soccer Push feeds are an add-on service, and unavailable in the self-issued Soccer trial within [your account](https://console.sportradar.com/). Reach out to a [sales representative](mailto:sales@sportradar.com) for trial access.
+Each Push update comes in the form of a **JSON or XML** payload, which mimics the structure of a similar RESTful Soccer API endpoint. Payloads are delivered for **changes to events and statistics**, but **not match status updates**.
 
-  ### Soccer Push feeds are available for Sportradar _Realtime_ customers only
+The Push feeds and their RESTful counterparts:
+
+| Push feed                                                                                                  | RESTful counterparts                                                                                                                                                                                                               |
+| ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Push Events             | Live Timelines, Sport Event Timeline |
+| Push Statistics | Live Summaries, Sport Event Summary    |
+
+The Push service is not meant to replace the RESTful API, but to complement it. Push has no stateful session: there is no memory of, or method to access, data sent previously. If you are disconnected from a Push session, use the corresponding RESTful API feed to catch up or recover from the disconnection. For example, if you are disconnected from a match while using **Push Events**, request the RESTful **Live Timelines** or **Sport Event Timeline** endpoints to retrieve the events missed during the disconnection.
+
+Push feeds correlate to RESTful endpoints, but are not necessarily a 1:1 parity for all Soccer data. For a complete Soccer experience, you will need to make use of RESTful endpoints.
+
+Coverage is declared at three levels: competition, group, and sport event. The sport event level describes the data depth of a specific match. See the Coverage section of the FAQ for how to read each level, and the Season Info data dictionary for the definition of each coverage property.
 
 <br />
 
-### Make a Request
+***
 
-Each Push feed starts with a URL request, as with our other RESTful API endpoints.
+## Making a Request
+
+Each Push feed starts with a URL request, as with the RESTful API endpoints:
 
 ```shell Soccer Push Feed Syntax
 curl -L -X GET 'https://api.sportradar.com/soccer/{access_level}/{version}/stream/events/subscribe' \
   -H 'x-api-key: {your_api_key}'
 ```
 
-When constructed, the above call opens up an HTTP redirect connection, returning all Push data for the requested feed. To [filter](https://developer.sportradar.com/soccer/docs/soccer-ig-push#filtering) results to a smaller data set include an optional query string.
+When constructed, the call opens an HTTP redirect connection, returning all Push data for the requested feed. To [filter](https://developer.sportradar.com/soccer/docs/soccer-ig-push#filtering) results to a smaller data set, include an optional query string.
 
-There are no restrictions on the number of connections you may have open. Feel free to filter requests to individual games and close the connections when games complete, or keep a single unfiltered connection open indefinitely.
+There are no restrictions on the number of connections you may have open. You can filter requests to individual matches and close the connections when matches complete, or keep a single unfiltered connection open indefinitely.
 
-Visit the feed [endpoints pages](https://developer.sportradar.com/soccer/reference/soccer-push-feeds) for complete syntax instructions.
+Visit the feed endpoints pages for complete syntax instructions.
 
 <br />
 
 ### Filtering
 
-By default, a Push feed will provide all data available. For example, a [Push Events](https://developer.sportradar.com/soccer/reference/soccer-push-events) connection would stream **all** Soccer matches in progress to your application. If needed, you can filter the data returned by including [query strings](https://developer.sportradar.com/soccer/reference/soccer-push-events#optional-query-string-parameters).
+By default, a Push feed provides all data available. For example, a Push Events connection streams **all** Soccer matches in progress to your application. If needed, you can filter the data returned by including query strings.
 
-For example, let's say you want to restrict your connection to one Soccer match in progress. Construct your call as normal and add the unique match `id` to the query string.
-
-Here's an example:
+For example, to restrict your connection to one Soccer match in progress, construct your call as normal and add the unique match `id` to the query string:
 
 ```shell Soccer Push Events Sample Request
 curl -L -X GET 'https://api.sportradar.com/soccer/trial/v4/stream/events/subscribe?&format=json&sport_event_id=sr:sport_event:13468929' \
   -H 'x-api-key: {your_api_key}'
 ```
 
-Visit the feed [endpoints pages](https://developer.sportradar.com/soccer/reference/soccer-push-events#optional-query-string-parameters) for complete query string syntax instructions.
+Visit the feed endpoints pages for complete query string syntax instructions.
 
 <br />
 
 ### Technical Requirements
 
-To accept data from our Push feeds, ensure that your application can:
+To accept data from the Push feeds, ensure that your application can:
 
-* Follow an HTTP redirect, or use the location provided in the feeds header within one minute of your initial request.
-* Accept HTTP data transfer encoded as chunked.
+* Follow an HTTP redirect, or use the location provided in the feed's header, within one minute of your initial request
+* Accept HTTP data transfer encoded as chunked
 
 <br />
 
@@ -91,253 +85,142 @@ To accept data from our Push feeds, ensure that your application can:
 
 ## Payloads
 
-Our Push services are delivered by HTTP Streaming with chunked encoding, also commonly called [HTTP Chunked](https://en.wikipedia.org/wiki/Chunked_transfer_encoding). The streaming of data is based on long HTTP response. Chunked streaming allows you to act on the chunks immediately instead of waiting or requesting a full file.
+Push services are delivered by HTTP Streaming with chunked encoding, also commonly called [HTTP Chunked](https://en.wikipedia.org/wiki/Chunked_transfer_encoding). The streaming of data is based on a long HTTP response. Chunked streaming allows you to act on the chunks immediately instead of waiting for or requesting a full file.
 
 When new feed content is available, the server pushes that information out to your client. When no new information is available on a feed, a heartbeat message is sent every 5 seconds to keep the connection active.
 
-Messages are delivered in JSON format only.
+Messages are delivered in JSON or XML, set by the `format` query parameter.
 
-```json Heartbeat Sample (Push Events)
+A heartbeat on the Push Events stream, in each format:
+
+```json Heartbeat (json)
 {
-   "heartbeat":{
-      "from":1724956680,
-      "interval":5,
-      "to":1724956685,
-      "type":"events",
-      "package":"soccer-v4"
-   }
-}{
-   "payload":{
-      "sport_event_status":{
-         "status":"live",
-         "match_status":"1st_half",
-         "home_score":0,
-         "away_score":0,
-         "period_scores":[
-            {
-               "home_score":0,
-               "away_score":0,
-               "type":"regular_period",
-               "number":1
-            }
-         ],
-         "ball_locations":[
-            {
-               "order":4,
-               "x":48,
-               "y":54,
-               "qualifier":"away"
-            },
-            {
-               "order":3,
-               "x":95,
-               "y":50,
-               "qualifier":"away"
-            },
-            {
-               "order":2,
-               "x":73,
-               "y":40,
-               "qualifier":"home"
-            },
-            {
-               "order":1,
-               "x":35,
-               "y":34,
-               "qualifier":"home"
-            }
-         ],
-         "match_situation":{
-            "status":"attack",
-            "qualifier":"away",
-            "updated_at":"2024-08-29T18:38:00+00:00"
-         }
+  "heartbeat": {
+    "from": 1796208878,
+    "interval": 5,
+    "to": 1796208883,
+    "type": "events",
+    "package": "soccer-v4"
+  }
+}
+```
+```xml Heartbeat (xml)
+<?xml version="1.0" encoding="UTF-8"?>
+<heartbeat from="1796208873" interval="5" to="1796208878" type="events" package="soccer-v4"></heartbeat>
+```
+
+A Push Events message for a `substitution`. It holds a `payload` with the match's `sport_event_status` and the `event`, followed by the `metadata`. In XML, a `root` element wraps the message:
+
+```json Push Events Message (json)
+{
+  "payload": {
+    "sport_event_status": {
+      "status": "live",
+      "match_status": "halftime",
+      "home_score": 0,
+      "away_score": 1,
+      "period_scores": [
+        {
+          "home_score": 0,
+          "away_score": 1,
+          "type": "regular_period",
+          "number": 1
+        }
+      ],
+      "ball_locations": [
+        {
+          "order": 1,
+          "x": 5,
+          "y": 50,
+          "qualifier": "home"
+        },
+        {
+          "order": 2,
+          "x": 9,
+          "y": 44,
+          "qualifier": "away"
+        },
+        {
+          "order": 3,
+          "x": 5,
+          "y": 50,
+          "qualifier": "home"
+        },
+        {
+          "order": 4,
+          "x": 73,
+          "y": 77,
+          "qualifier": "away"
+        },
+        {
+          "order": 5,
+          "x": 73,
+          "y": 77,
+          "qualifier": "away"
+        }
+      ],
+      "match_situation": {
+        "status": "safe",
+        "qualifier": "away",
+        "updated_at": "2026-12-02T10:47:16+00:00"
       },
-      "event":{
-         "id":1830321677,
-         "type":"yellow_card",
-         "time":"2024-08-29T18:35:21+00:00",
-         "match_time":36,
-         "competitor":"home",
-         "period":1,
-         "period_type":"regular_period",
-         "updated":true,
-         "updated_time":"2024-08-29T18:38:01+00:00"
+      "clock": {
+        "played": "45:00"
       }
-   },
-   "metadata":{
-      "format":"json",
-      "sport_event_id":"sr:sport_event_id:52633607",
-      "event_id":"yellow_card",
-      "channel":"soccer",
-      "competition_id":"sr:competition:34480",
-      "sport_id":"sr:sport:1",
-      "season_id":"sr:season:119783"
-   }
-}{
-   "payload":{
-      "sport_event_status":{
-         "status":"live",
-         "match_status":"1st_half",
-         "home_score":0,
-         "away_score":2,
-         "period_scores":[
-            {
-               "home_score":0,
-               "away_score":2,
-               "type":"regular_period",
-               "number":1
-            }
-         ],
-         "ball_locations":[
-            {
-               "order":4,
-               "x":66,
-               "y":37,
-               "qualifier":"home"
-            },
-            {
-               "order":3,
-               "x":89,
-               "y":44,
-               "qualifier":"home"
-            },
-            {
-               "order":2,
-               "x":63,
-               "y":63,
-               "qualifier":"home"
-            },
-            {
-               "order":1,
-               "x":55,
-               "y":67,
-               "qualifier":"home"
-            }
-         ],
-         "match_situation":{
-            "status":"attack",
-            "qualifier":"home",
-            "updated_at":"2024-08-29T18:38:03+00:00"
-         }
-      },
-      "event":{
-         "id":1830309249,
-         "type":"score_change",
-         "time":"2024-08-29T18:16:29+00:00",
-         "match_time":15,
-         "competitor":"away",
-         "players":[
-            {
-               "id":"sr:player:138601",
-               "name":"Uryga, Alan",
-               "type":"scorer"
-            }
-         ],
-         "x":0,
-         "y":0,
-         "period":1,
-         "period_type":"regular_period",
-         "updated":true,
-         "updated_time":"2024-08-29T18:38:04+00:00",
-         "home_score":0,
-         "away_score":1,
-         "method":"header"
-      }
-   },
-   "metadata":{
-      "format":"json",
-      "sport_event_id":"sr:sport_event_id:52633623",
-      "event_id":"score_change",
-      "channel":"soccer",
-      "competition_id":"sr:competition:34480",
-      "sport_id":"sr:sport:1",
-      "season_id":"sr:season:119783"
-   }
-}{
-   "payload":{
-      "sport_event_status":{
-         "status":"live",
-         "match_status":"1st_half",
-         "home_score":1,
-         "away_score":0,
-         "period_scores":[
-            {
-               "home_score":1,
-               "away_score":0,
-               "type":"regular_period",
-               "number":1
-            }
-         ],
-         "ball_locations":[
-            {
-               "order":4,
-               "x":5,
-               "y":50,
-               "qualifier":"home"
-            },
-            {
-               "order":3,
-               "x":8,
-               "y":47,
-               "qualifier":"away"
-            },
-            {
-               "order":2,
-               "x":0,
-               "y":100,
-               "qualifier":"away"
-            },
-            {
-               "order":1,
-               "x":4,
-               "y":51,
-               "qualifier":"away"
-            }
-         ],
-         "match_situation":{
-            "status":"safe",
-            "qualifier":"home",
-            "updated_at":"2024-08-29T18:37:58+00:00"
-         }
-      },
-      "event":{
-         "id":1830323327,
-         "type":"shot_off_target",
-         "time":"2024-08-29T18:37:57+00:00",
-         "match_time":36,
-         "match_clock":"35:01",
-         "competitor":"away",
-         "players":[
-            {
-               "id":"sr:player:2200110",
-               "name":"Pereira, Gabriel"
-            }
-         ],
-         "x":8,
-         "y":47,
-         "period":1,
-         "period_type":"regular_period",
-         "updated":true,
-         "updated_time":"2024-08-29T18:38:04+00:00",
-         "outcome":"miss"
-      }
-   },
-   "metadata":{
-      "format":"json",
-      "sport_event_id":"sr:sport_event_id:52633595",
-      "event_id":"shot_off_target",
-      "channel":"soccer",
-      "competition_id":"sr:competition:34480",
-      "sport_id":"sr:sport:1",
-      "season_id":"sr:season:119783"
+    },
+    "event": {
+      "id": 3016956824,
+      "type": "substitution",
+      "time": "2026-12-02T11:02:25+00:00",
+      "match_time": 46,
+      "match_clock": "45:00",
+      "competitor": "home",
+      "period": 2,
+      "period_type": "regular_period",
+      "updated": true,
+      "updated_time": "2026-12-02T11:02:30+00:00"
+    }
+  },
+  "metadata": {
+    "format": "json",
+    "sport_event_id": "sr:sport_event_id:73879034",
+    "event_id": "substitution",
+    "channel": "soccer",
+    "competition_id": "sr:competition:668",
+    "sport_id": "sr:sport:1",
+    "season_id": "sr:season:143524"
+  }
+}
+```
+```xml Push Events Message (xml)
+<?xml version="1.0" encoding="UTF-8"?>
+<root generated_at="2026-12-02T11:02:31+00:00">
+  <payload>
+    <sport_event_status status="live" match_status="halftime" home_score="0" away_score="1">
+      <period_scores>
+        <period_score home_score="0" away_score="1" type="regular_period" number="1"/>
+      </period_scores>
+      <ball_locations>
+        <ball_location order="1" x="5" y="50" qualifier="home"/>
+        <ball_location order="2" x="9" y="44" qualifier="away"/>
+        <ball_location order="3" x="5" y="50" qualifier="home"/>
+        <ball_location order="4" x="73" y="77" qualifier="away"/>
+        <ball_location order="5" x="73" y="77" qualifier="away"/>
+      </ball_locations>
+      <match_situation status="safe" qualifier="away" updated_at="2026-12-02T10:47:16+00:00"/>
+      <clock played="45:00"/>
+    </sport_event_status>
+    <event id="3016956824" type="substitution" time="2026-12-02T11:02:25+00:00" match_time="46" match_clock="45:00" competitor="home" period="2" period_type="regular_period" updated="true" updated_time="2026-12-02T11:02:30+00:00"/>
+  </payload>
+  <metadata format="xml" sport_event_id="sr:sport_event_id:73879034" event_id="substitution" channel="soccer" competition_id="sr:competition:668" sport_id="sr:sport:1" season_id="sr:season:143524"/>
+</root>
 ```
 
 <br />
 
 ### Disconnections
 
-Should you cease to receive heartbeat messages, or are disconnected from the Push service for any reason, re-connect using your same initial [request](https://developer.sportradar.com/soccer/docs/soccer-ig-push#make-a-request).
+Should you stop receiving heartbeat messages, or be disconnected from the Push service for any reason, reconnect using your same initial request. Then use the RESTful counterparts to recover what you missed, as described under Push and RESTful Together.
 
 <br />
 
@@ -345,47 +228,42 @@ Should you cease to receive heartbeat messages, or are disconnected from the Pus
 
 Each payload includes a metadata header message. The metadata includes information on the type of payload and possible filtering options, saving processing and integration time.
 
-```json Metadata Sample (Push Events - Freekick)
-      "event":{
-         "id":1830323365,
-         "type":"free_kick",
-         "time":"2024-08-29T18:38:04+00:00",
-         "match_time":37,
-         "match_clock":"36:45",
-         "competitor":"home",
-         "x":65,
-         "y":29,
-         "period":1,
-         "period_type":"regular_period"
+The metadata of a Push Events `period_start` message, with the payload left out:
+
+```json Metadata (json)
+{
+  "metadata": {
+    "format": "json",
+    "sport_event_id": "sr:sport_event_id:72045852",
+    "event_id": "period_start",
+    "channel": "soccer",
+    "competition_id": "sr:competition:199",
+    "sport_id": "sr:sport:1",
+    "season_id": "sr:season:142638"
+  }
+}
 ```
-```json Metadata Sample (Push Statistics - Shot on Target)
-   "metadata":{
-      "format":"json",
-      "sport_event_id":"sr:sport_event_id:52633247",
-      "event_id":"shot_on_target",
-      "channel":"soccer",
-      "competition_id":"sr:competition:679",
-      "sport_id":"sr:sport:1",
-      "season_id":"sr:season:119781"
+```xml Metadata (xml)
+<?xml version="1.0" encoding="UTF-8"?>
+<root generated_at="2026-12-02T11:01:13+00:00">
+  <!-- ... omitted for brevity -->
+  <metadata format="xml" sport_event_id="sr:sport_event_id:72045852" event_id="period_start" channel="soccer" competition_id="sr:competition:199" sport_id="sr:sport:1" season_id="sr:season:142638"/>
+</root>
 ```
 
-Visit the [Endpoints](https://developer.sportradar.com/soccer/reference/soccer-push-feeds) documentation for each feed to view all available [data points](https://developer.sportradar.com/soccer/reference/soccer-push-events#data-points).
+`event_id` holds the event's `type`, as in the full message above. Push Statistics messages carry the same metadata fields: `format`, `sport_event_id`, `event_id`, `channel`, `competition_id`, `sport_id`, and `season_id`.
+
+Visit the Endpoints documentation for each feed to view all available data points.
+
+<br />
 
 ***
 
-<br />
+## Code and Data Samples
 
-## Samples
+To best utilize Push feeds, see the code samples below in Ruby and Java. They provide an example of a method to consume the feeds. Using these samples outputs the feed content to STDOUT.
 
-<br />
-
-### Code Samples
-
-To best utilize Push feeds, see the below code samples in Ruby and Java. These provide an example of a method to consume the feeds. Using these samples will output the feeds content to STDOUT.
-
-For Java, we have also provided a [Stream Client](https://api-docs.sportradar.us/push/stream-client.zip) to assist your integration.
-
-*Note: In the provided Java sample, replace "URL GOES HERE" with the desired Push feed URL.*
+For Java, a [Stream Client](https://api-docs.sportradar.us/push/stream-client.zip) is also provided to assist your integration. In the provided Java sample, replace "URL GOES HERE" with the desired Push feed URL.
 
 ```ruby
 require 'httpclient'
@@ -482,11 +360,17 @@ public class StreamClient {
 
 ```
 
+Complete data samples of a full match are available for [Push Events](https://api-docs.sportradar.us/soccer/Soccer_v4_Push_Events.json) and [Push Statistics](https://api-docs.sportradar.us/soccer/Soccer_v4_Push_Statistics.json).
+
 <br />
 
-### Data Samples
+***
 
-See Push samples ([Events](https://api-docs.sportradar.us/soccer/Soccer_v4_Push_Events.json), [Statistics](https://api-docs.sportradar.us/soccer/Soccer_v4_Push_Statistics.json)) of a complete game.
+## Testing Push
+
+Since Push feeds only deliver data during live matches, the [Simulations](https://developer.sportradar.com/getting-started/docs/simulations) tool is the best way to test your Push integration outside of live windows. Simulations let you replay recorded matches on demand against both REST and Push feeds. You can validate how your application handles streaming events, statistics updates, heartbeats, and disconnections without waiting for a live match.
+
+See the [Simulations documentation](https://developer.sportradar.com/getting-started/docs/simulations) for available recordings, supported endpoints, and session handling.
 
 <br />
 
@@ -494,23 +378,7 @@ See Push samples ([Events](https://api-docs.sportradar.us/soccer/Soccer_v4_Push_
 
 ## Endpoint Docs
 
-Visit the links below for syntax structure, data samples, and data dictionaries for all Soccer Push feeds.
+Visit the links below for syntax structure, data samples, and data dictionaries for all Soccer Push feeds:
 
-* [Push Events](https://developer.sportradar.com/soccer/reference/soccer-push-events) - Provides detailed, real-time information on every live match event.
-* [Push Statistics](https://developer.sportradar.com/soccer/reference/soccer-push-statistics) - Provides detailed, real-time game stats at the team and player level for all live matches.
-
-  ### Access
-
-  Our Soccer Push feed is available exclusively for **Realtime plans**. Reach out to our sales team for more information.
-
-<br />
-
-***
-
-## Simulations
-
-Since Push feeds only deliver data during live matches, our Simulations tool is the best way to test your Push integration outside of live windows. Simulations let you replay recorded matches on demand against both REST and Push feeds, so you can validate how your application handles streaming events, statistics updates, heartbeats, and disconnections without waiting for a real match.
-
-See the Simulations documentation for available recordings, supported endpoints, and session handling.
-
-<br />
+* Push Events: detailed, real-time information on every live match event
+* Push Statistics: detailed, real-time match stats at the team and player level for all live matches

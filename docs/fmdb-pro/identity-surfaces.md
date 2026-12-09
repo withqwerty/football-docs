@@ -3,7 +3,7 @@ source_url: https://api.fmdb.pro/api/openapi
 archived_url: https://web.archive.org/web/20261125124306/https://api.fmdb.pro/api/openapi
 source_type: crawled
 upstream_version: latest (full OpenAPI)
-crawled_at: 2026-07-09
+crawled_at: 2026-12-09
 ---
 
 # FMDB Pro Identity Surfaces
@@ -77,6 +77,7 @@ Player/person nationality and country context includes:
 - `secondNationalityInfo`
 - `thirdCountry`
 - `thirdNationalityInfo`
+- `isEUCitizen` (players only; a nullable boolean)
 - `declaredNation`
 - `residentNation`
 - `basedCountry`

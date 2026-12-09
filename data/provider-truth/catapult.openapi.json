@@ -9,7 +9,7 @@
         "version": "6.0.0"
       }
     ],
-    "generated_at": "2026-12-01"
+    "generated_at": "2026-12-09"
   },
   "basePaths": [
     "/api/v6"
@@ -190,8 +190,8 @@
       "POST"
     ],
     "/teams/{id}": [
-      "DELETE",
-      "GET"
+      "GET",
+      "PATCH"
     ],
     "/teams/{id}/athletes": [
       "GET",
@@ -433,6 +433,7 @@
     "callback",
     "client_id",
     "client_secret",
+    "collision_threshold",
     "colour",
     "comment",
     "comparison",
@@ -482,6 +483,10 @@
     "flagged_region",
     "flagged_region_tag_list",
     "flagged_region_tags",
+    "fmp_player_load_threshold_apply_to_all",
+    "fmp_player_load_threshold_high",
+    "fmp_player_load_threshold_medium",
+    "form_value",
     "fr",
     "full_name",
     "game_id",
@@ -528,6 +533,7 @@
     "last_name",
     "lat",
     "latitude",
+    "lead_velocity_threshold",
     "length",
     "level",
     "lft",
@@ -757,6 +763,7 @@
       "settings/webhook",
       "shared-link",
       "timeline",
+      "users/remote-athletes",
       "vector-app-welcome"
     ],
     "source": [

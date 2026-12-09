@@ -224,7 +224,9 @@ The portal describes "FIFA Connect IDA" (ID Assignment), a service to assign
 FIFA IDs to a set of records. It needs separate credentials from the Connect ID
 team. It takes a CSV or TXT file with the header
 `LocalId,FirstName,LastName,Gender,DateOfBirth`. `LocalId` is not used for
-matching; it only lets the caller join the results back to its own records. The
-article asks callers with more than 10,000 records to contact the team first.
+matching; it only lets the caller join the results back to its own records, so
+each `LocalId` must be unique. Every field except `FirstName` is mandatory, and
+processing fails if one is missing. The article asks callers with more than
+10,000 records to contact the team first.
 
-Source: [Using FIFA Connect IDA](https://support.id.ma.services/support/solutions/articles/7000096937-using-fifa-connect-ida-for-assigning-fifa-ids-to-football-stakeholder-records). Read 2026-11-30.
+Source: [Using FIFA Connect IDA](https://support.id.ma.services/support/solutions/articles/7000096937-using-fifa-connect-ida-for-assigning-fifa-ids-to-football-stakeholder-records). Read 2026-12-09.

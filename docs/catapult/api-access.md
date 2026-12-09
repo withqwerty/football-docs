@@ -3,7 +3,7 @@ source_type: curated
 source_url: https://docs.connect.catapultsports.com/reference/authentication-1
 archived_url: https://web.archive.org/web/20261201001031/https://docs.connect.catapultsports.com/reference/authentication-1
 upstream_version: OpenField Connect v6 API 6.0.0 (OpenAPI 3.0.0)
-crawled_at: 2026-11-30
+crawled_at: 2026-12-09
 ---
 
 # Catapult API Access
@@ -105,8 +105,8 @@ activities = requests.get(f"{BASE}/activities", headers=headers,
 ### OAuth scopes inside operations
 
 The spec mentions OAuth scopes in some response descriptions, for example
-`DELETE /teams/{id}` answers `401` when "the token lacks the `teams-update` OAuth"
-scope. The docs give no full list of scopes.
+`PATCH /teams/{id}` answers `401` when the token "lacks the `teams-update` OAuth
+scope". The docs give no full list of scopes.
 
 ## Rate limits and timeouts
 

@@ -269,6 +269,29 @@ Match Stats 6.0.0-7.0.0, Player Season Stats 5.0.0-6.0.0 in their change logs).
 - `obv_conceded_responsibility_weighted` — OBV conceded, weighted by the player's
   defensive responsibility probability for each attacking event.
 
+## Players bypassed
+
+Added in Events v12.0.0 (event fields) and in Player Match Stats v9.0.0, Player
+Season Stats v8.0.0 and Team Match/Season Stats v5.0.0 (all dated 2 December
+2026). Calculated from broadcast tracking data, so only present for games with
+tracking data, and available with 360.
+
+- `players_bypassed` (event) — how many opponents a completed pass or carry takes
+  out of the space between the ball and the goal. An opponent is bypassed if,
+  after the event, they are further from their own goal than the ball. A pass or
+  carry that does not move the ball closer to goal has 0.
+- `defenders_bypassed` (event) — the same count over the defenders only: the last
+  5 opposition field players plus the goalkeeper. `defenders_bypassed_id` lists
+  them.
+- `total_players_bypassed`, `total_defenders_bypassed`,
+  `total_players_bypassed_by_pass` — sums over a player's or team's qualifying
+  actions (`_90` for player seasons, `_pg` for team seasons).
+- `players_bypassed_per_pass`, `_per_forward_pass`, `_per_ground_pass`,
+  `_per_carry` — averages per qualifying action. Backward and sideways actions
+  score 0 but still count.
+
+See `event-types.md` for which events carry the fields.
+
 ## HOPS (aerial duels)
 
 The specifications use HOPS scores for aerial duels and do not expand the name.

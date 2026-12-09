@@ -3,7 +3,7 @@ source_url: https://api.fmdb.pro/api/openapi
 archived_url: https://web.archive.org/web/20261125124306/https://api.fmdb.pro/api/openapi
 source_type: crawled
 upstream_version: latest (full OpenAPI)
-crawled_at: 2026-08-31
+crawled_at: 2026-12-09
 ---
 
 # FMDB Pro Data Model
@@ -30,7 +30,7 @@ The `Players` response is the richest entity surface. Important first-level fiel
 | Area | Fields |
 |---|---|
 | Identity | `id`, `faId`, `fmId`, `externalIds`, `name`, `firstName`, `secondName`, `commonName`, `fullName`, `kitName`, `nickName`, `dateOfBirth`, `latestDateOfBirth`, `yearOfBirth`, `sex`. |
-| Nationality and place | `country`, `nationalityInfo`, `secondCountry`, `thirdCountry`, `declaredNation`, `residentNation`, `cityOfBirth`, `regionOfBirth`. |
+| Nationality and place | `country`, `nationalityInfo`, `secondCountry`, `thirdCountry`, `declaredNation`, `residentNation`, `cityOfBirth`, `regionOfBirth`, `isEUCitizen` (nullable boolean). |
 | Club state | `basedClub`, `permanentClub`, `loanClub`, `clubCompetition`, `clubNation`, `contractedNation`, `inBasedClubFirstTeam`. |
 | Contracts | `permanentClubContractId`, `loanClubContractId`, `permanentClubContract`, `loanClubContract`, `clubContracts`, `nationContracts`. The permanent and loan contract objects both carry `team` (nullable string) alongside `club`, `job`, `squadNumber`, `squadStatus`, `wage` and the date fields. |
 | Ability and roles | `currentAbility`, `recommendedCurrentAbility`, `potentialAbility`, `expectedPotentialAbility`, `position`, `positions`, `bestPosition`, `bestPositions`, `bestRole`. |

@@ -14,10 +14,10 @@ anyone can re-fetch and diff.
 | `wyscout/v3-current.yml` | https://apidocs.wyscout.com/assets/specs/prod/current.yml | 2026-08-31 | 2026-08-31 |
 | `wyscout/v4-next.yml` | https://apidocs.wyscout.com/assets/specs/prod/next.yml | 2026-08-31 | 2026-08-31 |
 | `skillcorner/skillcorner_openapi.json` | https://www.skillcorner.com/apidocs.json | 2026-11-30 | 2026-11-30 |
-| `fmdb-pro/openapi.json` | https://api.fmdb.pro/api/openapi | 2026-11-16 | 2026-11-16 |
+| `fmdb-pro/openapi.json` | https://api.fmdb.pro/api/openapi | 2026-12-09 | 2026-12-09 |
 | `sportradar/soccer-v4-openapi.yaml` | https://api.sportradar.com/soccer/trial/v4/openapi/openapi.yaml | 2026-11-03 | 2026-11-03 |
 | `sportradar/soccer-extended-v4-openapi.yaml` | https://api.sportradar.com/soccer-extended/trial/v4/openapi/openapi.yaml | 2026-11-03 | 2026-11-03 |
-| `reep/openapi.yaml` | https://reep.football/openapi.yaml | 2026-11-24 | 2026-11-24 |
+| `reep/openapi.yaml` | https://reep.football/openapi.yaml | 2026-12-09 | 2026-12-09 |
 | `reep/release.json` | https://data.reep.football/releases/2026-11-23.1/release.json (via `latest.json`) | 2026-11-24 | 2026-11-24 |
 | `reep/manifest.json` | the `manifest.json` that `reep/release.json` lists | 2026-11-24 | 2026-11-24 |
 | `reep/columns.json` | derived: the header line of each table's `.csv.gz` that `reep/release.json` lists | 2026-11-24 | 2026-11-24 |
@@ -25,22 +25,22 @@ anyone can re-fetch and diff.
 | `statsports/thirdpartyapi-v6.json` | https://statsportsproseries.com/thirdpartyapi/swagger/v6/swagger.json | 2026-11-16 | 2026-11-16 |
 | `statsports/thirdpartyapi-v7.json` | https://statsportsproseries.com/thirdpartyapi/swagger/v7/swagger.json | 2026-11-16 | 2026-11-16 |
 | `firstbeat/openapi.json` | https://apidocs.firstbeat.com/assets/api-specification/openapi.json | 2026-09-30 | 2026-09-30 |
-| `catapult/openapi.json` | https://docs.connect.catapultsports.com/llms.txt (assembled from the reference pages it lists, see below) | 2026-11-30 | 2026-12-01 |
+| `catapult/openapi.json` | https://docs.connect.catapultsports.com/llms.txt (assembled from the reference pages it lists, see below) | 2026-12-09 | 2026-12-09 |
 | `football-data/notes.txt` | https://www.football-data.co.uk/notes.txt | 2026-11-16 | 2026-11-16 |
 | `hawkin-dynamics/openapi.json` | https://connect.hawkindynamics.com/api (extracted from the page, see below) | 2026-11-03 | 2026-11-03 |
 | `hawkin-dynamics/metrics.json` | https://connect.hawkindynamics.com/assets/metrics.json | 2026-09-30 | 2026-09-30 |
 | `vald/externaltenants.json` | https://prd-euw-api-externaltenants.valdperformance.com/swagger/v1/swagger.json | 2026-09-30 | 2026-09-30 |
 | `vald/externalprofile.json` | https://prd-euw-api-externalprofile.valdperformance.com/swagger/v1/swagger.json | 2026-11-24 | 2026-11-24 |
-| `vald/extforcedecks.json` | https://prd-euw-api-extforcedecks.valdperformance.com/swagger/v2019q3/swagger.json | 2026-11-16 | 2026-11-16 |
+| `vald/extforcedecks.json` | https://prd-euw-api-extforcedecks.valdperformance.com/openapi/v2019q3.json | 2026-12-09 | 2026-12-09 |
 | `vald/externalnordbord.json` | https://prd-euw-api-externalnordbord.valdperformance.com/swagger/v1/swagger.json | 2026-11-30 | 2026-11-30 |
-| `vald/externalforceframe.json` | https://prd-euw-api-externalforceframe.valdperformance.com/swagger/v1/swagger.json | 2026-11-16 | 2026-11-16 |
+| `vald/externalforceframe.json` | https://prd-euw-api-externalforceframe.valdperformance.com/openapi/v1.json | 2026-12-09 | 2026-12-09 |
 | `vald/extsmartspeed.json` | https://prd-euw-api-extsmartspeed.valdperformance.com/swagger/v1/swagger.json | 2026-09-30 | 2026-09-30 |
 | `vald/extdynamo.json` | https://prd-euw-api-extdynamo.valdperformance.com/swagger/v1/swagger.json | 2026-09-30 | 2026-09-30 |
 | `vald/externalhumantrakv2.json` | https://prd-euw-api-externalhumantrakv2.valdperformance.com/swagger/v2/swagger.json | 2026-09-30 | 2026-09-30 |
 | `fifa-connect-id/hashing.json` | https://fci-hashing-beta.azurewebsites.net/swagger/V6/swagger.json | 2026-11-30 | 2026-11-30 |
 | `fifa-connect-id/iddirectory.json` | https://fci-iddirectory-beta.azurewebsites.net/swagger/V6/swagger.json | 2026-11-30 | 2026-11-30 |
-| `fifa-connect-id/servicebus.json` | https://fci-servicebus-beta.azurewebsites.net/swagger/V3/swagger.json | 2026-11-30 | 2026-11-30 |
-| `teamworks-ams/openapi.json` | https://docs.ams.teamworksapp.com/llms.txt (joined from the reference pages it lists, see below) | 2026-11-30 | 2026-11-30 |
+| `fifa-connect-id/servicebus.json` | https://fci-servicebus-beta.azurewebsites.net/swagger/V3/swagger.json | 2026-12-09 | 2026-12-09 |
+| `teamworks-ams/openapi.json` | https://docs.ams.teamworksapp.com/llms.txt (joined from the reference pages it lists, see below) | 2026-12-09 | 2026-12-09 |
 
 `football-data/notes.txt` is not an API spec: it is football-data.co.uk's key
 to its CSV columns, served as plain text. It is stored with LF line ends (the
@@ -75,10 +75,16 @@ node scripts/extract_hawkin_openapi.mjs --out specs/hawkin-dynamics/openapi.json
 node scripts/extract_teamworks_ams_openapi.mjs --out specs/teamworks-ams/openapi.json
 node scripts/extract_catapult_openapi.mjs --out specs/catapult/openapi.json
 curl -sL -o specs/hawkin-dynamics/metrics.json https://connect.hawkindynamics.com/assets/metrics.json
-for s in externaltenants:v1 externalprofile:v1 extforcedecks:v2019q3 externalnordbord:v1 \
-         externalforceframe:v1 extsmartspeed:v1 extdynamo:v1 externalhumantrakv2:v2; do
+for s in externaltenants:v1 externalprofile:v1 externalnordbord:v1 \
+         extsmartspeed:v1 extdynamo:v1 externalhumantrakv2:v2; do
   curl -sL -o specs/vald/${s%%:*}.json \
     https://prd-euw-api-${s%%:*}.valdperformance.com/swagger/${s##*:}/swagger.json
+done
+# ForceDecks and ForceFrame moved their specs to /openapi/<version>.json (2026-12):
+# each Swagger UI's index.js names the URL it loads.
+for s in extforcedecks:v2019q3 externalforceframe:v1; do
+  curl -sL -o specs/vald/${s%%:*}.json \
+    https://prd-euw-api-${s%%:*}.valdperformance.com/openapi/${s##*:}.json
 done
 for s in hashing:V6 iddirectory:V6 servicebus:V3; do
   curl -sL -o specs/fifa-connect-id/${s%%:*}.json \

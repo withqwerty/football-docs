@@ -3,12 +3,12 @@ source_url: https://fantasy.premierleague.com/api/bootstrap-static/
 archived_url: https://web.archive.org/web/20261130000010/https://fantasy.premierleague.com/api/bootstrap-static/
 source_type: curated
 upstream_version: null
-crawled_at: 2026-11-30
+crawled_at: 2026-12-09
 ---
 
 # FPL bootstrap-static: season, gameweeks, chips, positions and teams
 
-Observed on 2026-11-30 (season 2026/27, gameweek 12 current). FPL publishes no
+Observed on 2026-12-09 (season 2026/27, gameweek 14 current). FPL publishes no
 schema, so the tables list what the response contained. The [] notation means an
 array element. A listed field is not guaranteed to be present next season.
 
@@ -23,12 +23,12 @@ season. The players (`elements`) are covered in [players.md](players.md).
 | `chips` | array | Chips and the gameweeks each can be played in |
 | `element_types` | array | Positions (4 observed) |
 | `teams` | array | Clubs (20 observed) |
-| `elements` | array | Players (675 observed) |
+| `elements` | array | Players (679 observed) |
 | `element_stats` | array | Statistic names and labels (26 observed) |
-| `phases` | array | Overall and monthly scoring phases (11 observed) |
+| `phases` | array | Overall, monthly and contest scoring phases (12 observed) |
 | `game_settings` | object | Squad, transfer and league rules |
 | `game_config` | object | Settings, rules and the scoring table |
-| `contests` | array | Empty on the observed date |
+| `contests` | array | Short contests with their own phase (1 observed; empty on 2026-11-30) |
 | `total_players` | number | Number of registered entries |
 
 Source: [bootstrap-static](https://fantasy.premierleague.com/api/bootstrap-static/).
@@ -138,7 +138,7 @@ starts no gameweek is current; the observation script stops in that case.
 
 `teams[].played`, `win`, `draw`, `loss`, `points` and all four
 `strength_attack_*` and `strength_defence_*` fields were zero for every team in
-gameweek 12, so they are not a league table. Use fixtures for results.
+gameweek 14, so they are not a league table. Use fixtures for results.
 
 ## Game settings and scoring
 
@@ -162,13 +162,33 @@ number. Read it from the response each season; the rules change.
 `element_stats[].name` lists the statistic keys used in player records and the
 live endpoint (26 on the observed date, from `minutes` to `expected_goals_conceded`),
 with a display `label`. `phases` lists the Overall phase (gameweeks 1 to 38) and
-one phase per month, each with `start_event` and `stop_event`.
+one phase per month, each with `start_event` and `stop_event`. A contest adds a
+phase of its own: on 2026-12-09 phase 12 was "Festive Fixtures", gameweeks 16 to
+19.
 
 | JSON path | Observed type | Use |
 |---|---|---|
 | `element_stats[].name` | string | Statistic key |
 | `element_stats[].label` | string | Display label |
 | `phases[].id` | number | Phase ID |
-| `phases[].name` | string | Overall or a month |
+| `phases[].name` | string | Overall, a month or a contest |
 | `phases[].start_event` | number | First gameweek of the phase |
 | `phases[].stop_event` | number | Last gameweek of the phase |
+
+## Contests
+
+`contests` was empty on 2026-11-30. On 2026-12-09 it held one contest, "Festive
+Fixtures" (`slug` `festive-fixtures`), scored over phase 12 in league 314, the
+Overall league. FPL publishes no description of these fields; the uses below are
+read from that one record.
+
+| JSON path | Observed type | Use |
+|---|---|---|
+| `contests[].id` | number | Contest ID |
+| `contests[].name` | string | Display name |
+| `contests[].slug` | string | URL-style name |
+| `contests[].league` | number | League ID the contest is scored in |
+| `contests[].phase` | number | `phases[].id` of the contest's gameweeks |
+| `contests[].show_from_event` | number | First gameweek the contest is shown (14 observed; the phase starts at 16) |
+| `contests[].show_to_event` | number | Last gameweek the contest is shown (20 observed; the phase ends at 19) |
+| `contests[].order` | number | Display order |

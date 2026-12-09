@@ -3,7 +3,7 @@ source_url: https://developer.sportradar.com/soccer/docs/soccer-ig-tracking-tour
 archived_url: https://web.archive.org/web/20261126023018/https://developer.sportradar.com/soccer/docs/soccer-ig-tracking-tournaments
 source_type: llms_txt
 upstream_version: Soccer v4 / Soccer Extended v4
-crawled_at: 2026-11-30T18:16:45.736Z
+crawled_at: 2026-12-09T11:47:35.257Z
 ---
 # Tracking Tournaments
 
@@ -146,7 +146,7 @@ The `season.id` is required for retrieving tournament structure, matches, events
 
   * A **Competition** in soccer represents a league or tournament, such as the English Premier League, UEFA Champions League, or FIFA World Cup. Each competition has a unique `competition_id`.
 
-  * A **Season** represents a specific edition of that competition, typically aligned with a year or competition cycle (e.g., Premier League 2024–25 or World Cup 2026). Each season has a unique `season_id` and includes all matches, teams, standings, and results associated with that edition of the competition.
+  * A **Season** represents a specific edition of that competition, typically aligned with a year or competition cycle (e.g., Premier League 2024-25 or World Cup 2026). Each season has a unique `season_id` and includes all matches, teams, standings, and results associated with that edition of the competition.
 
 <br />
 
@@ -159,101 +159,140 @@ Use the Season Links endpoint to construct the tournament structure. This feed i
 * matches are **linked across knockout rounds**
 
 ```http
-GET https://api.sportradar.com/soccer/{access_level}/v4/{language_code}/seasons/{season_id}/stages_groups_cup_rounds.{format}
+GET https://api.sportradar.com/soccer/trial/v4/en/seasons/sr:season:131129/stages_groups_cup_rounds.xml
+x-api-key: YOUR_API_KEY
 ```
-
 ```xml Season Links Snippet (xml)
-<season_stages_groups_cup_rounds
-	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" generated_at="2026-03-04T11:33:10+00:00"
-	xmlns="http://schemas.sportradar.com/sportsapi/soccer/v4" xsi:schemaLocation="http://schemas.sportradar.com/sportsapi/soccer/v4 https://schemas.sportradar.com/sportsapi/soccer/v4/schemas/season_stages_groups_cup_rounds.xsd">
-	<stages>
-		<stage order="1" type="cup" phase="playoffs" start_date="2024-06-29" end_date="2024-07-14" year="2024">
-			<groups>
-				<group id="sr:cup:157967" group_name="Knockout stage">
-					<cup_rounds>
-						<cup_round id="sr:cup_round:1984283" name="round_of_16" order="1" state="winner" winner_id="sr:competitor:4698">
-							<sport_events>
-								<sport_event id="sr:sport_event:45843695" start_time="2024-06-30T19:00:00+00:00" start_time_confirmed="true" order="1"/>
-							</sport_events>
-							<linked_cup_rounds>
-								<cup_round id="sr:cup_round:1984299" type="parent" name="quarterfinal" order="1" state="winner" winner_id="sr:competitor:4698"/>
-							</linked_cup_rounds>
-						</cup_round>
-						<cup_round id="sr:cup_round:1984285" name="round_of_16" order="2" state="winner" winner_id="sr:competitor:4711">
-							<sport_events>
-								<sport_event id="sr:sport_event:45843693" start_time="2024-06-29T19:00:00+00:00" start_time_confirmed="true" order="1"/>
-							</sport_events>
-							<linked_cup_rounds>
-								<cup_round id="sr:cup_round:1984299" type="parent" name="quarterfinal" order="1" state="winner" winner_id="sr:competitor:4698"/>
-							</linked_cup_rounds>
-						</cup_round>
+<?xml version="1.0" ?>
+<season_stages_groups_cup_rounds xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://schemas.sportradar.com/sportsapi/soccer/v4" generated_at="2026-12-06T12:28:14+00:00" xsi:schemaLocation="http://schemas.sportradar.com/sportsapi/soccer/v4 https://schemas.sportradar.com/sportsapi/soccer/v4/schemas/season_stages_groups_cup_rounds.xsd">
+  <stages>
+    <!-- two qualification stages omitted for brevity -->
+    <stage order="3" type="cup" phase="playoffs" start_date="2026-02-17" end_date="2026-05-30" year="25/26" phase_type="playoffs">
+      <groups>
+        <group id="sr:cup:182791" group_name="UEFA Champions League 25/26, Knockout stage">
+          <cup_rounds>
+            <!-- 16 playoff_round rounds omitted for brevity -->
+            <cup_round id="sr:cup_round:2536366" name="round_of_16" order="1" state="winner" winner_id="sr:competitor:1644">
+              <sport_events>
+                <sport_event id="sr:sport_event:69348410" start_time="2026-03-17T20:00:00+00:00" start_time_confirmed="true" date_confirmed="true" order="2"/>
+                <sport_event id="sr:sport_event:69348412" start_time="2026-03-11T20:00:00+00:00" start_time_confirmed="true" date_confirmed="true" order="1"/>
+              </sport_events>
+              <linked_cup_rounds>
+                <cup_round id="sr:cup_round:2536334" type="child" name="playoff_round" order="1" state="winner" winner_id="sr:competitor:38"/>
+                <cup_round id="sr:cup_round:2536336" type="child" name="playoff_round" order="2" state="winner" winner_id="sr:competitor:1644"/>
+                <cup_round id="sr:cup_round:2536382" type="parent" name="quarterfinal" order="1" state="winner" winner_id="sr:competitor:1644"/>
+              </linked_cup_rounds>
+            </cup_round>
+            <cup_round id="sr:cup_round:2536368" name="round_of_16" order="2" state="winner" winner_id="sr:competitor:44">
+              <sport_events>
+                <sport_event id="sr:sport_event:69348494" start_time="2026-03-18T20:00:00+00:00" start_time_confirmed="true" date_confirmed="true" order="2"/>
+                <sport_event id="sr:sport_event:69348496" start_time="2026-03-10T17:45:00+00:00" start_time_confirmed="true" date_confirmed="true" order="1"/>
+              </sport_events>
+              <linked_cup_rounds>
+                <cup_round id="sr:cup_round:2536338" type="child" name="playoff_round" order="3" state="winner" winner_id="sr:competitor:44"/>
+                <cup_round id="sr:cup_round:2536340" type="child" name="playoff_round" order="4" state="winner" winner_id="sr:competitor:3061"/>
+                <cup_round id="sr:cup_round:2536382" type="parent" name="quarterfinal" order="1" state="winner" winner_id="sr:competitor:1644"/>
+              </linked_cup_rounds>
+            </cup_round>
+            <!-- remaining round_of_16, quarterfinal, semifinal and final rounds omitted for brevity -->
+          </cup_rounds>
+        </group>
+      </groups>
+    </stage>
+  </stages>
+</season_stages_groups_cup_rounds>
 ```
 ```json Season Links Snippet (json)
 {
-  "generated_at": "2026-03-04T10:31:59+00:00",
+  "generated_at": "2026-12-06T12:28:12+00:00",
   "stages": [
     {
-      "order": 1,
+      "order": 3,
       "type": "cup",
       "phase": "playoffs",
-      "start_date": "2024-06-29",
-      "end_date": "2024-07-14",
-      "year": "2024",
+      "start_date": "2026-02-17",
+      "end_date": "2026-05-30",
+      "year": "25/26",
       "groups": [
         {
-          "id": "sr:cup:157967",
-          "group_name": "Knockout stage",
+          "id": "sr:cup:182791",
+          "group_name": "UEFA Champions League 25/26, Knockout stage",
           "cup_rounds": [
             {
-              "id": "sr:cup_round:1984283",
+              "id": "sr:cup_round:2536366",
               "sport_events": [
                 {
-                  "id": "sr:sport_event:45843695",
-                  "start_time": "2024-06-30T19:00:00+00:00",
+                  "id": "sr:sport_event:69348410",
+                  "start_time": "2026-03-17T20:00:00+00:00",
                   "start_time_confirmed": true,
+                  "date_confirmed": true,
+                  "order": 2
+                },
+                {
+                  "id": "sr:sport_event:69348412",
+                  "start_time": "2026-03-11T20:00:00+00:00",
+                  "start_time_confirmed": true,
+                  "date_confirmed": true,
                   "order": 1
                 }
               ],
               "linked_cup_rounds": [
                 {
-                  "id": "sr:cup_round:1984299",
+                  "id": "sr:cup_round:2536334",
+                  "type": "child",
+                  "name": "playoff_round",
+                  "order": 1,
+                  "state": "winner",
+                  "winner_id": "sr:competitor:38"
+                },
+                {
+                  "id": "sr:cup_round:2536336",
+                  "type": "child",
+                  "name": "playoff_round",
+                  "order": 2,
+                  "state": "winner",
+                  "winner_id": "sr:competitor:1644"
+                },
+                {
+                  "id": "sr:cup_round:2536382",
                   "type": "parent",
                   "name": "quarterfinal",
                   "order": 1,
                   "state": "winner",
-                  "winner_id": "sr:competitor:4698"
+                  "winner_id": "sr:competitor:1644"
                 }
               ],
               "name": "round_of_16",
               "order": 1,
               "state": "winner",
-              "winner_id": "sr:competitor:4698"
+              "winner_id": "sr:competitor:1644"
             },
             {
-              "id": "sr:cup_round:1984285",
+              "id": "sr:cup_round:2536368",
               "sport_events": [
                 {
-                  "id": "sr:sport_event:45843693",
-                  "start_time": "2024-06-29T19:00:00+00:00",
+                  "id": "sr:sport_event:69348494",
+                  "start_time": "2026-03-18T20:00:00+00:00",
                   "start_time_confirmed": true,
+                  "date_confirmed": true,
+                  "order": 2
+                },
+                {
+                  "id": "sr:sport_event:69348496",
+                  "start_time": "2026-03-10T17:45:00+00:00",
+                  "start_time_confirmed": true,
+                  "date_confirmed": true,
                   "order": 1
                 }
               ],
               "linked_cup_rounds": [
                 {
-                  "id": "sr:cup_round:1984299",
-                  "type": "parent",
-                  "name": "quarterfinal",
-                  "order": 1,
-                  "state": "winner",
-                  "winner_id": "sr:competitor:4698"
-                }
-              ],
-              "name": "round_of_16",
-              "order": 2,
-              "state": "winner",
-              "winner_id": "sr:competitor:4711"
-            },
+                  "id": "sr:cup_round:2536338",
+                  "type": "child",
+                  "name": "playoff_round",
+                  "order": 3,
+                  "state":
+... (example cut here; 4 KB in the source page)
 ```
 
 In addition to bracket relationships, the feed also returns sport event identifiers and scheduling information when available, allowing applications to both build the tournament structure and identify the matches that belong to each round. Typical structure elements returned include:
@@ -270,13 +309,107 @@ Each match in the bracket corresponds to a **`sport_event.id`**, while progressi
 
 **Implementing a Bracket Data Model**
 
-Many applications store tournament brackets using a simple round-based or tree structure derived from the Season Links response:
+Many applications store tournament brackets using a simple round-based or tree structure derived from the Season Links response. The quarterfinal below lists its matches under `sport_events`. Its `linked_cup_rounds` point to the two `round_of_16` rounds that feed it (`child`) and to the semifinal its winner advances to (`parent`):
 
+```xml Linked Cup Rounds Snippet (xml)
+<?xml version="1.0" ?>
+<season_stages_groups_cup_rounds xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://schemas.sportradar.com/sportsapi/soccer/v4" generated_at="2026-12-06T12:28:14+00:00" xsi:schemaLocation="http://schemas.sportradar.com/sportsapi/soccer/v4 https://schemas.sportradar.com/sportsapi/soccer/v4/schemas/season_stages_groups_cup_rounds.xsd">
+  <stages>
+    <!-- two qualification stages omitted for brevity -->
+    <stage order="3" type="cup" phase="playoffs" start_date="2026-02-17" end_date="2026-05-30" year="25/26" phase_type="playoffs">
+      <groups>
+        <group id="sr:cup:182791" group_name="UEFA Champions League 25/26, Knockout stage">
+          <cup_rounds>
+            <!-- playoff_round and round_of_16 rounds omitted for brevity -->
+            <cup_round id="sr:cup_round:2536382" name="quarterfinal" order="1" state="winner" winner_id="sr:competitor:1644">
+              <sport_events>
+                <sport_event id="sr:sport_event:69339262" start_time="2026-04-08T19:00:00+00:00" start_time_confirmed="true" date_confirmed="true" order="1"/>
+                <sport_event id="sr:sport_event:69339422" start_time="2026-04-14T19:00:00+00:00" start_time_confirmed="true" date_confirmed="true" order="2"/>
+              </sport_events>
+              <linked_cup_rounds>
+                <cup_round id="sr:cup_round:2536366" type="child" name="round_of_16" order="1" state="winner" winner_id="sr:competitor:1644"/>
+                <cup_round id="sr:cup_round:2536368" type="child" name="round_of_16" order="2" state="winner" winner_id="sr:competitor:44"/>
+                <cup_round id="sr:cup_round:2536390" type="parent" name="semifinal" order="1" state="winner" winner_id="sr:competitor:1644"/>
+              </linked_cup_rounds>
+            </cup_round>
+            <!-- remaining quarterfinal, semifinal and final rounds omitted for brevity -->
+          </cup_rounds>
+        </group>
+      </groups>
+    </stage>
+  </stages>
+</season_stages_groups_cup_rounds>
 ```
+```json Linked Cup Rounds Snippet (json)
 {
-  "round_of_16": [
-    { "match_id": "sr:sport_event:123", "next_round": "quarterfinal_1" },
-    { "match_id": "sr:sport_event:124", "next_round": "quarterfinal_1" }
+  "generated_at": "2026-12-06T12:28:12+00:00",
+  "stages": [
+    {
+      "order": 3,
+      "type": "cup",
+      "phase": "playoffs",
+      "start_date": "2026-02-17",
+      "end_date": "2026-05-30",
+      "year": "25/26",
+      "groups": [
+        {
+          "id": "sr:cup:182791",
+          "group_name": "UEFA Champions League 25/26, Knockout stage",
+          "cup_rounds": [
+            {
+              "id": "sr:cup_round:2536382",
+              "sport_events": [
+                {
+                  "id": "sr:sport_event:69339262",
+                  "start_time": "2026-04-08T19:00:00+00:00",
+                  "start_time_confirmed": true,
+                  "date_confirmed": true,
+                  "order": 1
+                },
+                {
+                  "id": "sr:sport_event:69339422",
+                  "start_time": "2026-04-14T19:00:00+00:00",
+                  "start_time_confirmed": true,
+                  "date_confirmed": true,
+                  "order": 2
+                }
+              ],
+              "linked_cup_rounds": [
+                {
+                  "id": "sr:cup_round:2536366",
+                  "type": "child",
+                  "name": "round_of_16",
+                  "order": 1,
+                  "state": "winner",
+                  "winner_id": "sr:competitor:1644"
+                },
+                {
+                  "id": "sr:cup_round:2536368",
+                  "type": "child",
+                  "name": "round_of_16",
+                  "order": 2,
+                  "state": "winner",
+                  "winner_id": "sr:competitor:44"
+                },
+                {
+                  "id": "sr:cup_round:2536390",
+                  "type": "parent",
+                  "name": "semifinal",
+                  "order": 1,
+                  "state": "winner",
+                  "winner_id": "sr:competitor:1644"
+                }
+              ],
+              "name": "quarterfinal",
+              "order": 1,
+              "state": "winner",
+              "winner_id": "sr:competitor:1644"
+            }
+          ]
+        }
+      ],
+      "phase_type": "playoffs"
+    }
   ]
 }
 ```
@@ -305,7 +438,7 @@ Use the Sport Event Lineups feed **before match start** to retrieve lineup infor
 
 This is useful for powering **pregame match centers, lineup cards, and formation displays**.
 
-Use the [Sport Event Timeline](https://developer.sportradar.com/soccer/reference/soccer-sport-event-timeline) feed to retrieve play-by-play match events:
+Use the Sport Event Timeline feed to retrieve play-by-play match events:
 
 * goals
 * substitutions
@@ -314,7 +447,7 @@ Use the [Sport Event Timeline](https://developer.sportradar.com/soccer/reference
 * period transitions
 * penalty shootout events
 
-Use the [Sport Event Summary](https://developer.sportradar.com/soccer/reference/soccer-sport-event-summary) feed to retrieve match statistics including:
+Use the Sport Event Summary feed to retrieve match statistics including:
 
 * scoring
 * player statistics
@@ -331,7 +464,7 @@ This is useful for:
 
 For **post-match standings**, re-pull Season Standings after matches reach a completed state and official table updates have been published.
 
-For **previous-round standings**, applications should typically store their own standings snapshots over time if historical round-by-round table views are required, since integrations often need to preserve how a table looked at specific points in the tournament.
+For **previous-round standings**, applications should typically store their own copies of the standings over time if historical round-by-round table views are required, since integrations often need to preserve how a table looked at specific points in the tournament.
 
 If deeper statistical coverage is required, the **Soccer Extended API** provides:
 
@@ -370,8 +503,8 @@ After a match reaches a completed state, re-pull **Season Links** to refresh the
 
 Typical refresh workflow:
 
-1. Monitor match statuses using the [Sport Event Timeline](https://developer.sportradar.com/soccer/reference/soccer-sport-event-timeline) or [Sport Event Summary](https://developer.sportradar.com/soccer/reference/soccer-sport-event-summary) feeds.
-2. When a match reaches `ended`, re-call [Season Links](https://developer.sportradar.com/soccer/reference/soccer-season-links).
+1. Monitor match statuses using the Sport Event Timeline or Sport Event Summary feeds.
+2. When a match reaches `ended`, re-call Season Links.
 3. Update your stored bracket structure
 
 This ensures your bracket remains synchronized with official results.
@@ -400,7 +533,7 @@ This ensures your bracket remains synchronized with official results.
 * Use **Sport Event Timeline** for match events.
 * Use **Sport Event Summary** for match statistics.
 * Use **Season Standings** for current and post-match tournament tables.
-* Store your own standings snapshots if you need to show historical standings by round or matchday.
+* Store your own copies of the standings if you need to show historical standings by round or matchday.
 * Use **Soccer Extended endpoints** when deeper statistics or advanced event data is required.
 
 **Live Match Monitoring**

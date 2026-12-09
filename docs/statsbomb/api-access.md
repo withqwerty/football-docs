@@ -202,11 +202,11 @@ matrix, query parameters, and host caveats are documented in
 | Competitions | `/api/v4/competitions` |
 | Matches | `/api/v6/competitions/{cid}/seasons/{sid}/matches` |
 | Lineups | `/api/v5/lineups/{mid}` |
-| Events | `/api/v11/events/{mid}` |
+| Events | `/api/v12/events/{mid}` |
 | 360 Frames | `/api/v3/360-frames/{mid}` |
 | Player Mapping | `/api/v1/player-mapping?<params>` |
-| Player Match / Season Stats | `/api/v8/matches/{mid}/player-stats`, `/api/v7/competitions/{cid}/seasons/{sid}/player-stats` |
-| Team Match / Season Stats | `/api/v4/matches/{mid}/team-stats`, `/api/v4/competitions/{cid}/seasons/{sid}/team-stats` |
+| Player Match / Season Stats | `/api/v9/matches/{mid}/player-stats`, `/api/v8/competitions/{cid}/seasons/{sid}/player-stats` |
+| Team Match / Season Stats | `/api/v5/matches/{mid}/team-stats`, `/api/v5/competitions/{cid}/seasons/{sid}/team-stats` |
 
 ### Response Format
 

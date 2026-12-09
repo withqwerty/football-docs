@@ -3,12 +3,12 @@ source_url: https://fantasy.premierleague.com/api/bootstrap-static/
 archived_url: https://web.archive.org/web/20261130000010/https://fantasy.premierleague.com/api/bootstrap-static/
 source_type: curated
 upstream_version: null
-crawled_at: 2026-11-30
+crawled_at: 2026-12-09
 ---
 
 # FPL identity: element id vs code, team id vs code, and season resets
 
-Observed on 2026-11-30 (season 2026/27). FPL documents none of its identifiers.
+Observed on 2026-12-09 (season 2026/27). FPL documents none of its identifiers.
 This page states what the responses, FPL's own web app and a public archive of
 past seasons show.
 
@@ -18,11 +18,11 @@ A player has two numeric identifiers in bootstrap-static:
 
 | JSON path | Observed type | Use |
 |---|---|---|
-| `elements[].id` | number | Season element ID: 1 to 675 on the observed date |
+| `elements[].id` | number | Season element ID: 1 to 679 on the observed date |
 | `elements[].code` | number | Player code, unique per player, the same across seasons |
-| `elements[].opta_code` | string | The letter p followed by `code`, for all 675 players |
-| `elements[].photo` | string | `code` followed by .jpg, for all 675 players |
-| `elements[].has_temporary_code` | boolean | The code is temporary (false for all 675) |
+| `elements[].opta_code` | string | The letter p followed by `code`, for all 679 players |
+| `elements[].photo` | string | `code` followed by .jpg, for all 679 players |
+| `elements[].has_temporary_code` | boolean | The code is temporary (false for all 679) |
 
 Use `id` within one season: every other endpoint (element-summary, the live
 endpoint, picks, transfers, fixture stats) refers to players by it. Use `code` to

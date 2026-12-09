@@ -3,12 +3,12 @@ source_url: https://fantasy.premierleague.com/api/entry/1/
 archived_url: https://web.archive.org/web/20261130235325/https://fantasy.premierleague.com/api/entry/1/
 source_type: curated
 upstream_version: null
-crawled_at: 2026-11-30
+crawled_at: 2026-12-09
 ---
 
 # FPL manager entries, picks, transfers and leagues
 
-Observed on 2026-11-30 (season 2026/27, gameweek 12). FPL calls a manager's team
+Observed on 2026-12-09 (season 2026/27, gameweek 14). FPL calls a manager's team
 an entry. The samples used public IDs only to see the response shape: entry 1 and
 classic league 314 (the Overall league). These docs record field names and types,
 never a manager's name or other personal values.
@@ -110,7 +110,7 @@ In the sample, with no chip active, the captain had multiplier 2, the other
 starters 1 and the four bench slots 0. Multipliers while a chip is active were
 not observed.
 
-Source: [gameweek 12 picks](https://fantasy.premierleague.com/api/entry/1/event/12/picks/).
+Source: [gameweek 14 picks](https://fantasy.premierleague.com/api/entry/1/event/14/picks/).
 
 ## Transfers
 
@@ -133,7 +133,8 @@ Source: [transfers](https://fantasy.premierleague.com/api/entry/1/transfers/).
 
 `GET /api/leagues-classic/{league_id}/standings/` returns the league and one page
 of standings. The query parameter `page_standings` selects the page: page 1 held
-ranks 1 to 49 (with ties) and page 2 ranks 51 to 96, 50 rows each. Follow
+ranks 1 to 50 and page 2 ranks 51 to 100, 50 rows each (on 2026-11-30, with
+ties, they held ranks 1 to 49 and 51 to 96). Follow
 `standings.has_next` rather than computing a page count.
 
 | JSON path | Observed type | Use |

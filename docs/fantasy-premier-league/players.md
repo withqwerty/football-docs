@@ -3,18 +3,18 @@ source_url: https://fantasy.premierleague.com/api/element-summary/1/
 archived_url: https://web.archive.org/web/20261130235412/https://fantasy.premierleague.com/api/element-summary/1/
 source_type: curated
 upstream_version: null
-crawled_at: 2026-11-30
+crawled_at: 2026-12-09
 ---
 
 # FPL players: elements, availability status and element-summary
 
-Observed on 2026-11-30 (season 2026/27, gameweek 12 current). FPL calls a player
+Observed on 2026-12-09 (season 2026/27, gameweek 14 current). FPL calls a player
 an element. The [] notation means an array element. FPL publishes no schema; the
 types are as observed.
 
 ## Player records in bootstrap-static
 
-`GET /api/bootstrap-static/` lists every player of the season in `elements` (675
+`GET /api/bootstrap-static/` lists every player of the season in `elements` (679
 on the observed date). The record has more than 100 fields; these are the ones
 most integrations need.
 
@@ -71,17 +71,20 @@ Source: [bootstrap-static](https://fantasy.premierleague.com/api/bootstrap-stati
 
 ## Player availability status codes
 
-`elements[].status` held one of six letters on the observed date. FPL does not
+`elements[].status` held one of five letters on the observed date. FPL does not
 publish what they mean. The table gives what the response showed for each:
 
 | status | Players | chance_of_playing_next_round | news | can_select |
 |---|---|---|---|---|
-| a | 477 | null or 100 | always empty | true |
-| d | 20 | 25, 50 or 75 | always set | true |
-| i | 64 | 0 | always set | true |
-| s | 7 | 0 | always set | true |
+| a | 479 | null or 100 | always empty | true |
+| d | 22 | 25, 50 or 75 | always set | true |
+| i | 66 | 0 | always set | true |
+| s | 6 | 0 | always set | true |
 | u | 106 | 0 | always set | false |
-| n | 1 | 0 | always set | true |
+
+On 2026-11-30 one player also had status `n`, with `chance_of_playing_next_round`
+0, news set and `can_select` true. No player had it on 2026-12-09, so the letter is
+still possible even when the table does not list it.
 
 The same six letters make up the `ElementStatus` type of the `fpl-api` npm package
 ([source](https://github.com/jeppe-smith/fpl-api/blob/39737230cf1dc03c50faff0d48ef5d7e6c650d7c/src/index.ts)),
@@ -100,8 +103,8 @@ estimate", not as 0 or 100.
 ## element-summary: one player's fixtures and history
 
 `GET /api/element-summary/{element_id}/` returns three arrays for one player.
-`fixtures` holds the player's remaining fixtures (26 in the sample), `history` one
-row per played fixture this season (12 in the sample), and `history_past` one row
+`fixtures` holds the player's remaining fixtures (24 in the sample), `history` one
+row per played fixture this season (14 in the sample), and `history_past` one row
 per earlier FPL season.
 
 | JSON path | Observed type | Use |

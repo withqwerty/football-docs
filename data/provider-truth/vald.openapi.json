@@ -25,7 +25,7 @@
       },
       {
         "spec": "specs/vald/externalforceframe.json",
-        "title": "Vald.Api.ExternalForceFrame.V1",
+        "title": "VALD Performance External ForceFrame API",
         "version": "v1"
       },
       {
@@ -44,7 +44,7 @@
         "version": "v2"
       }
     ],
-    "generated_at": "2026-11-30"
+    "generated_at": "2026-12-09"
   },
   "basePaths": [],
   "paths": {
@@ -1424,11 +1424,13 @@
       "Custom",
       "Dyno",
       "Elbow",
+      "Foot",
       "Hamstring",
       "Hip",
       "Knee",
       "Neck",
-      "Shoulder"
+      "Shoulder",
+      "Trunk"
     ],
     "Vald.Api.ExternalForceFrame.V1.Domain.Defaults.Laterality": [
       "Bilateral",
@@ -1445,18 +1447,27 @@
       "Dorsiflexion",
       "Eccentric",
       "EccentricConcentric",
+      "EmptyCan",
       "Eversion",
       "Extension",
       "ExternalRotation",
       "Flexion",
       "FlexionExtension",
+      "FullCan",
+      "GreatToeFlexion",
+      "HamstringClaw",
       "InnerPaddles",
       "InternalExternalRotation",
       "InternalRotation",
       "Inversion",
+      "IsometricI",
+      "IsometricT",
+      "IsometricY",
       "LateralFlexion",
       "OuterPaddles",
-      "PlantarFlexion"
+      "PlantarFlexion",
+      "Rotation",
+      "Scaption"
     ],
     "Vald.Api.ExternalForceFrame.V1.Domain.Defaults.SensorType": [
       "FlatLeft",

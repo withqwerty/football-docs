@@ -3,7 +3,7 @@ source_type: curated
 source_url: https://docs.connect.catapultsports.com/llms.txt
 archived_url: https://web.archive.org/web/20261201001127/https://docs.connect.catapultsports.com/llms.txt
 upstream_version: OpenField Connect v6 API 6.0.0 (OpenAPI 3.0.0)
-crawled_at: 2026-11-30
+crawled_at: 2026-12-09
 ---
 
 # Catapult API Endpoints
@@ -99,7 +99,7 @@ bearer token except `POST /oauth/token` and `POST /oauth/refresh`.
 | `GET` | `/teams` | Teams | Get list of Teams |
 | `POST` | `/teams` | Teams | Create a new Team |
 | `GET` | `/teams/{id}` | Teams | Get Team Details |
-| `DELETE` | `/teams/{id}` | Teams | Delete a team |
+| `PATCH` | `/teams/{id}` | Teams | Update a team |
 | `GET` | `/teams/{id}/athletes` | Teams | Get all Athletes For a Team |
 | `PATCH` | `/teams/{id}/athletes` | Teams | Move athletes to team |
 | `GET` | `/venues` | Venues | List venues |
@@ -232,9 +232,10 @@ Write operations in the spec, grouped:
   activities to another user.
 - Athletes: `POST /athletes`, `PUT /athletes/{id}`, `PUT /athletes/archive` and
   `PUT /athletes/unarchive` (which return `moved` and `skipped` ids).
-- Teams: `POST /teams`, `DELETE /teams/{id}` (a soft delete; the spec says an unknown
-  id also answers 200, and the Archive team cannot be deleted) and
-  `PATCH /teams/{id}/athletes`.
+- Teams: `POST /teams`, `PATCH /teams/{id}` (updates a team; fields left out keep
+  their values, a `multipart/form-data` body can also replace the logo, and the
+  user needs the Team Settings permission) and `PATCH /teams/{id}/athletes`. The
+  spec fetched on 2026-12-09 no longer has a delete operation for a team.
 - Annotations and annotation categories, parameters (custom ones only), positions,
   tags, tag types, entity tags, venues, threshold sets, webhook configs.
 - Data injection: `POST /injection/activities` creates an activity with periods and

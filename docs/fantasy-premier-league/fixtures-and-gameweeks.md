@@ -3,12 +3,12 @@ source_url: https://fantasy.premierleague.com/api/fixtures/
 archived_url: https://web.archive.org/web/20261115031010/https://fantasy.premierleague.com/api/fixtures/
 source_type: curated
 upstream_version: null
-crawled_at: 2026-11-30
+crawled_at: 2026-12-09
 ---
 
 # FPL fixtures, gameweeks and live points
 
-Observed on 2026-11-30 (season 2026/27, gameweek 12 current and finished). FPL
+Observed on 2026-12-09 (season 2026/27, gameweek 14 current and finished). FPL
 publishes no schema; the types are as observed. A path that starts with [] belongs
 to a response whose top level is an array.
 
@@ -29,8 +29,8 @@ fixtures rather than caching the fixture-to-gameweek map for a whole season.
 `GET /api/fixtures/` returns every fixture of the season as an array. Two query
 parameters were tested:
 
-- `?event=12` returned only the 10 fixtures of gameweek 12.
-- `?future=1` returned only the 260 fixtures not yet finished. Their `stats`
+- `?event=14` returned only the 10 fixtures of gameweek 14.
+- `?future=1` returned only the 240 fixtures not yet finished. Their `stats`
   arrays were empty.
 
 | JSON path | Observed type | Use |
@@ -64,12 +64,12 @@ defensive_contribution. The live and in-progress state of a fixture was not
 sampled.
 
 Sources: [all fixtures](https://fantasy.premierleague.com/api/fixtures/),
-[one gameweek](https://fantasy.premierleague.com/api/fixtures/?event=12),
+[one gameweek](https://fantasy.premierleague.com/api/fixtures/?event=14),
 [unfinished fixtures](https://fantasy.premierleague.com/api/fixtures/?future=1).
 
 ## Live gameweek points: event live
 
-`GET /api/event/{event_id}/live/` returns one row per player (675 for gameweek 12),
+`GET /api/event/{event_id}/live/` returns one row per player (679 for gameweek 14),
 with the gameweek's statistics and the points each one earned.
 
 | JSON path | Observed type | Use |
@@ -91,15 +91,16 @@ with the gameweek's statistics and the points each one earned.
 | `elements[].explain[].stats[].points_modification` | number | Adjustment to those points |
 | `elements[].modified` | boolean | Flag; meaning not documented |
 
-In gameweek 12 every player had one `explain` entry, matching their team's one
+In gameweek 14 every player had one `explain` entry, matching their team's one
 fixture. Sum `explain[].stats[].points` per fixture to rebuild the breakdown.
 
-Source: [gameweek 12 live](https://fantasy.premierleague.com/api/event/12/live/).
+Source: [gameweek 14 live](https://fantasy.premierleague.com/api/event/14/live/).
 
 ## Points status: event-status
 
 `GET /api/event-status/` reports, for each date in the current gameweek, whether
-bonus points are added and how final the points are. Gameweek 12 had three dates.
+bonus points are added and how final the points are. Gameweek 14 had two dates
+(gameweek 12 had three).
 
 | JSON path | Observed type | Use |
 |---|---|---|
@@ -128,7 +129,7 @@ Source: [event-status](https://fantasy.premierleague.com/api/event-status/).
 | `team[].points` | number | Points in the gameweek |
 | `team[].position` | number | Slot 1 to 11 |
 
-Source: [gameweek 12 dream team](https://fantasy.premierleague.com/api/dream-team/12/).
+Source: [gameweek 14 dream team](https://fantasy.premierleague.com/api/dream-team/14/).
 
 ## Set-piece notes
 

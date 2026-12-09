@@ -3,7 +3,7 @@ source_url: https://developer.sportradar.com/soccer/reference/soccer-extended-fa
 archived_url: https://web.archive.org/web/20261126012309/https://developer.sportradar.com/soccer/reference/soccer-extended-faq
 source_type: llms_txt
 upstream_version: Soccer v4 / Soccer Extended v4
-crawled_at: 2026-11-30T18:16:45.747Z
+crawled_at: 2026-12-09T11:47:35.267Z
 ---
 # Extended FAQs
 
@@ -110,8 +110,6 @@ Coverage nodes have three types: `competition` level, `group` level, and `sport_
 * The `group` level is similar because there exists competitions where coverage levels differ at different stages or in different groups - mostly cup competitions.
 * The `sport_event` level describes the data depth of a specific match within the group and season.
 
-Note: There are occasions when the `sport_event` coverage can vary from the anticipated `season` coverage. This node exists to highlight that instance and assist in handling any discrepancies.
-
 ```xml sport_event Coverage (Sport Event Summary)
 <coverage type="sport_event">
     <sport_event_properties lineups="true" venue="true" extended_player_stats="true" extended_team_stats="true" basic_play_by_play="true" basic_player_stats="true" basic_team_stats="true"/>
@@ -123,6 +121,13 @@ Note: There are occasions when the `sport_event` coverage can vary from the anti
     <sport_event_properties basic_play_by_play="false" basic_player_stats="false" basic_team_stats="false" extended_player_stats="false" extended_team_stats="false" deeper_play_by_play="false" deeper_team_stats="false" deeper_player_stats="false" lineups="false" goal_scorers="true" scores="live" assists="false"/>
 </coverage>
 ```
+
+Note: There are occasions when the `sport_event` coverage can vary from the anticipated `season` coverage. This node exists to highlight those cases and assist in handling any discrepancies.
+
+The variance can go either way, and the signals can appear to contradict each other:
+
+* **A match covers more than the season implies** — for example, `basic_player_stats="true"` on the `sport_event` while the competition's season coverage has it set to `false`.
+* **A match implies more than the season offers.** The `sport_event` may show `basic_player_stats="true"` while the Season Info `sport_event_properties` has `assists="false"`. In that case the season-level `assists="false"` is authoritative — assists are not guaranteed for the competition, and a player who did record an assist may still show `assists="0"` at match level. See [Why is goals\_scored the only statistic available in Season Leaders and Season Competitor Statistics for some competitions?](#why-is-goals_scored-the-only-statistic-available-in-season-leaders-and-season-competitor-statistics-for-some-competitions) for more on the `assists="false"` Season Info property.
 
 <br />
 
@@ -159,7 +164,7 @@ When a `sport_event` is not covered live, the `status` and `match_status` will r
 
 Sport events appear in the feed 10 minutes before the scheduled start time and are removed 10 minutes after the sport event ends. Live endpoints include: [Live Summaries](https://developer.sportradar.com/soccer/reference/soccer-extended-live-summaries), [Live Timelines](https://developer.sportradar.com/soccer/reference/soccer-extended-live-timelines), and [Live Timelines Delta](https://developer.sportradar.com/soccer/reference/soccer-extended-live-timelines-delta).
 
-*Learn more: the [Push Feeds](https://developer.sportradar.com/soccer/docs/soccer-ig-push) guide covers streaming live match data over a continuous connection.*
+*Learn more: the&#x20;*[Push Feeds](https://developer.sportradar.com/soccer/docs/soccer-ig-push)*&#x20;guide covers streaming live match data over a continuous connection.*
 
 <br />
 
@@ -196,8 +201,8 @@ Friendly competitions are handled uniquely, with coverage being set on a case-by
 
 ### Why does the coverage of a cup competition not match the data?
 
-For cup competitions, coverage levels may vary from the early rounds to later stages. Coverage properties are set at the competition level and reflect the coverage of the round
-... (example cut here; 3 KB in the source page)
+For cup competitions, coverage levels may vary from the early rounds to later stages. Coverage properties are set at the competition level and reflect the coverage o
+... (example cut here; 4 KB in the source page)
 ```xml Sample (Season Info)
 <sport_event_properties basic_play_by_play="false" basic_player_stats="false" basic_team_stats="false" extended_player_stats="false" extended_team_stats="false" deeper_play_by_play="false" deeper_team_stats="false" deeper_player_stats="false" lineups="false" goal_scorers="false" scores="live" assists="false"/>
 ```
@@ -298,7 +303,7 @@ These endpoints support pagination and return a select number of results by defa
 
 Yes. You can replay past matches as though they were live using our on-demand [Simulations](https://developer.sportradar.com/getting-started/docs/simulations) service.
 
-*Learn more: Simulations are also the best way to test a [Push Feeds](https://developer.sportradar.com/soccer/docs/soccer-ig-push) integration outside of live match windows.*
+*Learn more: Simulations are also the best way to test a&#x20;*[Push Feeds](https://developer.sportradar.com/soccer/docs/soccer-ig-push)*&#x20;integration outside of live match windows.*
 
 <br />
 
@@ -330,7 +335,7 @@ Here are the valid `sport_event_status` values and their definitions:
 * `closed` - The match results have been confirmed
 * `abandoned` - The match has been abandoned
 
-*Learn more: the [Live Match Updates](https://developer.sportradar.com/soccer/docs/soccer-ig-live-match-retrieval) guide walks through tracking match status through the event lifecycle.*
+*Learn more: the&#x20;*[Live Match Updates](https://developer.sportradar.com/soccer/docs/soccer-ig-live-match-retrieval)*&#x20;guide walks through tracking match status through the event lifecycle.*
 
 <br />
 
@@ -351,7 +356,7 @@ Here are the valid `match_status` values and their definitions:
 * `interrupted` - The match has been interrupted
 * `abandoned` - The match has been abandoned
 * `postponed` - The match has been postponed to a future date
-* `start_delayed` - The match
+* `sta
 ... (example cut here; 5 KB in the source page)
 ```xml Timeline Sample (xml)
 <event id="1721757571" type="match_started" time="2024-04-16T19:01:48+00:00"/>
@@ -639,153 +644,157 @@ Red and yellow cards are provided with three attributes:
 * `yellow_cards`
 * `yellow_red_cards`
 
-Yellow/red cards (`yellow_red_cards`) are added when a player receives a second yellow card, resulting in a red card. Red cards (`red_cards`) are only added when a player receives a red card.
+A yellow card is counted in `yellow_cards`. A player dismissed for two cautions in one match is counted once, in `yellow_red_cards`, and the first caution is not counted in `yellow_cards`. A straight red card is counted in `red_cards`. `cards_given` is the sum of `yellow_cards`, `yellow_red_cards` and `red_cards`, so each dismissal counts as one card. The same counting applies to match, period and season statistics.
 
-```xml Yellow/Red Card Sample - sr:player:1070898
+For example, a player with four yellow cards in a season who is then dismissed for two cautions shows `yellow_cards` 4, `yellow_red_cards` 1, `red_cards` 0 and `cards_given` 5.
+
+The new counting applies to matches played from December 3, 2026.
+
+```xml Yellow/Red Card Sample - sr:player:1848612
 <statistics>
     <totals>
         <competitors>
-            <competitor id="sr:competitor:4717" name="Belgium" abbreviation="BEL" qualifier="home">
-                <statistics ball_possession="46" cards_given="3" corner_kicks="9" fouls="8" free_kicks="12" goal_kicks="6" injuries="0" offsides="2" penalties_missed="1" red_cards="0" shots_blocked="4" shots_off_target="7" shots_on_target="6" shots_saved="3" shots_total="17" substitutions="4" throw_ins="15" yellow_cards="3" yellow_red_cards="0"/>
+            <competitor id="sr:competitor:2829" name="Real Madrid" abbreviation="RMA" qualifier="home">
+                <statistics ball_possession="77" cards_given="3" corner_kicks="13" fouls="9" free_kicks="11" goal_kicks="5" injuries="0" offsides="4" red_cards="0" shots_blocked="10" shots_off_target="8" shots_on_target="7" shots_saved="0" shots_total="25" substitutions="3" throw_ins="22" yellow_cards="2" yellow_red_cards="1"/>
                 <players>
-                    <player id="sr:player:70987" name="Casteels, Koen" starter="true">
+                    <player id="sr:player:70988" name="Courtois, Thibaut" starter="true">
                         <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
                     </player>
-                    <player id="sr:player:135666" name="Trossard, Leandro" starter="true">
-                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="1" shots_off_target="2" shots_on_target="2" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-                    </player>
-                    <player id="sr:player:329417" name="Castagne, Timothy" starter="true">
-                        <statistics assists="1" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="1" yellow_cards="0" yellow_red_cards="0"/>
-                    </player>
-                    <player id="sr:player:331737" name="Tielemans, Youri" starter="true">
-                        <statistics assists="0" corner_kicks="6" goals_scored="0" offsides="1" own_goals="0" penalties_missed="1" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="1" substituted_in="0" substituted_out="1" yellow_cards="0" yellow_red_cards="0"/>
-                    </player>
-                    <player id="sr:player:361696" name="Faes, Wout" starter="true">
-                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="1" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="1" yellow_red_cards="0"/>
-                    </player>
-                    <player id="sr:player:369430" name="Lukebakio, Dodi" starter="false">
-                        <statistics assists="0" corner_kicks="3" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="1" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-                    </player>
-                    <player id="sr:player:815708" name="Mangala, Orel" starter="true">
-                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="1" yellow_cards="1" yellow_red_cards="0"/>
-                    </player>
-                    <player id="sr:player:936428" name="Bornauw, Sebastiaan" starter="false">
+                    <player id="sr:player:142622" name="Rudiger, Antonio" starter="false">
                         <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
                     </player>
-                    <player id="sr:player:973773" name="Openda, Lois" starter="true">
-                        <statistics assists="0" corner_kicks="0" goals_by_head="1" goals_scored="1" offsides="1" own_goals="0" red_cards="0" shots_blocked="2" shots_off_target="1" shots_on_target="2" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
+                    <player id="sr:player:331209" name="Silva, Bernardo" starter="false">
+                        <statistics assists="0" corner_kicks="3" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="1" shots_on_target="0" substituted_in="1" substituted_out="0" yellow_cards="1" yellow_red_cards="0"/>
                     </player>
-                    <player id="sr:player:1059113" name="Ngonge, Cyril" starter="false">
+                    <player id="sr:player:759520" name="Dumfries, Denzel" starter="false">
                         <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
                     </player>
-                    <player id="sr:player:1120733" name="De Wolf, Ortwin" starter="false">
+                    <player id="sr:player:769505" name="Cucurella, Marc" starter="true">
+                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="1" shots_on_target="1" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
+                    </player>
+                    <player id="sr:player:796046" name="Mbappe, Kylian" starter="true">
+                        <statistics assists="0" corner_kicks="2" goals_scored="1" offsides="2" own_goals="0" red_cards="0" shots_blocked="1" shots_off_target="0" shots_on_target="4" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
+                    </player>
+                    <player id="sr:player:815912" name="Mendy, Ferland" starter="false">
                         <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
                     </player>
-                    <player id="sr:player:1297614" name="Doku, Jeremy" starter="true">
-                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="1" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-                    </player>
-                    <player id="sr:player:1479828" name="Vandevoordt, Maarten" starter="false">
+                    <player id="sr:player:918726" name="Militao, Eder" starter="false">
                         <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
                     </player>
-                    <player id="sr:player:1624310" name="De Cuyper, Maxime" starter="false">
-                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="1" shots_on_target="0" substituted_in="1" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-                    </player>
-                    <player id="sr:player:1624316" name="De Ketelaere, Charles" starter="true">
-                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="1" yellow_cards="1" yellow_red_cards="0"/>
-                    </player>
-                    <player id="sr:player:1646402" name="Theate, Arthur" starter="true">
-                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-                    </player>
-                    <player id="sr:player:1831190" name="Vranckx, Aster" starter="false">
-                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="1" shots_on_target="0" substituted_in="1" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-                    </player>
-                    <player id="sr:player:1939304" name="Engels, Arne" starter="false">
-                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="1" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-                    </player>
-                    <player id="sr:player:1985243" name="Debast, Zeno" starter="true">
-                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="1" shots_off_target="0" shots_on_target="1" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-                    </player>
-                    <player id="sr:player:1985261" name="Bakayoko, Johan" starter="false">
-                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-                    </player>
-                    <player id="sr:player:2346779" name="Fofana, Malick" starter="false">
-                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-                    </player>
-                    <player id="sr:player:2405115" name="Smets, Matte" starter="false">
-                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-                    </player>
-                </players>
-            </competitor>
-            <competitor id="sr:competitor:4481" name="France" abbreviation="FRA" qualifier="away">
-                <statistics ball_possession="54" cards_given="6" corner_kicks="4" fouls="12" free_kicks="10" goal_kicks="10" injuries="0" offsides="0" red_cards="0" shots_blocked="3" shots_off_target="4" shots_on_target="5" shots_saved="5" shots_total="12" substitutions="4" throw_ins="7" yellow_cards="5" yellow_red_cards="1"/>
-                <players>
-                    <player id="sr:player:96531" name="Areola, Alphonse" starter="false">
-                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-                    </player>
-                    <player id="sr:player:96538" name="Digne, Lucas" starter="true">
-                        <statistics assists="1" corner_kicks="3" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="1" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="1" yellow_red_cards="0"/>
-                    </player>
-                    <player id="sr:player:144864" name="Clauss, Jonathan" starter="false">
-                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-                    </player>
-                    <player id="sr:player:164055" name="Samba, Brice" starter="false">
-                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-                    </player>
-                    <player id="sr:player:191210" name="Maignan, Mike" starter="true">
-                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="1" yellow_red_cards="0"/>
-                    </player>
-                    <player id="sr:player:361350" name="Dembele, Ousmane" starter="true">
-                        <statistics assists="0" corner_kicks="1" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="1" shots_on_target="0" substituted_in="0" substituted_out="1" yellow_cards="0" yellow_red_cards="0"/>
-                    </player>
-                    <player id="sr:player:545970" name="Thuram, Marcus" starter="false">
-                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="1" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-                    </player>
-                    <player id="sr:player:769333" name="Nkunku, Christopher" starter="false">
-                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="1" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-                    </player>
-                    <player id="sr:player:772113" name="Hernandez, Theo" starter="false">
+                    <player id="sr:player:935122" name="Lunin, Andriy" starter="false">
                         <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
                     </player>
                     <player id="sr:player:936572" name="Konate, Ibrahima" starter="true">
                         <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="1" yellow_red_cards="0"/>
                     </player>
-                    <player id="sr:player:940560" name="Kounde, Jules" starter="true">
-                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="1" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
+                    <player id="sr:player:937374" name="Diaz, Brahim" starter="true">
+                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="1" yellow_cards="0" yellow_red_cards="0"/>
                     </player>
-                    <player id="sr:player:1054707" name="Guendouzi, Matteo" starter="true">
-                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="1" substituted_in="0" substituted_out="1" yellow_cards="0" yellow_red_cards="0"/>
+                    <player id="sr:player:962433" name="Valverde, Federico" starter="true">
+                        <statistics assists="0" corner_kicks="1" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="2" shots_off_target="1" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
                     </player>
                     <player id="sr:player:1070898" name="Tchouameni, Aurelien" starter="true">
-                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="1" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="1" yellow_red_cards="1"/>
+                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="1" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="1" yellow_cards="0" yellow_red_cards="0"/>
                     </player>
-                    <player id="sr:player:1103411" name="Kolo Muani, Randal" starter="true">
-                        <statistics assists="0" corner_kicks="0" goals_by_head="1" goals_by_penalty="1" goals_scored="2" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="2" substituted_in="0" substituted_out="1" yellow_cards="0" yellow_red_cards="0"/>
-                    </player>
-                    <player id="sr:player:1402953" name="Fofana, Wesley" starter="false">
-                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
-                    </player>
-                    <player id="sr:player:1513599" name="Saliba, William" starter="true">
-                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="1" yellow_red_cards="0"/>
-                    </player>
-                    <player id="sr:player:1567396" name="Fofana, Youssouf" starter="false">
-                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="1" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
+                    <player id="sr:player:1110445" name="Vinicius Junior" starter="true">
+                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="2" own_goals="0" red_cards="0" shots_blocked="3" shots_off_target="0" shots_on_target="1" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
                     </player>
                     <player id="sr:player:1692931" name="Camavinga, Eduardo" starter="false">
+                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
+                    </player>
+                    <player id="sr:player:1848612" name="Bellingham, Jude" starter="true">
+                        <statistics assists="1" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="2" shots_off_target="2" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="1"/>
+                    </player>
+                    <player id="sr:player:2159140" name="Guler, Arda" starter="true">
+                        <statistics assists="0" corner_kicks="4" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="1" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="1" yellow_cards="0" yellow_red_cards="0"/>
+                    </player>
+                    <player id="sr:player:2230174" name="Carreras, Alvaro" starter="false">
+                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
+                    </player>
+                    <player id="sr:player:2354391" name="Huijsen, Dean" starter="true">
+                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
+                    </player>
+                    <player id="sr:player:2439597" name="Mestre, Sergio" starter="false">
+                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
+                    </player>
+                    <player id="sr:player:2766565" name="Espi, Carlos" starter="false">
+                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="3" shots_on_target="1" substituted_in="1" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
+                    </player>
+                    <player id="sr:player:2945301" name="Pitarch Pinar, Thiago" starter="false">
+                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
+                    </player>
+                    <player id="sr:player:2962951" name="Diomande, Yan" starter="false">
+                        <statistics assists="0" corner_kicks="3" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="1" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
+                    </player>
+                </players>
+            </competitor>
+            <competitor id="sr:competitor:2885" name="Deportivo Alaves" abbreviation="ALA" qualifier="away">
+                <statistics ball_possession="23" cards_given="3" corner_kicks="1" fouls="11" free_kicks="8" goal_kicks="14" injuries="2" offsides="1" red_cards="0" shots_blocked="1" shots_off_target="1" shots_on_target="2" shots_saved="6" shots_total="4" substitutions="5" throw_ins="16" yellow_cards="3" yellow_red_cards="0"/>
+                <players>
+                    <player id="sr:player:138383" name="Suarez, Denis" starter="true">
+                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="1" yellow_cards="0" yellow_red_cards="0"/>
+                    </player>
+                    <player id="sr:player:175753" name="Diaz, Mariano" starter="true">
+                        <statistics assists="1" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="1" yellow_cards="0" yellow_red_cards="0"/>
+                    </player>
+                    <player id="sr:player:235648" name="Otto, Jonny" starter="true">
+                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="1" yellow_red_cards="0"/>
+                    </player>
+                    <player id="sr:player:355064" name="Alena, Carles" starter="false">
+                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
+                    </player>
+                    <player id="sr:player:369004" name="Sivera, Antonio" starter="true">
+                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="1" yellow_red_cards="0"/>
+                    </player>
+                    <player id="sr:player:547244" name="Martinez, Toni" starter="true">
+                        <statistics assists="0" corner_kicks="0" goals_scored="1" offsides="0" own_goals="0" red_cards="0" shots_blocked="1" shots_off_target="0" shots_on_target="1" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
+                    </player>
+                    <player id="sr:player:584066" name="Boye, Lucas" starter="false">
+                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
+                    </player>
+                    <player id="sr:player:1047499" name="Blanco, Antonio" starter="true">
+                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
+                    </player>
+                    <player id="sr:player:1264250" name="Guevara, Ander" starter="false">
                         <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="1" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
                     </player>
-                    <player id="sr:player:1693879" name="Kone, Manu" starter="true">
-                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="2" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
+                    <player id="sr:player:1268506" name="Tenaglia, Facundo" starter="true">
+                        <statistics assists="0" corner_kicks="1" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
                     </player>
-                    <player id="sr:player:1717779" name="Olise, Michael" starter="false">
+                    <player id="sr:player:1634226" name="Rodriguez, Miguel" starter="false">
                         <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
                     </player>
-                    <player id="sr:player:1948356" name="Barcola, Bradley" starter="true">
-                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="1" shots_on_target="2" substituted_in="0" substituted_out="1" yellow_cards="0" yellow_red_cards="0"/>
-                    </player>
-                    <player id="sr:player:1983573" name="Bade, Loic" starter="false">
+                    <player id="sr:player:1638342" name="Koski, Ville" starter="true">
                         <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
                     </player>
-                    <player id="sr:player:2256607" name="Zaire-Emery, Warren" starter="false">
+                    <player id="sr:player:1643484" name="Rodriguez, Adrian" starter="false">
+                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
+                    </player>
+                    <player id="sr:player:2112612" name="Ibáñez, Pablo" starter="true">
+                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="1" shots_on_target="0" substituted_in="0" substituted_out="1" yellow_cards="0" yellow_red_cards="0"/>
+                    </player>
+                    <player id="sr:player:2148804" name="Valentini, Nicolas" starter="false">
+                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="1" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
+                    </player>
+                    <player id="sr:player:2355035" name="Enriquez, Youssef" starter="false">
+                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="1" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
+                    </player>
+                    <player id="sr:player:2418127" name="Rebbach, Abde" starter="true">
+                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="1" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="1" yellow_cards="0" yellow_red_cards="0"/>
+                    </player>
+                    <player id="sr:player:2662879" name="Diallo, Selu" starter="false">
+                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="1" substituted_out="0" yellow_cards="1" yellow_red_cards="0"/>
+                    </player>
+                    <player id="sr:player:2696450" name="Montero, Ruben" starter="false">
+                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
+                    </player>
+                    <player id="sr:player:2733402" name="Hidalgo, Angel" starter="true">
+                        <statistics assists="0" corner_kicks="0" goals_scored="1" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="1" substituted_in="0" substituted_out="1" yellow_cards="0" yellow_red_cards="0"/>
+                    </player>
+                    <player id="sr:player:2757635" name="Manas, Aitor" starter="false">
+                        <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="1" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
+                    </player>
+                    <player id="sr:player:3111472" name="Ibarzabal, Xanet Olaiz" starter="false">
                         <statistics assists="0" corner_kicks="0" goals_scored="0" offsides="0" own_goals="0" red_cards="0" shots_blocked="0" shots_off_target="0" shots_on_target="0" substituted_in="0" substituted_out="0" yellow_cards="0" yellow_red_cards="0"/>
                     </player>
                 </players>
@@ -1336,6 +1345,6 @@ Changes to score, match status, or schedule in last 24 hours cause a match to di
 
   ### More questions?
 
-  Reach out to **[mediasupport@sportradar.com](mailto:mediasupport@sportradar.com)** for further assistance.
+  Reach out to [mediasupport@sportradar.com](mailto:mediasupport@sportradar.com) for further assistance.
 
 <br /><br />

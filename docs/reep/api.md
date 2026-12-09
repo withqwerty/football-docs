@@ -103,7 +103,7 @@ limit.
 `GET /api/v1/search` answers 410 `not_published` on release `2026-11-23.1`: the
 release has no search index. The specification says: "To find a name, join
 `provider_aliases` or `overlay_aliases` (and `entities.canonical_name`) in the
-download." See "No provider ID: search by name" on the download page. Up to the
+download." The "Search by name" section of reep.football/data/ says the same. Up to the
 specification fetched on 2026-11-16, `search` took `q`, `type`, `sort` and
 `limit`.
 

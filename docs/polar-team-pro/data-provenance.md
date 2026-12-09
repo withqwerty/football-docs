@@ -16,7 +16,7 @@ The data comes from Polar's own team system. A team's players wear Polar Team Pr
 sensors, and the Polar Team Pro system stores the sessions. The API returns that
 team's own data to a client that the team coach has authorised.
 
-Sources, checked 2026-11-30:
+Sources, checked 2026-12-09:
 
 - The developers page (https://www.polar.com/en/developers): "Team Pro API provides
   data from Polar team Pro System."

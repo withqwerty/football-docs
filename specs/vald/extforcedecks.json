@@ -423,7 +423,7 @@
         "tags": [
           "Team"
         ],
-        "description": "Endpoints greyed out with a strikethrough are marked as 'Deprecated' and\n        will be phased out over time, though they remain functional. Please refer to the \n        <a href='https://support.vald.com/hc/en-au/articles/38086939480729-A-guide-to-using-the-External-ForceDecks-API#h_01J8HACNZ2HQ543JVHCMA2NMBR'>\n        External ForceDecks API Guide</a> for details on the correct endpoints to use moving forward. We will provide \n        plenty of notice when we plan to phase out the deprecated endpoints.<br><br>Please use External Tenants API.",
+        "description": "Endpoints greyed out with a strikethrough are marked as 'Deprecated' and\n        will be phased out over time, though they remain functional. Please refer to the\n        <a href='https://support.vald.com/hc/en-au/articles/38086939480729-A-guide-to-using-the-External-ForceDecks-API#h_01J8HACNZ2HQ543JVHCMA2NMBR'>\n        External ForceDecks API Guide</a> for details on the correct endpoints to use moving forward. We will provide\n        plenty of notice when we plan to phase out the deprecated endpoints.<br><br>Please use External Tenants API.",
         "operationId": "Team_RetrieveTeams",
         "responses": {
           "401": {
@@ -530,7 +530,7 @@
         "tags": [
           "Team"
         ],
-        "description": "Endpoints greyed out with a strikethrough are marked as 'Deprecated' and\n        will be phased out over time, though they remain functional. Please refer to the \n        <a href='https://support.vald.com/hc/en-au/articles/38086939480729-A-guide-to-using-the-External-ForceDecks-API#h_01J8HACNZ2HQ543JVHCMA2NMBR'>\n        External ForceDecks API Guide</a> for details on the correct endpoints to use moving forward. We will provide \n        plenty of notice when we plan to phase out the deprecated endpoints.<br><br>Please use External Profiles API.",
+        "description": "Endpoints greyed out with a strikethrough are marked as 'Deprecated' and\n        will be phased out over time, though they remain functional. Please refer to the\n        <a href='https://support.vald.com/hc/en-au/articles/38086939480729-A-guide-to-using-the-External-ForceDecks-API#h_01J8HACNZ2HQ543JVHCMA2NMBR'>\n        External ForceDecks API Guide</a> for details on the correct endpoints to use moving forward. We will provide\n        plenty of notice when we plan to phase out the deprecated endpoints.<br><br>Please use External Profiles API.",
         "operationId": "Team_Athletes",
         "parameters": [
           {
@@ -656,7 +656,7 @@
         "tags": [
           "Team"
         ],
-        "description": "Endpoints greyed out with a strikethrough are marked as 'Deprecated' and\n        will be phased out over time, though they remain functional. Please refer to the \n        <a href='https://support.vald.com/hc/en-au/articles/38086939480729-A-guide-to-using-the-External-ForceDecks-API#h_01J8HACNZ2HQ543JVHCMA2NMBR'>\n        External ForceDecks API Guide</a> for details on the correct endpoints to use moving forward. We will provide \n        plenty of notice when we plan to phase out the deprecated endpoints.<br><br>Please use External Profiles API.",
+        "description": "Endpoints greyed out with a strikethrough are marked as 'Deprecated' and\n        will be phased out over time, though they remain functional. Please refer to the\n        <a href='https://support.vald.com/hc/en-au/articles/38086939480729-A-guide-to-using-the-External-ForceDecks-API#h_01J8HACNZ2HQ543JVHCMA2NMBR'>\n        External ForceDecks API Guide</a> for details on the correct endpoints to use moving forward. We will provide\n        plenty of notice when we plan to phase out the deprecated endpoints.<br><br>Please use External Profiles API.",
         "operationId": "Team_SoftDeletedAthletes",
         "parameters": [
           {
@@ -782,7 +782,7 @@
         "tags": [
           "Team"
         ],
-        "description": "Endpoints greyed out with a strikethrough are marked as 'Deprecated' and\n        will be phased out over time, though they remain functional. Please refer to the \n        <a href='https://support.vald.com/hc/en-au/articles/38086939480729-A-guide-to-using-the-External-ForceDecks-API#h_01J8HACNZ2HQ543JVHCMA2NMBR'>\n        External ForceDecks API Guide</a> for details on the correct endpoints to use moving forward. We will provide \n        plenty of notice when we plan to phase out the deprecated endpoints.<br><br>Please use External Profiles API.",
+        "description": "Endpoints greyed out with a strikethrough are marked as 'Deprecated' and\n        will be phased out over time, though they remain functional. Please refer to the\n        <a href='https://support.vald.com/hc/en-au/articles/38086939480729-A-guide-to-using-the-External-ForceDecks-API#h_01J8HACNZ2HQ543JVHCMA2NMBR'>\n        External ForceDecks API Guide</a> for details on the correct endpoints to use moving forward. We will provide\n        plenty of notice when we plan to phase out the deprecated endpoints.<br><br>Please use External Profiles API.",
         "operationId": "Team_DeletedAthletes",
         "parameters": [
           {
@@ -908,7 +908,7 @@
         "tags": [
           "Team"
         ],
-        "description": "Endpoints greyed out with a strikethrough are marked as 'Deprecated' and\n        will be phased out over time, though they remain functional. Please refer to the \n        <a href='https://support.vald.com/hc/en-au/articles/38086939480729-A-guide-to-using-the-External-ForceDecks-API#h_01J8HACNZ2HQ543JVHCMA2NMBR'>\n        External ForceDecks API Guide</a> for details on the correct endpoints to use moving forward. We will provide \n        plenty of notice when we plan to phase out the deprecated endpoints.<br><br>Please use /tests.",
+        "description": "Endpoints greyed out with a strikethrough are marked as 'Deprecated' and\n        will be phased out over time, though they remain functional. Please refer to the\n        <a href='https://support.vald.com/hc/en-au/articles/38086939480729-A-guide-to-using-the-External-ForceDecks-API#h_01J8HACNZ2HQ543JVHCMA2NMBR'>\n        External ForceDecks API Guide</a> for details on the correct endpoints to use moving forward. We will provide\n        plenty of notice when we plan to phase out the deprecated endpoints.<br><br>Please use /tests.",
         "operationId": "Team_TestsForAthlete",
         "parameters": [
           {
@@ -1051,7 +1051,7 @@
         "tags": [
           "Team"
         ],
-        "description": "Endpoints greyed out with a strikethrough are marked as 'Deprecated' and\n        will be phased out over time, though they remain functional. Please refer to the \n        <a href='https://support.vald.com/hc/en-au/articles/38086939480729-A-guide-to-using-the-External-ForceDecks-API#h_01J8HACNZ2HQ543JVHCMA2NMBR'>\n        External ForceDecks API Guide</a> for details on the correct endpoints to use moving forward. We will provide \n        plenty of notice when we plan to phase out the deprecated endpoints.<br><br>Please use /tests.",
+        "description": "Endpoints greyed out with a strikethrough are marked as 'Deprecated' and\n        will be phased out over time, though they remain functional. Please refer to the\n        <a href='https://support.vald.com/hc/en-au/articles/38086939480729-A-guide-to-using-the-External-ForceDecks-API#h_01J8HACNZ2HQ543JVHCMA2NMBR'>\n        External ForceDecks API Guide</a> for details on the correct endpoints to use moving forward. We will provide\n        plenty of notice when we plan to phase out the deprecated endpoints.<br><br>Please use /tests.",
         "operationId": "Team_DeletedTestsForAthlete",
         "parameters": [
           {
@@ -1186,7 +1186,7 @@
         "tags": [
           "Team"
         ],
-        "description": "Endpoints greyed out with a strikethrough are marked as 'Deprecated' and\n        will be phased out over time, though they remain functional. Please refer to the \n        <a href='https://support.vald.com/hc/en-au/articles/38086939480729-A-guide-to-using-the-External-ForceDecks-API#h_01J8HACNZ2HQ543JVHCMA2NMBR'>\n        External ForceDecks API Guide</a> for details on the correct endpoints to use moving forward. We will provide \n        plenty of notice when we plan to phase out the deprecated endpoints.<br><br>Please use /tests.",
+        "description": "Endpoints greyed out with a strikethrough are marked as 'Deprecated' and\n        will be phased out over time, though they remain functional. Please refer to the\n        <a href='https://support.vald.com/hc/en-au/articles/38086939480729-A-guide-to-using-the-External-ForceDecks-API#h_01J8HACNZ2HQ543JVHCMA2NMBR'>\n        External ForceDecks API Guide</a> for details on the correct endpoints to use moving forward. We will provide\n        plenty of notice when we plan to phase out the deprecated endpoints.<br><br>Please use /tests.",
         "operationId": "Team_TestsForTeam",
         "parameters": [
           {
@@ -1320,7 +1320,7 @@
         "tags": [
           "Team"
         ],
-        "description": "Endpoints greyed out with a strikethrough are marked as 'Deprecated' and\n        will be phased out over time, though they remain functional. Please refer to the \n        <a href='https://support.vald.com/hc/en-au/articles/38086939480729-A-guide-to-using-the-External-ForceDecks-API#h_01J8HACNZ2HQ543JVHCMA2NMBR'>\n        External ForceDecks API Guide</a> for details on the correct endpoints to use moving forward. We will provide \n        plenty of notice when we plan to phase out the deprecated endpoints.<br><br>Please use /tests.",
+        "description": "Endpoints greyed out with a strikethrough are marked as 'Deprecated' and\n        will be phased out over time, though they remain functional. Please refer to the\n        <a href='https://support.vald.com/hc/en-au/articles/38086939480729-A-guide-to-using-the-External-ForceDecks-API#h_01J8HACNZ2HQ543JVHCMA2NMBR'>\n        External ForceDecks API Guide</a> for details on the correct endpoints to use moving forward. We will provide\n        plenty of notice when we plan to phase out the deprecated endpoints.<br><br>Please use /tests.",
         "operationId": "Team_TestsForTeamByDate",
         "parameters": [
           {
@@ -1463,7 +1463,7 @@
         "tags": [
           "Team"
         ],
-        "description": "Endpoints greyed out with a strikethrough are marked as 'Deprecated' and\n        will be phased out over time, though they remain functional. Please refer to the \n        <a href='https://support.vald.com/hc/en-au/articles/38086939480729-A-guide-to-using-the-External-ForceDecks-API#h_01J8HACNZ2HQ543JVHCMA2NMBR'>\n        External ForceDecks API Guide</a> for details on the correct endpoints to use moving forward. We will provide \n        plenty of notice when we plan to phase out the deprecated endpoints.<br><br>Please use /tests.",
+        "description": "Endpoints greyed out with a strikethrough are marked as 'Deprecated' and\n        will be phased out over time, though they remain functional. Please refer to the\n        <a href='https://support.vald.com/hc/en-au/articles/38086939480729-A-guide-to-using-the-External-ForceDecks-API#h_01J8HACNZ2HQ543JVHCMA2NMBR'>\n        External ForceDecks API Guide</a> for details on the correct endpoints to use moving forward. We will provide\n        plenty of notice when we plan to phase out the deprecated endpoints.<br><br>Please use /tests.",
         "operationId": "Team_SummaryTestsForTeam",
         "parameters": [
           {
@@ -1599,7 +1599,7 @@
         "tags": [
           "Team"
         ],
-        "description": "Endpoints greyed out with a strikethrough are marked as 'Deprecated' and\n        will be phased out over time, though they remain functional. Please refer to the \n        <a href='https://support.vald.com/hc/en-au/articles/38086939480729-A-guide-to-using-the-External-ForceDecks-API#h_01J8HACNZ2HQ543JVHCMA2NMBR'>\n        External ForceDecks API Guide</a> for details on the correct endpoints to use moving forward. We will provide \n        plenty of notice when we plan to phase out the deprecated endpoints.<br><br>Please use /tests.",
+        "description": "Endpoints greyed out with a strikethrough are marked as 'Deprecated' and\n        will be phased out over time, though they remain functional. Please refer to the\n        <a href='https://support.vald.com/hc/en-au/articles/38086939480729-A-guide-to-using-the-External-ForceDecks-API#h_01J8HACNZ2HQ543JVHCMA2NMBR'>\n        External ForceDecks API Guide</a> for details on the correct endpoints to use moving forward. We will provide\n        plenty of notice when we plan to phase out the deprecated endpoints.<br><br>Please use /tests.",
         "operationId": "Team_TestTypeSummaryForTeamByAthlete",
         "parameters": [
           {
@@ -1735,7 +1735,7 @@
         "tags": [
           "Team"
         ],
-        "description": "Endpoints greyed out with a strikethrough are marked as 'Deprecated' and\n        will be phased out over time, though they remain functional. Please refer to the \n        <a href='https://support.vald.com/hc/en-au/articles/38086939480729-A-guide-to-using-the-External-ForceDecks-API#h_01J8HACNZ2HQ543JVHCMA2NMBR'>\n        External ForceDecks API Guide</a> for details on the correct endpoints to use moving forward. We will provide \n        plenty of notice when we plan to phase out the deprecated endpoints.<br><br>Please use /tests.",
+        "description": "Endpoints greyed out with a strikethrough are marked as 'Deprecated' and\n        will be phased out over time, though they remain functional. Please refer to the\n        <a href='https://support.vald.com/hc/en-au/articles/38086939480729-A-guide-to-using-the-External-ForceDecks-API#h_01J8HACNZ2HQ543JVHCMA2NMBR'>\n        External ForceDecks API Guide</a> for details on the correct endpoints to use moving forward. We will provide\n        plenty of notice when we plan to phase out the deprecated endpoints.<br><br>Please use /tests.",
         "operationId": "Team_DeletedTestsForTeam",
         "parameters": [
           {
@@ -1861,7 +1861,7 @@
         "tags": [
           "Team"
         ],
-        "description": "Endpoints greyed out with a strikethrough are marked as 'Deprecated' and\n        will be phased out over time, though they remain functional. Please refer to the \n        <a href='https://support.vald.com/hc/en-au/articles/38086939480729-A-guide-to-using-the-External-ForceDecks-API#h_01J8HACNZ2HQ543JVHCMA2NMBR'>\n        External ForceDecks API Guide</a> for details on the correct endpoints to use moving forward. We will provide \n        plenty of notice when we plan to phase out the deprecated endpoints.<br><br>Please use /tests.",
+        "description": "Endpoints greyed out with a strikethrough are marked as 'Deprecated' and\n        will be phased out over time, though they remain functional. Please refer to the\n        <a href='https://support.vald.com/hc/en-au/articles/38086939480729-A-guide-to-using-the-External-ForceDecks-API#h_01J8HACNZ2HQ543JVHCMA2NMBR'>\n        External ForceDecks API Guide</a> for details on the correct endpoints to use moving forward. We will provide\n        plenty of notice when we plan to phase out the deprecated endpoints.<br><br>Please use /tests.",
         "operationId": "Team_DetailedTestsForTeam",
         "parameters": [
           {
@@ -2374,7 +2374,7 @@
         "tags": [
           "Team"
         ],
-        "description": "Endpoints greyed out with a strikethrough are marked as 'Deprecated' and\n        will be phased out over time, though they remain functional. Please refer to the \n        <a href='https://support.vald.com/hc/en-au/articles/38086939480729-A-guide-to-using-the-External-ForceDecks-API#h_01J8HACNZ2HQ543JVHCMA2NMBR'>\n        External ForceDecks API Guide</a> for details on the correct endpoints to use moving forward. We will provide \n        plenty of notice when we plan to phase out the deprecated endpoints.<br><br>Please use /v2019q3/teams/{teamId}/tests/{testId}/recording.",
+        "description": "Endpoints greyed out with a strikethrough are marked as 'Deprecated' and\n        will be phased out over time, though they remain functional. Please refer to the\n        <a href='https://support.vald.com/hc/en-au/articles/38086939480729-A-guide-to-using-the-External-ForceDecks-API#h_01J8HACNZ2HQ543JVHCMA2NMBR'>\n        External ForceDecks API Guide</a> for details on the correct endpoints to use moving forward. We will provide\n        plenty of notice when we plan to phase out the deprecated endpoints.<br><br>Please use /v2019q3/teams/{teamId}/tests/{testId}/recording.",
         "operationId": "Team_GetRecording",
         "parameters": [
           {
@@ -2505,7 +2505,7 @@
         "tags": [
           "Team"
         ],
-        "description": "Endpoints greyed out with a strikethrough are marked as 'Deprecated' and\n        will be phased out over time, though they remain functional. Please refer to the \n        <a href='https://support.vald.com/hc/en-au/articles/38086939480729-A-guide-to-using-the-External-ForceDecks-API#h_01J8HACNZ2HQ543JVHCMA2NMBR'>\n        External ForceDecks API Guide</a> for details on the correct endpoints to use moving forward. We will provide \n        plenty of notice when we plan to phase out the deprecated endpoints.<br><br>Please use /v2019q3/teams/{teamId}/tests/{testId}/recording/file.",
+        "description": "Endpoints greyed out with a strikethrough are marked as 'Deprecated' and\n        will be phased out over time, though they remain functional. Please refer to the\n        <a href='https://support.vald.com/hc/en-au/articles/38086939480729-A-guide-to-using-the-External-ForceDecks-API#h_01J8HACNZ2HQ543JVHCMA2NMBR'>\n        External ForceDecks API Guide</a> for details on the correct endpoints to use moving forward. We will provide\n        plenty of notice when we plan to phase out the deprecated endpoints.<br><br>Please use /v2019q3/teams/{teamId}/tests/{testId}/recording/file.",
         "operationId": "Team_GetRecordingFile",
         "parameters": [
           {
@@ -2768,12 +2768,12 @@
           },
           "id": {
             "type": "string",
-            "description": "Unique athlete Id. For teams merged with Vald Hub this is the original ForceDecks Athlete Id\r\nin ForceDecks prior to the merge.",
+            "description": "Unique athlete Id. For teams merged with Vald Hub this is the original ForceDecks Athlete Id\nin ForceDecks prior to the merge.",
             "format": "uuid"
           },
           "hubId": {
             "type": "string",
-            "description": "Unique profile (athlete) Id in Vald Hub for merged teams. The Id is not present for ForceDecks-\r\nonly teams. This is also the Id reported as Athlete ID within ForceDecks client applications\r\nfor a merged team.",
+            "description": "Unique profile (athlete) Id in Vald Hub for merged teams. The Id is not present for ForceDecks-\nonly teams. This is also the Id reported as Athlete ID within ForceDecks client applications\nfor a merged team.",
             "format": "uuid",
             "nullable": true
           },
@@ -2850,7 +2850,7 @@
           "EastUnitedStates"
         ],
         "type": "string",
-        "description": "An enumeration of the available data centres in the VALD Performance infrastructure. No region\r\nimplies default region for the application server."
+        "description": "An enumeration of the available data centres in the VALD Performance infrastructure. No region\nimplies default region for the application server."
       },
       "DeletedAthleteDTO": {
         "type": "object",
@@ -2861,12 +2861,12 @@
           },
           "id": {
             "type": "string",
-            "description": "Unique athlete Id. For teams merged with Vald Hub this is the original ForceDecks Athlete Id\r\nin ForceDecks prior to the merge.",
+            "description": "Unique athlete Id. For teams merged with Vald Hub this is the original ForceDecks Athlete Id\nin ForceDecks prior to the merge.",
             "format": "uuid"
           },
           "hubId": {
             "type": "string",
-            "description": "Unique profile (athlete) Id in Vald Hub for merged teams. The Id is not present for ForceDecks-\r\nonly teams. This is also the Id reported as Athlete ID within ForceDecks client applications\r\nfor a merged team.",
+            "description": "Unique profile (athlete) Id in Vald Hub for merged teams. The Id is not present for ForceDecks-\nonly teams. This is also the Id reported as Athlete ID within ForceDecks client applications\nfor a merged team.",
             "format": "uuid",
             "nullable": true
           },
@@ -2894,12 +2894,12 @@
           },
           "athleteId": {
             "type": "string",
-            "description": "Unique athlete Id. For teams merged with Vald Hub this is the original ForceDecks Athlete Id\r\nin ForceDecks prior to the merge.",
+            "description": "Unique athlete Id. For teams merged with Vald Hub this is the original ForceDecks Athlete Id\nin ForceDecks prior to the merge.",
             "format": "uuid"
           },
           "hubAthleteId": {
             "type": "string",
-            "description": "Unique profile (athlete) Id in Vald Hub for merged teams. The Id is not present for ForceDecks-\r\nonly teams. This is also the Id reported as Athlete ID within ForceDecks client applications\r\nfor a merged team.",
+            "description": "Unique profile (athlete) Id in Vald Hub for merged teams. The Id is not present for ForceDecks-\nonly teams. This is also the Id reported as Athlete ID within ForceDecks client applications\nfor a merged team.",
             "format": "uuid",
             "nullable": true
           },
@@ -2923,12 +2923,12 @@
           },
           "athleteId": {
             "type": "string",
-            "description": "Unique athlete Id. For teams merged with Vald Hub this is the original ForceDecks Athlete Id\r\nin ForceDecks prior to the merge.",
+            "description": "Unique athlete Id. For teams merged with Vald Hub this is the original ForceDecks Athlete Id\nin ForceDecks prior to the merge.",
             "format": "uuid"
           },
           "hubAthleteId": {
             "type": "string",
-            "description": "Unique profile (athlete) Id in Vald Hub for merged teams. The Id is not present for ForceDecks-\r\nonly teams. This is also the Id reported as Athlete ID within ForceDecks client applications\r\nfor a merged team.",
+            "description": "Unique profile (athlete) Id in Vald Hub for merged teams. The Id is not present for ForceDecks-\nonly teams. This is also the Id reported as Athlete ID within ForceDecks client applications\nfor a merged team.",
             "format": "uuid",
             "nullable": true
           },
@@ -3151,12 +3151,12 @@
           },
           "athleteId": {
             "type": "string",
-            "description": "Unique athlete Id. For teams merged with Vald Hub this is the original ForceDecks Athlete Id\r\nin ForceDecks prior to the merge.",
+            "description": "Unique athlete Id. For teams merged with Vald Hub this is the original ForceDecks Athlete Id\nin ForceDecks prior to the merge.",
             "format": "uuid"
           },
           "hubAthleteId": {
             "type": "string",
-            "description": "Unique profile (athlete) Id in Vald Hub for merged teams. The Id is not present for ForceDecks-\r\nonly teams. This is also the Id reported as Athlete ID within ForceDecks client applications\r\nfor a merged team.",
+            "description": "Unique profile (athlete) Id in Vald Hub for merged teams. The Id is not present for ForceDecks-\nonly teams. This is also the Id reported as Athlete ID within ForceDecks client applications\nfor a merged team.",
             "format": "uuid",
             "nullable": true
           },
@@ -3277,7 +3277,7 @@
           }
         },
         "additionalProperties": false,
-        "description": "Results master Spreadsheet is available from:\r\nhttps://vald.sharepoint.com/:x:/s/engineering/EUqJ4RDt_AJEhdiKmoRUKwYBINhX4OmUpYErjWFdr6UBDg?e=co0QK2."
+        "description": "Results master Spreadsheet is available from:\nhttps://vald.sharepoint.com/:x:/s/engineering/EUqJ4RDt_AJEhdiKmoRUKwYBINhX4OmUpYErjWFdr6UBDg?e=co0QK2."
       },
       "ResultGroup": {
         "enum": [
@@ -3305,7 +3305,7 @@
           "Asym"
         ],
         "type": "string",
-        "description": "Result type/limb - individual trial result sub-category within a single result, typically \"limb\"\r\nbut really just a sub-type as also covers asymmetry and combined force and could be expanded"
+        "description": "Result type/limb - individual trial result sub-category within a single result, typically \"limb\"\nbut really just a sub-type as also covers asymmetry and combined force and could be expanded"
       },
       "SummaryTestDTO": {
         "type": "object",
@@ -3320,12 +3320,12 @@
           },
           "athleteId": {
             "type": "string",
-            "description": "Unique athlete Id. For teams merged with Vald Hub this is the original ForceDecks Athlete Id\r\nin ForceDecks prior to the merge.",
+            "description": "Unique athlete Id. For teams merged with Vald Hub this is the original ForceDecks Athlete Id\nin ForceDecks prior to the merge.",
             "format": "uuid"
           },
           "hubAthleteId": {
             "type": "string",
-            "description": "Unique profile (athlete) Id in Vald Hub for merged teams. The Id is not present for ForceDecks-\r\nonly teams. This is also the Id reported as Athlete ID within ForceDecks client applications\r\nfor a merged team.",
+            "description": "Unique profile (athlete) Id in Vald Hub for merged teams. The Id is not present for ForceDecks-\nonly teams. This is also the Id reported as Athlete ID within ForceDecks client applications\nfor a merged team.",
             "format": "uuid",
             "nullable": true
           },
@@ -3440,12 +3440,12 @@
           },
           "athleteId": {
             "type": "string",
-            "description": "Unique athlete Id. For teams merged with Vald Hub this is the original ForceDecks Athlete Id\r\nin ForceDecks prior to the merge.",
+            "description": "Unique athlete Id. For teams merged with Vald Hub this is the original ForceDecks Athlete Id\nin ForceDecks prior to the merge.",
             "format": "uuid"
           },
           "hubAthleteId": {
             "type": "string",
-            "description": "Unique profile (athlete) Id in Vald Hub for merged teams. The Id is not present for ForceDecks-\r\nonly teams. This is also the Id reported as Athlete ID within ForceDecks client applications\r\nfor a merged team.",
+            "description": "Unique profile (athlete) Id in Vald Hub for merged teams. The Id is not present for ForceDecks-\nonly teams. This is also the Id reported as Athlete ID within ForceDecks client applications\nfor a merged team.",
             "format": "uuid",
             "nullable": true
           },
@@ -3678,12 +3678,12 @@
           },
           "athleteId": {
             "type": "string",
-            "description": "Unique athlete Id. For teams merged with Vald Hub this is the original ForceDecks Athlete Id\r\nin ForceDecks prior to the merge.",
+            "description": "Unique athlete Id. For teams merged with Vald Hub this is the original ForceDecks Athlete Id\nin ForceDecks prior to the merge.",
             "format": "uuid"
           },
           "hubAthleteId": {
             "type": "string",
-            "description": "Unique profile (athlete) Id in Vald Hub for merged teams. The Id is not present for ForceDecks-\r\nonly teams. This is also the Id reported as Athlete ID within ForceDecks client applications\r\nfor a merged team.",
+            "description": "Unique profile (athlete) Id in Vald Hub for merged teams. The Id is not present for ForceDecks-\nonly teams. This is also the Id reported as Athlete ID within ForceDecks client applications\nfor a merged team.",
             "format": "uuid",
             "nullable": true
           },
@@ -3715,12 +3715,12 @@
           },
           "athleteId": {
             "type": "string",
-            "description": "Unique athlete Id. For teams merged with Vald Hub this is the original ForceDecks Athlete Id\r\nin ForceDecks prior to the merge.",
+            "description": "Unique athlete Id. For teams merged with Vald Hub this is the original ForceDecks Athlete Id\nin ForceDecks prior to the merge.",
             "format": "uuid"
           },
           "hubAthleteId": {
             "type": "string",
-            "description": "Unique profile (athlete) Id in Vald Hub for merged teams. The Id is not present for ForceDecks-\r\nonly teams. This is also the Id reported as Athlete ID within ForceDecks client applications\r\nfor a merged team.",
+            "description": "Unique profile (athlete) Id in Vald Hub for merged teams. The Id is not present for ForceDecks-\nonly teams. This is also the Id reported as Athlete ID within ForceDecks client applications\nfor a merged team.",
             "format": "uuid",
             "nullable": true
           },

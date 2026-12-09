@@ -3,7 +3,7 @@ source_type: curated
 source_url: https://docs.connect.catapultsports.com/reference/getallactivities
 archived_url: https://web.archive.org/web/20261201001228/https://docs.connect.catapultsports.com/reference/getallactivities
 upstream_version: OpenField Connect v6 API 6.0.0 (OpenAPI 3.0.0)
-crawled_at: 2026-11-30
+crawled_at: 2026-12-09
 ---
 
 # Catapult Data Model
@@ -408,7 +408,11 @@ An athlete (player) is a tracked participant. The Teams page says athletes are a
 | `tag_list` | array of `string` |  |  |  |  |
 | `tags` | array of `TagItem` |  |  |  |  |
 | `current_team_id` | `string` |  |  |  |  |
-| `max_player_load_per_minute` | `integer` |  |  |  |  |
+| `max_player_load_per_minute` | `integer` |  |  |  | Defaults to 12 when the athlete has no stored value. |
+| `lead_velocity_threshold` | `number` |  | yes |  | Null when the athlete has no stored value. Only on GET /athletes/{id}, POST and PUT. |
+| `collision_threshold` | `number` |  | yes |  | Null when the athlete has no stored value. Only on GET /athletes/{id}, POST and PUT. |
+| `fmp_player_load_threshold_medium` | `number` |  |  |  | Football movement profile medium Player Load threshold, defaulting to 0.8. Only for accounts with the FootballMovementProfile module, and only on GET /athletes/{id}, POST and PUT. |
+| `fmp_player_load_threshold_high` | `number` |  |  |  | Football movement profile high Player Load threshold, defaulting to 1.7. Only for accounts with the FootballMovementProfile module, and only on GET /athletes/{id}, POST and PUT. |
 | `position` | `string` |  |  | yes |  |
 | `position_id` | `string` |  |  |  |  |
 | `position_name` | `string` |  |  | yes |  |
@@ -479,6 +483,19 @@ An athlete (player) is a tracked participant. The Teams page says athletes are a
 | `velocity_max` | `number` |  |  |  |  |
 | `heart_rate_max` | `number` |  |  |  | **Personal data.** |
 | `mechanical_power_max` | `number` |  |  |  | Maximum mechanical power in W/kg, from 1 to 200. Omit it to use the default for new athletes, which GET /settings returns as AthleteProfileMaxMechanicalPower. Ignored unless the account has the MultidirectionalLoad.Released module. |
+| `nickname` | `string` |  |  |  | **Personal data.** |
+| `height` | `number` |  |  |  | **Personal data.** |
+| `weight` | `number` |  |  |  | **Personal data.** |
+| `player_load_max` | `number` |  |  |  |  |
+| `image` | `string` |  |  |  | **Personal data.** |
+| `icon` | `string` |  |  |  | Defaults to helmet. |
+| `stroke_colour` | `string` |  |  |  | Defaults to the team's secondary colour. |
+| `fill_colour` | `string` |  |  |  | Defaults to the team's primary colour. |
+| `max_player_load_per_minute` | `integer` |  | yes |  | Null or 0 stores nothing. minimum: `0` |
+| `lead_velocity_threshold` | `number` |  | yes |  | Null or 0 stores nothing. minimum: `0` maximum: `20` |
+| `collision_threshold` | `number` |  | yes |  | Null or 0 stores nothing. |
+| `fmp_player_load_threshold_medium` | `number` |  | yes |  | One decimal place, below fmp_player_load_threshold_high. Null stores nothing. Ignored unless the account has the FootballMovementProfile module. minimum: `0.2` maximum: `3` |
+| `fmp_player_load_threshold_high` | `number` |  | yes |  | One decimal place, above fmp_player_load_threshold_medium. Null stores nothing. Ignored unless the account has the FootballMovementProfile module. minimum: `0.2` maximum: `3` |
 <!-- generated:catapult-schema-athletecreationparameters end -->
 
 ## `AthleteUpdateRequest`
@@ -496,12 +513,18 @@ An athlete (player) is a tracked participant. The Teams page says athletes are a
 | `height` | `integer` |  |  |  | **Personal data.** |
 | `weight` | `integer` |  |  |  | **Personal data.** |
 | `date_of_birth` | `integer` |  |  |  | **Personal data.** |
-| `date_of_birth_date` | `string` |  |  |  | **Personal data.** |
+| `date_of_birth_date` | `string` |  |  |  | **Personal data.** Leave out to keep the athlete's DOB. When the account hides DOBs, an empty value or 1970-01-01 is ignored, as an empty or 0 `date_of_birth` is, since GET returns no DOB to send back. |
 | `velocity_max` | `number` |  |  |  |  |
 | `acceleration_max` | `number` |  |  |  |  |
 | `heart_rate_max` | `number` |  |  |  | **Personal data.** |
 | `player_load_max` | `number` |  |  |  |  |
 | `mechanical_power_max` | `number` |  |  |  | Maximum mechanical power in W/kg. Changing it rescales the athlete's relative Mechanical Power band sets. Ignored unless the account has the MultidirectionalLoad.Released module. |
+| `max_player_load_per_minute` | `integer` |  | yes |  | Null, 0 or a value equal to the stored one leaves the stored value alone. minimum: `0` |
+| `lead_velocity_threshold` | `number` |  | yes |  | Null, 0 or a value equal to the stored one leaves the stored value alone. minimum: `0` maximum: `20` |
+| `collision_threshold` | `number` |  | yes |  | Null, 0 or a value equal to the stored one leaves the stored value alone. |
+| `fmp_player_load_threshold_medium` | `number` |  | yes |  | One decimal place, below the high threshold (the one sent, else the stored one). Null or a value equal to the stored one leaves the stored value alone. Ignored unless the account has the FootballMovementProfile module. minimum: `0.2` maximum: `3` |
+| `fmp_player_load_threshold_high` | `number` |  | yes |  | One decimal place, above the medium threshold (the one sent, else the stored one). Null or a value equal to the stored one leaves the stored value alone. Ignored unless the account has the FootballMovementProfile module. minimum: `0.2` maximum: `3` |
+| `fmp_player_load_threshold_apply_to_all` | `boolean` |  |  |  | Also give both FMP thresholds, which must then be sent, to every athlete currently on the athlete's team (team_id when sent). Ignored unless the account has the FootballMovementProfile module. |
 | `image` | `string` |  |  |  | **Personal data.** |
 | `icon` | `string` |  |  |  |  |
 | `stroke_colour` | `string` |  |  |  |  |
@@ -574,7 +597,8 @@ An athlete (player) is a tracked participant. The Teams page says athletes are a
 | Field | Type | Format | Nullable | Required | Description |
 |---|---|---|---|---|---|
 | `key` | `string` |  |  | yes |  |
-| `value` | `number` |  |  | yes |  |
+| `value` | `number` |  |  | yes | The value as stored. |
+| `form_value` | `number` or `string` |  |  |  | Speeds are in the account's speed unit, season starts ({YYYY}SeasonStart) are dd-mm-yyyy dates in the account's timezone, RHIE bands are comma separated. Other settings are the same as value. |
 | `created_at` | `string` |  |  | yes |  |
 | `modified_at` | `string` |  |  | yes |  |
 <!-- generated:catapult-schema-teamsetting end -->
@@ -1084,7 +1108,7 @@ These are the per-athlete time-series and event endpoints. Each response is an a
 | `hr` | `number` |  |  |  | **Personal data.** HeartRate |
 | `pl` | `number` |  |  |  | Player Load |
 | `pli` | `number` |  |  |  | Instantaneous Player Load |
-| `mp` | `number` |  |  |  | Metabolic Power |
+| `mp` | `number` |  |  |  | Metabolic Power, from GPS. Accounts with Gen 2 Metabolic Power get the LPS value on an LPS stream; it is 0 for records without an LPS sample and for activities munged before sd 2.5. |
 | `sl` | `number` |  |  |  | Smooth Load |
 | `x` | `number` |  |  |  | X Field relative coordinate |
 | `y` | `number` |  |  |  | Y Field relative coordinate |

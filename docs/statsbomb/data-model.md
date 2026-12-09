@@ -475,10 +475,10 @@ does not mention `xy_fidelity_version`.
 
 Two numbering schemes exist for the event-data change log. The Open Data Events
 v4.0.0 specification numbers it like `metadata.data_version` (Carry arrives in
-1.1.0). The commercial API Events v11.0.0 specification, in its "Data Version
-Change Log", numbers the same history like the Events API versions: Carry in
-"Data Version 4.0.0", the camera deprecation in "1.4.0", the OBV fields in
-"6.0.0", the shot Z coordinate in "5.0.0", and the Phases of Play fields in
-"11.0.0". The v11.0.0 log says its data version "is found in the API Events
+1.1.0). The commercial API Events specification (v11.0.0 and v12.0.0), in its
+"Data Version Change Log", numbers the same history like the Events API
+versions: Carry in "Data Version 4.0.0", the camera deprecation in "1.4.0", the
+OBV fields in "6.0.0", the shot Z coordinate in "5.0.0", the Phases of Play
+fields in "11.0.0" and the players-bypassed fields in "12.0.0". The log says its data version "is found in the API Events
 Feed", but the specification does not name a field for it. Do not compare the
 two schemes' numbers directly.

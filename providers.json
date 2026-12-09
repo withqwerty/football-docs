@@ -190,6 +190,7 @@
         "standings-seasons-top-scorers",
         "tools",
         "vibe-coding",
+        "visual-studio-code-with-github-copilot",
         "welcome",
         "windsurf"
       ],
@@ -612,9 +613,9 @@
       "sources": [
         { "url": "https://prd-euw-api-externaltenants.valdperformance.com/swagger/v1/swagger.json", "type": "openapi", "note": "Tenants API, mirrored at specs/vald/externaltenants.json" },
         { "url": "https://prd-euw-api-externalprofile.valdperformance.com/swagger/v1/swagger.json", "type": "openapi", "note": "Profiles API, mirrored at specs/vald/externalprofile.json" },
-        { "url": "https://prd-euw-api-extforcedecks.valdperformance.com/swagger/v2019q3/swagger.json", "type": "openapi", "note": "ForceDecks API, mirrored at specs/vald/extforcedecks.json" },
+        { "url": "https://prd-euw-api-extforcedecks.valdperformance.com/openapi/v2019q3.json", "type": "openapi", "note": "ForceDecks API, mirrored at specs/vald/extforcedecks.json" },
         { "url": "https://prd-euw-api-externalnordbord.valdperformance.com/swagger/v1/swagger.json", "type": "openapi", "note": "NordBord API, mirrored at specs/vald/externalnordbord.json" },
-        { "url": "https://prd-euw-api-externalforceframe.valdperformance.com/swagger/v1/swagger.json", "type": "openapi", "note": "ForceFrame API, mirrored at specs/vald/externalforceframe.json" },
+        { "url": "https://prd-euw-api-externalforceframe.valdperformance.com/openapi/v1.json", "type": "openapi", "note": "ForceFrame API, mirrored at specs/vald/externalforceframe.json" },
         { "url": "https://prd-euw-api-extsmartspeed.valdperformance.com/swagger/v1/swagger.json", "type": "openapi", "note": "SmartSpeed API, mirrored at specs/vald/extsmartspeed.json" },
         { "url": "https://prd-euw-api-extdynamo.valdperformance.com/swagger/v1/swagger.json", "type": "openapi", "note": "DynaMo API, mirrored at specs/vald/extdynamo.json" },
         { "url": "https://prd-euw-api-externalhumantrakv2.valdperformance.com/swagger/v2/swagger.json", "type": "openapi", "note": "HumanTrak API, mirrored at specs/vald/externalhumantrakv2.json" },

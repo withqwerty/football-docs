@@ -1,1021 +1,21 @@
 {
-  "openapi": "3.0.4",
+  "openapi": "3.1.1",
   "info": {
-    "title": "Vald.Api.ExternalForceFrame.V1",
+    "title": "VALD Performance External ForceFrame API",
+    "description": "APIs for working with External ForceFrame information.",
+    "contact": {
+      "name": "Support",
+      "url": "https://support.valdperformance.com",
+      "email": "support@valdperformance.com"
+    },
     "version": "v1"
   },
+  "servers": [
+    {
+      "url": "https://prd-euw-api-externalforceframe.valdperformance.com/"
+    }
+  ],
   "paths": {
-    "/version": {
-      "get": {
-        "tags": [
-          "Diagnostics"
-        ],
-        "operationId": "Diagnostics_Version",
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "type": "string"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "type": "string"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "type": "string"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Too Many Requests",
-            "headers": {
-              "Retry-After": {
-                "description": "Seconds to wait before the next request is accepted.",
-                "schema": {
-                  "type": "integer",
-                  "format": "int32"
-                }
-              }
-            },
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "type": "string"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/liveness": {
-      "get": {
-        "tags": [
-          "Diagnostics"
-        ],
-        "operationId": "Diagnostics_Liveness",
-        "responses": {
-          "204": {
-            "description": "No Content"
-          },
-          "429": {
-            "description": "Too Many Requests",
-            "headers": {
-              "Retry-After": {
-                "description": "Seconds to wait before the next request is accepted.",
-                "schema": {
-                  "type": "integer",
-                  "format": "int32"
-                }
-              }
-            },
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "type": "string"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/readiness": {
-      "get": {
-        "tags": [
-          "Diagnostics"
-        ],
-        "operationId": "Diagnostics_Readiness",
-        "responses": {
-          "204": {
-            "description": "No Content"
-          },
-          "503": {
-            "description": "Service Unavailable",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Too Many Requests",
-            "headers": {
-              "Retry-After": {
-                "description": "Seconds to wait before the next request is accepted.",
-                "schema": {
-                  "type": "integer",
-                  "format": "int32"
-                }
-              }
-            },
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "type": "string"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/diagnostics": {
-      "get": {
-        "tags": [
-          "Diagnostics"
-        ],
-        "operationId": "Diagnostics_Diagnostics",
-        "parameters": [
-          {
-            "name": "Diagnostics-Key",
-            "in": "header",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
-                }
-              }
-            }
-          },
-          "200": {
-            "description": "OK",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/Vald.Api.ExternalForceFrame.V1.Features.Diagnostics.Responses.GetDiagnosticsResponse"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Vald.Api.ExternalForceFrame.V1.Features.Diagnostics.Responses.GetDiagnosticsResponse"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Vald.Api.ExternalForceFrame.V1.Features.Diagnostics.Responses.GetDiagnosticsResponse"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Too Many Requests",
-            "headers": {
-              "Retry-After": {
-                "description": "Seconds to wait before the next request is accepted.",
-                "schema": {
-                  "type": "integer",
-                  "format": "int32"
-                }
-              }
-            },
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "type": "string"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/tests/{testId}/forceframetrace": {
-      "get": {
-        "tags": [
-          "Tests"
-        ],
-        "summary": "Retrieves a ForceFrame force trace.",
-        "operationId": "Tests_GetTrace",
-        "parameters": [
-          {
-            "name": "testId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          },
-          {
-            "name": "tenantId",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Vald.Api.ExternalForceFrame.V1.Features.Tests.Responses.GetTraceResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ValidationProblemDetails"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not Found",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Too Many Requests",
-            "headers": {
-              "Retry-After": {
-                "description": "Seconds to wait before the next request is accepted.",
-                "schema": {
-                  "type": "integer",
-                  "format": "int32"
-                }
-              }
-            },
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "type": "string"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
-                }
-              }
-            }
-          },
-          "502": {
-            "description": "Bad Gateway",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Gateway Timeout",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/tests/{testId}": {
-      "get": {
-        "tags": [
-          "Tests"
-        ],
-        "summary": "Retrieves a ForceFrame test summary.",
-        "operationId": "Tests_GetTestSummary",
-        "parameters": [
-          {
-            "name": "testId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          },
-          {
-            "name": "tenantId",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Vald.Api.ExternalForceFrame.V1.Features.Tests.Responses.GetTestSummaryResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ValidationProblemDetails"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not Found",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Too Many Requests",
-            "headers": {
-              "Retry-After": {
-                "description": "Seconds to wait before the next request is accepted.",
-                "schema": {
-                  "type": "integer",
-                  "format": "int32"
-                }
-              }
-            },
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "type": "string"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
-                }
-              }
-            }
-          },
-          "502": {
-            "description": "Bad Gateway",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Gateway Timeout",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/tests/{testId}/repetitions": {
-      "get": {
-        "tags": [
-          "Tests"
-        ],
-        "summary": "Retrieves the repetitions of a ForceFrame test.",
-        "operationId": "Tests_GetTestRepetitions",
-        "parameters": [
-          {
-            "name": "testId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          },
-          {
-            "name": "tenantId",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/Vald.Api.ExternalForceFrame.V1.Features.Tests.Messages.GetTestRepetitions.GetTestRepetitionsResult"
-                  }
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ValidationProblemDetails"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not Found",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Too Many Requests",
-            "headers": {
-              "Retry-After": {
-                "description": "Seconds to wait before the next request is accepted.",
-                "schema": {
-                  "type": "integer",
-                  "format": "int32"
-                }
-              }
-            },
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "type": "string"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
-                }
-              }
-            }
-          },
-          "502": {
-            "description": "Bad Gateway",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Gateway Timeout",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/tests": {
-      "get": {
-        "tags": [
-          "Tests"
-        ],
-        "summary": "Retrieves a collection of pageable ForceFrame test summaries.",
-        "operationId": "Tests_GetTestsByDateRange",
-        "parameters": [
-          {
-            "name": "TenantId",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          },
-          {
-            "name": "ModifiedFromUtc",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "date-time"
-            }
-          },
-          {
-            "name": "TestFromUtc",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "date-time"
-            }
-          },
-          {
-            "name": "TestToUtc",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "date-time"
-            }
-          },
-          {
-            "name": "AthleteId",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          },
-          {
-            "name": "Page",
-            "in": "query",
-            "schema": {
-              "type": "integer",
-              "format": "int32"
-            }
-          },
-          {
-            "name": "PageSize",
-            "in": "query",
-            "schema": {
-              "type": "integer",
-              "format": "int32"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Vald.Api.ExternalForceFrame.V1.Features.Tests.Responses.GetTestsByDateRangeResponse"
-                }
-              }
-            }
-          },
-          "204": {
-            "description": "No Content"
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ValidationProblemDetails"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Too Many Requests",
-            "headers": {
-              "Retry-After": {
-                "description": "Seconds to wait before the next request is accepted.",
-                "schema": {
-                  "type": "integer",
-                  "format": "int32"
-                }
-              }
-            },
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "type": "string"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
-                }
-              }
-            }
-          },
-          "502": {
-            "description": "Bad Gateway",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Gateway Timeout",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
-                }
-              }
-            }
-          }
-        },
-        "deprecated": true
-      }
-    },
-    "/tests/v2": {
-      "get": {
-        "tags": [
-          "Tests"
-        ],
-        "summary": "Retrieves a collection of ForceFrame test summaries.",
-        "operationId": "Tests_GetTestsByModifiedDate",
-        "parameters": [
-          {
-            "name": "TenantId",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          },
-          {
-            "name": "ModifiedFromUtc",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "date-time"
-            }
-          },
-          {
-            "name": "ProfileId",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Vald.Api.ExternalForceFrame.V1.Features.Tests.Responses.GetTestsByModifiedDateResponse"
-                }
-              }
-            }
-          },
-          "204": {
-            "description": "No Content"
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ValidationProblemDetails"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Too Many Requests",
-            "headers": {
-              "Retry-After": {
-                "description": "Seconds to wait before the next request is accepted.",
-                "schema": {
-                  "type": "integer",
-                  "format": "int32"
-                }
-              }
-            },
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "type": "string"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
-                }
-              }
-            }
-          },
-          "502": {
-            "description": "Bad Gateway",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Gateway Timeout",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/tests/{testId}/metrics": {
-      "get": {
-        "tags": [
-          "Tests"
-        ],
-        "summary": "Retrieves additional metrics for a ForceFrame test summary.",
-        "operationId": "Tests_GetTestSummaryAdditionalMetrics",
-        "parameters": [
-          {
-            "name": "testId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          },
-          {
-            "name": "tenantId",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Vald.Api.ExternalForceFrame.V1.Features.Tests.Messages.GetTestSummaryAdditionalMetrics.GetTestSummaryAdditionalMetricsResult"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ValidationProblemDetails"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not Found",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Too Many Requests",
-            "headers": {
-              "Retry-After": {
-                "description": "Seconds to wait before the next request is accepted.",
-                "schema": {
-                  "type": "integer",
-                  "format": "int32"
-                }
-              }
-            },
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "type": "string"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
-                }
-              }
-            }
-          },
-          "502": {
-            "description": "Bad Gateway",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Gateway Timeout",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/training/programs/current": {
       "get": {
         "tags": [
@@ -1582,6 +582,1037 @@
           }
         }
       }
+    },
+    "/tests/{testId}/forceframetrace": {
+      "get": {
+        "tags": [
+          "Tests"
+        ],
+        "summary": "Retrieves a ForceFrame force trace.",
+        "operationId": "Tests_GetTrace",
+        "parameters": [
+          {
+            "name": "testId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "tenantId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vald.Api.ExternalForceFrame.V1.Features.Tests.Responses.GetTraceResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before the next request is accepted.",
+                "schema": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            },
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Bad Gateway",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tests/{testId}": {
+      "get": {
+        "tags": [
+          "Tests"
+        ],
+        "summary": "Retrieves a ForceFrame test summary.",
+        "operationId": "Tests_GetTestSummary",
+        "parameters": [
+          {
+            "name": "testId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "tenantId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vald.Api.ExternalForceFrame.V1.Features.Tests.Responses.GetTestSummaryResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before the next request is accepted.",
+                "schema": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            },
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Bad Gateway",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tests/{testId}/repetitions": {
+      "get": {
+        "tags": [
+          "Tests"
+        ],
+        "summary": "Retrieves the repetitions of a ForceFrame test.",
+        "operationId": "Tests_GetTestRepetitions",
+        "parameters": [
+          {
+            "name": "testId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "tenantId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Vald.Api.ExternalForceFrame.V1.Features.Tests.Messages.GetTestRepetitions.GetTestRepetitionsResult"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before the next request is accepted.",
+                "schema": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            },
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Bad Gateway",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tests": {
+      "get": {
+        "tags": [
+          "Tests"
+        ],
+        "summary": "Retrieves a collection of pageable ForceFrame test summaries.",
+        "operationId": "Tests_GetTestsByDateRange",
+        "parameters": [
+          {
+            "name": "TenantId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "ModifiedFromUtc",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "TestFromUtc",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "TestToUtc",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "AthleteId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "PageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vald.Api.ExternalForceFrame.V1.Features.Tests.Responses.GetTestsByDateRangeResponse"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before the next request is accepted.",
+                "schema": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            },
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Bad Gateway",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tests/v2": {
+      "get": {
+        "tags": [
+          "Tests"
+        ],
+        "summary": "Retrieves a collection of ForceFrame test summaries.",
+        "operationId": "Tests_GetTestsByModifiedDate",
+        "parameters": [
+          {
+            "name": "TenantId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "ModifiedFromUtc",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "ProfileId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vald.Api.ExternalForceFrame.V1.Features.Tests.Responses.GetTestsByModifiedDateResponse"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before the next request is accepted.",
+                "schema": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            },
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Bad Gateway",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tests/{testId}/metrics": {
+      "get": {
+        "tags": [
+          "Tests"
+        ],
+        "summary": "Retrieves additional metrics for a ForceFrame test summary.",
+        "operationId": "Tests_GetTestSummaryAdditionalMetrics",
+        "parameters": [
+          {
+            "name": "testId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "tenantId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vald.Api.ExternalForceFrame.V1.Features.Tests.Messages.GetTestSummaryAdditionalMetrics.GetTestSummaryAdditionalMetricsResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before the next request is accepted.",
+                "schema": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            },
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Bad Gateway",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/version": {
+      "get": {
+        "tags": [
+          "Diagnostics"
+        ],
+        "operationId": "Diagnostics_Version",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before the next request is accepted.",
+                "schema": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            },
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/liveness": {
+      "get": {
+        "tags": [
+          "Diagnostics"
+        ],
+        "operationId": "Diagnostics_Liveness",
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before the next request is accepted.",
+                "schema": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            },
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/readiness": {
+      "get": {
+        "tags": [
+          "Diagnostics"
+        ],
+        "operationId": "Diagnostics_Readiness",
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before the next request is accepted.",
+                "schema": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            },
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/diagnostics": {
+      "get": {
+        "tags": [
+          "Diagnostics"
+        ],
+        "operationId": "Diagnostics_Diagnostics",
+        "parameters": [
+          {
+            "name": "Diagnostics-Key",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vald.Api.ExternalForceFrame.V1.Features.Diagnostics.Responses.GetDiagnosticsResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vald.Api.ExternalForceFrame.V1.Features.Diagnostics.Responses.GetDiagnosticsResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vald.Api.ExternalForceFrame.V1.Features.Diagnostics.Responses.GetDiagnosticsResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before the next request is accepted.",
+                "schema": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            },
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1590,52 +1621,71 @@
         "type": "object",
         "properties": {
           "type": {
-            "type": "string",
-            "nullable": true
+            "type": [
+              "null",
+              "string"
+            ]
           },
           "title": {
-            "type": "string",
-            "nullable": true
+            "type": [
+              "null",
+              "string"
+            ]
           },
           "status": {
-            "type": "integer",
-            "format": "int32",
-            "nullable": true
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
           },
           "detail": {
-            "type": "string",
-            "nullable": true
+            "type": [
+              "null",
+              "string"
+            ]
           },
           "instance": {
-            "type": "string",
-            "nullable": true
+            "type": [
+              "null",
+              "string"
+            ]
           }
-        },
-        "additionalProperties": { }
+        }
       },
       "Microsoft.AspNetCore.Mvc.ValidationProblemDetails": {
         "type": "object",
         "properties": {
           "type": {
-            "type": "string",
-            "nullable": true
+            "type": [
+              "null",
+              "string"
+            ]
           },
           "title": {
-            "type": "string",
-            "nullable": true
+            "type": [
+              "null",
+              "string"
+            ]
           },
           "status": {
-            "type": "integer",
-            "format": "int32",
-            "nullable": true
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
           },
           "detail": {
-            "type": "string",
-            "nullable": true
+            "type": [
+              "null",
+              "string"
+            ]
           },
           "instance": {
-            "type": "string",
-            "nullable": true
+            "type": [
+              "null",
+              "string"
+            ]
           },
           "errors": {
             "type": "object",
@@ -1644,11 +1694,9 @@
               "items": {
                 "type": "string"
               }
-            },
-            "nullable": true
+            }
           }
-        },
-        "additionalProperties": { }
+        }
       },
       "Vald.Api.ExternalForceFrame.V1.Domain.Defaults.ForceTarget": {
         "enum": [
@@ -1667,6 +1715,8 @@
           "Shoulder",
           "Neck",
           "Elbow",
+          "Foot",
+          "Trunk",
           "Dyno",
           "Custom"
         ],
@@ -1701,6 +1751,15 @@
           "Inversion",
           "Eversion",
           "PlantarFlexion",
+          "GreatToeFlexion",
+          "HamstringClaw",
+          "Scaption",
+          "FullCan",
+          "EmptyCan",
+          "Rotation",
+          "IsometricI",
+          "IsometricY",
+          "IsometricT",
           "InnerPaddles",
           "OuterPaddles"
         ],
@@ -1721,35 +1780,32 @@
         "type": "object",
         "properties": {
           "key": {
-            "type": "string",
-            "nullable": true
+            "type": "string"
           },
           "isOk": {
             "type": "boolean"
           },
           "message": {
-            "type": "string",
-            "nullable": true
+            "type": [
+              "null",
+              "string"
+            ]
           }
-        },
-        "additionalProperties": false
+        }
       },
       "Vald.Api.ExternalForceFrame.V1.Features.Diagnostics.Responses.GetDiagnosticsResponse": {
         "type": "object",
         "properties": {
           "machineName": {
-            "type": "string",
-            "nullable": true
+            "type": "string"
           },
           "results": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Vald.Api.ExternalForceFrame.V1.Features.Diagnostics.DiagnosticsResult"
-            },
-            "nullable": true
+            }
           }
-        },
-        "additionalProperties": false
+        }
       },
       "Vald.Api.ExternalForceFrame.V1.Features.Tests.Messages.GetTestRepetitions.GetTestRepetitionsResult": {
         "type": "object",
@@ -1767,17 +1823,21 @@
           },
           "repNumber": {
             "type": "integer",
-            "format": "int32"
+            "format": "uint8"
           },
           "startOffsetSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "endOffsetSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "maxForce": {
             "type": "number",
@@ -1788,72 +1848,97 @@
             "format": "double"
           },
           "maxForcePerKg": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "maxRFDNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "timeToMaxForceSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "rfd50msNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "rfd100msNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "rfd150msNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "rfd200msNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "rfd250msNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "impulse50msNewtonSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "impulse100msNewtonSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "impulse150msNewtonSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "impulse200msNewtonSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "impulse250msNewtonSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           }
-        },
-        "additionalProperties": false
+        }
       },
       "Vald.Api.ExternalForceFrame.V1.Features.Tests.Messages.GetTestSummaryAdditionalMetrics.GetTestSummaryAdditionalMetricsResult": {
         "type": "object",
@@ -1867,553 +1952,794 @@
             "format": "uuid"
           },
           "innerLeftMaxForcePerKg": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerRightMaxForcePerKg": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerLeftMaxForcePerKg": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerRightMaxForcePerKg": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerLeftAvgForcePerKg": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerRightAvgForcePerKg": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerLeftAvgForcePerKg": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerRightAvgForcePerKg": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerLeftMaxRFDNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerRightMaxRFDNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerLeftMaxRFDNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerRightMaxRFDNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerLeftAvgRFDNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerRightAvgRFDNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerLeftAvgRFDNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerRightAvgRFDNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerLeftMinTimeToMaxForceSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerRightMinTimeToMaxForceSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerLeftMinTimeToMaxForceSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerRightMinTimeToMaxForceSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerLeftAvgTimeToMaxForceSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerRightAvgTimeToMaxForceSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerLeftAvgTimeToMaxForceSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerRightAvgTimeToMaxForceSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerLeftMaxRFD50msNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerRightMaxRFD50msNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerLeftMaxRFD50msNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerRightMaxRFD50msNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerLeftAvgRFD50msNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerRightAvgRFD50msNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerLeftAvgRFD50msNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerRightAvgRFD50msNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerLeftMaxRFD100msNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerRightMaxRFD100msNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerLeftMaxRFD100msNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerRightMaxRFD100msNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerLeftAvgRFD100msNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerRightAvgRFD100msNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerLeftAvgRFD100msNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerRightAvgRFD100msNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerLeftMaxRFD150msNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerRightMaxRFD150msNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerLeftMaxRFD150msNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerRightMaxRFD150msNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerLeftAvgRFD150msNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerRightAvgRFD150msNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerLeftAvgRFD150msNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerRightAvgRFD150msNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerLeftMaxRFD200msNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerRightMaxRFD200msNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerLeftMaxRFD200msNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerRightMaxRFD200msNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerLeftAvgRFD200msNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerRightAvgRFD200msNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerLeftAvgRFD200msNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerRightAvgRFD200msNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerLeftMaxRFD250msNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerRightMaxRFD250msNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerLeftMaxRFD250msNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerRightMaxRFD250msNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerLeftAvgRFD250msNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerRightAvgRFD250msNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerLeftAvgRFD250msNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerRightAvgRFD250msNewtonsPerSecond": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerLeftMaxImpulse50msNewtonSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerRightMaxImpulse50msNewtonSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerLeftMaxImpulse50msNewtonSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerRightMaxImpulse50msNewtonSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerLeftAvgImpulse50msNewtonSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerRightAvgImpulse50msNewtonSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerLeftAvgImpulse50msNewtonSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerRightAvgImpulse50msNewtonSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerLeftMaxImpulse100msNewtonSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerRightMaxImpulse100msNewtonSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerLeftMaxImpulse100msNewtonSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerRightMaxImpulse100msNewtonSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerLeftAvgImpulse100msNewtonSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerRightAvgImpulse100msNewtonSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerLeftAvgImpulse100msNewtonSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerRightAvgImpulse100msNewtonSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerLeftMaxImpulse150msNewtonSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerRightMaxImpulse150msNewtonSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerLeftMaxImpulse150msNewtonSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerRightMaxImpulse150msNewtonSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerLeftAvgImpulse150msNewtonSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerRightAvgImpulse150msNewtonSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerLeftAvgImpulse150msNewtonSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerRightAvgImpulse150msNewtonSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerLeftMaxImpulse200msNewtonSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerRightMaxImpulse200msNewtonSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerLeftMaxImpulse200msNewtonSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerRightMaxImpulse200msNewtonSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerLeftAvgImpulse200msNewtonSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerRightAvgImpulse200msNewtonSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerLeftAvgImpulse200msNewtonSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerRightAvgImpulse200msNewtonSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerLeftMaxImpulse250msNewtonSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerRightMaxImpulse250msNewtonSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerLeftMaxImpulse250msNewtonSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerRightMaxImpulse250msNewtonSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerLeftAvgImpulse250msNewtonSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "innerRightAvgImpulse250msNewtonSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerLeftAvgImpulse250msNewtonSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "outerRightAvgImpulse250msNewtonSeconds": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           }
-        },
-        "additionalProperties": false
+        }
       },
       "Vald.Api.ExternalForceFrame.V1.Features.Tests.Responses.Force": {
         "type": "object",
         "properties": {
           "ticks": {
             "type": "integer",
+            "description": "Gets or sets Ticks.",
             "format": "int64"
           },
           "innerLeftForce": {
             "type": "number",
+            "description": "Gets or sets InnerLeftForce.",
             "format": "double"
           },
           "innerRightForce": {
             "type": "number",
+            "description": "Gets or sets InnerRightForce.",
             "format": "double"
           },
           "outerLeftForce": {
             "type": "number",
+            "description": "Gets or sets OuterLeftForce.",
             "format": "double"
           },
           "outerRightForce": {
             "type": "number",
+            "description": "Gets or sets OuterRightForce.",
             "format": "double"
           }
-        },
-        "additionalProperties": false
+        }
+      },
+      "Vald.Api.ExternalForceFrame.V1.Features.Tests.Responses.GetTestsByDateRangeResponse": {
+        "type": "object",
+        "properties": {
+          "tests": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Vald.Api.ExternalForceFrame.V1.Features.Tests.Responses.GetTestSummaryResponse"
+            }
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pageCount": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "Vald.Api.ExternalForceFrame.V1.Features.Tests.Responses.GetTestsByModifiedDateResponse": {
+        "type": "object",
+        "properties": {
+          "tests": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Vald.Api.ExternalForceFrame.V1.Features.Tests.Responses.GetTestSummaryResponseV2"
+            }
+          }
+        }
       },
       "Vald.Api.ExternalForceFrame.V1.Features.Tests.Responses.GetTestSummaryResponse": {
         "type": "object",
@@ -2439,8 +2765,10 @@
             "format": "uuid"
           },
           "notes": {
-            "type": "string",
-            "nullable": true
+            "type": [
+              "null",
+              "string"
+            ]
           },
           "innerLeftAvgForce": {
             "type": "number",
@@ -2507,23 +2835,28 @@
             "format": "int32"
           },
           "device": {
-            "type": "string",
-            "nullable": true
+            "type": [
+              "null",
+              "string"
+            ]
           },
           "modifiedDateUtc": {
             "type": "string",
             "format": "date-time"
           },
           "testTypeName": {
-            "type": "string",
-            "nullable": true
+            "type": [
+              "null",
+              "string"
+            ]
           },
           "testPositionName": {
-            "type": "string",
-            "nullable": true
+            "type": [
+              "null",
+              "string"
+            ]
           }
-        },
-        "additionalProperties": false
+        }
       },
       "Vald.Api.ExternalForceFrame.V1.Features.Tests.Responses.GetTestSummaryResponseV2": {
         "type": "object",
@@ -2549,8 +2882,10 @@
             "format": "uuid"
           },
           "notes": {
-            "type": "string",
-            "nullable": true
+            "type": [
+              "null",
+              "string"
+            ]
           },
           "innerLeftAvgForce": {
             "type": "number",
@@ -2617,57 +2952,30 @@
             "format": "int32"
           },
           "device": {
-            "type": "string",
-            "nullable": true
+            "type": [
+              "null",
+              "string"
+            ]
           },
           "modifiedDateUtc": {
-            "type": "string",
-            "nullable": true
+            "type": [
+              "null",
+              "string"
+            ]
           },
           "testTypeName": {
-            "type": "string",
-            "nullable": true
+            "type": [
+              "null",
+              "string"
+            ]
           },
           "testPositionName": {
-            "type": "string",
-            "nullable": true
+            "type": [
+              "null",
+              "string"
+            ]
           }
-        },
-        "additionalProperties": false
-      },
-      "Vald.Api.ExternalForceFrame.V1.Features.Tests.Responses.GetTestsByDateRangeResponse": {
-        "type": "object",
-        "properties": {
-          "tests": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Vald.Api.ExternalForceFrame.V1.Features.Tests.Responses.GetTestSummaryResponse"
-            },
-            "nullable": true
-          },
-          "page": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "pageCount": {
-            "type": "integer",
-            "format": "int32"
-          }
-        },
-        "additionalProperties": false
-      },
-      "Vald.Api.ExternalForceFrame.V1.Features.Tests.Responses.GetTestsByModifiedDateResponse": {
-        "type": "object",
-        "properties": {
-          "tests": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Vald.Api.ExternalForceFrame.V1.Features.Tests.Responses.GetTestSummaryResponseV2"
-            },
-            "nullable": true
-          }
-        },
-        "additionalProperties": false
+        }
       },
       "Vald.Api.ExternalForceFrame.V1.Features.Tests.Responses.GetTraceResponse": {
         "type": "object",
@@ -2685,38 +2993,44 @@
             "format": "uuid"
           },
           "testTypeName": {
-            "type": "string",
-            "nullable": true
+            "type": [
+              "null",
+              "string"
+            ]
           },
           "testPositionId": {
             "type": "string",
             "format": "uuid"
           },
           "testPositionName": {
-            "type": "string",
-            "nullable": true
+            "type": [
+              "null",
+              "string"
+            ]
           },
           "forces": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Vald.Api.ExternalForceFrame.V1.Features.Tests.Responses.Force"
-            },
-            "nullable": true
+            }
           },
           "device": {
-            "type": "string",
-            "nullable": true
+            "type": [
+              "null",
+              "string"
+            ]
           },
           "testDateUTC": {
             "type": "string",
             "format": "date-time"
           },
           "notes": {
-            "type": "string",
-            "nullable": true
+            "type": [
+              "null",
+              "string"
+            ]
           }
-        },
-        "additionalProperties": false
+        }
       },
       "Vald.Api.ExternalForceFrame.V1.Features.Training.Responses.GetTrainingProgramResponse": {
         "type": "object",
@@ -2726,23 +3040,23 @@
             "format": "uuid"
           },
           "name": {
-            "type": "string",
-            "nullable": true
+            "type": [
+              "null",
+              "string"
+            ]
           },
           "exercises": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Vald.Api.ExternalForceFrame.V1.Features.Training.Responses.TrainingExercise"
-            },
-            "nullable": true
+            }
           },
           "scheduledDatesUTC": {
             "type": "array",
             "items": {
               "type": "string",
               "format": "date-time"
-            },
-            "nullable": true
+            }
           },
           "addedDate": {
             "type": "string",
@@ -2752,8 +3066,7 @@
             "type": "string",
             "format": "date-time"
           }
-        },
-        "additionalProperties": false
+        }
       },
       "Vald.Api.ExternalForceFrame.V1.Features.Training.Responses.GetTrainingSessionExerciseRepetitionsResponse": {
         "type": "object",
@@ -2763,14 +3076,18 @@
             "format": "uuid"
           },
           "profileId": {
-            "type": "string",
-            "format": "uuid",
-            "nullable": true
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
           },
           "tenantId": {
-            "type": "string",
-            "format": "uuid",
-            "nullable": true
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
           },
           "sessionId": {
             "type": "string",
@@ -2824,8 +3141,7 @@
             "type": "number",
             "format": "double"
           }
-        },
-        "additionalProperties": false
+        }
       },
       "Vald.Api.ExternalForceFrame.V1.Features.Training.Responses.GetTrainingSessionExercisesResponse": {
         "type": "object",
@@ -2843,14 +3159,18 @@
             "format": "uuid"
           },
           "profileId": {
-            "type": "string",
-            "format": "uuid",
-            "nullable": true
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
           },
           "tenantId": {
-            "type": "string",
-            "format": "uuid",
-            "nullable": true
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
           },
           "exerciseDateUtc": {
             "type": "string",
@@ -2861,37 +3181,48 @@
             "format": "date-time"
           },
           "timeInZoneLeft": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "timeInZoneRight": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "impulseLeft": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "impulseRight": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "stabilityLeft": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           },
           "stabilityRight": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           }
-        },
-        "additionalProperties": false
+        }
       },
       "Vald.Api.ExternalForceFrame.V1.Features.Training.Responses.GetTrainingSessionsResponse": {
         "type": "object",
@@ -2944,25 +3275,24 @@
             "type": "number",
             "format": "double"
           }
-        },
-        "additionalProperties": false
+        }
       },
       "Vald.Api.ExternalForceFrame.V1.Features.Training.Responses.TrainingExercise": {
         "required": [
+          "id",
           "contractionTime",
           "forceGoal",
-          "id",
-          "joint",
+          "trainingZone",
           "laterality",
           "movement",
-          "order",
+          "joint",
           "repetitions",
           "restTime",
           "restTimeAfterSet",
           "tolerance",
           "toleranceUnit",
-          "trainingPositionId",
-          "trainingZone"
+          "order",
+          "trainingPositionId"
         ],
         "type": "object",
         "properties": {
@@ -2971,8 +3301,8 @@
             "format": "uuid"
           },
           "contractionTime": {
-            "type": "string",
-            "format": "date-span"
+            "pattern": "^-?(\\d+\\.)?\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,7})?$",
+            "type": "string"
           },
           "forceGoal": {
             "type": "number",
@@ -2995,20 +3325,22 @@
             "format": "int32"
           },
           "restTime": {
-            "type": "string",
-            "format": "date-span"
+            "pattern": "^-?(\\d+\\.)?\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,7})?$",
+            "type": "string"
           },
           "restTimeAfterSet": {
-            "type": "string",
-            "format": "date-span"
+            "pattern": "^-?(\\d+\\.)?\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,7})?$",
+            "type": "string"
           },
           "tolerance": {
             "type": "number",
             "format": "double"
           },
           "toleranceUnit": {
-            "minLength": 1,
-            "type": "string"
+            "type": [
+              "null",
+              "string"
+            ]
           },
           "order": {
             "maximum": 2147483647,
@@ -3021,21 +3353,26 @@
             "format": "uuid"
           },
           "testTypeName": {
-            "type": "string",
-            "nullable": true
+            "type": [
+              "null",
+              "string"
+            ]
           },
           "testTypeId": {
-            "type": "string",
-            "format": "uuid",
-            "nullable": true
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
           },
           "testPositionId": {
-            "type": "string",
-            "format": "uuid",
-            "nullable": true
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
           }
-        },
-        "additionalProperties": false
+        }
       }
     },
     "securitySchemes": {
@@ -3057,16 +3394,16 @@
   ],
   "tags": [
     {
-      "name": "Diagnostics"
+      "name": "TrainingPrograms"
+    },
+    {
+      "name": "TrainingSessions"
     },
     {
       "name": "Tests"
     },
     {
-      "name": "TrainingPrograms"
-    },
-    {
-      "name": "TrainingSessions"
+      "name": "Diagnostics"
     }
   ]
 }
