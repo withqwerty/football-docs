@@ -189,6 +189,78 @@
           }
         }
       },
+      "PersonV2": {
+        "type": "object",
+        "description": "A person record returned by `(v2) Get User Records`.",
+        "required": [
+          "id",
+          "__mtime__"
+        ],
+        "additionalProperties": true,
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "The numeric AMS person ID.",
+            "example": 1009
+          },
+          "__mtime__": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Record modification timestamp used for concurrency checks.",
+            "example": 1795650000000
+          },
+          "username": {
+            "type": "string",
+            "description": "The person's login username.",
+            "example": "test.user"
+          },
+          "firstName": {
+            "type": "string",
+            "description": "The person's first name.",
+            "example": "Test"
+          },
+          "lastName": {
+            "type": "string",
+            "description": "The person's last name.",
+            "example": "User"
+          },
+          "emailAddress": {
+            "type": "string",
+            "description": "The person's email address.",
+            "example": "test.user@example.com"
+          },
+          "active": {
+            "type": "boolean",
+            "description": "Whether the person's account is active.",
+            "example": false
+          }
+        }
+      },
+      "RpcErrorV2": {
+        "type": "object",
+        "description": "An RPC failure returned in an HTTP 200 response.",
+        "required": [
+          "__is_rpc_exception__"
+        ],
+        "properties": {
+          "__is_rpc_exception__": {
+            "type": "boolean",
+            "const": true,
+            "description": "When true, the request failed regardless of HTTP status.",
+            "example": true
+          },
+          "type": {
+            "type": "string",
+            "description": "The RPC exception type.",
+            "example": "ServerErrorException"
+          },
+          "value": {
+            "type": "object",
+            "description": "Exception details, when supplied by the server.",
+            "additionalProperties": true
+          }
+        }
+      },
       "ErrorV3": {
         "type": "object",
         "properties": {
@@ -1154,8 +1226,15 @@
                     ],
                     "properties": {
                       "id": {
-                        "type": "string",
-                        "description": "Set to `-1` to create a new user. Set to an existing user ID to update.",
+                        "oneOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ],
+                        "description": "Set to `-1` to create a new user. Set to an existing user ID to update. Accepts the integer ID returned by `(v2) Get User Records` or its string form.",
                         "example": "-1"
                       },
                       "firstName": {
@@ -1474,14 +1553,14 @@
         }
       }
     },
-    "/api/v2/person/delete": {
+    "/api/v2/person/get": {
       "post": {
-        "operationId": "v2DeleteUser",
-        "summary": "(v2) Delete User",
+        "operationId": "v2GetUserRecords",
+        "summary": "(v2) Get User Records",
         "tags": [
           "Users"
         ],
-        "description": "Permanently deletes a user account by ID. This action cannot be undone.\n\n**Use with caution.** All event and profile data associated with the user will be orphaned or deleted depending on instance configuration. For deactivating a user without deleting their data, use `POST /api/v2/person/save` with `\"active\": false` instead.\n\nRequires **administrator** access.\n",
+        "description": "Returns accessible person records matching a filter, including the `__mtime__` value needed for a later update or deletion.\n\nFor routine user synchronisation, prefer `POST /api/v1/usersynchronise`. Use this endpoint when you need the v2 person object, for example before calling `POST /api/v2/person/delete`.\n\n**Access:** Results are limited by the authenticated user's permissions and site context. Use a site administrator account for the [deletion workflow](../recipes/deleting-a-user-with-api-v2).\n\n**Response shape:** Read person records from `objects`, not from the top-level response. `totalCount` is the count of matching records.\n\n**Error semantics:** HTTP 200 can contain an RPC failure. Check for `__is_rpc_exception__: true` before reading `objects`.\n",
         "security": [
           {
             "sessionAuth": []
@@ -1505,14 +1584,54 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "id"
+                  "filter"
                 ],
                 "properties": {
-                  "id": {
-                    "type": "integer",
-                    "description": "The AMS user ID to delete. Returned by `POST /api/v1/usersynchronise`.",
-                    "example": 1009
+                  "filter": {
+                    "type": "object",
+                    "description": "Serialised person filter. The example matches one numeric person ID: `op: \"0\"` joins branches with AND and `comp: \"1\"` tests membership in `valueInteger`. `limit` caps returned records and `offset` skips records; use 1 and 0 for a single-ID lookup. Keep the ID comparison when deleting.",
+                    "additionalProperties": true,
+                    "example": {
+                      "comparisons": {
+                        "op": "0",
+                        "branches": [
+                          {
+                            "leaf": {
+                              "negated": false,
+                              "comp": "1",
+                              "fieldName": "id",
+                              "valueInteger": [
+                                1009
+                              ]
+                            }
+                          }
+                        ]
+                      },
+                      "limit": 1,
+                      "offset": 0
+                    }
                   }
+                }
+              },
+              "example": {
+                "filter": {
+                  "comparisons": {
+                    "op": "0",
+                    "branches": [
+                      {
+                        "leaf": {
+                          "negated": false,
+                          "comp": "1",
+                          "fieldName": "id",
+                          "valueInteger": [
+                            1009
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "limit": 1,
+                  "offset": 0
                 }
               }
             }
@@ -1520,7 +1639,125 @@
         },
         "responses": {
           "200": {
-            "description": "User deleted successfully"
+            "description": "Matching person records, or an RPC exception on failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "objects",
+                        "totalCount"
+                      ],
+                      "properties": {
+                        "objects": {
+                          "type": "array",
+                          "description": "Person records on this page; empty when none match.",
+                          "items": {
+                            "$ref": "#/components/schemas/PersonV2"
+                          }
+                        },
+                        "totalCount": {
+                          "type": "integer",
+                          "description": "The number of matching records before pagination.",
+                          "example": 1
+                        }
+                      }
+                    },
+                    {
+                      "$ref": "#/components/schemas/RpcErrorV2"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/person/delete": {
+      "post": {
+        "operationId": "v2DeleteUser",
+        "summary": "(v2) Delete User",
+        "tags": [
+          "Users"
+        ],
+        "description": "Removes a person from the current AMS site. If the person belongs to no other site, also permanently deletes their account.\n\n**Warning:** Treat deletion as irreversible. This endpoint is not a complete data-erasure workflow and does not guarantee removal of all associated event, profile, or external-system data. For offboarding, prefer deactivation using `POST /api/v2/person/save` with the current person record and `\"active\": false`.\n\n**Request shape:** Fetch the person with `POST /api/v2/person/get`, confirm their identity, and send `objects[0]` unchanged under `obj`. A top-level `id`, or `obj` containing only `id`, is not sufficient. Preserve `__mtime__`; if the record changes, fetch and review it again. Other returned fields are preserved so permission checks see the original record, not defaults from a partial reconstruction. Do not reconstruct the person from a v1 user-search result.\n\n**Access:** Use a site administrator account. Protected accounts can still be rejected; do not use this workflow to delete another administrator or the site owner.\n\n**Multi-site accounts:** If the person belongs to another site, their account remains and only current-site membership and related associations are removed.\n\n**Managed accounts:** If your organisation uses Teamworks User Management, confirm the offboarding process with Teamworks Support before changing accounts through AMS.\n\n**Error semantics:** HTTP 200 does not prove deletion. A successful call returns the JSON boolean `true`; an RPC failure contains `__is_rpc_exception__: true`. Verify removal with a new person lookup; an account that remains on another site can return an authorisation error instead of an empty result. See [Delete a User with API v2](../recipes/deleting-a-user-with-api-v2) for the complete workflow.\n",
+        "security": [
+          {
+            "sessionAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SessionHeader"
+          },
+          {
+            "$ref": "#/components/parameters/SessionCookie"
+          },
+          {
+            "$ref": "#/components/parameters/XAppId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "obj"
+                ],
+                "properties": {
+                  "obj": {
+                    "$ref": "#/components/schemas/PersonV2",
+                    "description": "The person object from `objects[0]` of a fresh `(v2) Get User Records` response, including its unchanged `id`, `__mtime__`, and other returned fields."
+                  }
+                }
+              },
+              "example": {
+                "obj": {
+                  "id": 1009,
+                  "__mtime__": 1795650000000,
+                  "username": "test.user",
+                  "firstName": "Test",
+                  "lastName": "User",
+                  "emailAddress": "test.user@example.com",
+                  "active": false
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "JSON boolean `true` on successful removal, `false` if no deletion was performed, or an RPC exception on failure. Always inspect the response body and verify the user is no longer in the current site.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RpcErrorV2"
+                    }
+                  ]
+                },
+                "examples": {
+                  "success": {
+                    "value": true
+                  },
+                  "failure": {
+                    "value": {
+                      "__is_rpc_exception__": true,
+                      "type": "ServerErrorException"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }

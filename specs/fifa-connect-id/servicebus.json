@@ -235,7 +235,7 @@
             },
             "headers": {
               "BrokerProperties": {
-                "description": "JSON-encoded set of BrokeredMessage properties. Model = {\"LockToken\":\"00000000-0000-0000-0000-000000000000\",\"MessageId\":null,\"DeliveryCount\":0,\"EnqueuedSequenceNumber\":0,\"EnqueuedTimeUtc\":\"0001-01-01T00:00:00\",\"ExpiresAtUtc\":\"0001-01-01T00:00:00\",\"LockedUntilUtc\":\"0001-01-01T00:00:00\",\"SequenceNumber\":null,\"Size\":0,\"Label\":null,\"TimeToLive\":0,\"State\":null}",
+                "description": "JSON-encoded set of BrokeredMessage properties. Model = {\"Sender\":\"105C3ZB_TMS\",\"SessionId\":\"SessionId\",\"MessageId\":\"MessageId\",\"TimeToLive\":\"00:00:30\",\"CorrelationId\":\"d8e6d3f0-5f28-4a2d-9a7c-1d6746f04a31\",\"SequenceNumber\":1,\"EnqueuedSequenceNumber\":1,\"DeliveryCount\":1,\"To\":\"105C3ZB_CSRS\",\"ReplyTo\":\"105C3ZB_TMS\",\"EnqueuedTimeUtc\":\"2024-01-01T00:00:00Z\",\"ScheduledEnqueueTimeUtc\":\"2024-01-01T00:00:10Z\",\"ExpiresAtUtc\":\"2024-01-01T00:00:30Z\",\"LockedUntilUtc\":\"2024-01-01T00:00:20Z\",\"LockToken\":\"a6cc4468-c211-445a-aed9-543bf3105a60\",\"State\":\"Active\"}",
                 "type": "string"
               },
               "X-Action": {

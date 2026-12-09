@@ -3,14 +3,14 @@ source_type: curated
 source_url: https://docs.ams.teamworksapp.com/llms.txt
 archived_url: https://web.archive.org/web/20261130235040/https://docs.ams.teamworksapp.com/llms.txt
 upstream_version: Teamworks AMS API 1.0.0 (OpenAPI 3.1.0, assembled from the reference pages)
-crawled_at: 2026-11-30
+crawled_at: 2026-12-09
 ---
 
 # Teamworks AMS API Endpoints
 
 ## Endpoint inventory
 
-All 48 operations in the Teamworks AMS API reference, read on 2026-11-30. The
+All 49 operations in the Teamworks AMS API reference, read on 2026-12-09. The
 reference has one page per operation; each page carries an OpenAPI 3.1.0 document
 for that operation (`info.version` "1.0.0"). `specs/teamworks-ams/openapi.json`
 joins them (see `specs/README.md`).
@@ -34,6 +34,7 @@ See Teamworks AMS API access for the server, site name and authentication.
 | `POST` | `/api/v2/person/save` | Users | (v2) Create or Edit User | v2/v3 session |
 | `POST` | `/api/v3/users` | Users | (v3) Create User | v2/v3 session |
 | `GET` | `/api/v3/users` | Users | (v3) Get Users | v2/v3 session |
+| `POST` | `/api/v2/person/get` | Users | (v2) Get User Records | v2/v3 session |
 | `POST` | `/api/v2/person/delete` | Users | (v2) Delete User | v2/v3 session |
 | `POST` | `/api/v1/addusergroupsandroles` | Users | (v1) Add to User's Roles and Groups | HTTP Basic |
 | `POST` | `/api/v1/removeusergroupsandroles` | Users | (v1) Remove User Groups and Roles | HTTP Basic |
@@ -160,8 +161,14 @@ own session. To download, `GET /x/FileDownloadServlet` takes `id` (from an event
   request, and the response does not say which item. The recipe says returned IDs
   are in request order.
 - `POST /api/v2/event/deleteAll` takes event IDs as strings.
-- `POST /api/v2/person/delete` permanently deletes a user and needs administrator
-  access; the page suggests `active: false` instead.
+- `POST /api/v2/person/delete` removes a person from the current site, and deletes
+  the account only when the person belongs to no other site. It needs a site
+  administrator, and takes the record from a fresh `POST /api/v2/person/get`
+  unchanged under `obj` (an `id` alone is not enough). HTTP 200 does not prove
+  deletion: success is the JSON boolean `true`, and a failure has
+  `__is_rpc_exception__: true`. The page calls deletion irreversible, says it is
+  not a complete data-erasure workflow, and suggests `POST /api/v2/person/save`
+  with `active: false` for offboarding.
 - `GET /api/v3/users` needs `userType=ADMIN`; other values return 422.
 - Three v3 pages (`POST /api/v3/users`,
   `PATCH /api/v3/forms/event/{formId}/data/{dataId}`,
@@ -471,7 +478,7 @@ Request body (required), `application/json`:
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `id` | `string` | yes | Set to `-1` to create a new user. Set to an existing user ID to update. |
+| `id` | `integer` or `string` | yes | Set to `-1` to create a new user. Set to an existing user ID to update. Accepts the integer ID returned by `(v2) Get User Records` or its string form. |
 | `firstName` | `string` | yes | **Personal data.** |
 | `lastName` | `string` | yes | **Personal data.** |
 | `knownAs` | `string` |  | **Personal data.** |
@@ -559,21 +566,37 @@ Each `objects` item is an object with these fields:
 | `avatarId` | `integer` |  |
 | `organisationId` | `integer` |  |
 
-## `POST /api/v2/person/delete`
+## `POST /api/v2/person/get`
 
-(v2) Delete User. Tag: Users. Auth in the spec: v2/v3 session. Takes the `session-header` header and the `JSESSIONID` cookie.
+(v2) Get User Records. Tag: Users. Auth in the spec: v2/v3 session. Takes the `session-header` header and the `JSESSIONID` cookie.
 
-The reference page begins: "Permanently deletes a user account by ID."
+The reference page begins: "Returns accessible person records matching a filter, including the `__mtime__` value needed for a later update or deletion."
 
 Request body (required), `application/json`:
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `id` | `integer` | yes | The AMS user ID to delete. Returned by `POST /api/v1/usersynchronise`. |
+| `filter` | `object` | yes | Serialised person filter. The example matches one numeric person ID: `op: "0"` joins branches with AND and `comp: "1"` tests membership in `valueInteger`. `limit` caps returned records and `offset` skips records; use 1 and 0 for a single-ID lookup. Keep the ID comparison when deleting. |
 
 Responses:
 
-- `200` User deleted successfully.
+- `200` Matching person records, or an RPC exception on failure. Body: `object` or `RpcErrorV2`.
+
+## `POST /api/v2/person/delete`
+
+(v2) Delete User. Tag: Users. Auth in the spec: v2/v3 session. Takes the `session-header` header and the `JSESSIONID` cookie.
+
+The reference page begins: "Removes a person from the current AMS site."
+
+Request body (required), `application/json`:
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `obj` | `PersonV2` | yes | The person object from `objects[0]` of a fresh `(v2) Get User Records` response, including its unchanged `id`, `__mtime__`, and other returned fields. |
+
+Responses:
+
+- `200` JSON boolean `true` on successful removal, `false` if no deletion was performed, or an RPC exception on failure. Always inspect the response body and verify the user is no longer in the current site. Body: `boolean` or `RpcErrorV2`.
 
 ## `POST /api/v1/addusergroupsandroles`
 

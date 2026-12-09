@@ -394,11 +394,11 @@ metrics:sources` re-checks every card quote against its live source.
 | Polar Team Pro | 58 | api-access, api-endpoints, data-model (25 schemas, units), identity-surfaces, data-provenance |
 | VALD | 321 | api-access, api-endpoints, per-product endpoints and schemas (tenants, profiles, forcedecks, nordbord, forceframe, smartspeed, dynamo, humantrak), identity-surfaces, data-provenance |
 | Kitman Labs | 34 | api-access, api-endpoints (every path in the public endpoint PDF; no schemas), identity-surfaces, data-provenance |
-| Teamworks AMS | 87 | api-access (per-site URL, v1 Basic and v2/v3 session auth), api-endpoints (all 48 operations with request fields), data-model (event, profile and database forms, rows and pairs, date formats), identity-surfaces, data-provenance |
+| Teamworks AMS | 90 | api-access (per-site URL, v1 Basic and v2/v3 session auth), api-endpoints (all 49 operations with request fields), data-model (event, profile and database forms, rows and pairs, date formats), identity-surfaces, data-provenance |
 | Catapult | 148 | api-access, api-endpoints, data-model, sensor-events-efforts, parameters (144 athlete threshold slugs), identity-surfaces, data-provenance |
 | Metric cards | 101 | xg, npxg, xg_assisted, xa, ppda, progressive_passes, progressive_carries, xt, vaep, field_tilt, pass_completion; see [Metric cards](#metric-cards) |
 
-**4,233 searchable chunks** across 40 providers and tools (the metric cards count as one).
+**4,236 searchable chunks** across 40 providers and tools (the metric cards count as one).
 
 STATSports, Firstbeat, Hawkin Dynamics, VALD, Polar and Catapult sell wearables and testing devices.
 Their APIs return a customer's own athlete data, which includes personal and health

@@ -410,6 +410,7 @@
                                 "settings/users",
                                 "settings/venues",
                                 "settings/webhook",
+                                "users/remote-athletes",
                                 "shared-link"
                               ]
                             }
@@ -1471,6 +1472,7 @@
                               "settings/users",
                               "settings/venues",
                               "settings/webhook",
+                              "users/remote-athletes",
                               "shared-link"
                             ]
                           }
@@ -1665,7 +1667,19 @@
                                 "type": "string"
                               },
                               "value": {
-                                "type": "number"
+                                "type": "number",
+                                "description": "The value as stored."
+                              },
+                              "form_value": {
+                                "description": "Speeds are in the account's speed unit,  season starts ({YYYY}SeasonStart) are dd-mm-yyyy dates in the account's timezone,  RHIE bands are comma separated. Other settings are the same as value.",
+                                "oneOf": [
+                                  {
+                                    "type": "number"
+                                  },
+                                  {
+                                    "type": "string"
+                                  }
+                                ]
                               },
                               "created_at": {
                                 "type": "string",
@@ -1839,7 +1853,19 @@
                                   "type": "string"
                                 },
                                 "value": {
-                                  "type": "number"
+                                  "type": "number",
+                                  "description": "The value as stored."
+                                },
+                                "form_value": {
+                                  "description": "Speeds are in the account's speed unit,  season starts ({YYYY}SeasonStart) are dd-mm-yyyy dates in the account's timezone,  RHIE bands are comma separated. Other settings are the same as value.",
+                                  "oneOf": [
+                                    {
+                                      "type": "number"
+                                    },
+                                    {
+                                      "type": "string"
+                                    }
+                                  ]
                                 },
                                 "created_at": {
                                   "type": "string",
@@ -2164,7 +2190,26 @@
                             "type": "string"
                           },
                           "max_player_load_per_minute": {
-                            "type": "integer"
+                            "type": "integer",
+                            "description": "Defaults to 12 when the athlete has no stored value."
+                          },
+                          "lead_velocity_threshold": {
+                            "type": "number",
+                            "nullable": true,
+                            "description": "Null when the athlete has no stored value. Only on GET /athletes/{id}, POST and PUT."
+                          },
+                          "collision_threshold": {
+                            "type": "number",
+                            "nullable": true,
+                            "description": "Null when the athlete has no stored value. Only on GET /athletes/{id}, POST and PUT."
+                          },
+                          "fmp_player_load_threshold_medium": {
+                            "type": "number",
+                            "description": "Football movement profile medium Player Load threshold, defaulting to 0.8. Only for accounts with the FootballMovementProfile module, and only on GET /athletes/{id}, POST and PUT."
+                          },
+                          "fmp_player_load_threshold_high": {
+                            "type": "number",
+                            "description": "Football movement profile high Player Load threshold, defaulting to 1.7. Only for accounts with the FootballMovementProfile module, and only on GET /athletes/{id}, POST and PUT."
                           },
                           "position": {
                             "type": "string"
@@ -3730,6 +3775,7 @@
                                 "settings/users",
                                 "settings/venues",
                                 "settings/webhook",
+                                "users/remote-athletes",
                                 "shared-link"
                               ]
                             }
@@ -4070,7 +4116,19 @@
                                     "type": "string"
                                   },
                                   "value": {
-                                    "type": "number"
+                                    "type": "number",
+                                    "description": "The value as stored."
+                                  },
+                                  "form_value": {
+                                    "description": "Speeds are in the account's speed unit,  season starts ({YYYY}SeasonStart) are dd-mm-yyyy dates in the account's timezone,  RHIE bands are comma separated. Other settings are the same as value.",
+                                    "oneOf": [
+                                      {
+                                        "type": "number"
+                                      },
+                                      {
+                                        "type": "string"
+                                      }
+                                    ]
                                   },
                                   "created_at": {
                                     "type": "string",
@@ -4278,7 +4336,26 @@
                                     "type": "string"
                                   },
                                   "max_player_load_per_minute": {
-                                    "type": "integer"
+                                    "type": "integer",
+                                    "description": "Defaults to 12 when the athlete has no stored value."
+                                  },
+                                  "lead_velocity_threshold": {
+                                    "type": "number",
+                                    "nullable": true,
+                                    "description": "Null when the athlete has no stored value. Only on GET /athletes/{id}, POST and PUT."
+                                  },
+                                  "collision_threshold": {
+                                    "type": "number",
+                                    "nullable": true,
+                                    "description": "Null when the athlete has no stored value. Only on GET /athletes/{id}, POST and PUT."
+                                  },
+                                  "fmp_player_load_threshold_medium": {
+                                    "type": "number",
+                                    "description": "Football movement profile medium Player Load threshold, defaulting to 0.8. Only for accounts with the FootballMovementProfile module, and only on GET /athletes/{id}, POST and PUT."
+                                  },
+                                  "fmp_player_load_threshold_high": {
+                                    "type": "number",
+                                    "description": "Football movement profile high Player Load threshold, defaulting to 1.7. Only for accounts with the FootballMovementProfile module, and only on GET /athletes/{id}, POST and PUT."
                                   },
                                   "position": {
                                     "type": "string"
@@ -8032,7 +8109,26 @@
                                   "type": "string"
                                 },
                                 "max_player_load_per_minute": {
-                                  "type": "integer"
+                                  "type": "integer",
+                                  "description": "Defaults to 12 when the athlete has no stored value."
+                                },
+                                "lead_velocity_threshold": {
+                                  "type": "number",
+                                  "nullable": true,
+                                  "description": "Null when the athlete has no stored value. Only on GET /athletes/{id}, POST and PUT."
+                                },
+                                "collision_threshold": {
+                                  "type": "number",
+                                  "nullable": true,
+                                  "description": "Null when the athlete has no stored value. Only on GET /athletes/{id}, POST and PUT."
+                                },
+                                "fmp_player_load_threshold_medium": {
+                                  "type": "number",
+                                  "description": "Football movement profile medium Player Load threshold, defaulting to 0.8. Only for accounts with the FootballMovementProfile module, and only on GET /athletes/{id}, POST and PUT."
+                                },
+                                "fmp_player_load_threshold_high": {
+                                  "type": "number",
+                                  "description": "Football movement profile high Player Load threshold, defaulting to 1.7. Only for accounts with the FootballMovementProfile module, and only on GET /athletes/{id}, POST and PUT."
                                 },
                                 "position": {
                                   "type": "string"
@@ -8584,7 +8680,26 @@
                                 "type": "string"
                               },
                               "max_player_load_per_minute": {
-                                "type": "integer"
+                                "type": "integer",
+                                "description": "Defaults to 12 when the athlete has no stored value."
+                              },
+                              "lead_velocity_threshold": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Null when the athlete has no stored value. Only on GET /athletes/{id}, POST and PUT."
+                              },
+                              "collision_threshold": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Null when the athlete has no stored value. Only on GET /athletes/{id}, POST and PUT."
+                              },
+                              "fmp_player_load_threshold_medium": {
+                                "type": "number",
+                                "description": "Football movement profile medium Player Load threshold, defaulting to 0.8. Only for accounts with the FootballMovementProfile module, and only on GET /athletes/{id}, POST and PUT."
+                              },
+                              "fmp_player_load_threshold_high": {
+                                "type": "number",
+                                "description": "Football movement profile high Player Load threshold, defaulting to 1.7. Only for accounts with the FootballMovementProfile module, and only on GET /athletes/{id}, POST and PUT."
                               },
                               "position": {
                                 "type": "string"
@@ -8962,7 +9077,26 @@
                                 "type": "string"
                               },
                               "max_player_load_per_minute": {
-                                "type": "integer"
+                                "type": "integer",
+                                "description": "Defaults to 12 when the athlete has no stored value."
+                              },
+                              "lead_velocity_threshold": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Null when the athlete has no stored value. Only on GET /athletes/{id}, POST and PUT."
+                              },
+                              "collision_threshold": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Null when the athlete has no stored value. Only on GET /athletes/{id}, POST and PUT."
+                              },
+                              "fmp_player_load_threshold_medium": {
+                                "type": "number",
+                                "description": "Football movement profile medium Player Load threshold, defaulting to 0.8. Only for accounts with the FootballMovementProfile module, and only on GET /athletes/{id}, POST and PUT."
+                              },
+                              "fmp_player_load_threshold_high": {
+                                "type": "number",
+                                "description": "Football movement profile high Player Load threshold, defaulting to 1.7. Only for accounts with the FootballMovementProfile module, and only on GET /athletes/{id}, POST and PUT."
                               },
                               "position": {
                                 "type": "string"
@@ -9471,7 +9605,26 @@
                         "type": "string"
                       },
                       "max_player_load_per_minute": {
-                        "type": "integer"
+                        "type": "integer",
+                        "description": "Defaults to 12 when the athlete has no stored value."
+                      },
+                      "lead_velocity_threshold": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Null when the athlete has no stored value. Only on GET /athletes/{id}, POST and PUT."
+                      },
+                      "collision_threshold": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Null when the athlete has no stored value. Only on GET /athletes/{id}, POST and PUT."
+                      },
+                      "fmp_player_load_threshold_medium": {
+                        "type": "number",
+                        "description": "Football movement profile medium Player Load threshold, defaulting to 0.8. Only for accounts with the FootballMovementProfile module, and only on GET /athletes/{id}, POST and PUT."
+                      },
+                      "fmp_player_load_threshold_high": {
+                        "type": "number",
+                        "description": "Football movement profile high Player Load threshold, defaulting to 1.7. Only for accounts with the FootballMovementProfile module, and only on GET /athletes/{id}, POST and PUT."
                       },
                       "position": {
                         "type": "string"
@@ -9603,9 +9756,12 @@
           },
           "401": {
             "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "The account has team-based auth and the user holds no team"
           }
         },
-        "description": "This API returns the list of all athletes.",
+        "description": "This API returns the list of all athletes. On an account with team-based auth, a user limited to some teams gets only the athletes currently on those teams, so a search for any other athlete returns an empty list.",
         "operationId": "GetAthletes",
         "parameters": [
           {
@@ -9811,7 +9967,26 @@
                       "type": "string"
                     },
                     "max_player_load_per_minute": {
-                      "type": "integer"
+                      "type": "integer",
+                      "description": "Defaults to 12 when the athlete has no stored value."
+                    },
+                    "lead_velocity_threshold": {
+                      "type": "number",
+                      "nullable": true,
+                      "description": "Null when the athlete has no stored value. Only on GET /athletes/{id}, POST and PUT."
+                    },
+                    "collision_threshold": {
+                      "type": "number",
+                      "nullable": true,
+                      "description": "Null when the athlete has no stored value. Only on GET /athletes/{id}, POST and PUT."
+                    },
+                    "fmp_player_load_threshold_medium": {
+                      "type": "number",
+                      "description": "Football movement profile medium Player Load threshold, defaulting to 0.8. Only for accounts with the FootballMovementProfile module, and only on GET /athletes/{id}, POST and PUT."
+                    },
+                    "fmp_player_load_threshold_high": {
+                      "type": "number",
+                      "description": "Football movement profile high Player Load threshold, defaulting to 1.7. Only for accounts with the FootballMovementProfile module, and only on GET /athletes/{id}, POST and PUT."
                     },
                     "position": {
                       "type": "string"
@@ -9894,6 +10069,9 @@
           "401": {
             "description": "Unauthorized"
           },
+          "403": {
+            "description": "The account is a demo account that already has its maximum of 10 athletes"
+          },
           "422": {
             "description": "The given data was invalid"
           }
@@ -9949,6 +10127,78 @@
                     "type": "number",
                     "example": 45,
                     "description": "Maximum mechanical power in W/kg, from 1 to 200. Omit it to use the default for new athletes, which GET /settings returns as AthleteProfileMaxMechanicalPower. Ignored unless the account has the MultidirectionalLoad.Released module."
+                  },
+                  "nickname": {
+                    "type": "string",
+                    "example": "Rosey"
+                  },
+                  "height": {
+                    "type": "number",
+                    "example": 185
+                  },
+                  "weight": {
+                    "type": "number",
+                    "example": 97
+                  },
+                  "player_load_max": {
+                    "type": "number",
+                    "example": 500
+                  },
+                  "image": {
+                    "type": "string",
+                    "example": ""
+                  },
+                  "icon": {
+                    "type": "string",
+                    "example": "helmet",
+                    "description": "Defaults to helmet."
+                  },
+                  "stroke_colour": {
+                    "type": "string",
+                    "example": "#000000",
+                    "description": "Defaults to the team's secondary colour."
+                  },
+                  "fill_colour": {
+                    "type": "string",
+                    "example": "#c42828",
+                    "description": "Defaults to the team's primary colour."
+                  },
+                  "max_player_load_per_minute": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "nullable": true,
+                    "example": 15,
+                    "description": "Null or 0 stores nothing."
+                  },
+                  "lead_velocity_threshold": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 20,
+                    "nullable": true,
+                    "example": 4,
+                    "description": "Null or 0 stores nothing."
+                  },
+                  "collision_threshold": {
+                    "type": "number",
+                    "nullable": true,
+                    "example": 3,
+                    "description": "Null or 0 stores nothing."
+                  },
+                  "fmp_player_load_threshold_medium": {
+                    "type": "number",
+                    "minimum": 0.2,
+                    "maximum": 3,
+                    "nullable": true,
+                    "example": 0.8,
+                    "description": "One decimal place, below fmp_player_load_threshold_high. Null stores nothing. Ignored unless the account has the FootballMovementProfile module."
+                  },
+                  "fmp_player_load_threshold_high": {
+                    "type": "number",
+                    "minimum": 0.2,
+                    "maximum": 3,
+                    "nullable": true,
+                    "example": 1.7,
+                    "description": "One decimal place, above fmp_player_load_threshold_medium. Null stores nothing. Ignored unless the account has the FootballMovementProfile module."
                   }
                 },
                 "required": [
@@ -10159,7 +10409,26 @@
                       "type": "string"
                     },
                     "max_player_load_per_minute": {
-                      "type": "integer"
+                      "type": "integer",
+                      "description": "Defaults to 12 when the athlete has no stored value."
+                    },
+                    "lead_velocity_threshold": {
+                      "type": "number",
+                      "nullable": true,
+                      "description": "Null when the athlete has no stored value. Only on GET /athletes/{id}, POST and PUT."
+                    },
+                    "collision_threshold": {
+                      "type": "number",
+                      "nullable": true,
+                      "description": "Null when the athlete has no stored value. Only on GET /athletes/{id}, POST and PUT."
+                    },
+                    "fmp_player_load_threshold_medium": {
+                      "type": "number",
+                      "description": "Football movement profile medium Player Load threshold, defaulting to 0.8. Only for accounts with the FootballMovementProfile module, and only on GET /athletes/{id}, POST and PUT."
+                    },
+                    "fmp_player_load_threshold_high": {
+                      "type": "number",
+                      "description": "Football movement profile high Player Load threshold, defaulting to 1.7. Only for accounts with the FootballMovementProfile module, and only on GET /athletes/{id}, POST and PUT."
                     },
                     "position": {
                       "type": "string"
@@ -10256,8 +10525,11 @@
           "401": {
             "description": "Unauthenticated"
           },
+          "403": {
+            "description": "The account has team-based auth and the user holds no team"
+          },
           "404": {
-            "description": "Not Found"
+            "description": "Not Found, or the athlete is not on one of the user's teams"
           }
         },
         "description": "This API will return athlete details for a given athlete id.",
@@ -10334,7 +10606,8 @@
                   },
                   "date_of_birth_date": {
                     "type": "string",
-                    "example": "1970-01-01"
+                    "description": "Leave out to keep the athlete's DOB. When the account hides DOBs, an empty value or 1970-01-01 is ignored, as an empty or 0 `date_of_birth` is, since GET returns no DOB to send back.",
+                    "example": "1990-01-01"
                   },
                   "velocity_max": {
                     "type": "number",
@@ -10356,6 +10629,48 @@
                     "type": "number",
                     "example": 45,
                     "description": "Maximum mechanical power in W/kg. Changing it rescales the athlete's relative Mechanical Power band sets. Ignored unless the account has the MultidirectionalLoad.Released module."
+                  },
+                  "max_player_load_per_minute": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "nullable": true,
+                    "example": 15,
+                    "description": "Null, 0 or a value equal to the stored one leaves the stored value alone."
+                  },
+                  "lead_velocity_threshold": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 20,
+                    "nullable": true,
+                    "example": 4,
+                    "description": "Null, 0 or a value equal to the stored one leaves the stored value alone."
+                  },
+                  "collision_threshold": {
+                    "type": "number",
+                    "nullable": true,
+                    "example": 3,
+                    "description": "Null, 0 or a value equal to the stored one leaves the stored value alone."
+                  },
+                  "fmp_player_load_threshold_medium": {
+                    "type": "number",
+                    "minimum": 0.2,
+                    "maximum": 3,
+                    "nullable": true,
+                    "example": 0.8,
+                    "description": "One decimal place, below the high threshold (the one sent, else the stored one). Null or a value equal to the stored one leaves the stored value alone. Ignored unless the account has the FootballMovementProfile module."
+                  },
+                  "fmp_player_load_threshold_high": {
+                    "type": "number",
+                    "minimum": 0.2,
+                    "maximum": 3,
+                    "nullable": true,
+                    "example": 1.7,
+                    "description": "One decimal place, above the medium threshold (the one sent, else the stored one). Null or a value equal to the stored one leaves the stored value alone. Ignored unless the account has the FootballMovementProfile module."
+                  },
+                  "fmp_player_load_threshold_apply_to_all": {
+                    "type": "boolean",
+                    "example": false,
+                    "description": "Also give both FMP thresholds, which must then be sent, to every athlete currently on the athlete's team (team_id when sent). Ignored unless the account has the FootballMovementProfile module."
                   },
                   "image": {
                     "type": "string",
@@ -10528,7 +10843,26 @@
                       "type": "string"
                     },
                     "max_player_load_per_minute": {
-                      "type": "integer"
+                      "type": "integer",
+                      "description": "Defaults to 12 when the athlete has no stored value."
+                    },
+                    "lead_velocity_threshold": {
+                      "type": "number",
+                      "nullable": true,
+                      "description": "Null when the athlete has no stored value. Only on GET /athletes/{id}, POST and PUT."
+                    },
+                    "collision_threshold": {
+                      "type": "number",
+                      "nullable": true,
+                      "description": "Null when the athlete has no stored value. Only on GET /athletes/{id}, POST and PUT."
+                    },
+                    "fmp_player_load_threshold_medium": {
+                      "type": "number",
+                      "description": "Football movement profile medium Player Load threshold, defaulting to 0.8. Only for accounts with the FootballMovementProfile module, and only on GET /athletes/{id}, POST and PUT."
+                    },
+                    "fmp_player_load_threshold_high": {
+                      "type": "number",
+                      "description": "Football movement profile high Player Load threshold, defaulting to 1.7. Only for accounts with the FootballMovementProfile module, and only on GET /athletes/{id}, POST and PUT."
                     },
                     "position": {
                       "type": "string"
@@ -10613,6 +10947,9 @@
           },
           "404": {
             "description": "Not Found"
+          },
+          "422": {
+            "description": "The given data was invalid"
           }
         },
         "description": "This API will update and return athlete details for a single athlete.",
@@ -14630,7 +14967,7 @@
                               "type": "number"
                             },
                             "mp": {
-                              "description": "Metabolic Power",
+                              "description": "Metabolic Power, from GPS. Accounts with Gen 2 Metabolic Power get the LPS value on an LPS stream; it is 0 for records without an LPS sample and for activities munged before sd 2.5.",
                               "type": "number"
                             },
                             "sl": {
@@ -15033,7 +15370,7 @@
                               "type": "number"
                             },
                             "mp": {
-                              "description": "Metabolic Power",
+                              "description": "Metabolic Power, from GPS. Accounts with Gen 2 Metabolic Power get the LPS value on an LPS stream; it is 0 for records without an LPS sample and for activities munged before sd 2.5.",
                               "type": "number"
                             },
                             "sl": {
@@ -16536,7 +16873,19 @@
                               "type": "string"
                             },
                             "value": {
-                              "type": "number"
+                              "type": "number",
+                              "description": "The value as stored."
+                            },
+                            "form_value": {
+                              "description": "Speeds are in the account's speed unit,  season starts ({YYYY}SeasonStart) are dd-mm-yyyy dates in the account's timezone,  RHIE bands are comma separated. Other settings are the same as value.",
+                              "oneOf": [
+                                {
+                                  "type": "number"
+                                },
+                                {
+                                  "type": "string"
+                                }
+                              ]
                             },
                             "created_at": {
                               "type": "string",
@@ -16851,7 +17200,19 @@
                             "type": "string"
                           },
                           "value": {
-                            "type": "number"
+                            "type": "number",
+                            "description": "The value as stored."
+                          },
+                          "form_value": {
+                            "description": "Speeds are in the account's speed unit,  season starts ({YYYY}SeasonStart) are dd-mm-yyyy dates in the account's timezone,  RHIE bands are comma separated. Other settings are the same as value.",
+                            "oneOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "string"
+                              }
+                            ]
                           },
                           "created_at": {
                             "type": "string",
@@ -17107,7 +17468,19 @@
                             "type": "string"
                           },
                           "value": {
-                            "type": "number"
+                            "type": "number",
+                            "description": "The value as stored."
+                          },
+                          "form_value": {
+                            "description": "Speeds are in the account's speed unit,  season starts ({YYYY}SeasonStart) are dd-mm-yyyy dates in the account's timezone,  RHIE bands are comma separated. Other settings are the same as value.",
+                            "oneOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "string"
+                              }
+                            ]
                           },
                           "created_at": {
                             "type": "string",
@@ -17159,6 +17532,7 @@
                         {
                           "key": "SomeSetting",
                           "value": 42,
+                          "form_value": 42,
                           "created_at": "2019-03-14 14:15:28",
                           "modified_at": "2019-03-14 14:15:28"
                         }
@@ -17184,7 +17558,7 @@
         "operationId": "GetTeamDetails",
         "description": "Retrieves team details for the provided team id."
       },
-      "delete": {
+      "patch": {
         "parameters": [
           {
             "name": "id",
@@ -17195,23 +17569,349 @@
               "format": "uuid"
             },
             "description": "Team Id",
-            "x-example": "d1e7a6f0-3c2b-4e5a-9b8d-0f4c2a6e1b37"
+            "x-example": "75054b55-9900-11e3-b9b6-22000af8166b"
           }
         ],
-        "summary": "Delete a team",
+        "summary": "Update a team",
         "tags": [
           "Teams"
         ],
-        "description": "Soft-deletes the team. An unknown id also answers 200. The Archive team, the team the account-wide ArchiveTeam setting names, cannot be deleted, even when it has no athletes, because the backend creates and owns it. Requires the `teams-update` OAuth scope; the `connect` scope does not allow it.",
-        "operationId": "DeleteTeam",
+        "description": "Updates a team, and optionally replaces its logo. Speed settings are in the account's speed unit and season starts (`{YYYY}SeasonStart`) are dates in the account's timezone. Send `multipart/form-data` to include a `logo` file. The body may be at most 10 MB. The logo must be a JPEG, PNG or GIF of at most 2 MB and 2048 x 2048 pixels. It is saved again before storing, which drops metadata such as EXIF location. Fields left out keep their values. Settings keys the account does not use are ignored. Needs the Team Settings permission.",
+        "operationId": "UpdateTeam",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "slug": {
+                    "type": "string",
+                    "maxLength": 4
+                  },
+                  "sport_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "primary_colour": {
+                    "type": "string",
+                    "example": "#000000"
+                  },
+                  "secondary_colour": {
+                    "type": "string",
+                    "example": "#FFFFFF"
+                  },
+                  "velocity_dwell_time": {
+                    "type": "number"
+                  },
+                  "acceleration_dwell_time": {
+                    "type": "number"
+                  },
+                  "heart_rate_dwell_time": {
+                    "type": "number"
+                  },
+                  "player_load_dwell_time": {
+                    "type": "number"
+                  },
+                  "rhie_effort_count": {
+                    "type": "number"
+                  },
+                  "rhie_effort_recovery": {
+                    "type": "number"
+                  },
+                  "velocity_rhie_bands": {
+                    "type": "string",
+                    "example": "3,4,5"
+                  },
+                  "acceleration_rhie_bands": {
+                    "type": "string",
+                    "example": "1,6"
+                  },
+                  "smartabase_endpoint": {
+                    "type": "string",
+                    "description": "Smartabase module only. The account is saved when endpoint, username and password are all set."
+                  },
+                  "smartabase_username": {
+                    "type": "string"
+                  },
+                  "smartabase_password": {
+                    "type": "string"
+                  },
+                  "smartabase_form_name": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": {
+                  "description": "Team settings metadata, keyed by name, e.g. TackleThreshold, VelocityWorkThreshold, MIIDistanceInterval1, 2025SeasonStart."
+                }
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "slug": {
+                    "type": "string",
+                    "maxLength": 4
+                  },
+                  "sport_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "primary_colour": {
+                    "type": "string",
+                    "example": "#000000"
+                  },
+                  "secondary_colour": {
+                    "type": "string",
+                    "example": "#FFFFFF"
+                  },
+                  "logo": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "JPEG, PNG or GIF, at most 2 MB and 2048 x 2048 pixels."
+                  },
+                  "velocity_dwell_time": {
+                    "type": "number"
+                  },
+                  "acceleration_dwell_time": {
+                    "type": "number"
+                  },
+                  "heart_rate_dwell_time": {
+                    "type": "number"
+                  },
+                  "player_load_dwell_time": {
+                    "type": "number"
+                  },
+                  "rhie_effort_count": {
+                    "type": "number"
+                  },
+                  "rhie_effort_recovery": {
+                    "type": "number"
+                  },
+                  "velocity_rhie_bands": {
+                    "type": "string",
+                    "example": "3,4,5"
+                  },
+                  "acceleration_rhie_bands": {
+                    "type": "string",
+                    "example": "1,6"
+                  },
+                  "smartabase_endpoint": {
+                    "type": "string",
+                    "description": "Smartabase module only. The account is saved when endpoint, username and password are all set."
+                  },
+                  "smartabase_username": {
+                    "type": "string"
+                  },
+                  "smartabase_password": {
+                    "type": "string"
+                  },
+                  "smartabase_form_name": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": {
+                  "description": "Team settings metadata, keyed by name, e.g. TackleThreshold, VelocityWorkThreshold, MIIDistanceInterval1, 2025SeasonStart."
+                }
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
-            "description": "The team is deleted, or no team has that id.",
+            "description": "The updated team, as returned by GET /teams/{id}.",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "string",
-                  "example": "ok"
+                  "title": "Team",
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "sport_id",
+                    "name",
+                    "slug",
+                    "velocity_dwell_time",
+                    "acceleration_dwell_time",
+                    "heart_rate_dwell_time",
+                    "player_load_dwell_time",
+                    "rhie_effort_count",
+                    "rhie_effort_recovery",
+                    "velocity_rhie_bands",
+                    "acceleration_rhie_bands",
+                    "created_at",
+                    "modified_at"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string",
+                      "example": "Local Sports Team",
+                      "description": "Full name of the team"
+                    },
+                    "slug": {
+                      "type": "string",
+                      "description": "Team abbreviation or short name",
+                      "maxLength": 4,
+                      "example": "LST"
+                    },
+                    "sport_id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "example": "29d390a2-9900-11e3-b9b6-22000af8166b"
+                    },
+                    "home": {
+                      "type": "integer"
+                    },
+                    "sport_name": {
+                      "type": "string"
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}$",
+                      "example": "2023-10-31 23:59:59"
+                    },
+                    "modified_at": {
+                      "type": "string",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}$",
+                      "example": "2023-10-31 23:59:59"
+                    },
+                    "is_default": {
+                      "type": "boolean"
+                    },
+                    "is_additional": {
+                      "type": "boolean"
+                    },
+                    "acceleration_rhie_bands": {
+                      "type": "string",
+                      "example": "1,2,7,8"
+                    },
+                    "velocity_rhie_bands": {
+                      "type": "string",
+                      "example": "4,5,6"
+                    },
+                    "rhie_effort_recovery": {
+                      "type": "number",
+                      "example": 21
+                    },
+                    "rhie_effort_count": {
+                      "type": "integer",
+                      "example": 3
+                    },
+                    "player_load_dwell_time": {
+                      "type": "number",
+                      "example": 0.6
+                    },
+                    "heart_rate_dwell_time": {
+                      "type": "number",
+                      "example": 1
+                    },
+                    "acceleration_dwell_time": {
+                      "type": "number",
+                      "example": 0.2
+                    },
+                    "velocity_dwell_time": {
+                      "type": "number",
+                      "example": 0.6
+                    },
+                    "secondary_colour": {
+                      "type": "string"
+                    },
+                    "primary_colour": {
+                      "type": "string"
+                    },
+                    "logo": {
+                      "type": "string"
+                    },
+                    "logo_url": {
+                      "type": "string"
+                    },
+                    "tag_list": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "tags": {
+                      "type": "array",
+                      "items": {
+                        "title": "TagItem",
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "tag_type_id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "tag_type_name": {
+                            "type": "string"
+                          },
+                          "tag_name": {
+                            "type": "string"
+                          }
+                        },
+                        "x-tags": [
+                          "Tag"
+                        ]
+                      }
+                    },
+                    "settings": {
+                      "type": "array",
+                      "items": {
+                        "title": "TeamSetting",
+                        "type": "object",
+                        "description": "Settings for a team",
+                        "required": [
+                          "key",
+                          "value",
+                          "created_at",
+                          "modified_at"
+                        ],
+                        "properties": {
+                          "key": {
+                            "type": "string"
+                          },
+                          "value": {
+                            "type": "number",
+                            "description": "The value as stored."
+                          },
+                          "form_value": {
+                            "description": "Speeds are in the account's speed unit,  season starts ({YYYY}SeasonStart) are dd-mm-yyyy dates in the account's timezone,  RHIE bands are comma separated. Other settings are the same as value.",
+                            "oneOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "string"
+                              }
+                            ]
+                          },
+                          "created_at": {
+                            "type": "string",
+                            "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}$",
+                            "example": "2023-10-31 23:59:59"
+                          },
+                          "modified_at": {
+                            "type": "string",
+                            "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}$",
+                            "example": "2023-10-31 23:59:59"
+                          }
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -17219,8 +17919,17 @@
           "401": {
             "description": "Unauthenticated, or the token lacks the `teams-update` OAuth scope."
           },
+          "403": {
+            "description": "The account has the Lock:Teams module, or the user does not have the Team Settings permission."
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "413": {
+            "description": "The body is larger than 10 MB, or has more files than the server allows."
+          },
           "422": {
-            "description": "The team is the Archive team."
+            "description": "A field or the logo is not valid."
           }
         },
         "security": [

@@ -3,7 +3,7 @@ source_type: curated
 source_url: https://docs.ams.teamworksapp.com/docs/understanding-ams-data-structures.md
 archived_url: https://web.archive.org/web/20261130235148/https://docs.ams.teamworksapp.com/docs/understanding-ams-data-structures.md
 upstream_version: Teamworks AMS API 1.0.0 (OpenAPI 3.1.0); guide page updatedAt 2026-05-13
-crawled_at: 2026-11-30
+crawled_at: 2026-12-09
 ---
 
 # Teamworks AMS Data Model
@@ -229,3 +229,34 @@ Each `errors` item is an object with these fields:
 | `message` | `string` |  |
 | `metaData` | `object` | yes |
 <!-- generated:teamworks-ams-schema-errorv3 end -->
+
+### `PersonV2`
+
+A person record from `POST /api/v2/person/get`, read from its `objects` array.
+`POST /api/v2/person/delete` takes one unchanged under `obj`, so `__mtime__` must
+be kept. The spec allows other fields than these (`additionalProperties`).
+
+<!-- generated:teamworks-ams-schema-personv2 start -->
+| Field | Type | Format | Required | Description |
+| --- | --- | --- | --- | --- |
+| `id` | `integer` |  | yes | The numeric AMS person ID. |
+| `__mtime__` | `integer` | `int64` | yes | Record modification timestamp used for concurrency checks. |
+| `username` | `string` |  |  | **Personal data.** The person's login username. |
+| `firstName` | `string` |  |  | **Personal data.** The person's first name. |
+| `lastName` | `string` |  |  | **Personal data.** The person's last name. |
+| `emailAddress` | `string` |  |  | **Personal data.** The person's email address. |
+| `active` | `boolean` |  |  | Whether the person's account is active. |
+<!-- generated:teamworks-ams-schema-personv2 end -->
+
+### `RpcErrorV2`
+
+The failure body of `POST /api/v2/person/get` and `POST /api/v2/person/delete`. It
+comes with HTTP 200, so check `__is_rpc_exception__` before reading the result.
+
+<!-- generated:teamworks-ams-schema-rpcerrorv2 start -->
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `__is_rpc_exception__` | `boolean` | yes | When true, the request failed regardless of HTTP status. |
+| `type` | `string` |  | The RPC exception type. |
+| `value` | `object` |  | Exception details, when supplied by the server. |
+<!-- generated:teamworks-ams-schema-rpcerrorv2 end -->

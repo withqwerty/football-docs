@@ -1,9 +1,8 @@
 ---
 source_type: curated
-source_url: https://prd-euw-api-externalforceframe.valdperformance.com/swagger/v1/swagger.json
-archived_url: https://web.archive.org/web/20261125140129/https://prd-euw-api-externalforceframe.valdperformance.com/swagger/v1/swagger.json
-upstream_version: Vald.Api.ExternalForceFrame.V1 v1 (OpenAPI 3.0.4)
-crawled_at: 2026-11-16
+source_url: https://prd-euw-api-externalforceframe.valdperformance.com/openapi/v1.json
+upstream_version: VALD Performance External ForceFrame API v1 (OpenAPI 3.1.1)
+crawled_at: 2026-12-09
 ---
 
 # VALD ForceFrame API
@@ -12,7 +11,7 @@ crawled_at: 2026-11-16
 
 - Host: `https://prd-<region>-api-externalforceframe.valdperformance.com`, where `<region>` is
   `euw`, `use` or `aue` (see VALD API access).
-- Specification: `https://prd-<region>-api-externalforceframe.valdperformance.com/swagger/v1/swagger.json`
+- Specification: `https://prd-<region>-api-externalforceframe.valdperformance.com/openapi/v1.json`
   (OpenAPI 3.0.4, `info.title` "Vald.Api.ExternalForceFrame.V1", `info.version` "v1").
 - Local snapshot: `specs/vald/externalforceframe.json` (the `euw` copy).
 - Security: `OAuth2`, OAuth2 client credentials, token URL `https://auth.prd.vald.com/oauth/token`. The spec applies it to every operation.
@@ -23,20 +22,20 @@ crawled_at: 2026-11-16
 <!-- generated:vald-forceframe-endpoints start -->
 | Method | Path | Summary | Deprecated |
 |---|---|---|---|
-| `GET` | `/version` |  |  |
-| `GET` | `/liveness` |  |  |
-| `GET` | `/readiness` |  |  |
-| `GET` | `/diagnostics` |  |  |
-| `GET` | `/tests/{testId}/forceframetrace` | Retrieves a ForceFrame force trace. |  |
-| `GET` | `/tests/{testId}` | Retrieves a ForceFrame test summary. |  |
-| `GET` | `/tests/{testId}/repetitions` | Retrieves the repetitions of a ForceFrame test. |  |
-| `GET` | `/tests` | Retrieves a collection of pageable ForceFrame test summaries. | yes |
-| `GET` | `/tests/v2` | Retrieves a collection of ForceFrame test summaries. |  |
-| `GET` | `/tests/{testId}/metrics` | Retrieves additional metrics for a ForceFrame test summary. |  |
 | `GET` | `/training/programs/current` | Retrieves a list of ForceFrame training programs or a single program. |  |
 | `GET` | `/training/sessions` | Retrieves a list of ForceFrame training sessions. |  |
 | `GET` | `/training/sessions/exercises` | Retrieves a list of ForceFrame training session exercises or a single training session exercise. |  |
 | `GET` | `/training/sessions/exercises/repetitions` | Retrieves a list of ForceFrame training session exercise repetitions or a single training session exercise repetition. |  |
+| `GET` | `/tests/{testId}/forceframetrace` | Retrieves a ForceFrame force trace. |  |
+| `GET` | `/tests/{testId}` | Retrieves a ForceFrame test summary. |  |
+| `GET` | `/tests/{testId}/repetitions` | Retrieves the repetitions of a ForceFrame test. |  |
+| `GET` | `/tests` | Retrieves a collection of pageable ForceFrame test summaries. |  |
+| `GET` | `/tests/v2` | Retrieves a collection of ForceFrame test summaries. |  |
+| `GET` | `/tests/{testId}/metrics` | Retrieves additional metrics for a ForceFrame test summary. |  |
+| `GET` | `/version` |  |  |
+| `GET` | `/liveness` |  |  |
+| `GET` | `/readiness` |  |  |
+| `GET` | `/diagnostics` |  |  |
 <!-- generated:vald-forceframe-endpoints end -->
 
 ## VALD ForceFrame service health endpoints
@@ -115,7 +114,8 @@ Responses:
 
 ## VALD ForceFrame: `GET /tests`
 
-Retrieves a collection of pageable ForceFrame test summaries. Marked `deprecated` in the spec.
+Retrieves a collection of pageable ForceFrame test summaries. The spec marked it
+`deprecated` until the copy fetched on 2026-12-09, which no longer does.
 
 Parameters:
 
@@ -280,8 +280,6 @@ The 22 component schemas of the ForceFrame spec, in spec order. No field has a d
 <!-- generated:vald-forceframe-schemas start -->
 ### `Microsoft.AspNetCore.Mvc.ProblemDetails`
 
-`additionalProperties`: `{}`.
-
 | Field | Type | Format | Nullable |
 | --- | --- | --- | --- |
 | `type` | `string` |  | yes |
@@ -292,8 +290,6 @@ The 22 component schemas of the ForceFrame spec, in spec order. No field has a d
 
 ### `Microsoft.AspNetCore.Mvc.ValidationProblemDetails`
 
-`additionalProperties`: `{}`.
-
 | Field | Type | Format | Nullable |
 | --- | --- | --- | --- |
 | `type` | `string` |  | yes |
@@ -301,7 +297,7 @@ The 22 component schemas of the ForceFrame spec, in spec order. No field has a d
 | `status` | `integer` | `int32` | yes |
 | `detail` | `string` |  | yes |
 | `instance` | `string` |  | yes |
-| `errors` | object (map of array of `string`) |  | yes |
+| `errors` | object (map of array of `string`) |  |  |
 
 ### `Vald.Api.ExternalForceFrame.V1.Domain.Defaults.ForceTarget`
 
@@ -326,6 +322,8 @@ Type `string`.
 | `Shoulder` |
 | `Neck` |
 | `Elbow` |
+| `Foot` |
+| `Trunk` |
 | `Dyno` |
 | `Custom` |
 
@@ -364,6 +362,15 @@ Type `string`.
 | `Inversion` |
 | `Eversion` |
 | `PlantarFlexion` |
+| `GreatToeFlexion` |
+| `HamstringClaw` |
+| `Scaption` |
+| `FullCan` |
+| `EmptyCan` |
+| `Rotation` |
+| `IsometricI` |
+| `IsometricY` |
+| `IsometricT` |
 | `InnerPaddles` |
 | `OuterPaddles` |
 
@@ -384,16 +391,16 @@ Type `string`.
 
 | Field | Type | Nullable |
 | --- | --- | --- |
-| `key` | `string` | yes |
+| `key` | `string` |  |
 | `isOk` | `boolean` |  |
 | `message` | `string` | yes |
 
 ### `Vald.Api.ExternalForceFrame.V1.Features.Diagnostics.Responses.GetDiagnosticsResponse`
 
-| Field | Type | Nullable |
-| --- | --- | --- |
-| `machineName` | `string` | yes |
-| `results` | array of `Vald.Api.ExternalForceFrame.V1.Features.Diagnostics.DiagnosticsResult` | yes |
+| Field | Type |
+| --- | --- |
+| `machineName` | `string` |
+| `results` | array of `Vald.Api.ExternalForceFrame.V1.Features.Diagnostics.DiagnosticsResult` |
 
 ### `Vald.Api.ExternalForceFrame.V1.Features.Tests.Messages.GetTestRepetitions.GetTestRepetitionsResult`
 
@@ -402,7 +409,7 @@ Type `string`.
 | `id` | `string` | `uuid` |  |
 | `testId` | `string` | `uuid` |  |
 | `sensorType` | `Vald.Api.ExternalForceFrame.V1.Domain.Defaults.SensorType` |  |  |
-| `repNumber` | `integer` | `int32` |  |
+| `repNumber` | `integer` | `uint8` |  |
 | `startOffsetSeconds` | `number` | `double` | yes |
 | `endOffsetSeconds` | `number` | `double` | yes |
 | `maxForce` | `number` | `double` |  |
@@ -534,13 +541,27 @@ Type `string`.
 
 ### `Vald.Api.ExternalForceFrame.V1.Features.Tests.Responses.Force`
 
+| Field | Type | Format | Description |
+| --- | --- | --- | --- |
+| `ticks` | `integer` | `int64` | Gets or sets Ticks. |
+| `innerLeftForce` | `number` | `double` | Gets or sets InnerLeftForce. |
+| `innerRightForce` | `number` | `double` | Gets or sets InnerRightForce. |
+| `outerLeftForce` | `number` | `double` | Gets or sets OuterLeftForce. |
+| `outerRightForce` | `number` | `double` | Gets or sets OuterRightForce. |
+
+### `Vald.Api.ExternalForceFrame.V1.Features.Tests.Responses.GetTestsByDateRangeResponse`
+
 | Field | Type | Format |
 | --- | --- | --- |
-| `ticks` | `integer` | `int64` |
-| `innerLeftForce` | `number` | `double` |
-| `innerRightForce` | `number` | `double` |
-| `outerLeftForce` | `number` | `double` |
-| `outerRightForce` | `number` | `double` |
+| `tests` | array of `Vald.Api.ExternalForceFrame.V1.Features.Tests.Responses.GetTestSummaryResponse` |  |
+| `page` | `integer` | `int32` |
+| `pageCount` | `integer` | `int32` |
+
+### `Vald.Api.ExternalForceFrame.V1.Features.Tests.Responses.GetTestsByModifiedDateResponse`
+
+| Field | Type |
+| --- | --- |
+| `tests` | array of `Vald.Api.ExternalForceFrame.V1.Features.Tests.Responses.GetTestSummaryResponseV2` |
 
 ### `Vald.Api.ExternalForceFrame.V1.Features.Tests.Responses.GetTestSummaryResponse`
 
@@ -604,20 +625,6 @@ Type `string`.
 | `testTypeName` | `string` |  | yes |
 | `testPositionName` | `string` |  | yes |
 
-### `Vald.Api.ExternalForceFrame.V1.Features.Tests.Responses.GetTestsByDateRangeResponse`
-
-| Field | Type | Format | Nullable |
-| --- | --- | --- | --- |
-| `tests` | array of `Vald.Api.ExternalForceFrame.V1.Features.Tests.Responses.GetTestSummaryResponse` |  | yes |
-| `page` | `integer` | `int32` |  |
-| `pageCount` | `integer` | `int32` |  |
-
-### `Vald.Api.ExternalForceFrame.V1.Features.Tests.Responses.GetTestsByModifiedDateResponse`
-
-| Field | Type | Nullable |
-| --- | --- | --- |
-| `tests` | array of `Vald.Api.ExternalForceFrame.V1.Features.Tests.Responses.GetTestSummaryResponseV2` | yes |
-
 ### `Vald.Api.ExternalForceFrame.V1.Features.Tests.Responses.GetTraceResponse`
 
 | Field | Type | Format | Nullable |
@@ -628,7 +635,7 @@ Type `string`.
 | `testTypeName` | `string` |  | yes |
 | `testPositionId` | `string` | `uuid` |  |
 | `testPositionName` | `string` |  | yes |
-| `forces` | array of `Vald.Api.ExternalForceFrame.V1.Features.Tests.Responses.Force` |  | yes |
+| `forces` | array of `Vald.Api.ExternalForceFrame.V1.Features.Tests.Responses.Force` |  |  |
 | `device` | `string` |  | yes |
 | `testDateUTC` | `string` | `date-time` |  |
 | `notes` | `string` |  | yes |
@@ -639,8 +646,8 @@ Type `string`.
 | --- | --- | --- | --- |
 | `id` | `string` | `uuid` |  |
 | `name` | `string` |  | yes |
-| `exercises` | array of `Vald.Api.ExternalForceFrame.V1.Features.Training.Responses.TrainingExercise` |  | yes |
-| `scheduledDatesUTC` | array of `string` | `date-time` | yes |
+| `exercises` | array of `Vald.Api.ExternalForceFrame.V1.Features.Training.Responses.TrainingExercise` |  |  |
+| `scheduledDatesUTC` | array of `string` | `date-time` |  |
 | `addedDate` | `string` | `date-time` |  |
 | `modifiedDate` | `string` | `date-time` |  |
 
@@ -705,17 +712,17 @@ Type `string`.
 | Field | Type | Format | Nullable | Required | Description |
 | --- | --- | --- | --- | --- | --- |
 | `id` | `string` | `uuid` |  | yes |  |
-| `contractionTime` | `string` | `date-span` |  | yes |  |
+| `contractionTime` | `string` |  |  | yes |  |
 | `forceGoal` | `number` | `double` |  | yes |  |
 | `trainingZone` | `Vald.Api.ExternalForceFrame.V1.Domain.Defaults.ForceTarget` |  |  | yes |  |
 | `laterality` | `Vald.Api.ExternalForceFrame.V1.Domain.Defaults.Laterality` |  |  | yes |  |
 | `movement` | `Vald.Api.ExternalForceFrame.V1.Domain.Defaults.Movement` |  |  | yes |  |
 | `joint` | `Vald.Api.ExternalForceFrame.V1.Domain.Defaults.Joint` |  |  | yes |  |
 | `repetitions` | `integer` | `int32` |  | yes |  |
-| `restTime` | `string` | `date-span` |  | yes |  |
-| `restTimeAfterSet` | `string` | `date-span` |  | yes |  |
+| `restTime` | `string` |  |  | yes |  |
+| `restTimeAfterSet` | `string` |  |  | yes |  |
 | `tolerance` | `number` | `double` |  | yes |  |
-| `toleranceUnit` | `string` |  |  | yes | minLength: `1` |
+| `toleranceUnit` | `string` |  | yes | yes |  |
 | `order` | `integer` | `int32` |  | yes | minimum: `1` maximum: `2147483647` |
 | `trainingPositionId` | `string` | `uuid` |  | yes |  |
 | `testTypeName` | `string` |  | yes |  |  |

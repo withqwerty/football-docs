@@ -1,9 +1,8 @@
 ---
 source_type: curated
-source_url: https://prd-euw-api-extforcedecks.valdperformance.com/swagger/v2019q3/swagger.json
-archived_url: https://web.archive.org/web/20261125140052/https://prd-euw-api-extforcedecks.valdperformance.com/swagger/v2019q3/swagger.json
-upstream_version: VALD external APIs, eight specifications (OpenAPI 3.0.4)
-crawled_at: 2026-09-30
+source_url: https://prd-euw-api-extforcedecks.valdperformance.com/openapi/v2019q3.json
+upstream_version: VALD external APIs, eight specifications (OpenAPI 3.0.4; ForceFrame 3.1.1)
+crawled_at: 2026-12-09
 ---
 
 # VALD API Endpoints
@@ -74,16 +73,16 @@ service has. Each product's page has the parameters, responses and schemas.
 | NordBord | `externalnordbord` | `GET` | `/training/sessions/isometric` | Retrieves a list of Nordbord isometric training sessions |  |
 | NordBord | `externalnordbord` | `GET` | `/training/sessions/isometric/exercises` | Retrieves a list of Nordbord isometric training exercise sessions |  |
 | NordBord | `externalnordbord` | `GET` | `/training/sessions/isometric/exercises/repetitions` | Retrieves a list of Nordbord isometric training exercise sessions |  |
-| ForceFrame | `externalforceframe` | `GET` | `/tests/{testId}/forceframetrace` | Retrieves a ForceFrame force trace. |  |
-| ForceFrame | `externalforceframe` | `GET` | `/tests/{testId}` | Retrieves a ForceFrame test summary. |  |
-| ForceFrame | `externalforceframe` | `GET` | `/tests/{testId}/repetitions` | Retrieves the repetitions of a ForceFrame test. |  |
-| ForceFrame | `externalforceframe` | `GET` | `/tests` | Retrieves a collection of pageable ForceFrame test summaries. | yes |
-| ForceFrame | `externalforceframe` | `GET` | `/tests/v2` | Retrieves a collection of ForceFrame test summaries. |  |
-| ForceFrame | `externalforceframe` | `GET` | `/tests/{testId}/metrics` | Retrieves additional metrics for a ForceFrame test summary. |  |
 | ForceFrame | `externalforceframe` | `GET` | `/training/programs/current` | Retrieves a list of ForceFrame training programs or a single program. |  |
 | ForceFrame | `externalforceframe` | `GET` | `/training/sessions` | Retrieves a list of ForceFrame training sessions. |  |
 | ForceFrame | `externalforceframe` | `GET` | `/training/sessions/exercises` | Retrieves a list of ForceFrame training session exercises or a single training session exercise. |  |
 | ForceFrame | `externalforceframe` | `GET` | `/training/sessions/exercises/repetitions` | Retrieves a list of ForceFrame training session exercise repetitions or a single training session exercise repetition. |  |
+| ForceFrame | `externalforceframe` | `GET` | `/tests/{testId}/forceframetrace` | Retrieves a ForceFrame force trace. |  |
+| ForceFrame | `externalforceframe` | `GET` | `/tests/{testId}` | Retrieves a ForceFrame test summary. |  |
+| ForceFrame | `externalforceframe` | `GET` | `/tests/{testId}/repetitions` | Retrieves the repetitions of a ForceFrame test. |  |
+| ForceFrame | `externalforceframe` | `GET` | `/tests` | Retrieves a collection of pageable ForceFrame test summaries. |  |
+| ForceFrame | `externalforceframe` | `GET` | `/tests/v2` | Retrieves a collection of ForceFrame test summaries. |  |
+| ForceFrame | `externalforceframe` | `GET` | `/tests/{testId}/metrics` | Retrieves additional metrics for a ForceFrame test summary. |  |
 | SmartSpeed | `extsmartspeed` | `GET` | `/v1/team/{teamId}/tests/{testId}/detail` |  |  |
 | SmartSpeed | `extsmartspeed` | `GET` | `/v1/team/{teamId}/tests` |  |  |
 | SmartSpeed | `extsmartspeed` | `GET` | `/v1/test/tests-by-modified-date` |  |  |

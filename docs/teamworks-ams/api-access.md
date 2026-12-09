@@ -3,7 +3,7 @@ source_type: curated
 source_url: https://docs.ams.teamworksapp.com/docs/authentication.md
 archived_url: https://web.archive.org/web/20261130235025/https://docs.ams.teamworksapp.com/docs/authentication.md
 upstream_version: Teamworks AMS API 1.0.0 (OpenAPI 3.1.0); guide page updatedAt 2026-07-06
-crawled_at: 2026-11-30
+crawled_at: 2026-12-09
 ---
 
 # Teamworks AMS API Access
@@ -18,7 +18,7 @@ athletes and staff. The API reads and writes that data for one customer site.
 - Documentation: https://docs.ams.teamworksapp.com/ (a ReadMe site; page index at
   https://docs.ams.teamworksapp.com/llms.txt, and every page is also served as
   markdown with `.md` added to its URL)
-- Reference: one page per operation, 48 operations in nine groups (Authentication,
+- Reference: one page per operation, 49 operations in nine groups (Authentication,
   Users, Groups, Forms, Events, Profiles, Databases, Files, Dashboards). See Teamworks
   AMS API endpoints.
 - OpenAPI: the site does not offer a spec download (its "show OpenAPI download"

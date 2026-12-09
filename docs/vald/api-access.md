@@ -2,8 +2,8 @@
 source_type: curated
 source_url: https://prd-euw-api-extforcedecks.valdperformance.com/swagger/index.html
 archived_url: https://web.archive.org/web/20261125140021/https://prd-euw-api-extforcedecks.valdperformance.com/swagger/index.html
-upstream_version: VALD external APIs, eight specifications (OpenAPI 3.0.4)
-crawled_at: 2026-11-16
+upstream_version: VALD external APIs, eight specifications (OpenAPI 3.0.4; ForceFrame 3.1.1)
+crawled_at: 2026-12-09
 ---
 
 # VALD API Access
@@ -28,15 +28,20 @@ tenants, groups, categories and athlete profiles.
 The host pattern is `https://prd-<region>-api-<service>.valdperformance.com`.
 `valdr` builds the same hosts from a region code, and gives the examples "aue",
 "use" and "euw". On 2026-09-30 every specification below answered on all three
-region hosts, and the copies differed only in `operationId` values.
+region hosts, and the copies differed only in `operationId` values. By
+2026-12-09 ForceDecks and ForceFrame had moved their specifications from
+`/swagger/<version>/swagger.json` (which now answers HTTP 404) to
+`/openapi/<version>.json`, on all three region hosts; the ForceFrame file is now
+OpenAPI 3.1.1. Each Swagger UI names the path it loads, so check it there if a
+path stops answering.
 
 | API | `<service>` | Specification path | `info.title` | `info.version` |
 |---|---|---|---|---|
 | Tenants | `externaltenants` | `/swagger/v1/swagger.json` | Vald.Api.ExternalTenants.V1 | v1 |
 | Profiles | `externalprofile` | `/swagger/v1/swagger.json` | Vald.Api.ExternalProfile.V1 | v1 |
-| ForceDecks | `extforcedecks` | `/swagger/v2019q3/swagger.json` | VALD External ForceDecks API | v2019q3 |
+| ForceDecks | `extforcedecks` | `/openapi/v2019q3.json` | VALD External ForceDecks API | v2019q3 |
 | NordBord | `externalnordbord` | `/swagger/v1/swagger.json` | Vald.Api.ExternalNordbord.V1 | v1 |
-| ForceFrame | `externalforceframe` | `/swagger/v1/swagger.json` | Vald.Api.ExternalForceFrame.V1 | v1 |
+| ForceFrame | `externalforceframe` | `/openapi/v1.json` | VALD Performance External ForceFrame API | v1 |
 | SmartSpeed | `extsmartspeed` | `/swagger/v1/swagger.json` | Vald.Api.ExternalSmartSpeed.V1 | v1 |
 | DynaMo | `extdynamo` | `/swagger/v1/swagger.json` | Vald.Api.ExternalDynamo.V1 | v1 |
 | HumanTrak | `externalhumantrakv2` | `/swagger/v2/swagger.json` | Vald.Api.ExternalHumanTrak.V2 | v2 |
@@ -97,7 +102,8 @@ requests from a start time, sets `modifiedFromUtc` to the last returned test's
 between requests, with the comment "Pause to respect rate limits".
 
 Older list endpoints page by number instead: `GET /tests` on NordBord and ForceFrame
-(`Page`, `PageSize`; marked deprecated), SmartSpeed `GET /v1/team/{teamId}/tests`
+(`Page`, `PageSize`; NordBord's is marked deprecated, and ForceFrame's was until
+2026-12-09), SmartSpeed `GET /v1/team/{teamId}/tests`
 (`Page`, required) and DynaMo `GET /v2022q2/teams/{teamId}/tests` (`page`).
 
 ## Rate limits and errors

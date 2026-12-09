@@ -9,7 +9,7 @@
         "version": "latest"
       }
     ],
-    "generated_at": "2026-11-16"
+    "generated_at": "2026-12-09"
   },
   "basePaths": [],
   "paths": {
@@ -176,6 +176,7 @@
     "commonName",
     "competition.id",
     "competition.name",
+    "competitionClassification",
     "competitionName",
     "competitionType",
     "condition",
@@ -453,6 +454,7 @@
     "internationalPitchWidth",
     "isAllSeater",
     "isAmateur",
+    "isEUCitizen",
     "isTrainingGround",
     "knowledge.judgingPlayerAbilityDescription",
     "knowledge.judgingPlayerPotentialDescription",
@@ -1132,6 +1134,7 @@
     "ResponseCommunicationByRole",
     "ResponseComparison",
     "ResponseCompetition",
+    "ResponseCompetitionClassification",
     "ResponseCompetitionHistory",
     "ResponseCompetitionName",
     "ResponseCompetitionPlayersGbeDetailLastClubContinentalProgression",
@@ -1478,6 +1481,7 @@
     "ResponseInternationalTradeSlots",
     "ResponseIsAllSeater",
     "ResponseIsAmateur",
+    "ResponseIsEuCitizen",
     "ResponseIsLoan",
     "ResponseIsTrainingGround",
     "ResponseJob",

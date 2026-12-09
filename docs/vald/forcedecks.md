@@ -1,9 +1,8 @@
 ---
 source_type: curated
-source_url: https://prd-euw-api-extforcedecks.valdperformance.com/swagger/v2019q3/swagger.json
-archived_url: https://web.archive.org/web/20261125140024/https://prd-euw-api-extforcedecks.valdperformance.com/swagger/v2019q3/swagger.json
+source_url: https://prd-euw-api-extforcedecks.valdperformance.com/openapi/v2019q3.json
 upstream_version: VALD External ForceDecks API v2019q3 (OpenAPI 3.0.4)
-crawled_at: 2026-11-16
+crawled_at: 2026-12-09
 ---
 
 # VALD ForceDecks API
@@ -12,7 +11,7 @@ crawled_at: 2026-11-16
 
 - Host: `https://prd-<region>-api-extforcedecks.valdperformance.com`, where `<region>` is
   `euw`, `use` or `aue` (see VALD API access).
-- Specification: `https://prd-<region>-api-extforcedecks.valdperformance.com/swagger/v2019q3/swagger.json`
+- Specification: `https://prd-<region>-api-extforcedecks.valdperformance.com/openapi/v2019q3.json`
   (OpenAPI 3.0.4, `info.title` "VALD External ForceDecks API", `info.version` "v2019q3").
 - Local snapshot: `specs/vald/extforcedecks.json` (the `euw` copy).
 - Security: `OAuth2`, OAuth2 client credentials, token URL `https://auth.prd.vald.com/oauth/token`. The spec applies it to every operation.
