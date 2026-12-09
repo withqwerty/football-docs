@@ -1,16 +1,18 @@
 ---
 source_url: https://proud-island-049eed003.2.azurestaticapps.net/
-archived_url: https://web.archive.org/web/20261125135808/https://proud-island-049eed003.2.azurestaticapps.net/
+archived_url: https://web.archive.org/web/20261209145916/https://proud-island-049eed003.2.azurestaticapps.net/
 source_type: crawled
 upstream_version: null
-crawled_at: 2026-08-31
+crawled_at: 2026-12-09
 ---
 
 # TransferRoom Data Model
 
 ## Entity families
 
-TransferRoom's public API docs show a recruitment and transfer-market data model rather than an event-data or tracking-data model.
+TransferRoom's public API docs show a recruitment, transfer-market and club-workflow data model rather than an event-data or tracking-data model.
+
+The `apiprod` host (Data Partners, Advanced Injury Data, Core API (Men) (Legacy)):
 
 | Family | Endpoint | Main use |
 |---|---|---|
@@ -19,9 +21,17 @@ TransferRoom's public API docs show a recruitment and transfer-market data model
 | Head coaches | `/coaches` | Coach identity, career history, tactical profile, ratings, contract, agency, and team-impact fields. |
 | Teams | `/teams` | Team identity, competition context, head coach, squad value, team rating, and predicted requirements. |
 | Transfers | `/transfers` | Player movement records with from/to teams, date, type, fee, and xTV at date/end. |
-| Pitches | `/pitches` | Pitches and plus pitches received by a club on TransferRoom. |
+| Pitches | `/pitches` | Pitches received by a club on TransferRoom (Legacy, club users only). |
 | Requirements | `/requirements` | Club recruitment requirements, including position, age, height, foot, style, fee, and salary ranges. |
 | Injuries | `/injuries/competitions`, `/injuries/players` | Injury histories, sources, return dates, recurrence/occurrence rates, workload, and risk/availability metrics. |
+
+The other products have their own hosts and field names:
+
+| Product | Family | Endpoint | Main use |
+|---|---|---|---|
+| Recruitment Intelligence | Competitions, players, transfers | `/competitions`, `/players`, `/transfers` | The same market data for the leagues in a club's package, with EUR, USD and GBP values, Wyscout and Transfermarkt IDs, and transfer IDs. See [api-endpoints.md](api-endpoints.md). |
+| Contingency AI | Transfer and salary contracts | `/data-export/transfer-contracts`, `/data-export/salary-contracts` | The club's uploaded contracts: fixed fees, contingent fees, bonuses, salary reviews, extensions and agency fees, with trigger status and 30/60/90-day trigger likelihoods. See [contingency-ai.md](contingency-ai.md). |
+| Scout | Reports and assignments | `/Scout/PlayerReport`, `/Scout/MatchReport`, `/Scout/PlayerAssignment`, `/Scout/MatchAssignment` | The club's scouting reports (ratings as strings, free text) and assignments, with `updatedAt` and `deletedAt` for incremental pulls. See [scout.md](scout.md). |
 
 ## Player model
 
@@ -49,7 +59,7 @@ Head coach data includes:
 - `CurrentTeam`, `CurrentRole`
 - `CareerHistory`
 - `Country`, `Competition`, `DivisionLevel`
-- `PreviousTeam`
+- `PreviousTeamId`, `PreviousTeam`
 - `ContractExpiry`
 - `Agency`, `AgencyVerified`
 - `Rating`, `RatingChange12m`
@@ -103,8 +113,8 @@ This is a historical movement surface rather than a live rumour feed.
 
 `/pitches` describes inbound market activity to a club:
 
-- Pitch subject: `Player`, `PlayerId`, `HeadCoach`, `HeadCoachId`
-- Sender: `PitchedByTeam`, `PitchedByTeamID`, `PitchedByAgency`, `PitchedByAgencyID`
+- Pitch subject: `Player`, `PlayerId`
+- Sender: `PitchedByTeam`, `PitchedByTeamID`, `HeadCoach` (the pitching club's head coach), `StaffId` (the pitching staff member), `PitchedByAgency`, `PitchedbyAgencyID`
 - Commercial terms: `PitchCurrency`, `PitchTransferFee`, `PitchGrossAnnualSalary`, `PitchLoanFee`, `PitchSellOnPerc`
 - Workflow: `PitchType`, `RequirementID`, `PitchDate`, `PitchMessage`, `PitchStatus`
 

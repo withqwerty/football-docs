@@ -19,7 +19,7 @@ injury-risk scouting chart from TransferRoom data.
 | Squad value and context | `/teams`, `/players`, `/transfers` | Use team/player value and contract fields as controls or context, not as a replacement for injury-event denominators. |
 | Identity joins | `TR_ID` / `PlayerId`, `TeamId`, `CompetitionId` | Prefer provider IDs over names; injury team context may reflect the club at the time of injury rather than the player's current team. |
 
-The injury endpoints require Advanced Injury Data access. If access is missing,
+The injury endpoints require Advanced Injury Data (clubs) or the Injury package (Data Partners). If access is missing,
 make the chart state unavailable rather than falling back to scraping or mixing
 unverified public pages into the same series.
 

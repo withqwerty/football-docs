@@ -371,7 +371,7 @@ metrics:sources` re-checks every card quote against its live source.
 | SkillCorner | 81 | api-access, api-endpoints, data-model, dynamic-events, dynamic-events-delivered-values, physical-data, coordinate-system, concepts, identity-surfaces, data-provenance |
 | Free sources | 70 | overview, fbref, understat, football-data-columns, contextual-story-joins, xg-timelines, data-provenance |
 | soccerdata | 40 | overview, data-sources, usage |
-| TransferRoom | 45 | api-access, api-endpoints, charting-availability, data-model, identity-surfaces, data-provenance |
+| TransferRoom | 75 | api-access, api-endpoints, contingency-ai, scout, charting-availability, data-model, identity-surfaces, data-provenance |
 | Opta | 73 | event-types, qualifiers, coordinate-system, api-access, charting-game-state, charting-lineups, charting-passmaps, charting-set-pieces, charting-shot-placement, identity-surfaces, data-provenance |
 | FMDB Pro | 39 | api-access, api-endpoints, data-model, identity-surfaces, data-provenance |
 | Sportradar | 507 | integration guide (API basics, coverage tiers, ID handling, match status, update frequencies, push, historical data), Soccer Extended v4 endpoint reference with data-point tables, FAQ, plus curated api-access, api-endpoints, data-model, charting-and-stories, integration-notes, data-provenance |
@@ -398,7 +398,7 @@ metrics:sources` re-checks every card quote against its live source.
 | Catapult | 148 | api-access, api-endpoints, data-model, sensor-events-efforts, parameters (144 athlete threshold slugs), identity-surfaces, data-provenance |
 | Metric cards | 101 | xg, npxg, xg_assisted, xa, ppda, progressive_passes, progressive_carries, xt, vaep, field_tilt, pass_completion; see [Metric cards](#metric-cards) |
 
-**4,267 searchable chunks** across 40 providers and tools (the metric cards count as one).
+**4,297 searchable chunks** across 40 providers and tools (the metric cards count as one).
 
 STATSports, Firstbeat, Hawkin Dynamics, VALD, Polar and Catapult sell wearables and testing devices.
 Their APIs return a customer's own athlete data, which includes personal and health
