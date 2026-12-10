@@ -1875,6 +1875,181 @@
       "note": "cited in the body of the Polar Team Pro docs (terms, data controller roles, AccessLink vs Team Pro API), not as a source_url",
       "kind": "html",
       "sha256": "15ac59e8a5e837091ac768b1713a3870f0625c3a4084d322f063f2223d80353f"
+    },
+    {
+      "url": "https://public-api.smrtstats.com/docs",
+      "kind": "html",
+      "sha256": "ee614c84b5294bcb73016c14b598d66de40c036533206ef254f0953820acd999"
+    },
+    {
+      "url": "https://public-api.smrtstats.com/docs/advanced-match-video",
+      "kind": "html",
+      "sha256": "615be7223f401a2b4ef3026df38d5b75ad4036e89b0bcbfd22fc7db94325fba8"
+    },
+    {
+      "url": "https://public-api.smrtstats.com/docs/advanced-parameters",
+      "kind": "html",
+      "sha256": "ee614c84b5294bcb73016c14b598d66de40c036533206ef254f0953820acd999"
+    },
+    {
+      "url": "https://public-api.smrtstats.com/docs/competition",
+      "kind": "html",
+      "sha256": "7ef8807ed941c70e603061f5eb5f8148872bc4cc5d7bd243f172e3f449876d90"
+    },
+    {
+      "url": "https://public-api.smrtstats.com/docs/competition-bio",
+      "kind": "html",
+      "sha256": "a35e6d40811057ba8724864b2beccfdc9060db03057c8d5486cd95a7217300f4"
+    },
+    {
+      "url": "https://public-api.smrtstats.com/docs/competition-by-query",
+      "kind": "html",
+      "sha256": "057fb08168714741e3d531bab4bf55e02761b83e038063be7e52a74aeb55c665"
+    },
+    {
+      "url": "https://public-api.smrtstats.com/docs/competition-delta",
+      "kind": "html",
+      "sha256": "5d3c4872bef41836a1dc4ad8b82fd9649ce7245bc02c6ce6300b38e9b76d4c3e"
+    },
+    {
+      "url": "https://public-api.smrtstats.com/docs/competition-null",
+      "kind": "html",
+      "sha256": "dbe5b9d82eb97ebe70cc6ba7c2c3c58d48246221b4ee6f821f177bc98a3c0725"
+    },
+    {
+      "url": "https://public-api.smrtstats.com/docs/competitions",
+      "kind": "html",
+      "sha256": "fd02b2774901f449502af6b0e3eac41178caaf0814168455eda32c6aac8ae7f5"
+    },
+    {
+      "url": "https://public-api.smrtstats.com/docs/countries",
+      "kind": "html",
+      "sha256": "084c2c6a38db8445280d834d0dd28bf5e0d1168347706e51efbad24bd4b11961"
+    },
+    {
+      "url": "https://public-api.smrtstats.com/docs/database-health",
+      "kind": "html",
+      "sha256": "9a20f0a4e7f5d4547b7913e9a86c81d9931559cd40df74709480d56779fe4e8b"
+    },
+    {
+      "url": "https://public-api.smrtstats.com/docs/event-statistics",
+      "kind": "html",
+      "sha256": "92f9cefefbd84658db19ab8b510a9563a2e4c5a06cb883dbc50ef89221259a67"
+    },
+    {
+      "url": "https://public-api.smrtstats.com/docs/events",
+      "kind": "html",
+      "sha256": "488681da352c5b6af96a316f69c2c6d3ce793d5c10d7f5a6f3fd10623960222a"
+    },
+    {
+      "url": "https://public-api.smrtstats.com/docs/fixtures",
+      "kind": "html",
+      "sha256": "70e84ff2ffcc3f96f61e831b63c8750c5bbc99406e5e15cd523becd681b593d9"
+    },
+    {
+      "url": "https://public-api.smrtstats.com/docs/live-analysis",
+      "kind": "html",
+      "sha256": "9b2deb59b2de94239ce27127048c5304c227ff916eec3bb5d18874122b801337"
+    },
+    {
+      "url": "https://public-api.smrtstats.com/docs/live-events",
+      "kind": "html",
+      "sha256": "65ea117ef057c53694e2aa86aacade9b07b067b48dd1da2a231c119d1c336104"
+    },
+    {
+      "url": "https://public-api.smrtstats.com/docs/match-delta",
+      "kind": "html",
+      "sha256": "f213e151b551de006fefd9818582056e5b8d10e6ab7212d79f8b4d5ece810fe8"
+    },
+    {
+      "url": "https://public-api.smrtstats.com/docs/match-player-statistics",
+      "kind": "html",
+      "sha256": "1c9a45173d8323d1178c806653d2b547529a38ba80f740b768fa37e051a45e30"
+    },
+    {
+      "url": "https://public-api.smrtstats.com/docs/match-statistics",
+      "kind": "html",
+      "sha256": "9f885b91e8c91be7c7f1760bc7345c96f669ccfe3e87e29215cae0767b034292"
+    },
+    {
+      "url": "https://public-api.smrtstats.com/docs/match-team-statistics",
+      "kind": "html",
+      "sha256": "8c226fbe9a57e64408e5bb4a8cb872637802206f64e75f2634ee2d201bcc143c"
+    },
+    {
+      "url": "https://public-api.smrtstats.com/docs/match-video",
+      "kind": "html",
+      "sha256": "a54e55cd746613f4a62b3ba58577a8fcf545bfb7fd9c87c86ffb54721ef901dc"
+    },
+    {
+      "url": "https://public-api.smrtstats.com/docs/player",
+      "kind": "html",
+      "sha256": "c5e5156f812e0dbd3399ffa147cf41fddd3819d31ff4451e271e06b9477146f8"
+    },
+    {
+      "url": "https://public-api.smrtstats.com/docs/player-delta",
+      "kind": "html",
+      "sha256": "69f19ea6a113b30b8a6454f3b893c912db239a38332b49dfccd4023be7e7bc9b"
+    },
+    {
+      "url": "https://public-api.smrtstats.com/docs/player-search",
+      "kind": "html",
+      "sha256": "1b7f50cddc5355a1b0b6f3e4c85752c1c1c3fe452620ba5e2f6cafd3941a67f4"
+    },
+    {
+      "url": "https://public-api.smrtstats.com/docs/player-statistics",
+      "kind": "html",
+      "sha256": "f86bc3c4699a52242ccdcc172d50c0416c0ea2122ff9fcc9b3553569381df781"
+    },
+    {
+      "url": "https://public-api.smrtstats.com/docs/players",
+      "kind": "html",
+      "sha256": "449853983c71b143d9e69e9d2f7b559a43c5ce86b8a36d264f200e42dd52187a"
+    },
+    {
+      "url": "https://public-api.smrtstats.com/docs/season-delta",
+      "kind": "html",
+      "sha256": "41c6f7eaefc94927e250da79daf553270da7d72ae59a0bc7a3ab4e715c72dc2a"
+    },
+    {
+      "url": "https://public-api.smrtstats.com/docs/squad",
+      "kind": "html",
+      "sha256": "00b09ca506a273b0e39bf841f710a7f69597ff960722e91f07ae49fd5e4845b8"
+    },
+    {
+      "url": "https://public-api.smrtstats.com/docs/team",
+      "kind": "html",
+      "sha256": "bf1e401c21d8242c12ea0acf58344cb6d8fbc6b650a2b64f554cbac764360924"
+    },
+    {
+      "url": "https://public-api.smrtstats.com/docs/team-delta",
+      "kind": "html",
+      "sha256": "419e363450116abfb8244fc1017bc0bfb418d1d02641278ed43a58658eca12b3"
+    },
+    {
+      "url": "https://public-api.smrtstats.com/docs/teams",
+      "kind": "html",
+      "sha256": "5ac1a16797c495e2300249480548e08675f5c5ab317ee0b26591d4fb33f01c3f"
+    },
+    {
+      "url": "https://public-api.smrtstats.com/docs/video-delta",
+      "kind": "html",
+      "sha256": "602d5ffe973d719c28566c7043348d31022fa1f495ae90b213945d7b3befde0b"
+    },
+    {
+      "url": "https://public-api.smrtstats.com/docs/video-events",
+      "kind": "html",
+      "sha256": "bef6eafb3fa0f5dabd15d1a04035f6c9c251e6e56f79e0b0c6371a24bb594c00"
+    },
+    {
+      "url": "https://public-api.smrtstats.com/docs/video-fixtures",
+      "kind": "html",
+      "sha256": "560c0e3edcda9d8cc0506e64bb523d0e9f2eeb76907b70e2137701aa13e7f8be"
+    },
+    {
+      "url": "https://public-api.smrtstats.com/docs/year-seasons",
+      "kind": "html",
+      "sha256": "ce02cd56797ad7c7e9fdb8c0103538fc2a00b5b66bb9c711f1e7c5d69697e8e0"
     }
   ]
 }

@@ -1,0 +1,165 @@
+{
+  "provider": "smrt-stats",
+  "kind": "openapi",
+  "source": {
+    "specs": [
+      {
+        "spec": "specs/smrt-stats/openapi.json",
+        "title": "SMRT Stats Public API",
+        "version": "1.0.0"
+      }
+    ],
+    "generated_at": "2026-12-01"
+  },
+  "basePaths": [
+    "/api"
+  ],
+  "paths": {
+    "/up": [
+      "GET"
+    ],
+    "/v1/advanced-videos/{match_id}": [
+      "GET"
+    ],
+    "/v1/auth/me": [
+      "GET"
+    ],
+    "/v1/datas/advanced-parameters/{id}": [
+      "GET"
+    ],
+    "/v1/datas/bio/{competition_id}/{season_id}": [
+      "GET"
+    ],
+    "/v1/datas/competition": [
+      "GET"
+    ],
+    "/v1/datas/competition-delta": [
+      "GET"
+    ],
+    "/v1/datas/competition-null": [
+      "GET"
+    ],
+    "/v1/datas/competitions": [
+      "GET"
+    ],
+    "/v1/datas/competitions/{competition_id}": [
+      "GET"
+    ],
+    "/v1/datas/countries": [
+      "GET"
+    ],
+    "/v1/datas/db": [
+      "GET"
+    ],
+    "/v1/datas/events/live/{id}": [
+      "GET"
+    ],
+    "/v1/datas/events/stats/{match_id}": [
+      "GET"
+    ],
+    "/v1/datas/events/{id}": [
+      "GET"
+    ],
+    "/v1/datas/fixtures/{season_id}": [
+      "GET"
+    ],
+    "/v1/datas/live-analysis/{id}": [
+      "GET"
+    ],
+    "/v1/datas/match-delta": [
+      "GET"
+    ],
+    "/v1/datas/player-delta": [
+      "GET"
+    ],
+    "/v1/datas/player-statistics/{match_id}": [
+      "GET"
+    ],
+    "/v1/datas/player-stats/{player_id}/{competition_id}": [
+      "GET"
+    ],
+    "/v1/datas/players": [
+      "GET"
+    ],
+    "/v1/datas/players/search": [
+      "GET"
+    ],
+    "/v1/datas/players/{id}": [
+      "GET"
+    ],
+    "/v1/datas/season-delta": [
+      "GET"
+    ],
+    "/v1/datas/squad/{match_id}": [
+      "GET"
+    ],
+    "/v1/datas/stats/{id}/{entity}": [
+      "GET"
+    ],
+    "/v1/datas/team-delta": [
+      "GET"
+    ],
+    "/v1/datas/team-statistics/{match_id}": [
+      "GET"
+    ],
+    "/v1/datas/teams": [
+      "GET"
+    ],
+    "/v1/datas/teams/{id}": [
+      "GET"
+    ],
+    "/v1/datas/video-delta": [
+      "GET"
+    ],
+    "/v1/datas/year-season": [
+      "GET"
+    ],
+    "/v1/videos/events/video/{match_id}": [
+      "GET"
+    ],
+    "/v1/videos/fixturesv/{season_id}": [
+      "GET"
+    ],
+    "/v1/videos/{match_id}": [
+      "GET"
+    ]
+  },
+  "parameters": [
+    "If-None-Match",
+    "case",
+    "competitionId",
+    "competition_id",
+    "endSec",
+    "entity",
+    "format",
+    "fromDate",
+    "id",
+    "include",
+    "lang",
+    "lng",
+    "match_id",
+    "mirrored",
+    "name",
+    "offsetEnd",
+    "offsetStart",
+    "page",
+    "perPage",
+    "player_id",
+    "seasonId",
+    "season_id",
+    "segments",
+    "startSec",
+    "toDate",
+    "version"
+  ],
+  "schemas": [
+    "ApiDocument",
+    "Error"
+  ],
+  "fields": [
+    "code",
+    "errors",
+    "message"
+  ],
+  "enums": {}
+}
