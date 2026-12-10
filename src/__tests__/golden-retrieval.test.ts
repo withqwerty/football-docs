@@ -202,7 +202,8 @@ describe("golden retrieval evals", () => {
         provider: "opta",
         max_results: 5,
       },
-      expected: ["| MA4 | Pass Matrix and Average Formation |"],
+      // The feed index row or the MA4 endpoint section both name the feed.
+      expected: ["MA4", "Pass Matrix"],
     },
     {
       id: "opta-f24-event-id-not-unique",
@@ -221,6 +222,24 @@ describe("golden retrieval evals", () => {
         max_results: 5,
       },
       expected: ["| `TeamData/Substitution` |"],
+    },
+    {
+      // sportlich's OpenAPI spec tags matchexpectedgoals MA12; its section lists the path.
+      id: "opta-sdapi-ma12-expected-goals-endpoint",
+      args: { query: "Opta SDAPI MA12 match expected goals endpoint path parameters", provider: "opta", max_results: 5 },
+      expected: ["### MA12: Match expected goals", "- `/matchexpectedgoals/{outletAuthKey}/{matchUuid}`"],
+    },
+    {
+      // The token request comes from sportlich's auth.ts; Stats Perform's pages here do not show it.
+      id: "opta-sdapi-oauth-token-request",
+      args: { query: "Opta Stats Perform SDAPI OAuth token request outlet key secret", provider: "opta", max_results: 5 },
+      expected: ["/oauth/token/{outletAuthKey}?_rt=b&_fmt=json", "grant_type=client_credentials&scope=b2b-feeds-auth"],
+    },
+    {
+      // Real MA1 responses spell card reasons differently from the knowledge base.
+      id: "opta-ma1-card-reason-real-responses",
+      args: { query: "Opta MA1 cardReason values seen in real responses Handball", provider: "opta", max_results: 5 },
+      expected: ["`Professional Foul Last Man`", "`Tactical Foul`"],
     },
     {
       id: "opta-qualifier-second-assist",
@@ -1447,7 +1466,7 @@ describe("golden retrieval evals", () => {
     expect(text).toContain(
       "aliases: fbref, football-reference, understat, clubelo, club-elo, football-data, football-data-uk, football-data-co-uk, engsoccerdata",
     );
-    expect(text).toContain("**opta** (206 chunks)");
+    expect(text).toContain("**opta** (289 chunks)");
     expect(text).toContain("charting-game-state (9)");
     expect(text).toContain("charting-lineups (6)");
     expect(text).toContain("charting-passmaps (6)");
