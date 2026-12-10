@@ -7,6 +7,11 @@ Opta uses a 0-100 normalised pitch for event coordinates (`x`, `y` fields on eac
 - **x-axis:** 0 = own goal-line, 100 = opponent's goal-line (direction of attack)
 - **y-axis:** 0 = right touchline, 100 = left touchline (when facing opponent's goal)
 
+Stats Perform's MA32 page (June 2026) states the same rule: x runs from 0 at the
+team's own goal line to 100 at the attacking goal line, for both teams in both
+halves, and y runs from 0 at the right-hand touchline (nearest the TV camera) to
+100 at the left-hand touchline.
+
 Coordinates are always normalised **left to right**. The attacking team plays from x=0 to x=100 regardless of actual pitch direction or period.
 
 ## Own Goals

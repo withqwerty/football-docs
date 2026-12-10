@@ -45,6 +45,7 @@ For every completed pass, the probability that it becomes a goal assist, from a 
 - The scale runs from 0 (a pass that will never become an assist) to 1 (a pass the receiver would score from every time).
 - Example in the article: in the 2019-20 Premier League, Trent Alexander-Arnold had 7.1 open-play xA and Andy Robertson 4.9, but Robertson made more open-play assists (10 against 6).
 - Opta Analyst's stats definitions page gives the shorter form: xA for a completed pass from the type of pass, end-point and length of pass.
+- Stats Perform's sports data glossary (developers.statsperform.com/sports-data-glossary, June 2026) gives the same inputs and the same 0 to 1 scale. Scripts can read the glossary, so it is a check on this wording when The Analyst blocks them.
 - No reference code: the model is closed and StatsBomb open data has no xA field.
 
 ## xa.fbref: FBref xA (Opta values), historical
