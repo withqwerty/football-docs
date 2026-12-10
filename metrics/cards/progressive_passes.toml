@@ -123,7 +123,7 @@ formula = "completed open-play pass in the attacking two-thirds with distance to
 zone = "The attacking two-thirds of the pitch."
 counts = "Completed open-play passes only."
 notes = [
-  "The Opta Analyst glossary defines it as a completed pass in the attacking two-thirds that moves the ball at least 25% closer to goal, without saying open play; the 1 October 2022 article says open play.",
+  "The Opta Analyst definitions page (dated 23 July 2024) defines a progressive pass as 'a completed pass in the attacking two-thirds of the pitch that moves the ball at least 25% closer to the goal', without saying open play; the 1 October 2022 article says open play.",
   "Neither page says whether the pass must start or end in the attacking two-thirds.",
 ]
 

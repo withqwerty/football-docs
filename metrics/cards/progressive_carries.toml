@@ -123,7 +123,7 @@ zone = "Whole pitch."
 counts = "All carries that meet the rule."
 notes = [
   "The same glossary defines carry directness as total progressive carry distance / total carry distance.",
-  "The page shows no date.",
+  "The page is dated 23 July 2024.",
 ]
 
   [variants.source]
@@ -131,9 +131,10 @@ notes = [
   id = "https://theanalyst.com/articles/opta-football-stats-definitions"
   title = "Opta football stats definitions"
   author = "Opta Analyst"
+  date = "2024-07-23"
   quote = "Ball carries that move the ball more than five metres upfield."
   check = "exact"
-  checked = "2026-10-04"
+  checked = "2026-12-09"
 
   [variants.reference]
   function = "football_metrics.progression:progressive_carries_opta_analyst"

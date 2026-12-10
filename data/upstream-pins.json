@@ -54,6 +54,10 @@
       "reason": "bot-protected (Transfermarkt and its sister site; see check_free_sources_live.py), and the pages are live data pages"
     },
     {
+      "pattern": "^https://www\\.statsperform\\.com/opta-event-definitions/",
+      "reason": "bot-protected (scripts get Access Denied); read in a browser and re-check by hand when Opta docs are refreshed"
+    },
+    {
       "pattern": "^https://www\\.statsperform\\.com/products/|^https://www\\.sportmonks\\.com/football-api/|^https://landing\\.skillcorner\\.com/|^https://www\\.driblab\\.com/|^https://api\\.besoccer\\.com/en/aboutus|^https://www\\.thesportsdb\\.com/$",
       "reason": "vendor marketing or home page: cited for provenance, not for fields or endpoints"
     }

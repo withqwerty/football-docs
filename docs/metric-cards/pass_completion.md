@@ -54,8 +54,8 @@ Successful passes divided by attempted passes, for whichever set of passes is se
 - **Formula:** successful passes / attempted passes (Opta pass events, usually without crosses)
 - **Zone:** Whole pitch, or any selected area.
 - **Passes counted:** Opta pass events: open-play passes, goal kicks, corners and free kicks played as a pass. Not crosses (counted separately as crossing success), keeper throws or throw-ins.
-- **Source:** Opta football stats definitions (Opta Analyst): https://theanalyst.com/articles/opta-football-stats-definitions
-- **Quote** (matches the source word for word, 2026-10-04): "This is simply a formula where successful passes are divided by total attempted passes in whichever combination of passes is selected. Usually, pass completion excludes crosses."
+- **Source:** Opta football stats definitions (Opta Analyst, 2024-07-23): https://theanalyst.com/articles/opta-football-stats-definitions
+- **Quote** (matches the source word for word, 2026-12-09): "This is simply a formula where successful passes are divided by total attempted passes in whichever combination of passes is selected. Usually, pass completion excludes crosses."
 - **Reference code (approximation):** `football_metrics.territory:pass_completion_opta` on statsbomb-open-data. An approximation on StatsBomb events of a definition written for Opta events. Pass = a StatsBomb Pass that is not pass.cross = true (cross), not pass.type Throw-in and not pass.body_part Keeper Arm (keeper throw). Corners and free kicks stay in unless StatsBomb sets pass.cross = true; in the 2022 World Cup final no Corner pass has pass.cross = true, so crossed corners (crosses to Opta) stay in. Completed = no pass.outcome (Opta: to a teammate without an opposition touch); Out, Pass Offside and Unknown count as attempted and not completed. Penalty shoot-out (period 5) excluded.
 - **Test value:** Argentina, Argentina v France, World Cup 2022 final (match 3869685): 0.8165
 - **Test value:** France, Argentina v France, World Cup 2022 final (match 3869685): 0.764
