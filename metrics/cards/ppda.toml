@@ -143,7 +143,7 @@ formula = "opposition passes outside the pressing team's defensive third / (foul
 zone = "Outside the pressing team's own defensive third (about 67% of the pitch, not 60%)."
 counts = "Not stated."
 notes = [
-  "Adds blocked passes to Trainor's four actions. The page shows no date, so when this wording started is not known.",
+  "Adds blocked passes to Trainor's four actions. The page is dated 23 July 2024 but shows no change history, so when this wording started is not known.",
 ]
 
   [variants.source]
@@ -151,9 +151,10 @@ notes = [
   id = "https://theanalyst.com/articles/opta-football-stats-definitions"
   title = "Opta football stats definitions"
   author = "Opta Analyst"
+  date = "2024-07-23"
   quote = "In our PPDA calculation, the defensive actions are fouls, tackles, interceptions, challenges, and blocked passes."
   check = "exact"
-  checked = "2026-10-04"
+  checked = "2026-12-09"
 
   [variants.reference]
   function = "football_metrics.ppda:ppda_opta_analyst"

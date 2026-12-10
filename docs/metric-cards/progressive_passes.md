@@ -79,7 +79,7 @@ Completed open-play passes in the attacking two-thirds of the pitch that move th
 - **Reference code (approximation):** `football_metrics.progression:progressive_passes_opta_analyst` on statsbomb-open-data. An approximation on StatsBomb events of a definition written for Opta events: completed Pass events (no pass.outcome) that are not set pieces (pass.type not Corner, Free Kick, Throw-in, Goal Kick or Kick Off), starting at x >= 40, whose straight-line distance to the goal centre (120, 40) at pass.end_location is at most 75% of the distance at the start.
 - **Test value:** Argentina, Argentina v France, World Cup 2022 final (match 3869685): 36.0
 - **Test value:** France, Argentina v France, World Cup 2022 final (match 3869685): 17.0
-- The Opta Analyst glossary defines it as a completed pass in the attacking two-thirds that moves the ball at least 25% closer to goal, without saying open play; the 1 October 2022 article says open play.
+- The Opta Analyst definitions page (dated 23 July 2024) defines a progressive pass as 'a completed pass in the attacking two-thirds of the pitch that moves the ball at least 25% closer to the goal', without saying open play; the 1 October 2022 article says open play.
 - Neither page says whether the pass must start or end in the attacking two-thirds.
 
 ## progressive_passes.asa: American Soccer Analysis (John Muller's rule)

@@ -86,9 +86,10 @@ notes = [
   id = "https://theanalyst.com/articles/opta-football-stats-definitions"
   title = "Opta football stats definitions"
   author = "Opta Analyst"
+  date = "2024-07-23"
   quote = "This is simply a formula where successful passes are divided by total attempted passes in whichever combination of passes is selected. Usually, pass completion excludes crosses."
   check = "exact"
-  checked = "2026-10-04"
+  checked = "2026-12-09"
 
   [variants.reference]
   function = "football_metrics.territory:pass_completion_opta"

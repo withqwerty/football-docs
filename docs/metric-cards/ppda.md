@@ -87,12 +87,12 @@ Opposition passes outside the pressing team's own defensive third, divided by th
 - **Formula:** opposition passes outside the pressing team's defensive third / (fouls + tackles + interceptions + challenges + blocked passes) outside that third
 - **Zone:** Outside the pressing team's own defensive third (about 67% of the pitch, not 60%).
 - **Passes counted:** Not stated.
-- **Source:** Opta football stats definitions (Opta Analyst): https://theanalyst.com/articles/opta-football-stats-definitions
-- **Quote** (matches the source word for word, 2026-10-04): "In our PPDA calculation, the defensive actions are fouls, tackles, interceptions, challenges, and blocked passes."
+- **Source:** Opta football stats definitions (Opta Analyst, 2024-07-23): https://theanalyst.com/articles/opta-football-stats-definitions
+- **Quote** (matches the source word for word, 2026-12-09): "In our PPDA calculation, the defensive actions are fouls, tackles, interceptions, challenges, and blocked passes."
 - **Reference code (approximation):** `football_metrics.ppda:ppda_opta_analyst` on statsbomb-open-data. An approximation on StatsBomb events: blocked pass = Block (which also covers blocked shots), challenge = Dribbled Past, tackle = Duel of type Tackle; outside the defensive third = x > 40 of 120 for the pressing team. All passes are counted, as the page does not say.
 - **Test value:** Argentina, Argentina v France, World Cup 2022 final (match 3869685): 6.8116
 - **Test value:** France, Argentina v France, World Cup 2022 final (match 3869685): 8.9661
-- Adds blocked passes to Trainor's four actions. The page shows no date, so when this wording started is not known.
+- Adds blocked passes to Trainor's four actions. The page is dated 23 July 2024 but shows no change history, so when this wording started is not known.
 
 ## ppda.stats-perform-2016: Stats Perform (Opta Pro), about 2016
 

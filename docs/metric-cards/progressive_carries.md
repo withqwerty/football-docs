@@ -73,13 +73,13 @@ Ball carries that move the ball more than five metres upfield. A carry is the pl
 - **Formula:** carry with (end - start along the length of the pitch) > 5 m
 - **Zone:** Whole pitch.
 - **Passes counted:** All carries that meet the rule.
-- **Source:** Opta football stats definitions (Opta Analyst): https://theanalyst.com/articles/opta-football-stats-definitions
-- **Quote** (matches the source word for word, 2026-10-04): "Ball carries that move the ball more than five metres upfield."
+- **Source:** Opta football stats definitions (Opta Analyst, 2024-07-23): https://theanalyst.com/articles/opta-football-stats-definitions
+- **Quote** (matches the source word for word, 2026-12-09): "Ball carries that move the ball more than five metres upfield."
 - **Reference code (approximation):** `football_metrics.progression:progressive_carries_opta_analyst` on statsbomb-open-data. An approximation on StatsBomb events of a definition written for Opta carries: StatsBomb Carry events whose gain along x (carry.end_location x - location x) is more than 5 m = 5.468 StatsBomb units (yards). StatsBomb carries shorter than Opta's 5 m minimum can never pass this test.
 - **Test value:** Argentina, Argentina v France, World Cup 2022 final (match 3869685): 83.0
 - **Test value:** France, Argentina v France, World Cup 2022 final (match 3869685): 90.0
 - The same glossary defines carry directness as total progressive carry distance / total carry distance.
-- The page shows no date.
+- The page is dated 23 July 2024.
 
 ## progressive_carries.stats-perform-2019: Stats Perform (Peter Mckeever)
 

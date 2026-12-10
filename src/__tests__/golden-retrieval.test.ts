@@ -151,6 +151,42 @@ describe("golden retrieval evals", () => {
       expected: ["| 364 | VARDelay |", "start delay event (typeId 27)"],
     },
     {
+      id: "opta-tackle-or-blocked-pass-rule",
+      args: {
+        query: "Opta collection rule tackle or blocked pass, pass already played on its path",
+        provider: "opta",
+        max_results: 5,
+      },
+      expected: ["Tackle or blocked pass", "blocked pass (and an incomplete pass)"],
+    },
+    {
+      id: "opta-crosses-not-passes",
+      args: {
+        query: "Do Opta pass counts include crosses, keeper throws and throw-ins?",
+        provider: "opta",
+        max_results: 5,
+      },
+      expected: ["Crosses, keeper throws and throw-ins are not passes"],
+    },
+    {
+      id: "opta-save-from-teammate-effort",
+      args: {
+        query: "Does Opta count a goalkeeper save when the shot on target came from his own teammate?",
+        provider: "opta",
+        max_results: 5,
+      },
+      expected: ["accidental or misplaced effort on target by the keeper's own teammate"],
+    },
+    {
+      id: "socceraction-optaloader-ma3-parser",
+      args: {
+        query: "socceraction OptaLoader parser for Stats Perform MA1 MA3 feeds",
+        provider: "socceraction",
+        max_results: 3,
+      },
+      expected: ['`"statsperform"` | MA1, MA3', "ma3-{competition_id}-{season_id}-{game_id}.json"],
+    },
+    {
       // These six rows once carried the names of other types. The IDs match
       // socceraction's and kloppy's Opta type lists.
       id: "opta-period-and-admin-event-types",
@@ -1321,7 +1357,7 @@ describe("golden retrieval evals", () => {
     expect(text).toContain(
       "aliases: fbref, football-reference, understat, clubelo, club-elo, football-data, football-data-uk, football-data-co-uk, engsoccerdata",
     );
-    expect(text).toContain("**opta** (73 chunks)");
+    expect(text).toContain("**opta** (84 chunks)");
     expect(text).toContain("charting-game-state (9)");
     expect(text).toContain("charting-lineups (6)");
     expect(text).toContain("charting-passmaps (6)");
