@@ -187,6 +187,15 @@ describe("golden retrieval evals", () => {
       expected: ["| Passes, total | 1 | any |", "2, 107, 123"],
     },
     {
+      id: "opta-metric-recipe-open-play-crosses",
+      args: {
+        query: "Opta recipe to count open-play crosses from event data",
+        provider: "opta",
+        max_results: 5,
+      },
+      expected: ["Add: qualifier 2 (`cross`) present"],
+    },
+    {
       id: "opta-coverage-interruption-type",
       args: {
         query: "Opta event type for coverage interruption when video coverage is lost",

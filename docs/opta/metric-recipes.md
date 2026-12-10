@@ -31,13 +31,13 @@ To count Opta passes from event data, take typeId 1 and exclude events with qual
 | Offensive (forward) passes, total / won / lost | 1 | any / 1 / 0 | `x < end_x` | 2, 107, 123 |
 | Backward passes | 1 | any | `x > end_x` | 2, 107, 123 |
 | Sideways passes | 1 | any | `x = end_x` | 2, 107, 123 |
-| Long passes, total / won / lost | 1 | any / 1 / 0 | The source gives no rule here; qualifier 1 (`longBall`) marks long balls | 2, 107, 123 |
-| Crosses in open play, total / successful / unsuccessful | 1 | any / 1 / 0 | | 5, 6 |
-| Corners, total | 1 | any | Crossed corners have qualifier 2; short corners do not | |
-| Corners into the box, successful / unsuccessful | 1 | 1 / 0 | `83 < end_x < 100` and `21 < end_y < 78.9` | |
+| Long passes, total / won / lost | 1 | any / 1 / 0 | **Source omits the defining qualifier.** Add: qualifier 1 (`longBall`) present | 2, 107, 123 |
+| Crosses in open play, total / successful / unsuccessful | 1 | any / 1 / 0 | **Source omits the defining qualifier.** Add: qualifier 2 (`cross`) present | 5, 6 |
+| Corners, total | 1 | any | **Source omits the defining qualifier.** Add: qualifier 6 (`cornerTaken`) present. Crossed corners also have qualifier 2; short corners do not | |
+| Corners into the box, successful / unsuccessful | 1 | 1 / 0 | Qualifier 6 (`cornerTaken`) present (added; the source omits it), and `83 < end_x < 100` and `21 < end_y < 78.9` | |
 | Assists | 16 | 1 | Qualifier 55 on the goal = `eventId` of the assisting pass | |
 | Key passes | 13, 14, 15, 60 | any | Qualifier 55 on the shot = `eventId` of the key pass | |
-| Free kicks taken | 1, 2, 13, 14, 15 or 16 | any | | |
+| Free kicks taken | 1, 2, 13, 14, 15 or 16 | any | **Source omits the defining qualifier.** Add: qualifier 5 (`freeKickTaken`) present | |
 
 `end_x` and `end_y` are the pass end coordinates (qualifiers 140 and 141). Passes
 exclude qualifiers 2 (cross) and 107 (throw-in), and also 123, which is not in this
@@ -53,9 +53,9 @@ exclude 5 (free kick taken) and 6 (corner taken).
 | Shots on target | 15, 16 | | | 28 (own goal), 82 (blocked) |
 | Shots off target | 13, 14 | | | |
 | Shots blocked by an outfield player | 15 | any | | |
-| Headed shots, total | 13, 14, 15, 16, 24 | any | | |
-| Headed shots on target | 15, 16 | any | | 82 (blocked) |
-| Headed shots off target | 13, 14 | any | | |
+| Headed shots, total | 13, 14, 15, 16, 24 | any | **Source omits the defining qualifier.** Add: qualifier 15 (`head`) present | |
+| Headed shots on target | 15, 16 | any | Add: qualifier 15 (`head`) present (the source omits it) | 82 (blocked) |
+| Headed shots off target | 13, 14 | any | Add: qualifier 15 (`head`) present (the source omits it) | |
 | Goals | 16 | 1 | | |
 | Own goals | 16 | 1 | The event's team is the team that conceded (qualifier 28) | |
 
@@ -79,7 +79,7 @@ that row with care.
 | Tackles lost (challenge) | 45 | 0 | | |
 | Interceptions | 8 | any | | |
 | Fouls, total / won / conceded | 4 | any / 1 / 0 | | |
-| Handballs conceded | 4 | 0 | (the source gives no handball qualifier) | |
+| Handballs conceded | 4 | 0 | **Incomplete:** the source gives no handball qualifier, so this row matches every foul conceded | |
 | Clearances, headed, won | 12 | 1 | | |
 | Clearances lost, headed clearances lost | 12 | 0 | Since October 2016, clearance events no longer have `outcome="0"` | |
 
@@ -104,6 +104,10 @@ MA32 event type table.)
 ## Notes on the source
 
 - The table repeats "Fouls won" and "Fouls conceded" twice with the same rule.
-- "Long passes" rows give no length threshold or qualifier in the source.
+- Several rows in the source give only `typeId 1`, which on its own matches every
+  pass or shot. The defining qualifier is added here and marked: 1 for long passes,
+  2 for crosses, 5 for free kicks, 6 for corners, 15 for headers (see
+  `qualifiers.md`). The goals-by-situation and handball rows stay incomplete. Rows that are not marked are as
+  the source gives them.
 - Typos in the source ("challenege", missing spaces) are corrected here; no IDs
   or conditions were changed.
