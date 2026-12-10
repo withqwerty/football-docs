@@ -1,0 +1,20 @@
+# Temporary: proves the suite on Windows before the v0.17.14 tag. Remove before merge.
+name: Windows proof
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run check
+      - run: pnpm run ingest
+      - run: pnpm test
+      - run: pnpm run build
