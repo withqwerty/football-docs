@@ -34,6 +34,24 @@ The public Opta Analyst website (theanalyst.com) uses a static feed key that pro
 | Possession | `/possession/{token}?fx={matchId}` | ~17KB | 5-min possession waves |
 | Commentary | `/commentary/{token}?fx={matchId}` | ~54KB | Text commentary |
 
+## Official Stats Perform API (SDAPI)
+
+Licensed clients use Stats Perform's own API, documented on its public knowledge
+base (`https://developers.statsperform.com`, June 2026):
+
+| Detail | Value |
+|--------|-------|
+| Base URL | `https://api.statsperform.com`, resources under `/sdapi/v1/soccerdata/{feed}` |
+| Authentication | OAuth |
+| Older URL form | `https://api.performfeeds.com/soccerdata/{feed}/{outletAuthKey}?...` (shown for TM15). The `{token}` in the paths above is this outlet authentication key |
+| Format | `_fmt=xml`, `json` or `jsonp` (`jsonp` needs a fixed `_clbk`) |
+| Incremental polling | `_dlt` (MA1): only assets changed after a date/time |
+
+Feed pages in this index: `feed-ma1-fixtures-results.md` (MA1),
+`possession-value.md` (MA30, MA32), `feeds-win-probability-momentum.md` (MA21,
+MA27) and `feeds-season-predictions.md` (TM12, TM14, TM15). ID rules are in
+`identity-surfaces.md`.
+
 ## Premier League Competition ID
 
 `2kwbbcootiqqgmrzs6o5inle5`

@@ -169,6 +169,96 @@ describe("golden retrieval evals", () => {
       expected: ["Crosses, keeper throws and throw-ins are not passes"],
     },
     {
+      id: "opta-possession-value-categories",
+      args: {
+        query: "Opta possession value MA30 positive and negative PV categories per player",
+        provider: "opta",
+        max_results: 5,
+      },
+      expected: ["totalPlusPass", "next 10 seconds"],
+    },
+    {
+      id: "opta-metric-recipe-passes",
+      args: {
+        query: "How to count Opta passes from event data: typeId and qualifiers to exclude",
+        provider: "opta",
+        max_results: 5,
+      },
+      expected: ["| Passes, total | 1 | any |", "2, 107, 123"],
+    },
+    {
+      id: "opta-metric-recipe-open-play-crosses",
+      args: {
+        query: "Opta recipe to count open-play crosses from event data",
+        provider: "opta",
+        max_results: 5,
+      },
+      expected: ["Add: qualifier 2 (`cross`) present"],
+    },
+    {
+      id: "opta-feed-for-pass-networks",
+      args: {
+        query: "Which Opta feed gives pass matrix and average formation for pass networks?",
+        provider: "opta",
+        max_results: 5,
+      },
+      expected: ["| MA4 | Pass Matrix and Average Formation |"],
+    },
+    {
+      id: "opta-f24-event-id-not-unique",
+      args: {
+        query: "Opta F24 XML event_id is not unique in a match, which attribute should I join on",
+        provider: "opta",
+        max_results: 5,
+      },
+      expected: ["Both teams use the same numbers, so `event_id` alone is not unique"],
+    },
+    {
+      id: "opta-f7-goal-booking-substitution",
+      args: {
+        query: "Opta F7 XML TeamData Goal Booking Substitution attributes EventID",
+        provider: "opta",
+        max_results: 5,
+      },
+      expected: ["| `TeamData/Substitution` |"],
+    },
+    {
+      id: "opta-qualifier-second-assist",
+      args: {
+        query: "Opta qualifier 218 second assist",
+        provider: "opta",
+        max_results: 5,
+      },
+      expected: ["| 218 | secondAssist |"],
+    },
+    {
+      id: "opta-coverage-interruption-type",
+      args: {
+        query: "Opta event type for coverage interruption when video coverage is lost",
+        provider: "opta",
+        max_results: 5,
+      },
+      expected: ["| 79 | Coverage interruption |"],
+    },
+    {
+      id: "opta-ma1-delta-updates",
+      args: {
+        query: "Stats Perform MA1 fixtures feed _dlt delta parameter incremental polling",
+        provider: "opta",
+        max_results: 5,
+      },
+      expected: ["_dlt"],
+    },
+    {
+      id: "opta-legacy-id-urn",
+      args: {
+        query: "Query Stats Perform SDAPI with an Opta legacy fixture ID urn",
+        provider: "opta",
+        max_results: 5,
+      },
+      expected: ["urn:perform:opta:fixture:"],
+    },
+    {
       id: "opta-save-from-teammate-effort",
       args: {
         query: "Does Opta count a goalkeeper save when the shot on target came from his own teammate?",
@@ -197,7 +287,7 @@ describe("golden retrieval evals", () => {
       },
       expected: [
         "| 32 | Start |",
-        "| 37 | Collection end |",
+        "| 37 | Collection End |",
         "| 40 | Formation change |",
         "| 41 | Punch |",
         "| 42 | Good skill |",
@@ -1357,7 +1447,7 @@ describe("golden retrieval evals", () => {
     expect(text).toContain(
       "aliases: fbref, football-reference, understat, clubelo, club-elo, football-data, football-data-uk, football-data-co-uk, engsoccerdata",
     );
-    expect(text).toContain("**opta** (84 chunks)");
+    expect(text).toContain("**opta** (206 chunks)");
     expect(text).toContain("charting-game-state (9)");
     expect(text).toContain("charting-lineups (6)");
     expect(text).toContain("charting-passmaps (6)");

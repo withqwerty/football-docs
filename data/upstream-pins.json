@@ -64,6 +64,36 @@
   ],
   "pages": [
     {
+      "url": "https://penaltyblog.readthedocs.io/en/latest/matchflow/opta.html",
+      "kind": "html",
+      "sha256": "abe34a088996506496065ac1f81adfaaafa872ea54c9641ee659200e4e100b3b"
+    },
+    {
+      "url": "https://developers.statsperform.com/feed-ma1-detailed-fixtures-results",
+      "kind": "html",
+      "sha256": "8462a5e9d695b1ccc4a0eb2bea41cad0f8b68c3f1954c257362a85eca507c316"
+    },
+    {
+      "url": "https://developers.statsperform.com/feed-ma21-live-win-probability",
+      "kind": "html",
+      "sha256": "35fcbe21feb76f9088f36a748fe8eb7a51ce3a3275124ad18d872383e56fbd88"
+    },
+    {
+      "url": "https://developers.statsperform.com/feed-ma30-match-possession-value",
+      "kind": "html",
+      "sha256": "6d2f040e03ea7fb5f89756d1159215c1c453d52a1ee7fda49512c0d1fc2f42e0"
+    },
+    {
+      "url": "https://developers.statsperform.com/feed-ma32-match-events-possession-value",
+      "kind": "html",
+      "sha256": "9509b0d0ff98953f750266cdd5c1d3cd1ada0fd642f9984450d98f9163c276ef"
+    },
+    {
+      "url": "https://developers.statsperform.com/feed-tm15-team-player-predictions",
+      "kind": "html",
+      "sha256": "e843efe1c494f45bb8aa6fb9a70bc2b487a3c3e77f9f568dec820810f2832a0b"
+    },
+    {
       "url": "https://apidocs.firstbeat.com/basic-concepts/",
       "kind": "html",
       "sha256": "ec4688a40a198df93babf5ef5e319080ee73f7c62e5e08618fe8727e9670032c"

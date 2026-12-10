@@ -94,6 +94,7 @@ Opta's xG model gives each shot the probability that it is scored, from informat
 - **Quote** (matches the source word for word, 2026-10-04): "Penalties are the most consistent shot in football and are given a constant value reflective of their historical conversion rate (0.79 xG)."
 - **Reference code:** none yet.
 - Opta uses a separate model for women's competitions.
+- Stats Perform's sports data glossary (developers.statsperform.com/sports-data-glossary, June 2026) names some of the variables: shot distance, angle, goalkeeper position and defensive pressure. It dates the metric to 2012 and Opta's Sam Green. Scripts can read the glossary, so it is a check on this wording when The Analyst blocks them.
 - The page does not say how The Analyst totals shots within one possession.
 - No reference code: the values come from Opta's model, which is not in the open data.
 
