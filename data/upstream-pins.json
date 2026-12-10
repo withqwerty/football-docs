@@ -64,6 +64,11 @@
   ],
   "pages": [
     {
+      "url": "https://penaltyblog.readthedocs.io/en/latest/matchflow/opta.html",
+      "kind": "html",
+      "sha256": "abe34a088996506496065ac1f81adfaaafa872ea54c9641ee659200e4e100b3b"
+    },
+    {
       "url": "https://developers.statsperform.com/feed-ma1-detailed-fixtures-results",
       "kind": "html",
       "sha256": "8462a5e9d695b1ccc4a0eb2bea41cad0f8b68c3f1954c257362a85eca507c316"

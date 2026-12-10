@@ -196,6 +196,15 @@ describe("golden retrieval evals", () => {
       expected: ["Add: qualifier 2 (`cross`) present"],
     },
     {
+      id: "opta-feed-for-pass-networks",
+      args: {
+        query: "Which Opta feed gives pass matrix and average formation for pass networks?",
+        provider: "opta",
+        max_results: 5,
+      },
+      expected: ["| MA4 | Pass Matrix and Average Formation |"],
+    },
+    {
       id: "opta-coverage-interruption-type",
       args: {
         query: "Opta event type for coverage interruption when video coverage is lost",
@@ -1411,7 +1420,7 @@ describe("golden retrieval evals", () => {
     expect(text).toContain(
       "aliases: fbref, football-reference, understat, clubelo, club-elo, football-data, football-data-uk, football-data-co-uk, engsoccerdata",
     );
-    expect(text).toContain("**opta** (180 chunks)");
+    expect(text).toContain("**opta** (187 chunks)");
     expect(text).toContain("charting-game-state (9)");
     expect(text).toContain("charting-lineups (6)");
     expect(text).toContain("charting-passmaps (6)");
