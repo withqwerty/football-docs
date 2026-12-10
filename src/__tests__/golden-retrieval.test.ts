@@ -242,7 +242,7 @@ describe("golden retrieval evals", () => {
       },
       expected: [
         "| 32 | Start |",
-        "| 37 | Collection end |",
+        "| 37 | Collection End |",
         "| 40 | Formation change |",
         "| 41 | Punch |",
         "| 42 | Good skill |",
