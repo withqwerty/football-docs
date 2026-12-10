@@ -30,9 +30,9 @@ The public Opta Analyst website (theanalyst.com) uses a static feed key that pro
 | Match stats | `/matchstats/{token}?fx={matchId}` | ~70KB | Team + player stats, lineups |
 | Match events | `/matchevent/{token}?fx={matchId}` | ~1.6MB | Full F24 event stream |
 | Pass matrix | `/passmatrix/{token}?fx={matchId}` | ~100KB | Passing networks |
-| Expected goals | `/matchexpectedgoals/{token}?fx={matchId}` | ~154KB | Per-shot xG and xGOT |
+| Expected goals (MA12) | `/matchexpectedgoals/{token}?fx={matchId}` | ~154KB | Per-shot xG and xGOT |
 | Possession | `/possession/{token}?fx={matchId}` | ~17KB | 5-min possession waves |
-| Commentary | `/commentary/{token}?fx={matchId}` | ~54KB | Text commentary |
+| Commentary (MA6) | `/commentary/{token}?fx={matchId}` | ~54KB | Text commentary |
 
 ## Official Stats Perform API (SDAPI)
 
@@ -42,10 +42,34 @@ base (`https://developers.statsperform.com`, June 2026):
 | Detail | Value |
 |--------|-------|
 | Base URL | `https://api.statsperform.com`, resources under `/sdapi/v1/soccerdata/{feed}` |
-| Authentication | OAuth |
+| Authentication | OAuth (see "OAuth token request" below) |
 | Older URL form | `https://api.performfeeds.com/soccerdata/{feed}/{outletAuthKey}?...` (shown for TM15). The `{token}` in the paths above is this outlet authentication key |
-| Format | `_fmt=xml`, `json` or `jsonp` (`jsonp` needs a fixed `_clbk`) |
+| Format | `_fmt=xml`, `json` or `jsonp` (`jsonp` needs a fixed `_clbk`). sportlich's spec gives `xml` as the default |
+| Mode | `_rt=b` or `c`. sportlich's client sends `_rt=b` (B2B) on every request, including the token request |
 | Incremental polling | `_dlt` (MA1): only assets changed after a date/time |
+
+### OAuth token request
+
+No Stats Perform page in this index shows the token request. Reuters
+Graphics' sportlich client (MIT licence, 2024) does it this way
+(`src/utils/auth.ts`):
+
+1. Compute the SHA-512 hex digest of the outlet authentication key, the current
+   time in milliseconds and the secret key, joined with no separator.
+2. `POST https://api.performfeeds.com/oauth/token/{outletAuthKey}?_rt=b&_fmt=json`
+   with the form body `grant_type=client_credentials&scope=b2b-feeds-auth` and the
+   headers `Authorization: Basic {digest}` and `Timestamp: {milliseconds}` (the
+   same time as in step 1).
+3. Read `access_token` from the response, and send it as
+   `Authorization: Bearer {access_token}` on each feed request.
+
+This is working client code, not Stats Perform's documentation.
+
+### Endpoints and parameters
+
+`sdapi-endpoints.md` lists every soccer endpoint in sportlich's OpenAPI spec,
+with its feed code, paths and query parameters. `feeds-index.md` lists the feed
+codes.
 
 Feed pages in this index: `feed-ma1-fixtures-results.md` (MA1),
 `possession-value.md` (MA30, MA32), `feeds-win-probability-momentum.md` (MA21,

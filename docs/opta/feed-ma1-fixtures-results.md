@@ -6,7 +6,7 @@ crawled_at: 2026-12-10
 ---
 # Opta MA1 Detailed: fixtures and results feed
 
-Source: Stats Perform's public knowledge base (June 2026). Not checked against live responses.
+Source: Stats Perform's public knowledge base (June 2026). Some values are compared with real responses in "Values seen in real responses".
 
 ## What the feed returns
 
@@ -457,6 +457,35 @@ VAR data appears in three places:
 | `type` | Yes | Examples: `Main` \| `Assistant referee 1` \| `Assistant referee 2` \| `Fourth official` \| `Video Assistant Referee` \| `Assistant VAR Official` (source unclear: the source list ends with a stray `\|`, so it may be cut short) |
 | `firstName`, `lastName`, `shortFirstName`, `shortLastName` | Yes | String |
 | `knownName` | No | String |
+
+## Values seen in real responses
+
+Reuters Graphics' sportlich client (MIT licence, 2024) has MA1 types that quicktype
+generated from real JSON responses of `/soccerdata/match/` (basic MA1, not
+MA1_Detailed) for Euro 2020, the 2022 World Cup and Euro 2024. For some fields,
+quicktype recorded every value it saw; `sdapi-endpoints.md` lists them. They show
+what those tournaments contained, not every value the API can send. Where they
+differ from the source text above:
+
+- **`card.cardReason`.** The responses have `Handball`, `Persistent Infringement`,
+  `Professional Foul Last Man`, `Foul and Abusive Language`, `Other reason` and
+  `Entering field`, where the source has `Hand Ball`, `Persistent infringement`,
+  `Professional Foul Last Player`, `Foul and abusive language`, `Other Reason` and
+  `Entering field of play`. They also have `Tactical Foul`, `Not visible` and
+  `Extra flag to checker`, which the source does not list. Compare reasons without
+  case, and do not treat either list as complete.
+- **`VAR.outcome`.** The responses have `Card upgraded`, which only the source's
+  outcome table lists, not its attribute row.
+- **`matchOfficial.type`.** The responses have the six values the source lists, and
+  no other.
+- **`varReason`, `VAR.type` and `goal.originalDecision`.** quicktype gave the three
+  fields one value list: `Card upgrade`, `Goal awarded`, `Goal not awarded`,
+  `Penalty awarded` and `Penalty not awarded`. It has no `Goal` or `No goal`. But
+  `varReason` shows only while a review runs, so the responses may not include it.
+- **JSON layout.** `penaltyShot` is a direct child of `liveData`, with no
+  `penaltyShootout` element, and `matchOfficial` is a direct child of
+  `matchDetailsExtra`. `matchInfo` can also have a `var` field, which the source
+  does not describe.
 
 ## Live and lineups behaviour
 

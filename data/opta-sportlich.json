@@ -1,0 +1,6421 @@
+{
+  "source": {
+    "repo": "reuters-graphics/sportlich",
+    "commit": "b3d301bcb3844e0071310e426fe2f59feefd41bc",
+    "licence": "MIT",
+    "swagger": "https://github.com/reuters-graphics/sportlich/blob/b3d301bcb3844e0071310e426fe2f59feefd41bc/src/apis/%40types/swagger/soccer/swagger-sdapi-soccer.json",
+    "types": {
+      "match": {
+        "feed": "MA1 (match)",
+        "url": "https://github.com/reuters-graphics/sportlich/blob/b3d301bcb3844e0071310e426fe2f59feefd41bc/src/apis/%40types/soccer/match.ts"
+      },
+      "commentary": {
+        "feed": "MA6 (commentary)",
+        "url": "https://github.com/reuters-graphics/sportlich/blob/b3d301bcb3844e0071310e426fe2f59feefd41bc/src/apis/%40types/soccer/commentary.ts"
+      },
+      "matchStats": {
+        "feed": "MA2 (matchStats)",
+        "url": "https://github.com/reuters-graphics/sportlich/blob/b3d301bcb3844e0071310e426fe2f59feefd41bc/src/apis/%40types/soccer/matchStats.ts"
+      },
+      "matchPreview": {
+        "feed": "MA8 (matchPreview)",
+        "url": "https://github.com/reuters-graphics/sportlich/blob/b3d301bcb3844e0071310e426fe2f59feefd41bc/src/apis/%40types/soccer/matchPreview.ts"
+      },
+      "tournamentSchedule": {
+        "feed": "MA0 (tournamentSchedule)",
+        "url": "https://github.com/reuters-graphics/sportlich/blob/b3d301bcb3844e0071310e426fe2f59feefd41bc/src/apis/%40types/soccer/tournamentSchedule.ts"
+      }
+    },
+    "client": "https://github.com/reuters-graphics/sportlich/blob/b3d301bcb3844e0071310e426fe2f59feefd41bc/src/apis/soccer.ts",
+    "auth": "https://github.com/reuters-graphics/sportlich/blob/b3d301bcb3844e0071310e426fe2f59feefd41bc/src/utils/auth.ts",
+    "samples": "quicktype on real responses for Euro 2020, the 2022 World Cup and Euro 2024 (src/_typegen/soccer.ts)"
+  },
+  "servers": [
+    "https://api.performfeeds.com/soccerdata"
+  ],
+  "feeds": [
+    {
+      "code": "OT3",
+      "name": "Venues",
+      "paths": [
+        "/venues/{outletAuthKey}"
+      ],
+      "params": [
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_pgNm",
+          "in": "query",
+          "description": "Page Number",
+          "required": false
+        },
+        {
+          "name": "_pgSz",
+          "in": "query",
+          "description": "Page size",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "ctst",
+          "in": "query",
+          "description": "Contestant",
+          "required": false
+        },
+        {
+          "name": "tmcl",
+          "in": "query",
+          "description": "Tournament Calendar",
+          "required": false
+        },
+        {
+          "name": "venue",
+          "in": "query",
+          "description": "Venue UUID",
+          "required": false
+        }
+      ]
+    },
+    {
+      "code": "TM8",
+      "name": "Trophies",
+      "paths": [
+        "/trophies/{outletAuthKey}"
+      ],
+      "params": [
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "comp",
+          "in": "query",
+          "description": "Competition",
+          "required": false
+        },
+        {
+          "name": "ctst",
+          "in": "query",
+          "description": "Contestant",
+          "required": false
+        },
+        {
+          "name": "prsn",
+          "in": "query",
+          "description": "Person uuid",
+          "required": false
+        },
+        {
+          "name": "tmcl",
+          "in": "query",
+          "description": "Tournament Calendar",
+          "required": false
+        }
+      ]
+    },
+    {
+      "code": "TM7",
+      "name": "Transfers",
+      "paths": [
+        "/transfers/{outletAuthKey}"
+      ],
+      "params": [
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "comp",
+          "in": "query",
+          "description": "Competition",
+          "required": false
+        },
+        {
+          "name": "ctst",
+          "in": "query",
+          "description": "Contestant",
+          "required": false
+        },
+        {
+          "name": "endDt",
+          "in": "query",
+          "description": "Date range end date (YYYY-MM-DD)",
+          "required": false
+        },
+        {
+          "name": "prsn",
+          "in": "query",
+          "description": "Person uuid",
+          "required": false
+        },
+        {
+          "name": "strtDt",
+          "in": "query",
+          "description": "Date range start date (YYYY-MM-DD)",
+          "required": false
+        },
+        {
+          "name": "tmcl",
+          "in": "query",
+          "description": "Tournament Calendar",
+          "required": false
+        }
+      ]
+    },
+    {
+      "code": "MA0",
+      "name": "Tournament Schedule",
+      "paths": [
+        "/tournamentschedule/{outletAuthKey}",
+        "/tournamentschedule/{outletAuthKey}/{tournamentCalendarUuid}"
+      ],
+      "params": [
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "tournamentCalendarUuid",
+          "in": "path",
+          "description": "Tournament Calendar",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "cvlv",
+          "in": "query",
+          "description": "Coverage Level",
+          "required": false,
+          "list": true
+        },
+        {
+          "name": "tmcl",
+          "in": "query",
+          "description": "Tournament Calendar",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "OT2",
+      "name": "Tournament Calendars",
+      "paths": [
+        "/tournamentcalendar/{outletAuthKey}",
+        "/tournamentcalendar/{outletAuthKey}/{type}",
+        "/tournamentcalendar/{outletAuthKey}/{type1}/{type2}"
+      ],
+      "params": [
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "type",
+          "in": "path",
+          "description": "",
+          "required": true
+        },
+        {
+          "name": "type1",
+          "in": "path",
+          "description": "",
+          "required": true
+        },
+        {
+          "name": "type2",
+          "in": "path",
+          "description": "",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_pgNm",
+          "in": "query",
+          "description": "Page Number",
+          "required": false
+        },
+        {
+          "name": "_pgSz",
+          "in": "query",
+          "description": "Page size",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "comp",
+          "in": "query",
+          "description": "Competitions",
+          "required": false,
+          "list": true
+        },
+        {
+          "name": "coverage",
+          "in": "query",
+          "description": "Coverage",
+          "required": false,
+          "values": [
+            "yes",
+            "no"
+          ]
+        },
+        {
+          "name": "ctst",
+          "in": "query",
+          "description": "Contestant",
+          "required": false
+        },
+        {
+          "name": "stages",
+          "in": "query",
+          "description": "Stages",
+          "required": false,
+          "values": [
+            "yes",
+            "no"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PE6",
+      "name": "Top performers",
+      "paths": [
+        "/topperformers/{outletAuthKey}",
+        "/topperformers/{outletAuthKey}/{tournamentCalendarUuid}"
+      ],
+      "params": [
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "tournamentCalendarUuid",
+          "in": "path",
+          "description": "Tournament Calendar",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "tmcl",
+          "in": "query",
+          "description": "Tournament Calendar",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "TM15",
+      "name": "Team and Player Forecast",
+      "paths": [
+        "/teamplayerpredictions/{outletAuthKey}",
+        "/teamplayerpredictions/{outletAuthKey}/{matchUuid}"
+      ],
+      "params": [
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "fx",
+          "in": "query",
+          "description": "Fixture uuid",
+          "required": true
+        },
+        {
+          "name": "min",
+          "in": "query",
+          "description": "Minute",
+          "required": false,
+          "list": true
+        },
+        {
+          "name": "stat",
+          "in": "query",
+          "description": "Statistics",
+          "required": false,
+          "values": [
+            "yellowCard",
+            "fouls",
+            "redCard",
+            "saves",
+            "goalAssist",
+            "minutes",
+            "goals",
+            "ontargetScoringAtt",
+            "totalPass",
+            "shotOffTarget",
+            "blockedScoringAtt",
+            "ownGoals",
+            "totalTackle",
+            "interception",
+            "totalCross",
+            "wasFouled",
+            "totalOffside",
+            "penaltyWon",
+            "goalConceded",
+            "penaltySaved",
+            "optaPoints"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "TM1",
+      "name": "Teams feed",
+      "paths": [
+        "/team/{outletAuthKey}",
+        "/team/{outletAuthKey}/{contestantId}"
+      ],
+      "params": [
+        {
+          "name": "contestantId",
+          "in": "path",
+          "description": "",
+          "required": true
+        },
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_pgNm",
+          "in": "query",
+          "description": "Page Number",
+          "required": false
+        },
+        {
+          "name": "_pgSz",
+          "in": "query",
+          "description": "Page size",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "ctry",
+          "in": "query",
+          "description": "Country",
+          "required": false
+        },
+        {
+          "name": "ctst",
+          "in": "query",
+          "description": "Contestant",
+          "required": false
+        },
+        {
+          "name": "detailed",
+          "in": "query",
+          "description": "Detailed",
+          "required": false,
+          "values": [
+            "yes",
+            "no"
+          ],
+          "default": "no"
+        },
+        {
+          "name": "srs",
+          "in": "query",
+          "description": "Series",
+          "required": false
+        },
+        {
+          "name": "stg",
+          "in": "query",
+          "description": "Stage",
+          "required": false
+        },
+        {
+          "name": "tmcl",
+          "in": "query",
+          "description": "Tournament Calendar",
+          "required": false
+        }
+      ]
+    },
+    {
+      "code": "PE8",
+      "name": "Suspensions",
+      "paths": [
+        "/suspensions/{outletAuthKey}"
+      ],
+      "params": [
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "ctst",
+          "in": "query",
+          "description": "Contestant",
+          "required": false
+        },
+        {
+          "name": "fx",
+          "in": "query",
+          "description": "Fixture uuid",
+          "required": false
+        },
+        {
+          "name": "prsn",
+          "in": "query",
+          "description": "Person uuid",
+          "required": false
+        },
+        {
+          "name": "tmcl",
+          "in": "query",
+          "description": "Tournament Calendar",
+          "required": false
+        }
+      ]
+    },
+    {
+      "code": "TM2",
+      "name": "Team Standings",
+      "paths": [
+        "/standings/{outletAuthKey}"
+      ],
+      "params": [
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "live",
+          "in": "query",
+          "description": "Live",
+          "required": false,
+          "values": [
+            "yes",
+            "no"
+          ]
+        },
+        {
+          "name": "stg",
+          "in": "query",
+          "description": "Stage",
+          "required": false
+        },
+        {
+          "name": "tmcl",
+          "in": "query",
+          "description": "Tournament Calendar",
+          "required": false
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "description": "Division Type",
+          "required": false,
+          "values": [
+            "home",
+            "away",
+            "total",
+            "form-home",
+            "form-away",
+            "form-total",
+            "half-time-home",
+            "half-time-away",
+            "half-time-total",
+            "attendance",
+            "over-under",
+            "relegation",
+            "championship"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "TM3",
+      "name": "Squads",
+      "paths": [
+        "/squads/{outletAuthKey}"
+      ],
+      "params": [
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_pgNm",
+          "in": "query",
+          "description": "Page Number",
+          "required": false
+        },
+        {
+          "name": "_pgSz",
+          "in": "query",
+          "description": "Page size",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "ctst",
+          "in": "query",
+          "description": "Contestant",
+          "required": false
+        },
+        {
+          "name": "detailed",
+          "in": "query",
+          "description": "Detailed",
+          "required": false,
+          "values": [
+            "yes",
+            "no"
+          ],
+          "default": "no"
+        },
+        {
+          "name": "tmcl",
+          "in": "query",
+          "description": "Tournament Calendar",
+          "required": false
+        }
+      ]
+    },
+    {
+      "code": "TM4",
+      "name": "Seasonal Statistics",
+      "paths": [
+        "/seasonstats/{outletAuthKey}"
+      ],
+      "params": [
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "comp",
+          "in": "query",
+          "description": "Competition",
+          "required": false
+        },
+        {
+          "name": "ctst",
+          "in": "query",
+          "description": "Contestant",
+          "required": false
+        },
+        {
+          "name": "detailed",
+          "in": "query",
+          "description": "Detailed",
+          "required": false,
+          "values": [
+            "yes",
+            "no"
+          ],
+          "default": "no"
+        },
+        {
+          "name": "tmcl",
+          "in": "query",
+          "description": "Tournament Calendar",
+          "required": false
+        }
+      ]
+    },
+    {
+      "code": "TM14",
+      "name": "Season Power Rankings",
+      "paths": [
+        "/seasonpowerrankings/{outletAuthKey}"
+      ],
+      "params": [
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "confed",
+          "in": "query",
+          "description": "Confederation",
+          "required": false,
+          "values": [
+            "yes",
+            "no"
+          ]
+        },
+        {
+          "name": "rank",
+          "in": "query",
+          "description": "Rank",
+          "required": false
+        },
+        {
+          "name": "rankDt",
+          "in": "query",
+          "description": "Rank date",
+          "required": false
+        },
+        {
+          "name": "tmcl",
+          "in": "query",
+          "description": "Tournament Calendar",
+          "required": false
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "description": "Type",
+          "required": false,
+          "values": [
+            "men",
+            "women"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "TM17",
+      "name": "Season Playtime",
+      "paths": [
+        "/seasonplaytime/{outletAuthKey}",
+        "/seasonplaytime/{outletAuthKey}/{tournamentCalendarUuid}"
+      ],
+      "params": [
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "tournamentCalendarUuid",
+          "in": "path",
+          "description": "Tournament Calendar",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "ctst",
+          "in": "query",
+          "description": "Contestant",
+          "required": false
+        },
+        {
+          "name": "tmcl",
+          "in": "query",
+          "description": "Tournament Calendar",
+          "required": false
+        }
+      ]
+    },
+    {
+      "code": "TM10",
+      "name": "Season Player Ratings",
+      "paths": [
+        "/seasonplayerratings/{outletAuthKey}"
+      ],
+      "params": [
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "ctst",
+          "in": "query",
+          "description": "Contestant",
+          "required": false
+        },
+        {
+          "name": "tmcl",
+          "in": "query",
+          "description": "Tournament Calendar",
+          "required": false
+        }
+      ]
+    },
+    {
+      "code": "TM9",
+      "name": "Season Expected Goals",
+      "paths": [
+        "/seasonexpectedgoals/{outletAuthKey}"
+      ],
+      "params": [
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "comp",
+          "in": "query",
+          "description": "Competition",
+          "required": false
+        },
+        {
+          "name": "ctst",
+          "in": "query",
+          "description": "Contestant",
+          "required": false
+        },
+        {
+          "name": "tmcl",
+          "in": "query",
+          "description": "Tournament Calendar",
+          "required": false
+        }
+      ]
+    },
+    {
+      "code": "TM18",
+      "name": "Season and Tournament Simulations",
+      "paths": [
+        "/seasonandtournamentsimulations/{outletAuthKey}"
+      ],
+      "params": [
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "stg",
+          "in": "query",
+          "description": "Stage",
+          "required": false
+        },
+        {
+          "name": "tmcl",
+          "in": "query",
+          "description": "Tournament Calendar",
+          "required": false
+        }
+      ]
+    },
+    {
+      "code": "MA34",
+      "name": "Shape Remote",
+      "paths": [
+        "/remoteshape/{outletAuthKey}",
+        "/remoteshape/{outletAuthKey}/{matchUuid}"
+      ],
+      "params": [
+        {
+          "name": "matchUuid",
+          "in": "path",
+          "description": "Fixture/match uuid",
+          "required": true
+        },
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "fx",
+          "in": "query",
+          "description": "Fixture uuid",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "MA41",
+      "name": "Remote Pressure Timeline",
+      "paths": [
+        "/remotepressuretimeline/{outletAuthKey}",
+        "/remotepressuretimeline/{outletAuthKey}/{matchUuid}"
+      ],
+      "params": [
+        {
+          "name": "matchUuid",
+          "in": "path",
+          "description": "Fixture/match uuid",
+          "required": true
+        },
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "fx",
+          "in": "query",
+          "description": "Fixture uuid",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "MA49",
+      "name": "Remote Match Tracking EPTS",
+      "paths": [
+        "/remotematchtrackingepts/{outletAuthKey}",
+        "/remotematchtrackingepts/{outletAuthKey}/{matchUuid}"
+      ],
+      "params": [
+        {
+          "name": "matchUuid",
+          "in": "path",
+          "description": "Fixture/match uuid",
+          "required": true
+        },
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "fx",
+          "in": "query",
+          "description": "Fixture uuid",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "MA35",
+      "name": "Enriched Soccer Events Remote",
+      "paths": [
+        "/remoteevents/{outletAuthKey}",
+        "/remoteevents/{outletAuthKey}/{matchUuid}"
+      ],
+      "params": [
+        {
+          "name": "matchUuid",
+          "in": "path",
+          "description": "Fixture/match uuid",
+          "required": true
+        },
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "fx",
+          "in": "query",
+          "description": "Fixture uuid",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "MA44",
+      "name": "Remote Aggregated Fitness",
+      "paths": [
+        "/remoteaggregatedfitness/{outletAuthKey}",
+        "/remoteaggregatedfitness/{outletAuthKey}/{matchUuid}"
+      ],
+      "params": [
+        {
+          "name": "matchUuid",
+          "in": "path",
+          "description": "Fixture/match uuid",
+          "required": true
+        },
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "fx",
+          "in": "query",
+          "description": "Fixture uuid",
+          "required": true
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "description": "Type",
+          "required": false,
+          "values": [
+            "fifa",
+            "historical"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MA39",
+      "name": "Remote Aggregated Events",
+      "paths": [
+        "/remoteaggregatedevents/{outletAuthKey}",
+        "/remoteaggregatedevents/{outletAuthKey}/{matchUuid}"
+      ],
+      "params": [
+        {
+          "name": "matchUuid",
+          "in": "path",
+          "description": "Fixture/match uuid",
+          "required": true
+        },
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "fx",
+          "in": "query",
+          "description": "Fixture uuid",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "PE13",
+      "name": "RefereeStats",
+      "paths": [
+        "/refereestats/{outletAuthKey}"
+      ],
+      "params": [
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "tmcl",
+          "in": "query",
+          "description": "Tournament Calendar",
+          "required": false
+        }
+      ]
+    },
+    {
+      "code": "PE3",
+      "name": "Referees",
+      "paths": [
+        "/referees/{outletAuthKey}"
+      ],
+      "params": [
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_pgNm",
+          "in": "query",
+          "description": "Page Number",
+          "required": false
+        },
+        {
+          "name": "_pgSz",
+          "in": "query",
+          "description": "Page size",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "prsn",
+          "in": "query",
+          "description": "Person uuid",
+          "required": false
+        },
+        {
+          "name": "stg",
+          "in": "query",
+          "description": "Stage uuid",
+          "required": false
+        },
+        {
+          "name": "tmcl",
+          "in": "query",
+          "description": "Tournament Calendar",
+          "required": false
+        }
+      ]
+    },
+    {
+      "code": "PE4",
+      "name": "Rankings",
+      "paths": [
+        "/rankings/{outletAuthKey}",
+        "/rankings/{outletAuthKey}/{tournamentCalendarUuid}"
+      ],
+      "params": [
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "tournamentCalendarUuid",
+          "in": "path",
+          "description": "Tournament Calendar",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "tmcl",
+          "in": "query",
+          "description": "Tournament Calendar",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "MA13",
+      "name": "Possession events",
+      "paths": [
+        "/possessionevent/{outletAuthKey}",
+        "/possessionevent/{outletAuthKey}/{matchUuid}"
+      ],
+      "params": [
+        {
+          "name": "matchUuid",
+          "in": "path",
+          "description": "Fixture/match uuid",
+          "required": true
+        },
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "fx",
+          "in": "query",
+          "description": "Fixture uuid",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "MA5",
+      "name": "Possession",
+      "paths": [
+        "/possession/{outletAuthKey}",
+        "/possession/{outletAuthKey}/{matchUuid}"
+      ],
+      "params": [
+        {
+          "name": "matchUuid",
+          "in": "path",
+          "description": "Fixture/match uuid",
+          "required": true
+        },
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "fx",
+          "in": "query",
+          "description": "Fixture uuid",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "PE10",
+      "name": "Player Possession Value",
+      "paths": [
+        "/playerpossessionvalues/{outletAuthKey}",
+        "/playerpossessionvalues/{outletAuthKey}/{playerUuid}"
+      ],
+      "params": [
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "playerUuid",
+          "in": "path",
+          "description": "Player uuid",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "prsn",
+          "in": "query",
+          "description": "Player uuid",
+          "required": true
+        },
+        {
+          "name": "tmcl",
+          "in": "query",
+          "description": "Tournament Calendar",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "PE12",
+      "name": "Player Contract",
+      "paths": [
+        "/playercontract/{outletAuthKey}",
+        "/playercontract/{outletAuthKey}/{personUuid}"
+      ],
+      "params": [
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "personUuid",
+          "in": "path",
+          "description": "Person uuid",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "ctst",
+          "in": "query",
+          "description": "Contestant",
+          "required": false
+        },
+        {
+          "name": "prsn",
+          "in": "query",
+          "description": "Person uuid or person legacy Opta ID",
+          "required": false
+        }
+      ]
+    },
+    {
+      "code": "PE2",
+      "name": "Player career",
+      "paths": [
+        "/playercareer/{outletAuthKey}",
+        "/playercareer/{outletAuthKey}/{personUuid}"
+      ],
+      "params": [
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "personUuid",
+          "in": "path",
+          "description": "Person uuid",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "active",
+          "in": "query",
+          "description": "Does the player have an active membership at the specified contestant",
+          "required": false,
+          "values": [
+            "yes",
+            "no"
+          ]
+        },
+        {
+          "name": "ctst",
+          "in": "query",
+          "description": "Contestant",
+          "required": false
+        },
+        {
+          "name": "prsn",
+          "in": "query",
+          "description": "Person uuid",
+          "required": false
+        }
+      ]
+    },
+    {
+      "code": "MA4",
+      "name": "Pass Matrix & Average Formation",
+      "paths": [
+        "/passmatrix/{outletAuthKey}",
+        "/passmatrix/{outletAuthKey}/{matchUuid}"
+      ],
+      "params": [
+        {
+          "name": "matchUuid",
+          "in": "path",
+          "description": "Fixture/match uuid",
+          "required": true
+        },
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "fx",
+          "in": "query",
+          "description": "Fixture uuid",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "MA22",
+      "name": "NLG match preview",
+      "paths": [
+        "/nlgmatchpreview/{outletAuthKey}",
+        "/nlgmatchpreview/{outletAuthKey}/{matchUuid}"
+      ],
+      "params": [
+        {
+          "name": "matchUuid",
+          "in": "path",
+          "description": "Fixture/match uuid",
+          "required": true
+        },
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "fx",
+          "in": "query",
+          "description": "Fixture uuid",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "PE9",
+      "name": "NLG Dynamic Player Bios",
+      "paths": [
+        "/nlgdynamicplayerbio/{outletAuthKey}",
+        "/nlgdynamicplayerbio/{outletAuthKey}/{personUuid}"
+      ],
+      "params": [
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "personUuid",
+          "in": "path",
+          "description": "Person uuid",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "bioType",
+          "in": "query",
+          "description": "Bio type",
+          "required": false,
+          "values": [
+            "national",
+            "club"
+          ]
+        },
+        {
+          "name": "ctst",
+          "in": "query",
+          "description": "Contestant",
+          "required": false
+        },
+        {
+          "name": "prsn",
+          "in": "query",
+          "description": "Person uuid",
+          "required": false
+        }
+      ]
+    },
+    {
+      "code": "MA26",
+      "name": "NLG Match Recap",
+      "paths": [
+        "/nlg_match_recap/{outletAuthKey}",
+        "/nlg_match_recap/{outletAuthKey}/{matchUuid}"
+      ],
+      "params": [
+        {
+          "name": "matchUuid",
+          "in": "path",
+          "description": "Fixture/match uuid",
+          "required": true
+        },
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "fx",
+          "in": "query",
+          "description": "Fixture uuid",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "MA31",
+      "name": "TV Listing",
+      "paths": [
+        "/matchtvlisting/{outletAuthKey}",
+        "/matchtvlisting/{outletAuthKey}/{matchUuid}"
+      ],
+      "params": [
+        {
+          "name": "matchUuid",
+          "in": "path",
+          "description": "Fixture/match uuid",
+          "required": true
+        },
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_pgNm",
+          "in": "query",
+          "description": "Page Number",
+          "required": false
+        },
+        {
+          "name": "_pgSz",
+          "in": "query",
+          "description": "Page size",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "ctst",
+          "in": "query",
+          "description": "Contestant",
+          "required": false
+        },
+        {
+          "name": "fx",
+          "in": "query",
+          "description": "Fixture uuid(s)",
+          "required": false,
+          "list": true
+        }
+      ]
+    },
+    {
+      "code": "MA25",
+      "name": "Match Tracking",
+      "paths": [
+        "/matchtracking/{outletAuthKey}",
+        "/matchtracking/{outletAuthKey}/{matchUuid}"
+      ],
+      "params": [
+        {
+          "name": "matchUuid",
+          "in": "path",
+          "description": "Fixture/match uuid",
+          "required": true
+        },
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "fx",
+          "in": "query",
+          "description": "Fixture uuid",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "MA2",
+      "name": "Match Stats",
+      "paths": [
+        "/matchstats/{outletAuthKey}",
+        "/matchstats/{outletAuthKey}/{matchUuid}"
+      ],
+      "params": [
+        {
+          "name": "matchUuid",
+          "in": "path",
+          "description": "Fixture/match uuid",
+          "required": true
+        },
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_dlt",
+          "in": "query",
+          "description": "Delta",
+          "required": false
+        },
+        {
+          "name": "_fld",
+          "in": "query",
+          "description": "Fields",
+          "required": false,
+          "list": true
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_ordSrt",
+          "in": "query",
+          "description": "Order type",
+          "required": false,
+          "values": [
+            "asc",
+            "desc"
+          ]
+        },
+        {
+          "name": "_pgNm",
+          "in": "query",
+          "description": "Page Number",
+          "required": false
+        },
+        {
+          "name": "_pgSz",
+          "in": "query",
+          "description": "Page size",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "comp",
+          "in": "query",
+          "description": "Competitions",
+          "required": false,
+          "list": true
+        },
+        {
+          "name": "ctst",
+          "in": "query",
+          "description": "Contestant",
+          "required": false
+        },
+        {
+          "name": "detailed",
+          "in": "query",
+          "description": "Detailed",
+          "required": false,
+          "values": [
+            "yes",
+            "no"
+          ],
+          "default": "no"
+        },
+        {
+          "name": "fx",
+          "in": "query",
+          "description": "Fixture uuid(s)",
+          "required": false,
+          "list": true
+        },
+        {
+          "name": "mt.mDt",
+          "in": "query",
+          "description": "Match Date",
+          "required": false
+        },
+        {
+          "name": "optaBetting",
+          "in": "query",
+          "description": "Opta Betting coverage",
+          "required": false,
+          "values": [
+            "yes",
+            "no",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "name": "people",
+          "in": "query",
+          "description": "People",
+          "required": false
+        },
+        {
+          "name": "prsn",
+          "in": "query",
+          "description": "Person uuid",
+          "required": false
+        },
+        {
+          "name": "prsntp",
+          "in": "query",
+          "description": "Person type",
+          "required": false,
+          "values": [
+            "player",
+            "teamofficial"
+          ]
+        },
+        {
+          "name": "srs",
+          "in": "query",
+          "description": "Series",
+          "required": false
+        },
+        {
+          "name": "status",
+          "in": "query",
+          "description": "Status",
+          "required": false,
+          "values": [
+            "fixture",
+            "playing",
+            "played",
+            "cancelled",
+            "postponed",
+            "suspended",
+            "all"
+          ],
+          "list": true
+        },
+        {
+          "name": "stg",
+          "in": "query",
+          "description": "Stage",
+          "required": false
+        },
+        {
+          "name": "tmcl",
+          "in": "query",
+          "description": "Tournament Calendar",
+          "required": false
+        },
+        {
+          "name": "week",
+          "in": "query",
+          "description": "Week",
+          "required": false
+        }
+      ]
+    },
+    {
+      "code": "MAR",
+      "name": "Match Reference",
+      "paths": [
+        "/matchreference/{outletAuthKey}"
+      ],
+      "params": [
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_pgNm",
+          "in": "query",
+          "description": "Page Number",
+          "required": false
+        },
+        {
+          "name": "_pgSz",
+          "in": "query",
+          "description": "Page size",
+          "required": false
+        },
+        {
+          "name": "_rdlt",
+          "in": "query",
+          "description": "Datetime YYYY-MM-DDThh:mm:ssZ or milliseconds since the epoch",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "description": "Feed type",
+          "required": false,
+          "values": [
+            "ma3",
+            "ma13"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MA46",
+      "name": "Match Provisional LineUps",
+      "paths": [
+        "/matchprovisionallineups/{outletAuthKey}",
+        "/matchprovisionallineups/{outletAuthKey}/{matchUuid}"
+      ],
+      "params": [
+        {
+          "name": "matchUuid",
+          "in": "path",
+          "description": "Fixture/match uuid",
+          "required": true
+        },
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_pgNm",
+          "in": "query",
+          "description": "Page Number",
+          "required": false
+        },
+        {
+          "name": "_pgSz",
+          "in": "query",
+          "description": "Page size",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "fx",
+          "in": "query",
+          "description": "Fixture uuid",
+          "required": false
+        },
+        {
+          "name": "tmcl",
+          "in": "query",
+          "description": "Tournament Calendar",
+          "required": false
+        }
+      ]
+    },
+    {
+      "code": "MA8",
+      "name": "Match Preview",
+      "paths": [
+        "/matchpreview/{outletAuthKey}",
+        "/matchpreview/{outletAuthKey}/{matchUuid}"
+      ],
+      "params": [
+        {
+          "name": "matchUuid",
+          "in": "path",
+          "description": "Fixture/match uuid",
+          "required": true
+        },
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MA30",
+      "name": "Match Possession Values",
+      "paths": [
+        "/matchpossessionvalues/{outletAuthKey}",
+        "/matchpossessionvalues/{outletAuthKey}/{matchUuid}"
+      ],
+      "params": [
+        {
+          "name": "matchUuid",
+          "in": "path",
+          "description": "Fixture/match uuid",
+          "required": true
+        },
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "fx",
+          "in": "query",
+          "description": "Fixture uuid",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "MA43",
+      "name": "Match Playtime",
+      "paths": [
+        "/matchplaytime/{outletAuthKey}/{matchUuid}"
+      ],
+      "params": [
+        {
+          "name": "matchUuid",
+          "in": "path",
+          "description": "Fixture/match uuid",
+          "required": true
+        },
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MA20",
+      "name": "Match player ratings",
+      "paths": [
+        "/matchplayerratings/{outletAuthKey}",
+        "/matchplayerratings/{outletAuthKey}/{matchUuid}"
+      ],
+      "params": [
+        {
+          "name": "matchUuid",
+          "in": "path",
+          "description": "Fixture/match uuid",
+          "required": true
+        },
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "fx",
+          "in": "query",
+          "description": "Fixture uuid",
+          "required": true
+        },
+        {
+          "name": "indexscore",
+          "in": "query",
+          "description": "Index score",
+          "required": false,
+          "values": [
+            "yes",
+            "no"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MA19",
+      "name": "Match penalties preview",
+      "paths": [
+        "/matchpenaltiespreview/{outletAuthKey}",
+        "/matchpenaltiespreview/{outletAuthKey}/{matchUuid}"
+      ],
+      "params": [
+        {
+          "name": "matchUuid",
+          "in": "path",
+          "description": "Fixture/match uuid",
+          "required": true
+        },
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "fx",
+          "in": "query",
+          "description": "Fixture uuid",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "MA21",
+      "name": "Live win probability",
+      "paths": [
+        "/matchlivewinprobability/{outletAuthKey}",
+        "/matchlivewinprobability/{outletAuthKey}/{matchUuid}"
+      ],
+      "params": [
+        {
+          "name": "matchUuid",
+          "in": "path",
+          "description": "Fixture/match uuid",
+          "required": true
+        },
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "fx",
+          "in": "query",
+          "description": "Fixture uuid",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "MA23",
+      "name": "Automated insights",
+      "paths": [
+        "/matchinsights/{outletAuthKey}",
+        "/matchinsights/{outletAuthKey}/{matchUuid}"
+      ],
+      "params": [
+        {
+          "name": "matchUuid",
+          "in": "path",
+          "description": "Fixture/match uuid",
+          "required": true
+        },
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "fx",
+          "in": "query",
+          "description": "Fixture uuid",
+          "required": true
+        },
+        {
+          "name": "state",
+          "in": "query",
+          "description": "Match status",
+          "required": false,
+          "values": [
+            "pre",
+            "live",
+            "post",
+            "all"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MA24",
+      "name": "Match Fitness",
+      "paths": [
+        "/matchfitness/{outletAuthKey}",
+        "/matchfitness/{outletAuthKey}/{matchUuid}"
+      ],
+      "params": [
+        {
+          "name": "matchUuid",
+          "in": "path",
+          "description": "Fixture/match uuid",
+          "required": true
+        },
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "fx",
+          "in": "query",
+          "description": "Fixture uuid",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "MA15",
+      "name": "Match facts betting",
+      "paths": [
+        "/matchfactsbetting/{outletAuthKey}",
+        "/matchfactsbetting/{outletAuthKey}/{matchUuid}"
+      ],
+      "params": [
+        {
+          "name": "matchUuid",
+          "in": "path",
+          "description": "Fixture/match uuid",
+          "required": true
+        },
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "fx",
+          "in": "query",
+          "description": "Fixture uuid",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "MA16",
+      "name": "Match facts all",
+      "paths": [
+        "/matchfactsall/{outletAuthKey}",
+        "/matchfactsall/{outletAuthKey}/{matchUuid}"
+      ],
+      "params": [
+        {
+          "name": "matchUuid",
+          "in": "path",
+          "description": "Fixture/match uuid",
+          "required": true
+        },
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "fx",
+          "in": "query",
+          "description": "Fixture uuid",
+          "required": true
+        },
+        {
+          "name": "state",
+          "in": "query",
+          "description": "Match status",
+          "required": false,
+          "values": [
+            "pre",
+            "live",
+            "post",
+            "all"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MA9",
+      "name": "Match facts",
+      "paths": [
+        "/matchfacts/{outletAuthKey}",
+        "/matchfacts/{outletAuthKey}/{matchUuid}"
+      ],
+      "params": [
+        {
+          "name": "matchUuid",
+          "in": "path",
+          "description": "Fixture/match uuid",
+          "required": true
+        },
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "fx",
+          "in": "query",
+          "description": "Fixture uuid",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "MA12",
+      "name": "Match expected goals",
+      "paths": [
+        "/matchexpectedgoals/{outletAuthKey}",
+        "/matchexpectedgoals/{outletAuthKey}/{matchUuid}"
+      ],
+      "params": [
+        {
+          "name": "matchUuid",
+          "in": "path",
+          "description": "Fixture/match uuid",
+          "required": true
+        },
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "fx",
+          "in": "query",
+          "description": "Fixture uuid",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "MA32",
+      "name": "Match Events Possession Value",
+      "paths": [
+        "/matcheventspossessionvalues/{outletAuthKey}",
+        "/matcheventspossessionvalues/{outletAuthKey}/{matchUuid}"
+      ],
+      "params": [
+        {
+          "name": "matchUuid",
+          "in": "path",
+          "description": "Fixture/match uuid",
+          "required": true
+        },
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "ctst",
+          "in": "query",
+          "description": "Contestant",
+          "required": false
+        },
+        {
+          "name": "fx",
+          "in": "query",
+          "description": "Fixture uuid",
+          "required": true
+        },
+        {
+          "name": "prsn",
+          "in": "query",
+          "description": "Person uuid",
+          "required": false
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "description": "Event Type",
+          "required": false,
+          "list": true
+        }
+      ]
+    },
+    {
+      "code": "MA3",
+      "name": "Match Events",
+      "paths": [
+        "/matchevent/{outletAuthKey}",
+        "/matchevent/{outletAuthKey}/{matchUuid}"
+      ],
+      "params": [
+        {
+          "name": "matchUuid",
+          "in": "path",
+          "description": "Fixture/match uuid",
+          "required": true
+        },
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "ctst",
+          "in": "query",
+          "description": "Contestant",
+          "required": false
+        },
+        {
+          "name": "fx",
+          "in": "query",
+          "description": "Fixture uuid",
+          "required": true
+        },
+        {
+          "name": "prsn",
+          "in": "query",
+          "description": "Person uuid",
+          "required": false
+        },
+        {
+          "name": "timeLive",
+          "in": "query",
+          "description": "Live",
+          "required": false,
+          "values": [
+            "yes",
+            "no"
+          ]
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "description": "Type id(s)",
+          "required": false,
+          "list": true
+        }
+      ]
+    },
+    {
+      "code": "MA1_Detailed",
+      "name": "Fixtures and Results (Detailed)",
+      "paths": [
+        "/matchdetailed/{outletAuthKey}",
+        "/matchdetailed/{outletAuthKey}/{matchUuid}"
+      ],
+      "params": [
+        {
+          "name": "matchUuid",
+          "in": "path",
+          "description": "Fixture/match uuid",
+          "required": true
+        },
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_dlt",
+          "in": "query",
+          "description": "Delta",
+          "required": false
+        },
+        {
+          "name": "_fld",
+          "in": "query",
+          "description": "Fields",
+          "required": false,
+          "list": true
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_ordSrt",
+          "in": "query",
+          "description": "Order type",
+          "required": false,
+          "values": [
+            "asc",
+            "desc"
+          ]
+        },
+        {
+          "name": "_pgNm",
+          "in": "query",
+          "description": "Page Number",
+          "required": false
+        },
+        {
+          "name": "_pgSz",
+          "in": "query",
+          "description": "Page size",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "comp",
+          "in": "query",
+          "description": "Competitions",
+          "required": false,
+          "list": true
+        },
+        {
+          "name": "ctst",
+          "in": "query",
+          "description": "Contestant",
+          "required": false
+        },
+        {
+          "name": "ctst2",
+          "in": "query",
+          "description": "Second Contestant",
+          "required": false
+        },
+        {
+          "name": "cvlv",
+          "in": "query",
+          "description": "Coverage Level",
+          "required": false,
+          "list": true
+        },
+        {
+          "name": "fx",
+          "in": "query",
+          "description": "Fixture uuid(s)",
+          "required": false,
+          "list": true
+        },
+        {
+          "name": "lineups",
+          "in": "query",
+          "description": "Lineups",
+          "required": false,
+          "values": [
+            "yes",
+            "no"
+          ]
+        },
+        {
+          "name": "live",
+          "in": "query",
+          "description": "Live",
+          "required": false,
+          "values": [
+            "yes",
+            "no"
+          ]
+        },
+        {
+          "name": "mt.mDt",
+          "in": "query",
+          "description": "Match Date",
+          "required": false
+        },
+        {
+          "name": "prsn",
+          "in": "query",
+          "description": "Person uuid",
+          "required": false
+        },
+        {
+          "name": "prsntp",
+          "in": "query",
+          "description": "Person type",
+          "required": false,
+          "values": [
+            "player",
+            "teamofficial"
+          ]
+        },
+        {
+          "name": "srs",
+          "in": "query",
+          "description": "Series",
+          "required": false
+        },
+        {
+          "name": "status",
+          "in": "query",
+          "description": "Status",
+          "required": false,
+          "values": [
+            "fixture",
+            "playing",
+            "played",
+            "cancelled",
+            "postponed",
+            "suspended",
+            "all"
+          ],
+          "list": true
+        },
+        {
+          "name": "stg",
+          "in": "query",
+          "description": "Stage",
+          "required": false
+        },
+        {
+          "name": "tmcl",
+          "in": "query",
+          "description": "Tournament Calendar",
+          "required": false
+        },
+        {
+          "name": "week",
+          "in": "query",
+          "description": "Week",
+          "required": false
+        }
+      ]
+    },
+    {
+      "code": "MA47",
+      "name": "Match Corners Preview",
+      "paths": [
+        "/matchcornerspreview/{outletAuthKey}",
+        "/matchcornerspreview/{outletAuthKey}/{matchId}"
+      ],
+      "params": [
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "fx",
+          "in": "query",
+          "description": "Fixture uuid",
+          "required": false
+        }
+      ]
+    },
+    {
+      "code": "MA1",
+      "name": "Fixtures and Results",
+      "paths": [
+        "/match/{outletAuthKey}",
+        "/match/{outletAuthKey}/{matchUuid}"
+      ],
+      "params": [
+        {
+          "name": "matchUuid",
+          "in": "path",
+          "description": "Fixture/match uuid",
+          "required": true
+        },
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_dlt",
+          "in": "query",
+          "description": "Delta",
+          "required": false
+        },
+        {
+          "name": "_fld",
+          "in": "query",
+          "description": "Fields",
+          "required": false,
+          "list": true
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_ordSrt",
+          "in": "query",
+          "description": "Order type",
+          "required": false,
+          "values": [
+            "asc",
+            "desc"
+          ]
+        },
+        {
+          "name": "_pgNm",
+          "in": "query",
+          "description": "Page Number",
+          "required": false
+        },
+        {
+          "name": "_pgSz",
+          "in": "query",
+          "description": "Page size",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "comp",
+          "in": "query",
+          "description": "Competitions",
+          "required": false,
+          "list": true
+        },
+        {
+          "name": "ctst",
+          "in": "query",
+          "description": "Contestant",
+          "required": false
+        },
+        {
+          "name": "ctst2",
+          "in": "query",
+          "description": "Second Contestant",
+          "required": false
+        },
+        {
+          "name": "cvlv",
+          "in": "query",
+          "description": "Coverage Level",
+          "required": false,
+          "list": true
+        },
+        {
+          "name": "fx",
+          "in": "query",
+          "description": "Fixture uuid(s)",
+          "required": false,
+          "list": true
+        },
+        {
+          "name": "lineups",
+          "in": "query",
+          "description": "Lineups",
+          "required": false,
+          "values": [
+            "yes",
+            "no"
+          ]
+        },
+        {
+          "name": "live",
+          "in": "query",
+          "description": "Live",
+          "required": false,
+          "values": [
+            "yes",
+            "no"
+          ]
+        },
+        {
+          "name": "mt.mDt",
+          "in": "query",
+          "description": "Match Date",
+          "required": false
+        },
+        {
+          "name": "optaBetting",
+          "in": "query",
+          "description": "Opta Betting coverage",
+          "required": false,
+          "values": [
+            "yes",
+            "no",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "name": "prsn",
+          "in": "query",
+          "description": "Person uuid",
+          "required": false
+        },
+        {
+          "name": "prsntp",
+          "in": "query",
+          "description": "Person type",
+          "required": false,
+          "values": [
+            "player",
+            "teamofficial"
+          ]
+        },
+        {
+          "name": "srs",
+          "in": "query",
+          "description": "Series",
+          "required": false
+        },
+        {
+          "name": "status",
+          "in": "query",
+          "description": "Status",
+          "required": false,
+          "values": [
+            "fixture",
+            "playing",
+            "played",
+            "cancelled",
+            "postponed",
+            "suspended",
+            "all"
+          ],
+          "list": true
+        },
+        {
+          "name": "stg",
+          "in": "query",
+          "description": "Stage",
+          "required": false
+        },
+        {
+          "name": "tmcl",
+          "in": "query",
+          "description": "Tournament Calendar",
+          "required": false
+        },
+        {
+          "name": "week",
+          "in": "query",
+          "description": "Week",
+          "required": false
+        }
+      ]
+    },
+    {
+      "code": "MAP",
+      "name": "Mappings",
+      "paths": [
+        "/mappings/{outletAuthKey}"
+      ],
+      "params": [
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "idList",
+          "in": "query",
+          "description": "List of IDs",
+          "required": false,
+          "list": true
+        },
+        {
+          "name": "idType",
+          "in": "query",
+          "description": "Supplier and entity type",
+          "required": false
+        }
+      ]
+    },
+    {
+      "code": "MA50",
+      "name": "Manager Preview",
+      "paths": [
+        "/managerpreview/{outletAuthKey}",
+        "/managerpreview/{outletAuthKey}/{matchUuid}"
+      ],
+      "params": [
+        {
+          "name": "matchUuid",
+          "in": "path",
+          "description": "Fixture/match uuid",
+          "required": true
+        },
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "fx",
+          "in": "query",
+          "description": "Fixture uuid",
+          "required": false
+        }
+      ]
+    },
+    {
+      "code": "MA33",
+      "name": "Shape in-Venue",
+      "paths": [
+        "/invenueshape/{outletAuthKey}",
+        "/invenueshape/{outletAuthKey}/{matchUuid}"
+      ],
+      "params": [
+        {
+          "name": "matchUuid",
+          "in": "path",
+          "description": "Fixture/match uuid",
+          "required": true
+        },
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "fx",
+          "in": "query",
+          "description": "Fixture uuid",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "MA42",
+      "name": "In Venue Pressure Timelines",
+      "paths": [
+        "/invenuepressuretimeline/{outletAuthKey}",
+        "/invenuepressuretimeline/{outletAuthKey}/{matchUuid}"
+      ],
+      "params": [
+        {
+          "name": "matchUuid",
+          "in": "path",
+          "description": "Fixture/match uuid",
+          "required": true
+        },
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "fx",
+          "in": "query",
+          "description": "Fixture uuid",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "MA48",
+      "name": "InVenue Match Tracking EPTS",
+      "paths": [
+        "/invenuematchtrackingepts/{outletAuthKey}",
+        "/invenuematchtrackingepts/{outletAuthKey}/{matchUuid}"
+      ],
+      "params": [
+        {
+          "name": "matchUuid",
+          "in": "path",
+          "description": "Fixture/match uuid",
+          "required": true
+        },
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "fx",
+          "in": "query",
+          "description": "Fixture uuid",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "MA36",
+      "name": "Enriched Soccer Event in-Venue",
+      "paths": [
+        "/invenueevents/{outletAuthKey}",
+        "/invenueevents/{outletAuthKey}/{matchUuid}"
+      ],
+      "params": [
+        {
+          "name": "matchUuid",
+          "in": "path",
+          "description": "Fixture/match uuid",
+          "required": true
+        },
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "fx",
+          "in": "query",
+          "description": "Fixture uuid",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "MA35",
+      "name": "In Venue Aggregated Fitness",
+      "paths": [
+        "/invenueaggregatedfitness/{outletAuthKey}",
+        "/invenueaggregatedfitness/{outletAuthKey}/{matchUuid}"
+      ],
+      "params": [
+        {
+          "name": "matchUuid",
+          "in": "path",
+          "description": "Fixture/match uuid",
+          "required": true
+        },
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "fx",
+          "in": "query",
+          "description": "Fixture uuid",
+          "required": true
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "description": "Type",
+          "required": false
+        }
+      ]
+    },
+    {
+      "code": "MA40",
+      "name": "In Venue Aggregated Events",
+      "paths": [
+        "/invenueaggregatedevents/{outletAuthKey}",
+        "/invenueaggregatedevents/{outletAuthKey}/{matchUuid}"
+      ],
+      "params": [
+        {
+          "name": "matchUuid",
+          "in": "path",
+          "description": "Fixture/match uuid",
+          "required": true
+        },
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "fx",
+          "in": "query",
+          "description": "Fixture uuid",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "PE7",
+      "name": "Injuries",
+      "paths": [
+        "/injuries/{outletAuthKey}"
+      ],
+      "params": [
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "ctst",
+          "in": "query",
+          "description": "Contestant",
+          "required": false
+        },
+        {
+          "name": "prsn",
+          "in": "query",
+          "description": "Person uuid",
+          "required": false
+        },
+        {
+          "name": "tmcl",
+          "in": "query",
+          "description": "Tournament Calendar",
+          "required": false
+        }
+      ]
+    },
+    {
+      "code": "DEL",
+      "name": "Deletions",
+      "paths": [
+        "/deletions/{outletAuthKey}"
+      ],
+      "params": [
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_dlt",
+          "in": "query",
+          "description": "Delta",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_pgNm",
+          "in": "query",
+          "description": "Page Number",
+          "required": false
+        },
+        {
+          "name": "_pgSz",
+          "in": "query",
+          "description": "Page size",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "description": "Type",
+          "required": false,
+          "values": [
+            "match",
+            "team",
+            "person"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "DEC",
+      "name": "Decode",
+      "paths": [
+        "/decode/{outletAuthKey}"
+      ],
+      "params": [
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "description": "Type",
+          "required": false,
+          "values": [
+            "GroupFormat",
+            "RoundFormat",
+            "Eventtype",
+            "Period",
+            "Qualifier",
+            "InjuryType",
+            "RankStatus",
+            "Broadcaster"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "TM16",
+      "name": "Contestant Participation",
+      "paths": [
+        "/contestantparticipation/{outletAuthKey}",
+        "/contestantparticipation/{outletAuthKey}/{contestantUuid}"
+      ],
+      "params": [
+        {
+          "name": "contestantUuid",
+          "in": "path",
+          "description": "Contestant uuid",
+          "required": true
+        },
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "active",
+          "in": "query",
+          "description": "Active",
+          "required": false,
+          "values": [
+            "yes",
+            "no"
+          ]
+        },
+        {
+          "name": "ctst",
+          "in": "query",
+          "description": "Contestants",
+          "required": false,
+          "list": true
+        }
+      ]
+    },
+    {
+      "code": "MA6",
+      "name": "Commentary",
+      "paths": [
+        "/commentary/{outletAuthKey}",
+        "/commentary/{outletAuthKey}/{matchUuid}"
+      ],
+      "params": [
+        {
+          "name": "matchUuid",
+          "in": "path",
+          "description": "Fixture/match uuid",
+          "required": true
+        },
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_lcl",
+          "in": "query",
+          "description": "Language",
+          "required": false
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "fx",
+          "in": "query",
+          "description": "Fixture uuid",
+          "required": true
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "description": "Type",
+          "required": false,
+          "values": [
+            "auto",
+            "manual",
+            "fallback"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "OT4",
+      "name": "Areas",
+      "paths": [
+        "/areas/{outletAuthKey}",
+        "/areas/{outletAuthKey}/{id}"
+      ],
+      "params": [
+        {
+          "name": "id",
+          "in": "path",
+          "description": "Area UUID",
+          "required": true
+        },
+        {
+          "name": "outletAuthKey",
+          "in": "path",
+          "description": "Outlet auth key",
+          "required": true
+        },
+        {
+          "name": "_clbk",
+          "in": "query",
+          "description": "JSONP callback function",
+          "required": false
+        },
+        {
+          "name": "_fmt",
+          "in": "query",
+          "description": "Format",
+          "required": false,
+          "values": [
+            "xml",
+            "json",
+            "jsonp"
+          ],
+          "default": "xml"
+        },
+        {
+          "name": "_rt",
+          "in": "query",
+          "description": "Mode",
+          "required": false,
+          "values": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "name": "area",
+          "in": "query",
+          "description": "Area UUID",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "clientPaths": [
+    "/soccerdata/areas/<auth>/",
+    "/soccerdata/commentary/<auth>/${fixtureUuid}/?type=fallback",
+    "/soccerdata/deletions/<auth>/?type=${type}",
+    "/soccerdata/injuries/<auth>/?tmcl=${tournamentCalendarUuid}",
+    "/soccerdata/match/<auth>/${fixtureUuid}/",
+    "/soccerdata/match/<auth>/?tmcl=${tournamentCalendarUuid}&live=yes&_pgSz=1000",
+    "/soccerdata/matchdetailed/<auth>/${fixtureUuid}/",
+    "/soccerdata/matchevent/<auth>/${fixtureUuid}/",
+    "/soccerdata/matchfacts/<auth>/${fixtureUuid}/",
+    "/soccerdata/matchfactsall/<auth>/${fixtureUuid}/",
+    "/soccerdata/matchfactsbetting/<auth>/${fixtureUuid}/",
+    "/soccerdata/matchfitness/<auth>/${fixtureUuid}/",
+    "/soccerdata/matchinsights/<auth>/${fixtureUuid}/",
+    "/soccerdata/matchlivewinprobability/<auth>/${fixtureUuid}/",
+    "/soccerdata/matchpenaltiespreview/<auth>/${fixtureUuid}/",
+    "/soccerdata/matchplayerratings/<auth>/${fixtureUuid}/",
+    "/soccerdata/matchpreview/<auth>/${fixtureUuid}/",
+    "/soccerdata/matchreference/<auth>/?type=${feedType}&_rdlt=${sinceTime}",
+    "/soccerdata/matchstats/<auth>/${fixtureUuid}/",
+    "/soccerdata/matchstats/<auth>/${fixtureUuid}/?detailed=yes",
+    "/soccerdata/matchtracking/<auth>/${fixtureUuid}/",
+    "/soccerdata/matchtvlisting/<auth>/${fixtureUuid}/",
+    "/soccerdata/nlgdynamicplayerbio/<auth>/${personUuid}/",
+    "/soccerdata/nlgmatchpreview/<auth>/${fixtureUuid}/",
+    "/soccerdata/nlgmatchrecap/<auth>/${fixtureUuid}/",
+    "/soccerdata/passmatrix/<auth>/${fixtureUuid}/",
+    "/soccerdata/playercareer/<auth>/${personUuid}/",
+    "/soccerdata/possession/<auth>/${fixtureUuid}/",
+    "/soccerdata/possessionevent/<auth>/${fixtureUuid}/",
+    "/soccerdata/predictions/seasonsimulations/<auth>?tmcl=${tournamentCalendarUuid}",
+    "/soccerdata/predictions/tournamentsimulations/<auth>?tmcl=${tournamentCalendarUuid}",
+    "/soccerdata/rankings/<auth>/${tournamentCalendarUuid}/",
+    "/soccerdata/referees/<auth>/?${type}=${id}",
+    "/soccerdata/seasonexpectedgoals/<auth>/?tmcl=${tournamentCalendarUuid}&ctst=${contestantId}",
+    "/soccerdata/seasonplayerratings/<auth>/?tmcl=${tournamentCalendarUuid}&ctst=${contestantId}",
+    "/soccerdata/seasonstats/<auth>/?tmcl=${tournamentCalendarUuid}&ctst=${contestantId}",
+    "/soccerdata/squads/<auth>/?tmcl=${tournamentCalendarUuid}&_pgSz=1000",
+    "/soccerdata/standings/<auth>/?tmcl=${tournamentCalendarUuid}",
+    "/soccerdata/suspensions/<auth>/?tmcl=${tournamentCalendarUuid}",
+    "/soccerdata/team/<auth>/?tmcl=${tournamentCalendarUuid}&detailed=yes",
+    "/soccerdata/topperformers/<auth>/${tournamentCalendarUuid}/",
+    "/soccerdata/tournamentcalendar/<auth>/${calendarType}/?stages=yes",
+    "/soccerdata/tournamentcalendar/<auth>/?stages=yes",
+    "/soccerdata/tournamentschedule/<auth>/${tournamentCalendarUuid}/",
+    "/soccerdata/transfers/<auth>/?tmcl=${tournamentCalendarUuid}",
+    "/soccerdata/trophies/<auth>/?comp=${competitionUuid}",
+    "/soccerdata/venues/<auth>/?${type}=${uuid}"
+  ],
+  "auth": {
+    "tokenUrl": "/oauth/token/{outletAuthKey}?_rt=b&_fmt=json",
+    "method": "POST",
+    "hash": "sha512",
+    "hashInput": "outletAuth + timestamp + secretKey",
+    "grantType": "client_credentials",
+    "scope": "b2b-feeds-auth",
+    "basicHeader": "Basic {hash}",
+    "requestHeader": "Bearer {access_token}"
+  },
+  "fields": {
+    "match": {
+      "Data": [
+        "liveData",
+        "matchInfo"
+      ],
+      "LiveData": [
+        "VAR",
+        "card",
+        "goal",
+        "matchDetails",
+        "matchDetailsExtra",
+        "missedPen",
+        "penaltyShot",
+        "substitute"
+      ],
+      "Var": [
+        "contestantId",
+        "decision",
+        "lastUpdated",
+        "optaEventId",
+        "outcome",
+        "periodId",
+        "playerId",
+        "playerName",
+        "timeMin",
+        "timeMinSec",
+        "timestamp",
+        "type"
+      ],
+      "Card": [
+        "cardReason",
+        "contestantId",
+        "lastUpdated",
+        "officialName",
+        "optaEventId",
+        "periodId",
+        "playerId",
+        "playerName",
+        "teamOfficialId",
+        "timeMin",
+        "timeMinSec",
+        "timestamp",
+        "type"
+      ],
+      "Goal": [
+        "assistPlayerId",
+        "assistPlayerName",
+        "awayScore",
+        "contestantId",
+        "homeScore",
+        "lastUpdated",
+        "ocSecondAssistPlayerId",
+        "opSecondAssistPlayerId",
+        "optaEventId",
+        "originalDecision",
+        "periodId",
+        "scorerId",
+        "scorerName",
+        "secondAssistPlayerId",
+        "secondAssistPlayerName",
+        "timeMin",
+        "timeMinSec",
+        "timestamp",
+        "type",
+        "varReviewed"
+      ],
+      "MatchDetails": [
+        "contestantId",
+        "delay",
+        "matchLengthMin",
+        "matchLengthSec",
+        "matchStatus",
+        "period",
+        "periodId",
+        "playerId",
+        "scores",
+        "varReason",
+        "winner"
+      ],
+      "Period": [
+        "announcedInjuryTime",
+        "end",
+        "id",
+        "lengthMin",
+        "lengthSec",
+        "start"
+      ],
+      "Scores": [
+        "et",
+        "ft",
+        "ht",
+        "pen",
+        "total"
+      ],
+      "Et": [
+        "away",
+        "home"
+      ],
+      "MatchDetailsExtra": [
+        "attendance",
+        "matchOfficial"
+      ],
+      "MatchOfficial": [
+        "firstName",
+        "id",
+        "knownName",
+        "lastName",
+        "shortFirstName",
+        "shortLastName",
+        "type"
+      ],
+      "MissedPen": [
+        "contestantId",
+        "lastUpdated",
+        "optaEventId",
+        "periodId",
+        "playerId",
+        "playerName",
+        "timeMin",
+        "timeMinSec",
+        "timestamp",
+        "type"
+      ],
+      "PenaltyShot": [
+        "contestantId",
+        "lastUpdated",
+        "optaEventId",
+        "outcome",
+        "playerId",
+        "scorerName",
+        "teamPenaltyNumber",
+        "timeMin",
+        "timeMinSec",
+        "timestamp"
+      ],
+      "Substitute": [
+        "contestantId",
+        "lastUpdated",
+        "periodId",
+        "playerOffId",
+        "playerOffName",
+        "playerOnId",
+        "playerOnName",
+        "subReason",
+        "timeMin",
+        "timeMinSec",
+        "timestamp"
+      ],
+      "MatchInfo": [
+        "attendanceInfo",
+        "attendanceInfoId",
+        "competition",
+        "contestant",
+        "coverageLevel",
+        "date",
+        "description",
+        "id",
+        "lastUpdated",
+        "localDate",
+        "localTime",
+        "nextMatchLoserId",
+        "nextMatchWinnerId",
+        "numberOfPeriods",
+        "overtimeLength",
+        "periodLength",
+        "ruleset",
+        "series",
+        "sport",
+        "stage",
+        "time",
+        "tournamentCalendar",
+        "var",
+        "venue",
+        "week"
+      ],
+      "Competition": [
+        "competitionCode",
+        "competitionFormat",
+        "country",
+        "id",
+        "knownName",
+        "name"
+      ],
+      "CompetitionCountry": [
+        "id",
+        "name"
+      ],
+      "Contestant": [
+        "code",
+        "country",
+        "id",
+        "name",
+        "officialName",
+        "phrase",
+        "position",
+        "shortName"
+      ],
+      "ContestantCountry": [
+        "id",
+        "name"
+      ],
+      "Ruleset": [
+        "id",
+        "name"
+      ],
+      "Series": [
+        "formatId",
+        "id",
+        "name"
+      ],
+      "Sport": [
+        "id",
+        "name"
+      ],
+      "Stage": [
+        "endDate",
+        "formatId",
+        "id",
+        "name",
+        "startDate"
+      ],
+      "TournamentCalendar": [
+        "endDate",
+        "id",
+        "name",
+        "startDate"
+      ],
+      "Venue": [
+        "id",
+        "longName",
+        "neutral",
+        "shortName"
+      ]
+    },
+    "commentary": {
+      "Data": [
+        "matchInfo",
+        "messages"
+      ],
+      "MatchInfo": [
+        "attendanceInfo",
+        "attendanceInfoId",
+        "competition",
+        "contestant",
+        "coverageLevel",
+        "date",
+        "description",
+        "id",
+        "lastUpdated",
+        "localDate",
+        "localTime",
+        "nextMatchLoserId",
+        "nextMatchWinnerId",
+        "numberOfPeriods",
+        "overtimeLength",
+        "periodLength",
+        "ruleset",
+        "series",
+        "sport",
+        "stage",
+        "time",
+        "tournamentCalendar",
+        "var",
+        "venue",
+        "week"
+      ],
+      "Competition": [
+        "competitionCode",
+        "competitionFormat",
+        "country",
+        "id",
+        "knownName",
+        "name"
+      ],
+      "CompetitionCountry": [
+        "id",
+        "name"
+      ],
+      "Contestant": [
+        "code",
+        "country",
+        "id",
+        "name",
+        "officialName",
+        "position",
+        "shortName"
+      ],
+      "ContestantCountry": [
+        "id",
+        "name"
+      ],
+      "Ruleset": [
+        "id",
+        "name"
+      ],
+      "Series": [
+        "formatId",
+        "id",
+        "name"
+      ],
+      "Sport": [
+        "id",
+        "name"
+      ],
+      "Stage": [
+        "endDate",
+        "formatId",
+        "id",
+        "name",
+        "startDate"
+      ],
+      "TournamentCalendar": [
+        "endDate",
+        "id",
+        "name",
+        "startDate"
+      ],
+      "Venue": [
+        "id",
+        "longName",
+        "neutral",
+        "shortName"
+      ],
+      "DataMessage": [
+        "language",
+        "message"
+      ],
+      "MessageMessage": [
+        "comment",
+        "id",
+        "lastModified",
+        "minute",
+        "period",
+        "playerRef1",
+        "playerRef2",
+        "second",
+        "time",
+        "type"
+      ]
+    },
+    "matchStats": {
+      "Data": [
+        "liveData",
+        "matchInfo"
+      ],
+      "LiveData": [
+        "VAR",
+        "card",
+        "goal",
+        "lineUp",
+        "matchDetails",
+        "matchDetailsExtra",
+        "missedPen",
+        "penaltyShot",
+        "substitute"
+      ],
+      "Var": [
+        "contestantId",
+        "decision",
+        "lastUpdated",
+        "optaEventId",
+        "outcome",
+        "periodId",
+        "playerId",
+        "playerName",
+        "timeMin",
+        "timeMinSec",
+        "timestamp",
+        "type"
+      ],
+      "Card": [
+        "cardReason",
+        "contestantId",
+        "lastUpdated",
+        "officialName",
+        "optaEventId",
+        "periodId",
+        "playerId",
+        "playerName",
+        "teamOfficialId",
+        "timeMin",
+        "timeMinSec",
+        "timestamp",
+        "type"
+      ],
+      "Goal": [
+        "assistPlayerId",
+        "assistPlayerName",
+        "awayScore",
+        "contestantId",
+        "homeScore",
+        "lastUpdated",
+        "ocSecondAssistPlayerId",
+        "opSecondAssistPlayerId",
+        "optaEventId",
+        "originalDecision",
+        "periodId",
+        "scorerId",
+        "scorerName",
+        "secondAssistPlayerId",
+        "secondAssistPlayerName",
+        "timeMin",
+        "timeMinSec",
+        "timestamp",
+        "type",
+        "varReviewed"
+      ],
+      "LineUp": [
+        "contestantId",
+        "formationUsed",
+        "kit",
+        "player",
+        "stat",
+        "teamOfficial"
+      ],
+      "Kit": [
+        "colour1",
+        "colour2",
+        "id",
+        "type"
+      ],
+      "Player": [
+        "captain",
+        "firstName",
+        "formationPlace",
+        "knownName",
+        "lastName",
+        "matchName",
+        "playerId",
+        "position",
+        "positionSide",
+        "shirtNumber",
+        "shortFirstName",
+        "shortLastName",
+        "stat",
+        "subPosition"
+      ],
+      "PlayerStat": [
+        "type",
+        "value"
+      ],
+      "LineUpStat": [
+        "efh",
+        "esh",
+        "fh",
+        "sh",
+        "type",
+        "value"
+      ],
+      "TeamOfficial": [
+        "firstName",
+        "id",
+        "knownName",
+        "lastName",
+        "shortFirstName",
+        "shortLastName",
+        "type"
+      ],
+      "MatchDetails": [
+        "contestantId",
+        "delay",
+        "matchLengthMin",
+        "matchLengthSec",
+        "matchStatus",
+        "period",
+        "periodId",
+        "playerId",
+        "scores",
+        "varReason",
+        "winner"
+      ],
+      "Period": [
+        "announcedInjuryTime",
+        "end",
+        "id",
+        "lengthMin",
+        "lengthSec",
+        "start"
+      ],
+      "Scores": [
+        "et",
+        "ft",
+        "ht",
+        "pen",
+        "total"
+      ],
+      "Et": [
+        "away",
+        "home"
+      ],
+      "MatchDetailsExtra": [
+        "attendance",
+        "matchOfficial"
+      ],
+      "MatchOfficial": [
+        "firstName",
+        "id",
+        "knownName",
+        "lastName",
+        "shortFirstName",
+        "shortLastName",
+        "type"
+      ],
+      "MissedPen": [
+        "contestantId",
+        "lastUpdated",
+        "optaEventId",
+        "periodId",
+        "playerId",
+        "playerName",
+        "timeMin",
+        "timeMinSec",
+        "timestamp",
+        "type"
+      ],
+      "PenaltyShot": [
+        "contestantId",
+        "lastUpdated",
+        "optaEventId",
+        "outcome",
+        "playerId",
+        "scorerName",
+        "teamPenaltyNumber",
+        "timeMin",
+        "timeMinSec",
+        "timestamp"
+      ],
+      "Substitute": [
+        "contestantId",
+        "lastUpdated",
+        "periodId",
+        "playerOffId",
+        "playerOffName",
+        "playerOnId",
+        "playerOnName",
+        "subReason",
+        "timeMin",
+        "timeMinSec",
+        "timestamp"
+      ],
+      "MatchInfo": [
+        "attendanceInfo",
+        "attendanceInfoId",
+        "competition",
+        "contestant",
+        "coverageLevel",
+        "date",
+        "description",
+        "id",
+        "lastUpdated",
+        "localDate",
+        "localTime",
+        "nextMatchLoserId",
+        "nextMatchWinnerId",
+        "numberOfPeriods",
+        "overtimeLength",
+        "periodLength",
+        "postMatch",
+        "ruleset",
+        "series",
+        "sport",
+        "stage",
+        "time",
+        "tournamentCalendar",
+        "var",
+        "venue",
+        "week"
+      ],
+      "Competition": [
+        "competitionCode",
+        "competitionFormat",
+        "country",
+        "id",
+        "knownName",
+        "name"
+      ],
+      "Ruleset": [
+        "id",
+        "name"
+      ],
+      "Contestant": [
+        "code",
+        "country",
+        "id",
+        "name",
+        "officialName",
+        "position",
+        "shortName"
+      ],
+      "Series": [
+        "formatId",
+        "id",
+        "name"
+      ],
+      "Stage": [
+        "endDate",
+        "formatId",
+        "id",
+        "name",
+        "startDate"
+      ],
+      "TournamentCalendar": [
+        "endDate",
+        "id",
+        "name",
+        "startDate"
+      ],
+      "Venue": [
+        "id",
+        "longName",
+        "neutral",
+        "shortName"
+      ]
+    },
+    "matchPreview": {
+      "Data": [
+        "form",
+        "formAnyComp",
+        "matchInfo",
+        "previousMeetings",
+        "previousMeetingsAnyComp"
+      ],
+      "Form": [
+        "contestantId",
+        "lastSix",
+        "match"
+      ],
+      "FormMatch": [
+        "contestants",
+        "date",
+        "goal",
+        "id"
+      ],
+      "PurpleContestants": [
+        "awayContestantCode",
+        "awayContestantId",
+        "awayContestantName",
+        "awayContestantOfficialName",
+        "awayContestantShortName",
+        "awayScore",
+        "homeContestantCode",
+        "homeContestantId",
+        "homeContestantName",
+        "homeContestantOfficialName",
+        "homeContestantShortName",
+        "homeScore"
+      ],
+      "PurpleGoal": [
+        "assistPlayerFirstName",
+        "assistPlayerId",
+        "assistPlayerKnownName",
+        "assistPlayerLastName",
+        "assistPlayerName",
+        "assistPlayerShortFirstName",
+        "assistPlayerShortLastName",
+        "contestantId",
+        "periodId",
+        "scorerFirstName",
+        "scorerId",
+        "scorerKnownName",
+        "scorerLastName",
+        "scorerName",
+        "scorerShortFirstName",
+        "scorerShortLastName",
+        "timeMin",
+        "type"
+      ],
+      "FormAnyComp": [
+        "contestantId",
+        "lastSix",
+        "match"
+      ],
+      "FormAnyCompMatch": [
+        "competitionCode",
+        "competitionId",
+        "competitionName",
+        "contestants",
+        "date",
+        "goal",
+        "id",
+        "tournamentCalendarId",
+        "tournamentCalendarName"
+      ],
+      "FluffyContestants": [
+        "awayContestantCode",
+        "awayContestantId",
+        "awayContestantName",
+        "awayContestantOfficialName",
+        "awayContestantShortName",
+        "awayScore",
+        "homeContestantCode",
+        "homeContestantId",
+        "homeContestantName",
+        "homeContestantOfficialName",
+        "homeContestantShortName",
+        "homeScore"
+      ],
+      "FluffyGoal": [
+        "assistPlayerFirstName",
+        "assistPlayerId",
+        "assistPlayerKnownName",
+        "assistPlayerLastName",
+        "assistPlayerName",
+        "assistPlayerShortFirstName",
+        "assistPlayerShortLastName",
+        "contestantId",
+        "periodId",
+        "scorerFirstName",
+        "scorerId",
+        "scorerKnownName",
+        "scorerLastName",
+        "scorerName",
+        "scorerShortFirstName",
+        "scorerShortLastName",
+        "timeMin",
+        "type"
+      ],
+      "MatchInfo": [
+        "attendanceInfo",
+        "attendanceInfoId",
+        "competition",
+        "contestant",
+        "coverageLevel",
+        "date",
+        "description",
+        "id",
+        "lastUpdated",
+        "localDate",
+        "localTime",
+        "nextMatchLoserId",
+        "nextMatchWinnerId",
+        "numberOfPeriods",
+        "overtimeLength",
+        "periodLength",
+        "ruleset",
+        "series",
+        "sport",
+        "stage",
+        "time",
+        "tournamentCalendar",
+        "var",
+        "venue",
+        "week"
+      ],
+      "Competition": [
+        "competitionCode",
+        "competitionFormat",
+        "country",
+        "id",
+        "knownName",
+        "name"
+      ],
+      "Ruleset": [
+        "id",
+        "name"
+      ],
+      "Contestant": [
+        "code",
+        "country",
+        "id",
+        "name",
+        "officialName",
+        "position",
+        "shortName"
+      ],
+      "Series": [
+        "formatId",
+        "id",
+        "name"
+      ],
+      "Stage": [
+        "endDate",
+        "formatId",
+        "id",
+        "name",
+        "startDate"
+      ],
+      "TournamentCalendar": [
+        "endDate",
+        "id",
+        "name",
+        "startDate"
+      ],
+      "Venue": [
+        "id",
+        "longName",
+        "neutral",
+        "shortName"
+      ],
+      "PreviousMeetings": [
+        "awayContestantGoals",
+        "awayContestantWins",
+        "draws",
+        "homeContestantGoals",
+        "homeContestantWins",
+        "match"
+      ],
+      "PreviousMeetingsMatch": [
+        "competitionCode",
+        "contestants",
+        "country",
+        "countryId",
+        "date",
+        "goal",
+        "id"
+      ],
+      "PreviousMeetingsAnyComp": [
+        "awayContestantGoals",
+        "awayContestantWins",
+        "draws",
+        "homeContestantGoals",
+        "homeContestantWins",
+        "match"
+      ],
+      "PreviousMeetingsAnyCompMatch": [
+        "competitionCode",
+        "competitionId",
+        "competitionName",
+        "contestants",
+        "country",
+        "countryId",
+        "date",
+        "goal",
+        "id",
+        "tournamentCalendarId",
+        "tournamentCalendarName"
+      ]
+    },
+    "tournamentSchedule": {
+      "Data": [
+        "competition",
+        "matchDate",
+        "tournamentCalendar"
+      ],
+      "Competition": [
+        "competitionCode",
+        "competitionFormat",
+        "id",
+        "knownName",
+        "lastUpdated",
+        "name"
+      ],
+      "MatchDate": [
+        "date",
+        "match",
+        "numberOfGames"
+      ],
+      "Match": [
+        "awayContestantCode",
+        "awayContestantId",
+        "awayContestantName",
+        "awayContestantOfficialName",
+        "awayContestantPhrase",
+        "awayContestantShortName",
+        "coverageLevel",
+        "date",
+        "homeContestantCode",
+        "homeContestantId",
+        "homeContestantName",
+        "homeContestantOfficialName",
+        "homeContestantPhrase",
+        "homeContestantShortName",
+        "id",
+        "localDate",
+        "localTime",
+        "nextMatchLoserId",
+        "nextMatchWinnerId",
+        "numberOfPeriods",
+        "optaBetting",
+        "overtimeLength",
+        "periodLength",
+        "time",
+        "var"
+      ],
+      "TournamentCalendar": [
+        "endDate",
+        "id",
+        "lastUpdated",
+        "name",
+        "startDate"
+      ]
+    }
+  },
+  "values": [
+    {
+      "file": "match",
+      "interface": "MatchDetails",
+      "field": "matchStatus",
+      "values": [
+        "Fixture",
+        "Played"
+      ],
+      "sharedWith": []
+    },
+    {
+      "file": "match",
+      "interface": "MatchDetails",
+      "field": "winner",
+      "values": [
+        "away",
+        "draw",
+        "home"
+      ],
+      "sharedWith": [
+        "Contestant.position"
+      ]
+    },
+    {
+      "file": "match",
+      "interface": "Goal",
+      "field": "type",
+      "values": [
+        "G",
+        "OG",
+        "PG"
+      ],
+      "sharedWith": []
+    },
+    {
+      "file": "match",
+      "interface": "Goal",
+      "field": "varReviewed",
+      "values": [
+        "no",
+        "yes"
+      ],
+      "sharedWith": [
+        "Venue.neutral"
+      ]
+    },
+    {
+      "file": "match",
+      "interface": "Goal",
+      "field": "originalDecision",
+      "values": [
+        "Card upgrade",
+        "Goal awarded",
+        "Goal not awarded",
+        "Penalty awarded",
+        "Penalty not awarded"
+      ],
+      "sharedWith": [
+        "MatchDetails.varReason",
+        "Var.type"
+      ]
+    },
+    {
+      "file": "match",
+      "interface": "Card",
+      "field": "type",
+      "values": [
+        "RC",
+        "Y2C",
+        "YC"
+      ],
+      "sharedWith": []
+    },
+    {
+      "file": "match",
+      "interface": "Card",
+      "field": "cardReason",
+      "values": [
+        "Argument",
+        "Dissent",
+        "Encroachment",
+        "Entering field",
+        "Excessive celebration",
+        "Extra flag to checker",
+        "Foul",
+        "Foul and Abusive Language",
+        "Handball",
+        "Not Retreating",
+        "Not visible",
+        "Off the ball foul",
+        "Other reason",
+        "Persistent Infringement",
+        "Professional Foul Handball",
+        "Professional Foul Last Man",
+        "Serious Foul",
+        "Simulation",
+        "Tactical Foul",
+        "Time wasting"
+      ],
+      "sharedWith": []
+    },
+    {
+      "file": "match",
+      "interface": "MissedPen",
+      "field": "type",
+      "values": [
+        "PS",
+        "PM"
+      ],
+      "sharedWith": []
+    },
+    {
+      "file": "match",
+      "interface": "PenaltyShot",
+      "field": "outcome",
+      "values": [
+        "missed",
+        "saved",
+        "scored"
+      ],
+      "sharedWith": []
+    },
+    {
+      "file": "match",
+      "interface": "Substitute",
+      "field": "subReason",
+      "values": [
+        "Injury",
+        "Tactical"
+      ],
+      "sharedWith": []
+    },
+    {
+      "file": "match",
+      "interface": "Var",
+      "field": "type",
+      "values": [
+        "Card upgrade",
+        "Goal awarded",
+        "Goal not awarded",
+        "Penalty awarded",
+        "Penalty not awarded"
+      ],
+      "sharedWith": [
+        "Goal.originalDecision",
+        "MatchDetails.varReason"
+      ]
+    },
+    {
+      "file": "match",
+      "interface": "Var",
+      "field": "decision",
+      "values": [
+        "Cancelled",
+        "Confirmed"
+      ],
+      "sharedWith": []
+    },
+    {
+      "file": "match",
+      "interface": "Var",
+      "field": "outcome",
+      "values": [
+        "Card upgraded",
+        "Goal",
+        "No goal",
+        "No penalty",
+        "Penalty"
+      ],
+      "sharedWith": []
+    },
+    {
+      "file": "match",
+      "interface": "MatchOfficial",
+      "field": "type",
+      "values": [
+        "Assistant referee 1",
+        "Assistant referee 2",
+        "Assistant VAR Official",
+        "Fourth official",
+        "Main",
+        "Video Assistant Referee"
+      ],
+      "sharedWith": []
+    },
+    {
+      "file": "commentary",
+      "interface": "MessageMessage",
+      "field": "type",
+      "values": [
+        "assist",
+        "comment",
+        "full time",
+        "goal",
+        "half time",
+        "half_time summary",
+        "highlight",
+        "kick off",
+        "own goal",
+        "penalty goal",
+        "penalty miss",
+        "penalty save",
+        "penalty_so goal",
+        "penalty_so miss",
+        "post_match summary",
+        "red card",
+        "second_yellow red card",
+        "stats",
+        "substitution",
+        "team news",
+        "var",
+        "yellow card"
+      ],
+      "sharedWith": []
+    }
+  ]
+}
