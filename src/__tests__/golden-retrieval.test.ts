@@ -205,6 +205,33 @@ describe("golden retrieval evals", () => {
       expected: ["| MA4 | Pass Matrix and Average Formation |"],
     },
     {
+      id: "opta-f24-event-id-not-unique",
+      args: {
+        query: "Opta F24 XML event_id is not unique in a match, which attribute should I join on",
+        provider: "opta",
+        max_results: 5,
+      },
+      expected: ["Both teams use the same numbers, so `event_id` alone is not unique"],
+    },
+    {
+      id: "opta-f7-goal-booking-substitution",
+      args: {
+        query: "Opta F7 XML TeamData Goal Booking Substitution attributes EventID",
+        provider: "opta",
+        max_results: 5,
+      },
+      expected: ["| `TeamData/Substitution` |"],
+    },
+    {
+      id: "opta-qualifier-second-assist",
+      args: {
+        query: "Opta qualifier 218 second assist",
+        provider: "opta",
+        max_results: 5,
+      },
+      expected: ["| 218 | secondAssist |"],
+    },
+    {
       id: "opta-coverage-interruption-type",
       args: {
         query: "Opta event type for coverage interruption when video coverage is lost",
@@ -1420,7 +1447,7 @@ describe("golden retrieval evals", () => {
     expect(text).toContain(
       "aliases: fbref, football-reference, understat, clubelo, club-elo, football-data, football-data-uk, football-data-co-uk, engsoccerdata",
     );
-    expect(text).toContain("**opta** (187 chunks)");
+    expect(text).toContain("**opta** (206 chunks)");
     expect(text).toContain("charting-game-state (9)");
     expect(text).toContain("charting-lineups (6)");
     expect(text).toContain("charting-passmaps (6)");

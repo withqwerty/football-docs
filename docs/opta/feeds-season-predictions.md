@@ -34,7 +34,7 @@ The ID format "UUID" below means `String; alphanumeric UUID`. Dates are `YYYY-MM
 | `competition@name` | Yes | Yes | Yes | String |
 | `competition@sponsorName` | - | Yes (required) | - | String |
 | `competition@knownName` | - | - | Optional | String |
-| `competition@competitionCode` | - | - | Yes | String, "short three-digit competition code" |
+| `competition@competitionCode` | - | - | Yes | String, "short three-digit competition code" (source unclear: "three-digit", but typed String) |
 | `competition@competitionFormat` | - | - | Yes | `Domestic league` \| `Domestic cup` \| `Domestic super cup` \| `International cup` \| `International super cup` |
 | `tournamentCalendar@id` | Yes | Yes | Yes | UUID |
 | `tournamentCalendar@startDate`, `@endDate` | Yes | Yes | Yes | `YYYY-MM-DDZ` |
@@ -78,7 +78,7 @@ Example: `GET https://api.statsperform.com/sdapi/v1/soccerdata/predictions/seaso
 
 | Parameter | Required | Description | Format |
 | --- | --- | --- | --- |
-| `tmcl` | Yes | Season simulations for the tournament calendar. The feed must be queried by a specific tournament calendar UUID. | `{tournamentCalendarUuid}` |
+| `tmcl` | Yes | Season simulations for the tournament calendar. The feed must be queried by a specific tournament calendar UUID. (source unclear: the source says this refers to the `/teamStandings` feed; it looks copied from the standings feed) | `{tournamentCalendarUuid}` |
 | `_fmt` | Conditional | Response format. Present in all examples. | `{dataFormat}` (XML, JSON, JSONP) |
 | `_clbk` | Conditional | JSONP callback. | Required when `_fmt=jsonp` |
 
@@ -86,7 +86,7 @@ Example: `GET https://api.statsperform.com/sdapi/v1/soccerdata/predictions/seaso
 
 | Tier 15 | Tier 13 |
 | --- | --- |
-| Once 7 days prior to fixture start date/time; then once every 30 seconds upon kick-off thereafter. | Same as Tier 15. |
+| Once 7 days prior to fixture start date/time; then once every 30 seconds upon kick-off thereafter. (not stated in the source: when 30-second polling stops, or what happens between fixtures) | Same as Tier 15. |
 
 Do not exceed the rate that Stats Perform confirms for your account.
 
@@ -113,7 +113,7 @@ teamStandings                      (@lastUpdated, @xmlns:soccerdata; XML)
 
 | Element | Attribute | Req. | Type / values |
 | --- | --- | --- | --- |
-| `teamStandings` | `lastUpdated` | Yes | Date/Time in format `YYYY-MM-DDZ`. XML only, not JSON. |
+| `teamStandings` | `lastUpdated` | Yes | Date/Time in format `YYYY-MM-DDZ`. XML only, not JSON. (source unclear: called "Date/Time", but the format is date only) |
 | `teamStandings` | `xmlns:soccerdata` | Yes | `http://www.performgroup.com/schema/soccerdata` (XML only) |
 | `stage` | `vertical` | No | Integer. Competition chronology: the order in which rounds or groups are played. Use it to put Group A or Group 1 first, not ID or start date. Rounds with different `vertical` values are generally not played at the same time. |
 | `division` | `type` | Yes | `total`, `home`, `away`, `form-total`, `form-home`, `half-time-total`, `half-time-home`, `half-time-away`, `attendance`, `over-under` |
@@ -123,7 +123,7 @@ teamStandings                      (@lastUpdated, @xmlns:soccerdata; XML)
 | Attribute | Req. | Type | Description |
 | --- | --- | --- | --- |
 | `rank` | Yes | Integer | Rank or position in the division |
-| `rankStatus` | Yes | String | "Ranking position of the given team" |
+| `rankStatus` | Yes | String | "Ranking position of the given team" (source unclear: typed String with a `rankId`, so it looks like an outcome label, not a position) |
 | `rankId` | Yes | UUID | ID of the rank status |
 | `achievementStatus`, `achievementType` | No | Integer | Achievement status and type for the ranking |
 | `achievementStatus1` ... `achievementStatus5` | No | Integer | Achievement status 1 to 5 |
@@ -142,11 +142,11 @@ teamStandings                      (@lastUpdated, @xmlns:soccerdata; XML)
 | --- | --- | --- | --- | --- |
 | `finishPredictions` | (none) | Yes | | Wrapper |
 | `finishPrediction` | `position` | Yes | Integer | Final table position |
-| `finishPrediction` | `value` | Yes | String | Value of the finish prediction |
+| `finishPrediction` | `value` | Yes | String | Value of the finish prediction (not stated in the source: the scale, percentage or probability) |
 | `rankPredictions` | (none) | Yes | | Wrapper |
-| `rankPrediction` | `rankStatus` | Yes | String | Season outcome. Examples: `Promotion`, `Promotion Play-off`, `Relegation`, `Relegation Play-off`, `UEFA Champions League`, `UEFA Europe League` |
+| `rankPrediction` | `rankStatus` | Yes | String | Season outcome. Examples: `Promotion`, `Promotion Play-off`, `Relegation`, `Relegation Play-off`, `UEFA Champions League`, `UEFA Europe League` (source unclear: the overview says "Europa League"; the string the feed sends is not confirmed) |
 | `rankPrediction` | `rankId` | Yes | String | ID of the rank status. Example: `Relegation` has rank UUID `1xsy07o6mnddbc0p9a02jhojx` |
-| `rankPrediction` | `value` | Yes | String | Value of the prediction |
+| `rankPrediction` | `value` | Yes | String | Value of the prediction (not stated in the source: the scale, percentage or probability) |
 
 ### Gotchas
 
@@ -167,7 +167,7 @@ Source: https://developers.statsperform.com/feed-tm14-season-power-rankings
 
 The feed gives season-based Power Rankings for contestants globally, by confederation and for one tournament calendar.
 
-- Ranking data: rank, points, contestant IDs, names, short names, club names and codes.
+- Ranking data: rank, points (source unclear: the schema has no `points` attribute), contestant IDs, names, short names, club names and codes.
 - Power-rating metrics: current rating, highest season rating, lowest season rating, season average rating, current confederation rank and current global rank, at division level.
 - League-level metrics: competition rank within its confederation and globally, "measured by average team rating".
 - Men's rankings by default; women's rankings with `type=women`.
@@ -187,9 +187,9 @@ GET https://api.statsperform.com/sdapi/v1/soccerdata/seasonpowerrankings?{queryP
 | Parameter | Description | Format | Notes |
 | --- | --- | --- | --- |
 | `confed` | Filter or group by confederation | `yes` | Alone or in supported combinations |
-| `rank` | Filter by rank range or rank value | `{1TON}` | Global, confederation or tournament-calendar rank, depending on the other parameters |
+| `rank` | Filter by rank range or rank value | `{1TON}` (not stated in the source: the range syntax) | Global, confederation or tournament-calendar rank, depending on the other parameters |
 | `tmcl` | Filter by tournament calendar | `{tournamentCalendarUuid}` | Must be active unless a date parameter is also sent |
-| `rankDt` | Filter by ranking date | `YYYY-MM-DD` or `{Date}` | For an inactive `tmcl`, the date must fall inside that tournament calendar |
+| `rankDt` | Filter by ranking date | `YYYY-MM-DD` or `{Date}` (source unclear: one example shows `{YYYY-MM-DD}`, another `{Date}`) | For an inactive `tmcl`, the date must fall inside that tournament calendar |
 | `type` | Ranking type | `men`, `women` | Defaults to men. Not allowed with `tmcl` |
 | `_fmt` | Response format | `{dataFormat}` | Global; present in all examples |
 | `_clbk` | JSONP callback | Fixed name | Required when `_fmt=jsonp` |
@@ -215,7 +215,7 @@ Only these combinations are documented. Each example starts `https://api.statspe
 - `tmcl` alone pulls data for today's date. The tournament calendar must be active on the request date.
 - To use an inactive `tmcl`, add a date parameter that falls during that tournament calendar.
 - No `type`, or `type=men`, returns men's rankings. Women's rankings need `type=women`.
-- `type` + `tmcl` is restricted. With `type`, send `type` alone or with one of these non-`tmcl` combinations: `confed`; `confed` + `rank`; `rank`; `rankDt`.
+- `type` + `tmcl` is restricted. With `type`, send `type` alone or with one of these non-`tmcl` combinations: `confed`; `confed` + `rank`; `rank`; `rankDt`. (source unclear: the type-constraint table says these should use "documented supported combinations only", but this list allows them)
 
 ### Polling
 
@@ -238,17 +238,17 @@ In JSON there is no `seasonPowerRankings` element. The root attribute is `lastUp
 | Element | Attribute | Req. | Type / values |
 | --- | --- | --- | --- |
 | `seasonPowerRankings` | `lastUpdated` | Yes | Date/Time `YYYY-MM-DDThh:mm:ssZ` |
-| `division` | `type` | No | String (no values listed) |
+| `division` | `type` | No | String (no values listed) (not stated in the source: how global or confederation queries, with many competitions, map to this one-competition shape) |
 
 #### `<tournamentCalendar>` rating attributes
 
 | Attribute | Req. | Type | Description |
 | --- | --- | --- | --- |
-| `highestTeamRating` | No | Decimal | "Highest Power Rating of the team in a tournament calendar" |
-| `lowestTeamRating` | No | Decimal | "Lowest Power Rating of the team in a tournament calendar" |
-| `averageTeamRating` | No | Decimal | "Average Power Rating of the team in a tournament calendar" |
-| `confederationCompRank` | No | Integer | Rank within a confederation, based on current power rating in a tournament calendar |
-| `globalCompRank` | No | Integer | Global rank, based on current power rating in a tournament calendar |
+| `highestTeamRating` | No | Decimal | "Highest Power Rating of the team in a tournament calendar" (source unclear: says "of the team", but it sits on the tournament calendar) |
+| `lowestTeamRating` | No | Decimal | "Lowest Power Rating of the team in a tournament calendar" (source unclear: says "of the team", but it sits on the tournament calendar) |
+| `averageTeamRating` | No | Decimal | "Average Power Rating of the team in a tournament calendar" (source unclear: says "of the team", but it sits on the tournament calendar) |
+| `confederationCompRank` | No | Integer | Rank within a confederation, based on current power rating in a tournament calendar (source unclear: the source calls it "Rank of a team", but it sits on the tournament calendar) |
+| `globalCompRank` | No | Integer | Global rank, based on current power rating in a tournament calendar (source unclear: the source calls it "Rank of a team", but it sits on the tournament calendar) |
 
 #### `<ranking>` (optional; one per contestant)
 
@@ -263,9 +263,9 @@ In JSON there is no `seasonPowerRankings` element. The root attribute is `lastUp
 | `contestantId` | Yes | UUID | Contestant |
 | `contestantName`, `contestantShortName`, `contestantClubName`, `contestantCode` | No | String | See common table |
 | `currentRating` | No | Decimal | Current power rating of a team |
-| `highestSeasonRating` | No | Decimal | "Rating of the best team in the league" |
-| `lowestSeasonRating` | No | Decimal | "Rating of the worst team in the league" |
-| `seasonAverageRating` | No | Decimal | "Average rating of the teams in the league" |
+| `highestSeasonRating` | No | Decimal | "Rating of the best team in the league" (source unclear: the overview calls it the team's own season metric) |
+| `lowestSeasonRating` | No | Decimal | "Rating of the worst team in the league" (source unclear: the overview calls it the team's own season metric) |
+| `seasonAverageRating` | No | Decimal | "Average rating of the teams in the league" (source unclear: the overview calls it the team's own season metric) |
 | `currentConfederationRank` | No | Integer | Current confederation rank of the contestant |
 | `currentGlobalRank` | No | Integer | Current global rank of the contestant |
 
@@ -288,8 +288,8 @@ Source: https://developers.statsperform.com/feed-tm15-team-player-predictions
 
 The feed returns predicted statistics for the teams and players in one fixture.
 
-- Key events: goals, cards and penalties.
-- Team-statistic totals: shots, saves, red cards, yellow cards and corners.
+- Key events: goals, cards and penalties. (source unclear: penalties are not in the `stat` list)
+- Team-statistic totals: shots, saves, red cards, yellow cards and corners. (source unclear: corners are not in the `stat` list)
 - Statistics and predictions for individual lineup players.
 - Season averages for the supported statistics, at team and player level.
 
@@ -332,12 +332,12 @@ You must give the fixture (match) UUID, in the path or in `fx`.
 | --- | --- | --- | --- |
 | `{fixtureUUID}` | Path | Predictions for this fixture | Fixture UUID |
 | `fx` | Query | Predictions for this fixture | Fixture UUID |
-| `detailed` | Query | Detailed predictions for the fixture | `yes`, `no` |
+| `detailed` | Query | Detailed predictions for the fixture | `yes`, `no` (not stated in the source: what `detailed=yes` adds) |
 | `min` | Query | Prediction values at a point in match time | `{mm}`, `{mm},{mm}` or `-1` |
-| `stat` | Query | Limit the response to one statistic or an array of statistics | `yellow_cards`, `fouls`, `saves`, `red_cards`, `assists`, `minutes`, `shots`, `goals`, `passes` |
+| `stat` | Query | Limit the response to one statistic or an array of statistics | `yellow_cards`, `fouls`, `saves`, `red_cards`, `assists`, `minutes`, `shots`, `goals`, `passes` (not stated in the source: the separator for several values) (source unclear: the overview names penalties and corners, which are not listed) |
 | `_fmt` | Query | Response format | XML, JSON, JSONP |
 | `_clbk` | Query | JSONP callback | Required when `_fmt=jsonp`; fixed name |
-| `_rt` | Query | "Runtime or mode parameter" | `{mode}`; used with the `api.performfeeds.com` detailed pattern |
+| `_rt` | Query | "Runtime or mode parameter" | `{mode}`; used with the `api.performfeeds.com` detailed pattern (not stated in the source: the values of `_rt` and `{mode}`) |
 
 `min` behaviour:
 
@@ -412,7 +412,7 @@ match                                   (XML only; @xmlns:soccerdata. JSON root 
 | Attribute | Req. | Type | Description |
 | --- | --- | --- | --- |
 | `timeMin` | Yes | Integer | "The minute taken" |
-| `timeSec` | Yes | Integer | "The minute taken in seconds" |
+| `timeSec` | Yes | Integer | "The minute taken in seconds" (source unclear: seconds within the minute or total seconds) |
 | `periodId` | Yes | Integer | The current match period |
 
 #### `player` in predictions
@@ -436,7 +436,7 @@ match                                   (XML only; @xmlns:soccerdata. JSON root 
 | `lineUp` | `contestantId` | Yes | UUID |
 | `lineUp` | `formationUsed` | No | String |
 | `teamOfficial` | `id` | Yes | UUID |
-| `teamOfficial` | `firstName`, `lastName` | Yes | String (`lastName` replaced `secondName`) |
+| `teamOfficial` | `firstName`, `lastName` | Yes | String (`lastName` replaced `secondName`) (source unclear: the page never shows `secondName`) |
 | `teamOfficial` | `shortFirstName`, `shortLastName`, `knownName` | No | String |
 | `teamOfficial` | `type` | Yes | String, for example 'manager' |
 
@@ -457,9 +457,9 @@ match                                   (XML only; @xmlns:soccerdata. JSON root 
 | | `periodLength` | No | Integer (regular match: 45 minutes) |
 | | `lastUpdated` | Yes | `YYYY-MM-DDThh:mm:ssZ` |
 | `contestant` | `position` | Yes | `home` \| `away` |
-| `contestant/country`, `competition/country` | `id` | Yes | UUID; `name` JSON only |
+| `contestant/country`, `competition/country` | `id` | Yes | UUID; `name` JSON only (source unclear: the source marks these elements, and `tournamentCalendar`, "XML only" but gives them a JSON-only `name`) |
 | `venue` | `id` | Yes | UUID |
-| | `neutral` | Yes | `no` \| `yes` |
+| | `neutral` | Yes | `no` \| `yes` (source unclear: the source says both values mean "the venue is associated with one of the contestants") |
 | | `longName` | Yes | String |
 | | `latitude`, `longitude` | No | String |
 | | `shortName` | Yes | String, JSON only (XML gives the name as the element value) |
@@ -481,7 +481,7 @@ match                                   (XML only; @xmlns:soccerdata. JSON root 
 | `playerOfTheMatch`, `goalkeeperOfTheMatch` | No | String | Names |
 | `playerOfTheMatchId`, `goalkeeperOfTheMatchId` | No | UUID | |
 
-`period` (`id`: `1` \| `2` \| `3` \| `4`; `start`, `end` as `YYYY-MM-DDThh:mm:ssZ`; `lengthMin`, `lengthSec`, optional `announcedInjuryTime`, all Integer). `periods`, `period` and `scores` appear only when `matchStatus` is `Playing`, `Played`, `Suspended`, `Cancelled` or `Postponed`. In JSON there is no `periods` wrapper. `ht`, `ft` and `total` each carry `home` and `away` (Integer).
+`period` (`id`: `1` \| `2` \| `3` \| `4`; `start`, `end` as `YYYY-MM-DDThh:mm:ssZ`; `lengthMin`, `lengthSec`, optional `announcedInjuryTime`, all Integer). `periods`, `period` and `scores` appear only when `matchStatus` is `Playing`, `Played`, `Suspended`, `Cancelled` or `Postponed`. In JSON there is no `periods` wrapper. `ht`, `ft` and `total` each carry `home` and `away` (Integer). (source unclear: the source describes `ft` as "full-time (second half)" scores)
 
 #### Events: `goal`, `card`, `substitute`, `VAR`
 
@@ -489,7 +489,7 @@ All four sit directly under `liveData`. All carry `contestantId` (UUID), `period
 
 | Element | Attribute | Req. | Type / values |
 | --- | --- | --- | --- |
-| `goal` | `type` | Yes | String, "The type of prediction that describes the goal" |
+| `goal` | `type` | Yes | String, "The type of prediction that describes the goal" (source unclear: this looks like a copy error; no values are listed) |
 | | `scorerId`, `scorerName` | Yes | UUID, String |
 | | `assistPlayerId`, `assistPlayerName` | No | Absent if no assist |
 | | `optaEventId` | Yes | String |
@@ -510,14 +510,14 @@ All four sit directly under `liveData`. All carry `contestantId` (UUID), `period
 | | `optaEventId` | Yes | Integer |
 | | `periodId` | Cond. | `1` \| `2` \| `3` \| `4` \| `5` |
 
-`VAR` was added in the June 2019 update. It appears only in a game with a VAR review, and "only if the call includes the parameter-value live=yes".
+`VAR` was added in the June 2019 update. It appears only in a game with a VAR review, and "only if the call includes the parameter-value live=yes". (not stated in the source: a `live` parameter for this feed)
 
 #### `matchOfficial`
 
 | Attribute | Req. | Type / values |
 | --- | --- | --- |
 | `id` | Yes | UUID |
-| `type` | Yes | Examples: `Main` \| `Assistant referee 1` \| `Assistant referee 2` \| `Fourth official` \| `Video Assistant Referee` \| `Assistant VAR Official` |
+| `type` | Yes | Examples: `Main` \| `Assistant referee 1` \| `Assistant referee 2` \| `Fourth official` \| `Video Assistant Referee` \| `Assistant VAR Official` (source unclear: the source list ends with a stray `\|`, so it may be cut short) |
 | `firstName`, `lastName` | Yes | String |
 
 ### Gotchas

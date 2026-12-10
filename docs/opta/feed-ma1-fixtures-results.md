@@ -87,10 +87,10 @@ Base URL: `https://api.statsperform.com`. Feed resource: `/sdapi/v1/soccerdata/m
 | `srs` | A series. | `srs={seriesUuid}` | |
 | `week` | A game week. | Integer: `1`, `2`, etc. | |
 | `cvlv` | Coverage level (tier). | One value or a comma-separated list, `1` to `15`. | Not supported with a single fixture UUID (`fx` or path). If omitted, all tiers are returned. If nothing matches, the standard no-data error is returned. |
-| `live` | Include live data (scores, goals, cards, attendance, officials). | `live={yes\|no}` | Default `live=no`. Empty `liveData` when no live data exists. Completed matches include live data in the default response. |
+| `live` | Include live data (scores, goals, cards, attendance, officials). | `live={yes\|no}` | Default `live=no`. Empty `liveData` when no live data exists. Completed matches include live data in the default response. (source unclear: the source also says `liveData` is "only returned" with `live=yes`) |
 | `lineups` + `live` | Include lineups and substitutes. | `lineups={yes\|no}&live=yes` | `lineups` needs `live=yes`. Data is in `liveData`. Add an entity filter such as `tmcl` or `ctst`. |
 | `status` + `live` | Matches with one match status. | `Fixture`, `Played`, `Playing`, `Cancelled`, `Postponed`, `Suspended`, `All` | Needs `live=yes` and an entity filter such as `tmcl={tournamentCalendarUuid}`. One value only. Not case-sensitive. Default `All`. |
-| `prsn` + `prsntp` | Matches where a person appears as player or team official. | `prsn={personUuid}&prsntp={player\|teamofficial}` | Needs `live=yes&lineups=yes`. |
+| `prsn` + `prsntp` | Matches where a person appears as player or team official. | `prsn={personUuid}&prsntp={player\|teamofficial}` | Needs `live=yes&lineups=yes`. (source unclear: the source example writes `prsntp={personType}`) |
 
 ## Delta updates (`_dlt`)
 
@@ -98,7 +98,7 @@ Base URL: `https://api.statsperform.com`. Feed resource: `/sdapi/v1/soccerdata/m
 - Assets have no versioning system. Stats Perform recommends `_dlt` for update ingestion.
 - Set `_dlt` to the time of your previous poll to the same feed. A gap between the poll interval and the `_dlt` window loses updates.
 - Pattern: `GET https://api.statsperform.com/sdapi/v1/soccerdata/matchdetailed?_fmt={dataFormat}&_dlt={dateTime}&{queryParameters}`.
-- Source example for one fixture: `GET https://api.statsperform.com/sdapi/v1/soccerdata/matchDetailed/bsu6pjne1eqz2hs8r3685vbhl?_fmt=xml&_dlt=2012-06-07T07:00:00%2000:00` (see "Notes on the source").
+- Source example for one fixture: `GET https://api.statsperform.com/sdapi/v1/soccerdata/matchDetailed/bsu6pjne1eqz2hs8r3685vbhl?_fmt=xml&_dlt=2012-06-07T07:00:00%2000:00` (see "Notes on the source") (source unclear: the offset is `%2000:00`, not `%2B00:00` as the format rule says; the resource is `matchdetailed`, lower-case d).
 
 ## Polling tiers
 
@@ -106,10 +106,10 @@ The source gives one update trigger: "match time, date, teams, competition, roun
 
 | Tier column | Recommendation as printed |
 | --- | --- |
-| Tier 15 | See Tier 13 |
+| Tier 15 | See Tier 13 (source unclear: the tier columns look shifted, so this text may belong to another tier) |
 | Tier 12+14 | Post-match |
-| Tier 4 | No more than one URL poll every 60 seconds for `<KO - 1h; KO + 4h>`; up to 1-hour interval for `<KO + 4h; KO + 8h>`; up to 24-hour interval 8h+ after match ending, lasting a maximum of 7 days |
-| Tier 11+13 | One poll approximately 12-24 hours after each game ends; timing can vary |
+| Tier 4 | No more than one URL poll every 60 seconds for `<KO - 1h; KO + 4h>`; up to 1-hour interval for `<KO + 4h; KO + 8h>`; up to 24-hour interval 8h+ after match ending, lasting a maximum of 7 days (source unclear: the tier columns look shifted; these live-match windows may belong to another tier) |
+| Tier 11+13 | One poll approximately 12-24 hours after each game ends; timing can vary (source unclear: the tier columns look shifted, so this may belong to another tier) |
 | Tier 8+9+10, 6+7, 5, 1+2+3 | Not specified in source |
 
 ## Request rules that cause errors
@@ -133,7 +133,7 @@ Fields use XML element names. JSON and JSONP contain similar fields, but XML-onl
 | --- | --- |
 | XML, no path UUID (with or without `fx`) | `matchDetailed`, holding one or more `match` |
 | XML, fixture UUID in path | `match` (no `matchDetailed`) |
-| JSON/JSONP, no path UUID (with or without `fx`) | `match` |
+| JSON/JSONP, no path UUID (with or without `fx`) | `match` (source unclear: the source also says the JSON root "is either match or matchDetailed") |
 | JSON/JSONP, fixture UUID in path | `matchInfo` (no `match`) |
 
 ### Nesting outline
@@ -185,7 +185,7 @@ For fixtures not yet played, many attributes are missing: scores, winners, conte
 
 ### Legacy ID attributes
 
-Most elements have an `ocId` (Opta Core ID) and `opId` (Opta ID). Event elements use prefixed forms such as `ocPlayerId`/`opPlayerId`, `ocContestantId`/`opContestantId`, `ocScorerId`/`opScorerId`. These appear only when you query by the matching legacy ID type. The value is an empty string when the ID does not exist. They are not repeated in the tables below.
+Most elements have an `ocId` (Opta Core ID) and `opId` (Opta ID). Event elements use prefixed forms such as `ocPlayerId`/`opPlayerId`, `ocContestantId`/`opContestantId`, `ocScorerId`/`opScorerId`. These appear only when you query by the matching legacy ID type. The value is an empty string when the ID does not exist. They are not repeated in the tables below. (source unclear: `card.opPlayerId` says "Opta Core legacy ID"; other `op*` attributes say "Opta legacy ID")
 
 ### `matchInfo`
 
@@ -196,6 +196,8 @@ Most elements have an `ocId` (Opta Core ID) and `opId` (Opta ID). Event elements
 | `optaBetting` | Yes | String | `1` if the game is offered for the Opta Betting product. |
 | `date` | Yes | `YYYY-MM-DDZ` | UTC. |
 | `time` | No | `hh:mm:ssZ` | UTC kick-off. Can be missing or empty until confirmed. |
+| `localDate` | Not stated | `YYYY-MM-DD` | Local date of the match. Not in the source page; it is in kloppy's public MA1 sample. |
+| `localTime` | Not stated | `hh:mm:ss` | Local kick-off time. Not in the source page; it is in kloppy's public MA1 sample. |
 | `week` | No | String | |
 | `attendanceInfoId` | No | String | `1` = Behind Closed Doors, `2` = Limited Audience. When present, `attendance` is suppressed. |
 | `attendanceInfo` | No | String | For example `Behind Closed Doors`, `Limited Audience`. When present, `attendance` is suppressed. |
@@ -219,7 +221,7 @@ Most elements have an `ocId` (Opta Core ID) and `opId` (Opta ID). Event elements
 | `competition` | `name` | Yes | String |
 | `competition` | `knownName` | No | String |
 | `competition` | `sponsorName` | Yes | String |
-| `competition` | `competitionCode` | Yes | String ("short three-digit competition code") |
+| `competition` | `competitionCode` | Yes | String ("short three-digit competition code") (source unclear: typed String, so "three-character" is probably meant) |
 | `competition` | `competitionFormat` | Yes | `Domestic league` \| `Domestic cup` \| `Domestic super cup` \| `International cup` \| `International super cup` |
 | `tournamentCalendar`, `stage` | `startDate`, `endDate` | Yes | `YYYY-MM-DDZ` (UTC) |
 | `stage` | `formatId` | Yes | UUID. Same format across seasons; `id` is per stage and season. |
@@ -233,7 +235,7 @@ Most elements have an `ocId` (Opta Core ID) and `opId` (Opta ID). Event elements
 | `contestant` | `phrase` | No | String describing the probable contestant. Replaced by `probableTeams` when known. |
 | `contestant` | `probableTeams` | No | UUID of the probable contestant |
 | `contestant/country` | `id`, `name` (JSON only) | Yes | Country the contestant is from |
-| `venue` | `neutral` | Yes | `no` \| `yes` |
+| `venue` | `neutral` | Yes | `no` \| `yes` (source unclear: the source describes both values as "the venue is associated with one of the contestants") |
 | `venue` | `longName` | Yes | String |
 | `venue` | `shortName` (JSON only) | Yes | String |
 | `venue` | `latitude`, `longitude` | No | String |
@@ -248,19 +250,19 @@ Most elements have an `ocId` (Opta Core ID) and `opId` (Opta ID). Event elements
 | `averageSeasonRating` | No | Decimal | Average Power Rating in a season. |
 | `currentCompetitionRank` | No | Integer | Current competition rank. |
 | `currentConfederationRank` | No | Integer | Current confederation rank. |
-| `currentGlobalRank` | No | Integer | The source describes it as "Current confederation rank" (see notes). |
+| `currentGlobalRank` | No | Integer | The source describes it as "Current confederation rank" (see notes). (source unclear: the description copies the `currentConfederationRank` line above) |
 
 ### `liveData/matchDetails`
 
 | Attribute | Required | Type / values | Notes |
 | --- | --- | --- | --- |
 | `periodId` | Yes | Integer: `1` First half, `2` Second half, `3` Extra time - first half, `4` Extra time - second half, `5` Penalty shootout, `10` Half time, `11` End of second half - before extra time, `12` Extra time - half time, `13` End of extra time - before penalties, `14` Full time, `16` Pre-match | Current period. |
-| `matchStatus` | Yes | `Fixture` \| `Playing` \| `Played` \| `Cancelled` \| `Postponed` \| `Suspended` \| `Awarded` | `Awarded` = match awarded to one contestant with a result. |
+| `matchStatus` | Yes | `Fixture` \| `Playing` \| `Played` \| `Cancelled` \| `Postponed` \| `Suspended` \| `Awarded` | `Awarded` = match awarded to one contestant with a result. (not stated in the source: a description for `Played`) |
 | `matchTime` | No | Dynamic | Current minute. Only some competitions, only while `Playing`. |
-| `matchTimeMin` | Yes | Integer | Current match minute. |
-| `matchTimeSec` | Yes | Integer | Current match second. |
+| `matchTimeMin` | Yes | Integer | Current match minute. (not stated in the source: the value before kick-off; `matchTime` exists only while `Playing`) |
+| `matchTimeSec` | Yes | Integer | Current match second. (not stated in the source: the value before kick-off; `matchTime` exists only while `Playing`) |
 | `delay` | No | String, for example `VAR Review` | Shown only during the delay. |
-| `varReason` | No | `Goal` \| `No goal` \| `Penalty awarded` \| `Penalty not awarded` \| `Red card given` \| `Card upgrade` \| `Mistaken Identity` \| `Other` | Shown only during a VAR review. |
+| `varReason` | No | `Goal` \| `No goal` \| `Penalty awarded` \| `Penalty not awarded` \| `Red card given` \| `Card upgrade` \| `Mistaken Identity` \| `Other` | Shown only during a VAR review. (source unclear: the source says `VAR.type` aligns with this value, but the goal values differ: `Goal` vs `Goal awarded`) |
 | `playerId`, `contestantId` | No | UUID | Player and team under VAR review. Shown only during the review. |
 | `winner` | No | `home` \| `away` \| `draw` | Only when `matchStatus="Played"`. |
 | `leg` | No | Integer | Leg of the tie. |
@@ -296,14 +298,14 @@ Each child of `scores` has integer `home` and `away` attributes.
 | Element | Meaning | Notes |
 | --- | --- | --- |
 | `ht` | Half-time score | Only after the first half ends. |
-| `ft` | Full-time (second half) score | Source marks `home` as required, `away` as conditional. |
+| `ft` | Full-time (second half) score | Source marks `home` as required, `away` as conditional. (source unclear: all other score elements mark both as conditional) |
 | `et` | Extra-time score | |
 | `pen` | Penalty shootout score | |
 | `total` | Total score | |
 | `aggregate` | Aggregate score | Two-legged matches only. |
 | `totalUnconfirmed` | Unconfirmed goal total | Tier 13 only. See below. |
 
-**Unconfirmed goals (Tier 13).** When analysts first collect a goal and scorer, a `goal` event appears with `unconfirmed="yes"`, and `totalUnconfirmed` appears in `scores`. When all goal details are entered, the score increments by one and both `unconfirmed` and `totalUnconfirmed` are removed. If the goal is disallowed, the `goal` event and `unconfirmed` are removed. Early goals can be disallowed or have the scorer corrected. Ignore these fields if you only want confirmed scores.
+**Unconfirmed goals (Tier 13).** When analysts first collect a goal and scorer, a `goal` event appears with `unconfirmed="yes"`, and `totalUnconfirmed` appears in `scores`. When all goal details are entered, the score increments by one (source unclear: the source names a "score" element, which does not exist; `scores` is probably meant) and both `unconfirmed` and `totalUnconfirmed` are removed. If the goal is disallowed, the `goal` event and `unconfirmed` are removed. Early goals can be disallowed or have the scorer corrected. Ignore these fields if you only want confirmed scores.
 
 ### Events
 
@@ -370,7 +372,7 @@ Appears only in games with a VAR review. It lists every review and updates durin
 | --- | --- | --- | --- |
 | `type` | Conditional | `Goal awarded` \| `Goal not awarded` \| `Penalty awarded` \| `Penalty not awarded` \| `Red card given` \| `Card upgrade` \| `Mistaken Identity` \| `Other` | Event or decision under review. |
 | `decision` | Conditional | `Confirmed` \| `Cancelled` | Referee decision after review. |
-| `outcome` | Conditional | `Goal` \| `No goal` \| `Penalty` \| `No penalty` \| `Red card awarded` \| `No red card` \| `Ref cautions/sends off different player` \| `Player originally cautioned confirmed` | What stands after review. |
+| `outcome` | Conditional | `Goal` \| `No goal` \| `Penalty` \| `No penalty` \| `Red card awarded` \| `No red card` \| `Ref cautions/sends off different player` \| `Player originally cautioned confirmed` | What stands after review. (source unclear: the outcome table below spells three values differently and adds `No change`, `Card upgraded` and `n/a`) |
 | `playerId`, `playerName` | Conditional | UUID, String | Player involved. |
 | `optaEventUnderReviewId` | No | String | Opta event ID under review. Goals only. Released 12 November 2019. |
 | `periodId` | Conditional | Integer: `1` \| `2` \| `3` \| `4` \| `5` | |
@@ -388,14 +390,14 @@ The source's VAR outcome table (values as printed there):
 | `Penalty awarded` | `Cancelled` | `No penalty` | Changed |
 | `Penalty not awarded` | `Confirmed` | `No penalty` | Not changed |
 | `Penalty not awarded` | `Cancelled` | `Penalty` | Changed |
-| `Red card given` | `Confirmed` | `Red card` | Not changed |
+| `Red card given` | `Confirmed` | `Red card` | Not changed (source unclear: the attribute list spells it `Red card awarded`) |
 | `Red card given` | `Cancelled` | `No red card` | Changed |
-| `Card upgrade` | `Confirmed` | `No change` | Not changed |
-| `Card upgrade` | `Cancelled` | `Card upgraded` | Changed |
-| `Mistaken identity` | `Confirmed` | `Player originally cautioned/sent off confirmed` | Not changed |
-| `Mistaken identity` | `Cancelled` | `Ref cautions/sends off a different player` | Changed |
-| `Other` | `Cancelled` | `n/a` | Printed as "not changed" |
-| `Other` | `Confirmed` | `n/a` | Printed as "changed" |
+| `Card upgrade` | `Confirmed` | `No change` | Not changed (source unclear: `No change` is not in the `outcome` attribute list) |
+| `Card upgrade` | `Cancelled` | `Card upgraded` | Changed (source unclear: `Card upgraded` is not in the `outcome` attribute list) |
+| `Mistaken identity` | `Confirmed` | `Player originally cautioned/sent off confirmed` | Not changed (source unclear: the attribute list spells it `Player originally cautioned confirmed`, and the type `Mistaken Identity`) |
+| `Mistaken identity` | `Cancelled` | `Ref cautions/sends off a different player` | Changed (source unclear: the attribute list spells it `Ref cautions/sends off different player`, and the type `Mistaken Identity`) |
+| `Other` | `Cancelled` | `n/a` | Printed as "not changed" (source unclear: the two `Other` rows look swapped; `n/a` is not in the attribute list) |
+| `Other` | `Confirmed` | `n/a` | Printed as "changed" (source unclear: the two `Other` rows look swapped; `n/a` is not in the attribute list) |
 
 VAR data appears in three places:
 
@@ -415,7 +417,7 @@ VAR data appears in three places:
 | `contestantId` | Conditional | UUID of the team taking the penalty |
 | `teamPenaltyNumber` | Conditional | Integer, ordinal number of the team's penalty |
 
-`penaltyShot` has `timeMin`, `timeMinSec`, `timestamp` and `lastUpdated`, but the source lists no `periodId` or `optaEventId` for it.
+`penaltyShot` has `timeMin`, `timeMinSec`, `timestamp` and `lastUpdated`, but the source lists no `periodId` or `optaEventId` for it. (source unclear: the `penaltyShot.timestamp` description says "when the substitution was made")
 
 ### Lineups
 
@@ -432,12 +434,12 @@ VAR data appears in three places:
 | `player` | `shirtNumber` | Yes | Integer | |
 | `player` | `position` | Yes | `Goalkeeper` \| `Wing Back` \| `Defender` \| `Defensive Midfielder` \| `Attacking Midfielder` \| `Midfielder` \| `Striker` \| `Substitute` | |
 | `player` | `positionSide` | No | `Left` \| `Right` \| `Centre` \| `Left/Centre` \| `Centre/Right` | All positions except `Substitute`. |
-| `player` | `subPosition` | No | `Goalkeeper` \| `Defender` \| `Attacker` \| `Midfielder` \| `Striker` \| `Unknown` | Only when `position="Substitute"`. |
+| `player` | `subPosition` | No | `Goalkeeper` \| `Defender` \| `Attacker` \| `Midfielder` \| `Striker` \| `Unknown` | Only when `position="Substitute"`. (source unclear: the list has both `Attacker` and `Striker`) |
 | `player` | `formationPlace` | Yes | String, for example `1` | Place in the formation. |
 | `player` | `captain` | No | String, always `yes` | Starting captain only. Does not change if the armband moves. |
 | `teamOfficial` | `id` | Yes | UUID | List type in JSON. |
 | `teamOfficial` | `firstName`, `lastName` | Yes | String | `lastName` replaced `secondName`. |
-| `teamOfficial` | `shortFirstName`, `shortlastName` | Yes | String | Casing as printed in the source. |
+| `teamOfficial` | `shortFirstName`, `shortlastName` | Yes | String | Casing as printed in the source. (source unclear: `player` and `matchOfficial` use `shortLastName`; the true name is not confirmed) |
 | `teamOfficial` | `knownName` | No | String | |
 | `teamOfficial` | `type` | Yes | String, for example `manager` | |
 
@@ -452,13 +454,13 @@ VAR data appears in three places:
 | `matchOfficial` attribute | Required | Type / values |
 | --- | --- | --- |
 | `id` | Yes | UUID |
-| `type` | Yes | Examples: `Main` \| `Assistant referee 1` \| `Assistant referee 2` \| `Fourth official` \| `Video Assistant Referee` \| `Assistant VAR Official` |
+| `type` | Yes | Examples: `Main` \| `Assistant referee 1` \| `Assistant referee 2` \| `Fourth official` \| `Video Assistant Referee` \| `Assistant VAR Official` (source unclear: the source list ends with a stray `\|`, so it may be cut short) |
 | `firstName`, `lastName`, `shortFirstName`, `shortLastName` | Yes | String |
 | `knownName` | No | String |
 
 ## Live and lineups behaviour
 
-- Default `live=no` does not return `liveData`, except for completed matches, which include it by default.
+- Default `live=no` does not return `liveData`, except for completed matches, which include it by default. (source unclear: the source also says `liveData` is "only returned" with `live=yes`)
 - `live=yes` adds `liveData`: match details, scores, events, attendance, officials.
 - `live=yes&lineups=yes` adds `lineUp`. `lineups` without `live=yes` is not valid.
 - With no live data yet (for example a scheduled fixture), `liveData` is empty and some sub-elements are missing. They appear when the feed updates.

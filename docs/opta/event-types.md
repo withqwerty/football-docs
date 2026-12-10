@@ -17,6 +17,7 @@ Sources:
   can read it, so it is the source to check new IDs against.
 - F24 Appendix 1 (types) and Appendix 8 (outcomes). Since 25 November 2026 the F24
   page opens only behind the Stats Perform customer login.
+- penaltyblog's Opta mappings (MIT licence), for typeId 82, which MA32 does not list.
 - Stats Perform's MA36 event type table (August 2025), and the Opta type lists in
   socceraction 1.5.3 (`socceraction.data.opta.loader`) and kloppy 3.19
   (`statsperform` deserializer).
@@ -106,6 +107,7 @@ says where F24 disagrees with MA32 (typeIds 41, 59, 67, 74 and 83).
 | 79 | Coverage interruption | Indicates that the game (and our analysis) was interrupted; outcome 0 = start of interruption, outcome 1 = end of interruption), qualifier 344 (video coverage lost). The event will be input by the analysts at the beginning and end of the interruption to explain why fewer events may be input during that time. |  |
 | 80 | Drop of Ball | A goalkeeper drops the ball close to himself with the intention to play it with their feet. Live (live data collection). |  |
 | 81 | Obstacle | Ball touches the goal frame, the referee, the corner flag or any other non-player object on the field (excludes attempts that hit the woodwork). Live (live data collection). |  |
+| 82 | Control | Not in the MA32 table. penaltyblog describes it as a ball touch not covered by another event type | Source: penaltyblog's Opta mappings (see `qualifiers-full.md`) |
 | 83 | Attempted tackle | A player has attempted to tackle an opponent but has been unsuccessful. Post (post-game data collection). Note: This event will only be visible if the match is re-analysed within 24 hours of the match end time and date. Tier 14 and 15. | Not defined in F24 Appendix 8 |
 | 84 | Deleted After Review | This New Event type and type_id in order that the Contentious Referee Decision can be linked to it for all VAR cases. The deleted goal will now be a 'Deleted after review' event; we will now be able to link the CRD to this event, like we do to other non-deleted events. It keeps all the previous qualifier information, just like a regular deleted event does. (Added March 2021) | An event deleted after a VAR review (from 1 March 2021). Qualifier 436 gives its typeId before deletion; a goal ruled out by VAR has 436 = `16` |
 

@@ -41,14 +41,14 @@ XML-only notes:
 | --- | --- | --- | --- | --- | --- |
 | `matchInfo` | `id` | UUID | Y | Y | Fixture or match ID. |
 | `matchInfo` | `coverageLevel` | String; numeric | Y | Y | Coverage level, also known as Tier. |
-| `matchInfo` | `opId` / `ocId` | String | N | - | Opta / Opta Core match ID. Returned only if queried by that legacy ID. Empty string if the ID does not exist. |
+| `matchInfo` | `opId` / `ocId` | String | N | - | Opta / Opta Core match ID. Returned only if queried by that legacy ID. Empty string if the ID does not exist. (not stated in the source: how to query MA21 by legacy ID) |
 | `matchInfo` | `date` | `YYYY-MM-DDZ` | Y | Y | UTC date. |
 | `matchInfo` | `time` | `hh:mm:ssZ` | N | N | UTC start time. Can be absent or empty until confirmed. |
 | `matchInfo` | `localDate` | `YYYY-MM-DD` | Y | Y | Local date. |
 | `matchInfo` | `localTime` | `hh:mm:ss` | N | Y | Local start time. |
 | `matchInfo` | `week` | String | N | N | |
 | `matchInfo` | `attendanceInfoId` | MA21 String; MA27 Integer | N | N | `1` = Behind Closed Doors; `2` = Limited Audience. |
-| `matchInfo` | `attendanceInfo` | String | N | N | For example, Behind Closed Doors or Limited Audience. If either attendance attribute is returned, the `attendance` node under `matchDetailsExtra` is suppressed. |
+| `matchInfo` | `attendanceInfo` | String | N | N | For example, Behind Closed Doors or Limited Audience. If either attendance attribute is returned, the `attendance` node under `matchDetailsExtra` is suppressed. (source unclear: MA21 documents no `matchDetailsExtra` element) |
 | `matchInfo` | `numberOfPeriods` | Integer | N | Y | A regular match has two periods. |
 | `matchInfo` | `periodLength` | Integer | N | Y | A regular period is 45 minutes. |
 | `matchInfo` | `overtimeLength` | Integer | N | - | |
@@ -61,11 +61,11 @@ XML-only notes:
 | `competition` | `name` | String | Y | Y | |
 | `competition` | `knownName` | String | N | Y | |
 | `competition` | `sponsorName` | String | Y | - | |
-| `competition` | `competitionCode` | String | Y | Y | "Short three-digit competition code". |
+| `competition` | `competitionCode` | String | Y | Y | "Short three-digit competition code". (source unclear: MA21 calls the contestant `code` "three-character", so "three-digit" may be an error) |
 | `competition` | `competitionFormat` | Enum | Y | Y | `Domestic league`, `Domestic cup`, `Domestic super cup`, `International cup`, `International super cup` |
 | `competition/country` | `id`, `name` | UUID; String | Y | Y | Country in which the competition is based. |
 | `tournamentCalendar` | `id`, `startDate`, `endDate`, `name` | UUID; `YYYY-MM-DDZ`; String | Y | Y | MA21 also lists `opId` / `ocId` (Opta / Opta Core season ID). |
-| `stage` | `id`, `formatId`, `startDate`, `endDate`, `name` | UUID; `YYYY-MM-DDZ`; String | Y | Y | Same `formatId` can repeat across seasons; the stage `id` is linked to stage and season. MA21 also lists `opId` / `ocId`. |
+| `stage` | `id`, `formatId`, `startDate`, `endDate`, `name` | UUID; `YYYY-MM-DDZ`; String | Y | Y | Same `formatId` can repeat across seasons; the stage `id` is linked to stage and season. MA21 also lists `opId` / `ocId`. (source unclear: both pages give the `stage` path as `matches/match/...`, copied from another feed) |
 | `series` (optional) | `id`, `formatId`, `name` | UUID; String | Y | Y | MA21 also lists `opId` / `ocId` and `horizontal` (String, N: display order for fixtures and standings for groups with the same vertical value). |
 | `contestant` | `id` | UUID | Y | Y | Can be absent until the contestants are known. MA21 also lists `opId` / `ocId`. |
 | `contestant` | `name`, `officialName` | String | Y | Y | |
@@ -76,7 +76,7 @@ XML-only notes:
 | `venue` (optional) | `id` | UUID | Y | Y | |
 | `venue` | `neutral` | `no`, `yes` | N | N | `yes` = neutral venue. |
 | `venue` | `longName` | String | Y | Y | |
-| `venue` | `shortName` | String | N | N | MA27 marks it "JSON only". |
+| `venue` | `shortName` | String | N | N | MA27 marks it "JSON only". (source unclear: MA27 lists no `name`, and MA21 marks `name` as JSON only; the MA27 entry is probably a mistake) |
 | `venue` | `latitude`, `longitude` | String | N | N | |
 | `venue` | `name` | String | Y (JSON only) | - | |
 
@@ -88,7 +88,7 @@ Period ID enum (used where noted below): `1` First half; `2` Second half; `3` Ex
 
 | Element | Attribute | Type / format | MA21 | MA27 | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `matchDetails` | `periodId` | Period ID enum | Y | Y | Current period. MA21 adds "Covers regular time only". |
+| `matchDetails` | `periodId` | Period ID enum | Y | Y | Current period. MA21 adds "Covers regular time only". (source unclear: MA21 says regular time only but lists extra-time and shoot-out values) |
 | `matchDetails` | `matchStatus` | Enum | Y | Y | `Fixture`, `Playing`, `Played`, `Cancelled`, `Postponed`, `Suspended`, `Awarded`. `Awarded` = match did not take place, or one contestant was awarded the match with a result. |
 | `matchDetails` | `matchTime` | Integer | N | - | Current minute. Only for certain competitions, and only when `matchStatus="Playing"`. |
 | `matchDetails` | `winner` | `home`, `away`, `draw` | N | N | Only when `matchStatus="Played"`. |
@@ -100,13 +100,13 @@ Period ID enum (used where noted below): `1` First half; `2` Second half; `3` Ex
 | `matchDetails` | `matchLengthMin`, `matchLengthSec` | Integer | N | N | Full minutes, plus extra seconds, including stoppage time. Only when `matchStatus="Played"`. |
 | `matchDetails` | `contestantOfTheMatchId`, `playerOfTheMatchId`, `goalkeeperOfTheMatchId` | UUID | N | - | |
 | `matchDetails` | `playerOfTheMatch`, `goalkeeperOfTheMatch` | String | N | - | Names. |
-| `period` | `id` | MA21 `1`, `2`; MA27 `1`-`4` | Y | Y | MA21: "Covers regular time only". |
+| `period` | `id` | MA21 `1`, `2`; MA27 `1`-`4` | Y | Y | MA21: "Covers regular time only". (source unclear: MA21 `matchDetails/periodId` lists extra-time and shoot-out values) |
 | `period` | `start`, `end` | `YYYY-MM-DDThh:mm:ssZ` | Y | Y | UTC. |
 | `period` | `lengthMin`, `lengthSec` | Integer | Y | Y | Includes stoppage time. |
-| `period` | `announcedInjuryTime` | Integer | Y | Y | In seconds. |
-| `scores/ht`, `scores/ft`, `scores/total` | `home`, `away` | Integer | Y | Y | Half-time, full-time and total scores. |
+| `period` | `announcedInjuryTime` | Integer | Y | Y | In seconds. (source unclear: MA21 gives `suspension/announcedInjuryTime` in minutes) |
+| `scores/ht`, `scores/ft`, `scores/total` | `home`, `away` | Integer | Y | Y | Half-time, full-time and total scores. (source unclear: MA21 marks `ft` `away` as "Yes, if element is present" and calls `ft` "full-time, second-half scores") (source unclear: both pages give the `ht` path as `matches/match/...`, copied from another feed) |
 
-`periods`/`period` are returned only if the call includes `live=yes`, data is available, and `matchStatus` is `Playing`, `Played`, `Suspended`, `Cancelled` or `Postponed`. `scores` follows the same status rule.
+`periods`/`period` are returned only if the call includes `live=yes` (not stated in the source: a `live` query parameter; neither page documents one), data is available, and `matchStatus` is `Playing`, `Played`, `Suspended`, `Cancelled` or `Postponed`. `scores` follows the same status rule.
 
 ---
 
@@ -171,7 +171,7 @@ Do not exceed the rate that Stats Perform confirms.
 | Match phase | Polling frequency |
 | --- | --- |
 | Pre-match | Once on the morning of match day, based on the scheduled fixture date. |
-| Pre-match | Once within 10 days of the fixture start date/time. |
+| Pre-match | Once within 10 days of the fixture start date/time. (source unclear: the relation between the two pre-match rows is not stated) |
 | During a live match | Once per minute (every 60 seconds). |
 
 ### Response structure
@@ -197,13 +197,13 @@ matchLiveWinProbability            (XML only; xmlns:soccerdata)
 
 ### Feed-specific elements
 
-**`suspensions/suspension`** (XML only, optional, under `period`):
+**`suspensions/suspension`** (XML only, optional, under `period`) (source unclear: the source gives the `suspensions` and `suspension` paths as `matches/match/...`, copied from another feed):
 
 | Attribute | Required | Type / format | Description |
 | --- | --- | --- | --- |
 | `start` | No | `YYYY-MM-DDThh:mm:ssZ` | Suspension start, UTC. |
 | `end` | No | `YYYY-MM-DDThh:mm:ssZ` | Suspension end, UTC. |
-| `announcedInjuryTime` | Yes | Integer | Injury time in minutes. |
+| `announcedInjuryTime` | Yes | Integer | Injury time in minutes. (source unclear: `period/announcedInjuryTime` is in seconds) |
 | `reason` | No | One of: clock affecting, early end | Reason for the suspension. |
 
 **Prediction containers.** All three are optional children of `liveData`. In each, the `type` attribute is a String, for example `Win`.
@@ -244,8 +244,8 @@ matchLiveWinProbability            (XML only; xmlns:soccerdata)
 | `outcome` | No | Integer; `0` or `1` | See the MA3 guide. |
 | `x` | No | Decimal; e.g. `73.9` | Pitch length. `0` = defensive goal line, `100` = attacking goal line. Both teams shown as playing left to right. |
 | `y` | No | Decimal; e.g. `95.1` | Pitch width. `0` = right-hand touch line nearest the TV camera; `100` = far left-hand touch line. |
-| `timestamp` | Yes | `YYYY-MM-DDThh:mm:ssZ` | "UK date/time" when the event was first entered into Opta's database. |
-| `lastModified` | Yes | `YYYY-MM-DDThh:mm:ssZ` | "UK date/time" of the last change by the data team. |
+| `timestamp` | Yes | `YYYY-MM-DDThh:mm:ssZ` | "UK date/time" when the event was first entered into Opta's database. (source unclear: "UK date/time", but the format ends in `Z` (UTC)) |
+| `lastModified` | Yes | `YYYY-MM-DDThh:mm:ssZ` | "UK date/time" of the last change by the data team. (source unclear: "UK date/time", but the format ends in `Z` (UTC)) |
 
 **`event/predictions`** has one attribute, `type` (String, e.g. `Win`). It holds the Home, Away and Draw probabilities recalculated from this event and all previous events.
 
@@ -313,7 +313,7 @@ You must query the feed by a fixture or match UUID.
 ### Polling
 
 - Poll once 1 day before the fixture start date/time.
-- Then poll once every 45 seconds after kick-off.
+- Then poll once every 45 seconds after kick-off. (source unclear: the source also says updates come "every minute")
 
 ### Response structure
 
@@ -338,13 +338,13 @@ matchMomentum                      (XML only; xmlns:soccerdata)
 
 ### Feed-specific elements
 
-**`predictions`** (optional; the source path is `matchMomentum/liveData/Predictions`):
+**`predictions`** (optional; the source path is `matchMomentum/liveData/Predictions`) (source unclear: the path has a capital P, the heading `<predictions>`; the correct case is unclear):
 
 | Attribute | Required | Type / format | Description |
 | --- | --- | --- | --- |
 | `type` | Yes | String; e.g. `Momentum` | Prediction type. |
 | `timeMin` | Yes | String | Game time in minutes. |
-| `timeMinSec` | Yes | String | Game time in seconds. |
+| `timeMinSec` | Yes | String | Game time in seconds. (source unclear: total seconds or seconds within the minute) |
 | `periodId` | Yes | String | Current match period. |
 
 **`predictions/prediction`**:
@@ -352,7 +352,7 @@ matchMomentum                      (XML only; xmlns:soccerdata)
 | Attribute | Required | Type / format | Description |
 | --- | --- | --- | --- |
 | `type` | Yes | `Home`, `Away`, `Combined` | `Combined` = `Home - Away`. |
-| `probability` | Yes | String; numeric | Momentum value, up to 5 decimal places. |
+| `probability` | Yes | String; numeric | Momentum value, up to 5 decimal places. (source unclear: the source calls it a "probability rating", but it is not a probability in the MA21 sense) |
 
 **Key events.** `goal`, `missedPen`, `card` and `substitute` sit directly under `liveData`. All are optional. These attributes are common to all four:
 
@@ -387,7 +387,7 @@ Element-specific attributes:
 | `card` | `type` | Yes | String | Descriptive tag for the card. |
 | `card` | `playerId` | Yes | UUID | Player. |
 | `card` | `playerName` | Conditional | String | Match name. Present only if the card goes to a player during a match. |
-| `card` | `scorerName` | Yes | String | "Player identifier or name as provided by the source." |
+| `card` | `scorerName` | Yes | String | "Player identifier or name as provided by the source." (source unclear: this looks copied from `goal`) |
 | `card` | `optaEventId` | Yes | Integer | Opta event ID. |
 | `card` | `cardReason` | Yes | String | Reason for the card. |
 | `substitute` | `playerOnId`, `playerOffId` | Yes | UUID | Players coming on and going off. |
@@ -413,7 +413,7 @@ Element-specific attributes:
 | Element | Attribute | Required | Type / format | Notes |
 | --- | --- | --- | --- | --- |
 | `matchDetailsExtra` | `attendance` | Yes | Integer | Suppressed when `matchInfo` carries `attendanceInfoId` or `attendanceInfo`. |
-| `matchOfficial` | `Id` | Yes | UUID | Capital `I` as written in the source. |
+| `matchOfficial` | `Id` | Yes | UUID | Capital `I` as written in the source. (source unclear: other elements use `id`) |
 | `matchOfficial` | `type` | Yes | String | Type of match official. |
 | `matchOfficial` | `firstName`, `lastName`, `shortFirstName`, `shortLastName` | Yes | String | Can be absent before the match is played. |
 
@@ -423,7 +423,7 @@ Element-specific attributes:
 - The time attribute is `timeMinSec`, not `timeSec` as in MA21. Its type is String in `predictions` and Integer in the event elements.
 - `Combined` is a difference (`Home - Away`). The source states no sign convention or range beyond the formula.
 - `probability` holds a momentum value, not a probability that sums to 100.
-- The `card` element carries `scorerName` as a required attribute.
+- The `card` element carries `scorerName` as a required attribute. (source unclear: this looks copied from `goal`)
 - The `periodId` enum changes from element to element (see above).
 
 ---

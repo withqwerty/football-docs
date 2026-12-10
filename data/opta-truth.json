@@ -3,7 +3,7 @@
     "reference": "Stats Perform F24 appendices, Appendix 1 (event types) and Appendix 2 (qualifiers)",
     "url": "https://documentation.statsperform.com/docs/data/opta-push/assets/Appendix/FootballFeedSpec/f24-appendices.htm",
     "checked": "2026-09-30",
-    "note": "Checked by hand: F24 has no machine-readable form. Qualifier labels are this repo's camelCase labels, not the vendor's names. Each was checked against its F24 meaning. Add an ID here only after checking it the same way. Exception: typeId 35 comes from the Opta type list in socceraction 1.5.3 (socceraction/data/opta/loader.py). It was not checked against F24, because on 2026-11-25 the F24 page opened only behind the Stats Perform customer login. Event types added on 2026-12-10 (22-25, 29, 31, 36, 38, 39, 46, 47, 53, 56-58, 60, 62-66, 68-73, 75-81) come from the public event type table on https://developers.statsperform.com/feed-ma32-match-events-possession-value; that table also matches the names of every type checked against F24."
+    "note": "Checked by hand: F24 has no machine-readable form. Qualifier labels are this repo's camelCase labels, not the vendor's names. Each was checked against its F24 meaning. Add an ID here only after checking it the same way. Exception: typeId 35 comes from the Opta type list in socceraction 1.5.3 (socceraction/data/opta/loader.py). It was not checked against F24, because on 2026-11-25 the F24 page opened only behind the Stats Perform customer login. Event types added on 2026-12-10 (22-25, 29, 31, 36, 38, 39, 46, 47, 53, 56-58, 60, 62-66, 68-73, 75-81) come from the public event type table on https://developers.statsperform.com/feed-ma32-match-events-possession-value; that table also matches the names of every type checked against F24. typeId 82 (Control) comes from penaltyblog's Opta mappings (data/opta-penaltyblog.json); MA32 does not list it. Qualifiers 23, 155, 157, 168 and 218 come from kloppy 3.19.1's statsperform deserializer names, with penaltyblog's descriptions."
   },
   "eventTypes": {
     "1": "Pass",
@@ -83,6 +83,7 @@
     "79": "Coverage interruption",
     "80": "Drop of Ball",
     "81": "Obstacle",
+    "82": "Control",
     "83": "Attempted tackle",
     "84": "Deleted after review"
   },
@@ -100,6 +101,7 @@
     "20": "rightFoot",
     "21": "otherBodyPart",
     "22": "regularPlay",
+    "23": "fastBreak",
     "24": "setPiece",
     "25": "fromCorner",
     "26": "freeKick",
@@ -128,13 +130,17 @@
     "146": "blockedX",
     "147": "blockedY",
     "154": "intentionalAssist",
+    "155": "chipped",
+    "157": "launch",
     "160": "throwInSetPiece",
+    "168": "flickOn",
     "194": "captain",
     "196": "switchOfPlay",
     "210": "assist",
     "212": "length",
     "213": "angle",
     "214": "bigChance",
+    "218": "secondAssist",
     "230": "gkX",
     "231": "gkY",
     "263": "directCorner",

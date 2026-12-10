@@ -1,0 +1,3536 @@
+{
+  "source": {
+    "repo": "martineastwood/penaltyblog",
+    "commit": "bbbb67ddc2e6b9ba1deef1c899c5107affe558ed",
+    "path": "penaltyblog/matchflow/opta_mappings.py",
+    "url": "https://github.com/martineastwood/penaltyblog/blob/bbbb67ddc2e6b9ba1deef1c899c5107affe558ed/penaltyblog/matchflow/opta_mappings.py",
+    "licence": "MIT"
+  },
+  "eventTypes": {
+    "1": {
+      "name": "Pass",
+      "description": "The attempted delivery of the ball from one player to another player on the same team. Event categorization includes open play passes, goal kicks, corners and free kicks played as passes. Crosses, keeper throws, and throw ins do not count as passes. outcome: 0 = Unsuccessful, 1 = Successful."
+    },
+    "2": {
+      "name": "Offside Pass",
+      "description": "A pass attempt where the intended receiving player is called offside. outcome: always 1."
+    },
+    "3": {
+      "name": "Take On",
+      "description": "An attempt by one player to dribble past an opponent. outcome: 0 = Unsuccessful, 1 = Successful."
+    },
+    "4": {
+      "name": "Foul",
+      "description": "Indicates a foul has been committed. Comes in pairs: outcome=0 for committer, outcome=1 for team fouled."
+    },
+    "5": {
+      "name": "Out",
+      "description": "Ball leaves field for goal kick or throw in (not corners). Comes in pairs: outcome=0 for conceding team, outcome=1 for possessing team."
+    },
+    "6": {
+      "name": "Corner Awarded",
+      "description": "Ball goes out for a corner kick. Comes in pairs: outcome=0 for conceding team, outcome=1 for winning team."
+    },
+    "7": {
+      "name": "Tackle",
+      "description": "Player connects with ball in a legal challenge and takes it from opponent. outcome: 1 = Tackler's team gains possession or ball out, 0 = Possession remains with opponent."
+    },
+    "8": {
+      "name": "Interception",
+      "description": "Player intercepts a pass between opponents. Cannot be a clearance. outcome: always 1."
+    },
+    "10": {
+      "name": "Save",
+      "description": "Goalkeeper prevents ball entering goal. Can be outfield player block (qualifierId 94). outcome: always 1."
+    },
+    "11": {
+      "name": "Claim",
+      "description": "Goalkeeper attempts to catch an aerial ball. outcome: 0 = Dropped, 1 = Caught successfully."
+    },
+    "12": {
+      "name": "Clearance",
+      "description": "Defensive action to move ball away from danger zone with no specific target. outcome: always 1."
+    },
+    "13": {
+      "name": "Miss",
+      "description": "A shot which goes/is projected to travel wide or over the goal. outcome: always 1."
+    },
+    "14": {
+      "name": "Post",
+      "description": "A shot which directly hits the frame of the goal. outcome: always 1."
+    },
+    "15": {
+      "name": "Attempt Saved",
+      "description": "Shot saved by goalkeeper or blocked by opposition player. Shooter performs the event. outcome: always 1."
+    },
+    "16": {
+      "name": "Goal",
+      "description": "Attributing a goal to the goal scoring player. Opta applies own rules, aligns to official body where applicable. outcome: always 1."
+    },
+    "17": {
+      "name": "Card",
+      "description": "Yellow, second yellow, or red card. Opta cross-checks official sources. outcome: always 1."
+    },
+    "18": {
+      "name": "Player off",
+      "description": "Player is substituted off. outcome: always 1."
+    },
+    "19": {
+      "name": "Player on",
+      "description": "Player comes on as a substitute. outcome: always 1."
+    },
+    "20": {
+      "name": "Player retired",
+      "description": "Player leaves pitch due to injury, no substitutions left. outcome: always 1."
+    },
+    "21": {
+      "name": "Player returns",
+      "description": "Player comes back on the pitch. outcome: always 1."
+    },
+    "22": {
+      "name": "Player becomes goalkeeper",
+      "description": "Outfield player replaces goalkeeper. outcome: always 1."
+    },
+    "23": {
+      "name": "Goalkeeper becomes player",
+      "description": "Goalkeeper becomes an outfield player. outcome: always 1."
+    },
+    "24": {
+      "name": "Condition change",
+      "description": "Change in playing conditions. outcome: always 1."
+    },
+    "25": {
+      "name": "Official change",
+      "description": "Referee or linesman is replaced. outcome: always 1."
+    },
+    "27": {
+      "name": "Start delay",
+      "description": "Referee stops game (e.g., injury, VAR). outcome: always 1."
+    },
+    "28": {
+      "name": "End delay",
+      "description": "Stoppage ends, play resumes. outcome: always 1."
+    },
+    "29": {
+      "name": "Temporary stop",
+      "description": "Indicates temporary stop in play (Usage unclear)."
+    },
+    "30": {
+      "name": "End",
+      "description": "End of a match period. outcome: always 1."
+    },
+    "31": {
+      "name": "Picked an orange",
+      "description": "No longer used."
+    },
+    "32": {
+      "name": "Start",
+      "description": "Start of a match period. outcome: always 1."
+    },
+    "34": {
+      "name": "Team set up",
+      "description": "Qualifiers show team lineup and formation. outcome: always 1."
+    },
+    "36": {
+      "name": "Player changed Jersey number",
+      "description": "Player forced to change jersey number. Qualifier shows new number. outcome: always 1."
+    },
+    "37": {
+      "name": "Collection End",
+      "description": "Signals match over, data collection completed. outcome: always 1."
+    },
+    "38": {
+      "name": "Temp Goal",
+      "description": "Goal pending additional qualifiers. Will change to typeId 16. outcome: always 1."
+    },
+    "39": {
+      "name": "Temp Attempt",
+      "description": "Shot pending additional qualifiers. Will change to typeId 15. outcome: always 1."
+    },
+    "40": {
+      "name": "Formation change",
+      "description": "Team alters its formation. outcome: always 1."
+    },
+    "41": {
+      "name": "Punch",
+      "description": "Goalkeeper punches the ball. outcome: 0 = To opponent, 1 = To teammate or out of play."
+    },
+    "42": {
+      "name": "Good skill",
+      "description": "Player shows good skill (e.g., step over, turn). outcome: always 1."
+    },
+    "43": {
+      "name": "Deleted event",
+      "description": "Event deleted, remains with original ID but typeId changed to 43. outcome: always 1."
+    },
+    "44": {
+      "name": "Aerial",
+      "description": "Two players contest aerial ball. Comes in pairs. outcome: 0 = Lost duel, 1 = Won duel."
+    },
+    "45": {
+      "name": "Challenge",
+      "description": "Player unsuccessfully attempts tackle as opponent dribbles past. outcome: always 0 (unsuccessful)."
+    },
+    "46": {
+      "name": "Postponed",
+      "description": ""
+    },
+    "47": {
+      "name": "Rescinded card",
+      "description": "Card rescinded post-match. outcome: always 1."
+    },
+    "49": {
+      "name": "Ball recovery",
+      "description": "Player gathers loose ball, gains possession. outcome: always 1."
+    },
+    "50": {
+      "name": "Dispossessed",
+      "description": "Player successfully tackled, loses possession. outcome: always 1."
+    },
+    "51": {
+      "name": "Error",
+      "description": "Player error resulting in shot or goal for opposition. outcome: always 1."
+    },
+    "52": {
+      "name": "Keeper pick-up",
+      "description": "Goalkeeper picks up ball. outcome: always 1."
+    },
+    "53": {
+      "name": "Cross not claimed",
+      "description": "Goalkeeper fails to make contact when attempting to catch cross. outcome: always 1."
+    },
+    "54": {
+      "name": "Smother",
+      "description": "Goalkeeper covers ground ball in box, collects it. outcome: always 1."
+    },
+    "55": {
+      "name": "Offside provoked",
+      "description": "Awarded to last defender when offside given against attacker. outcome: always 1."
+    },
+    "56": {
+      "name": "Shield ball opp",
+      "description": "Player shields ball from opponent as it rolls out of play. outcome: always 1."
+    },
+    "57": {
+      "name": "Foul throw-in",
+      "description": "Incorrect throw-in. Comes in pairs. outcome: 0 = Committer, 1 = Team awarded throw."
+    },
+    "58": {
+      "name": "Penalty faced",
+      "description": "Goalkeeper movement when facing penalty. outcome: always 0."
+    },
+    "59": {
+      "name": "Keeper Sweeper",
+      "description": "Goalkeeper comes off line to clear or claim ball. outcome: 0 = Lost, 1 = Won."
+    },
+    "60": {
+      "name": "Chance missed",
+      "description": "Team/player in good position but fails to generate shot. outcome: always 0."
+    },
+    "61": {
+      "name": "Ball touch",
+      "description": "Player unsuccessfully controls ball, loses possession (bad touch). outcome: 0 = Failed control, 1 = Unintentional contact."
+    },
+    "62": {
+      "name": "Event placeholder",
+      "description": ""
+    },
+    "63": {
+      "name": "Temp Save",
+      "description": "Save pending details. TypeId 10 will follow. outcome: always 1."
+    },
+    "64": {
+      "name": "Resume",
+      "description": "Match resumes on new date after prior abandonment."
+    },
+    "65": {
+      "name": "Contentious referee decision",
+      "description": "Major talking point or error by referee."
+    },
+    "66": {
+      "name": "Possession Data",
+      "description": "No longer recorded in the feed."
+    },
+    "67": {
+      "name": "50/50",
+      "description": "Two players contest loose ball. Comes in pairs. outcome: 0 = Lost duel, 1 = Won duel. (No longer collected)."
+    },
+    "68": {
+      "name": "Referee Drop Ball",
+      "description": "Occurs after End Delay (28) when match resumes after referee stop. Comes in pairs. outcome: always 1."
+    },
+    "69": {
+      "name": "Failed to Block",
+      "description": "No longer used."
+    },
+    "70": {
+      "name": "Injury Time Announcement",
+      "description": "Declaration of added time. outcome: always 1."
+    },
+    "71": {
+      "name": "Coach Setup",
+      "description": "Qualifiers identify team coaches and roles. outcome: always 1."
+    },
+    "72": {
+      "name": "Caught Offside",
+      "description": "Player caught offside. outcome: always 1."
+    },
+    "73": {
+      "name": "Other Ball Contact",
+      "description": "Automated extra event (DFL). Accompanies tackle/interception, indicates if player retained ball. outcome: always 1."
+    },
+    "74": {
+      "name": "Blocked Pass",
+      "description": "Player blocks opponent's pass attempt nearby."
+    },
+    "75": {
+      "name": "Delayed start",
+      "description": "Match start delayed."
+    },
+    "76": {
+      "name": "Early end",
+      "description": "Match ended early."
+    },
+    "78": {
+      "name": "Temp card",
+      "description": ""
+    },
+    "79": {
+      "name": "Coverage interruption",
+      "description": "Game/analysis interrupted. outcome: 0 = Start, 1 = End."
+    },
+    "80": {
+      "name": "Drop of Ball",
+      "description": "Goalkeeper drops ball nearby to play with feet. Live data collection."
+    },
+    "81": {
+      "name": "Obstacle",
+      "description": "Ball touches goal frame, referee, flag, other non-player object (excludes shots hitting woodwork). Live data collection."
+    },
+    "82": {
+      "name": "Control",
+      "description": "Ball touch not covered by another event type."
+    },
+    "83": {
+      "name": "Attempted tackle",
+      "description": "Player attempts tackle but is unsuccessful."
+    },
+    "84": {
+      "name": "Deleted After Review",
+      "description": "Event deleted after VAR review. Keeps original qualifiers. Allows linking Contentious Referee Decision."
+    }
+  },
+  "qualifiers": {
+    "1": {
+      "name": "Long ball",
+      "description": "A pass over 32 metres in length",
+      "eventTypes": [
+        1,
+        2
+      ]
+    },
+    "2": {
+      "name": "Cross",
+      "description": "A ball played in from wide areas into the box",
+      "eventTypes": [
+        1,
+        2
+      ]
+    },
+    "3": {
+      "name": "Head pass",
+      "description": "A pass made with a player's head",
+      "eventTypes": [
+        1,
+        2
+      ]
+    },
+    "4": {
+      "name": "Through ball",
+      "description": "Ball played through for player making an attacking run to create a chance on goal",
+      "eventTypes": [
+        1,
+        2
+      ]
+    },
+    "5": {
+      "name": "Free kick taken",
+      "description": "Any free kick taken (direct or indirect)",
+      "eventTypes": [
+        1,
+        2
+      ]
+    },
+    "6": {
+      "name": "Corner taken",
+      "description": "All corners taken. Excludes short corners (qualifiers 1 and 2).",
+      "eventTypes": [
+        1,
+        2
+      ]
+    },
+    "7": {
+      "name": "Players caught offside",
+      "description": "The player was in an offside position when the pass was made. Value is the ID of the player caught offside.",
+      "eventTypes": [
+        2
+      ]
+    },
+    "8": {
+      "name": "Goal disallowed",
+      "description": "Pass led to a goal disallowed for a foul or offside",
+      "eventTypes": [
+        2
+      ]
+    },
+    "9": {
+      "name": "Penalty",
+      "description": "Indicates attempt on goal was a penalty kick, or penalty awarded (event typeId 4).",
+      "eventTypes": [
+        4,
+        10,
+        13,
+        14,
+        15,
+        16,
+        58,
+        65
+      ]
+    },
+    "10": {
+      "name": "Handball",
+      "description": "Free kick or card is given for handball",
+      "eventTypes": [
+        4,
+        17
+      ]
+    },
+    "11": {
+      "name": "6-seconds violation",
+      "description": "Goalkeeper held ball longer than 6 seconds, resulting in free kick",
+      "eventTypes": [
+        4
+      ]
+    },
+    "12": {
+      "name": "Dangerous play",
+      "description": "A free kick or card is given due to dangerous play",
+      "eventTypes": [
+        4,
+        17
+      ]
+    },
+    "13": {
+      "name": "Foul",
+      "description": "All fouls. A free kick or card is given for a foul.",
+      "eventTypes": [
+        4,
+        17
+      ]
+    },
+    "14": {
+      "name": "Last line",
+      "description": "Defensive action by last player between opponent(s) and own goal.",
+      "eventTypes": [
+        7,
+        8,
+        10,
+        49
+      ]
+    },
+    "15": {
+      "name": "Head",
+      "description": "Action made using player's head (shot, clearance, etc.). Added Live or Post-match.",
+      "eventTypes": [
+        8,
+        12,
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "16": {
+      "name": "Small box - Centre",
+      "description": "Pitch zone. See Appendix 3.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "17": {
+      "name": "Box - Centre",
+      "description": "Pitch zone. See Appendix 3.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "18": {
+      "name": "Out of box - Centre",
+      "description": "Pitch zone. See Appendix 3.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "19": {
+      "name": "35+ Centre",
+      "description": "Pitch zone. See Appendix 3.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "20": {
+      "name": "Right footed",
+      "description": "Action made with player's right foot. Added Live or Post-match.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "21": {
+      "name": "Other body part",
+      "description": "Action made with body part other than head or feet (knee, chest, etc.). Added Live or Post-match.",
+      "eventTypes": [
+        10,
+        13,
+        14,
+        15,
+        16,
+        61,
+        73
+      ]
+    },
+    "22": {
+      "name": "Regular play",
+      "description": "Event occurred in open play (not set play).",
+      "eventTypes": [
+        1,
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "23": {
+      "name": "Fast break",
+      "description": "Event occurred in open play, part of/following fast break.",
+      "eventTypes": [
+        1,
+        2,
+        3,
+        4,
+        13,
+        14,
+        15,
+        16,
+        50,
+        61
+      ]
+    },
+    "24": {
+      "name": "Set piece",
+      "description": "Event occurred following a free kick (not direct deadball). Tap pass shots use qualifierId 26.",
+      "eventTypes": [
+        1,
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "25": {
+      "name": "From corner",
+      "description": "Event occurred following a corner.",
+      "eventTypes": [
+        1,
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "26": {
+      "name": "Free kick",
+      "description": "Shot direct from free kick or first time shot after tap pass.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16,
+        65
+      ]
+    },
+    "28": {
+      "name": "Own Goal",
+      "description": "Indicates goal event was an own goal. Use inverse coordinates.",
+      "eventTypes": [
+        16
+      ]
+    },
+    "29": {
+      "name": "Assisted",
+      "description": "Shot or missed chance resulted from a pass (assist).",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16,
+        60
+      ]
+    },
+    "30": {
+      "name": "Involved",
+      "description": "Comma-separated Player/Coach IDs in lineup/setup. Value: Opta IDs.",
+      "eventTypes": [
+        34,
+        40,
+        71
+      ]
+    },
+    "31": {
+      "name": "Yellow Card",
+      "description": "Person given a yellow card.",
+      "eventTypes": [
+        17
+      ]
+    },
+    "32": {
+      "name": "Second yellow",
+      "description": "Person given a second yellow card.",
+      "eventTypes": [
+        17
+      ]
+    },
+    "33": {
+      "name": "Red Card",
+      "description": "Person given a straight red card.",
+      "eventTypes": [
+        17,
+        65
+      ]
+    },
+    "34": {
+      "name": "Referee abuse",
+      "description": "Card given for abuse towards match official.",
+      "eventTypes": [
+        4
+      ]
+    },
+    "35": {
+      "name": "Argument",
+      "description": "Card given for arguing.",
+      "eventTypes": [
+        17
+      ]
+    },
+    "36": {
+      "name": "Violent Conduct",
+      "description": "Card given for violent conduct.",
+      "eventTypes": [
+        17
+      ]
+    },
+    "37": {
+      "name": "Time wasting",
+      "description": "Card given for time wasting.",
+      "eventTypes": [
+        17
+      ]
+    },
+    "38": {
+      "name": "Excessive celebration",
+      "description": "Card given for excessive goal celebration.",
+      "eventTypes": [
+        17
+      ]
+    },
+    "39": {
+      "name": "Crowd interaction",
+      "description": "Card given for contact/communication with crowd.",
+      "eventTypes": [
+        4
+      ]
+    },
+    "40": {
+      "name": "Other reason",
+      "description": "Card/delay/contentious decision for unspecified reason (rare for cards).",
+      "eventTypes": [
+        17,
+        27,
+        65,
+        75
+      ]
+    },
+    "41": {
+      "name": "Injury",
+      "description": "Substitution or delay due to injury.",
+      "eventTypes": [
+        18,
+        19,
+        27
+      ]
+    },
+    "42": {
+      "name": "Tactical",
+      "description": "Substitution for tactical reasons.",
+      "eventTypes": [
+        18,
+        19
+      ]
+    },
+    "43": {
+      "name": "Deleted event",
+      "description": "Event deleted. Qualifier 144 usually present. Event ID remains.",
+      "eventTypes": []
+    },
+    "44": {
+      "name": "Player position",
+      "description": "Position of player(s) in formation. Values differ by event type.",
+      "eventTypes": [
+        18,
+        19,
+        34,
+        40
+      ]
+    },
+    "45": {
+      "name": "Temperature",
+      "description": "No longer used. Temperature conditions.",
+      "eventTypes": [
+        24
+      ]
+    },
+    "46": {
+      "name": "Conditions",
+      "description": "No longer used. Weather conditions.",
+      "eventTypes": [
+        24
+      ]
+    },
+    "47": {
+      "name": "Field Pitch",
+      "description": "No longer used. Playing surface condition.",
+      "eventTypes": [
+        24
+      ]
+    },
+    "48": {
+      "name": "Lightings",
+      "description": "No longer used. Lighting conditions.",
+      "eventTypes": [
+        24
+      ]
+    },
+    "49": {
+      "name": "Attendance figure",
+      "description": "Number of people in crowd.",
+      "eventTypes": [
+        24
+      ]
+    },
+    "50": {
+      "name": "Official position",
+      "description": "Position of replacement official.",
+      "eventTypes": [
+        25
+      ]
+    },
+    "51": {
+      "name": "Official ID",
+      "description": "UUID of official being replaced.",
+      "eventTypes": [
+        25
+      ]
+    },
+    "52": {
+      "name": "Possession time",
+      "description": "",
+      "eventTypes": [
+        26
+      ]
+    },
+    "53": {
+      "name": "Injured player ID",
+      "description": "UUID of injured player causing delay.",
+      "eventTypes": [
+        27
+      ]
+    },
+    "54": {
+      "name": "End cause",
+      "description": "Reason for early match end.",
+      "eventTypes": [
+        76
+      ]
+    },
+    "55": {
+      "name": "Related event ID",
+      "description": "Event ID of related event (e.g., assist for goal/shot). Value: eventId.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16,
+        18,
+        19,
+        28,
+        60
+      ]
+    },
+    "56": {
+      "name": "Zone",
+      "description": "Pitch zone where action occurs (pass end zone). See Appendix 3.",
+      "eventTypes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        44,
+        45,
+        50,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        67,
+        69,
+        74
+      ]
+    },
+    "57": {
+      "name": "End type",
+      "description": "Value 1=End of collection (periodId 14), 0=End of other periods.",
+      "eventTypes": [
+        30
+      ]
+    },
+    "58": {
+      "name": "Temp stop status",
+      "description": "",
+      "eventTypes": [
+        29
+      ]
+    },
+    "59": {
+      "name": "Jersey Number",
+      "description": "Jersey number(s) of player(s) involved (subs, lineup). Order matches qualifierId 131.",
+      "eventTypes": [
+        18,
+        19,
+        34,
+        40
+      ]
+    },
+    "60": {
+      "name": "Small box - Right",
+      "description": "Pitch zone. See Appendix 3.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "61": {
+      "name": "Small box - Left",
+      "description": "Pitch zone. See Appendix 3.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "62": {
+      "name": "Box - Deep Right",
+      "description": "Pitch zone. See Appendix 3.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "63": {
+      "name": "Box - Right",
+      "description": "Pitch zone. See Appendix 3.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "64": {
+      "name": "Box - Left",
+      "description": "Pitch zone. See Appendix 3.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "65": {
+      "name": "Box - Deep Left",
+      "description": "Pitch zone. See Appendix 3.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "66": {
+      "name": "Out of box - Deep Right",
+      "description": "Pitch zone. See Appendix 3.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "67": {
+      "name": "Out of box - Right",
+      "description": "Pitch zone. See Appendix 3.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "68": {
+      "name": "Out of box - Left",
+      "description": "Pitch zone. See Appendix 3.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "69": {
+      "name": "Out of box - Deep Left",
+      "description": "Pitch zone. See Appendix 3.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "70": {
+      "name": "35+ Right",
+      "description": "Pitch zone. See Appendix 3.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "71": {
+      "name": "35+ Left",
+      "description": "Pitch zone. See Appendix 3.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "72": {
+      "name": "Left footed",
+      "description": "Action performed with left foot. Added Live or Post-match.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "73": {
+      "name": "Left",
+      "description": "Corner taken from attacking left; Shot off target left/hit left post; GK penalty dive left.",
+      "eventTypes": [
+        6,
+        13,
+        14,
+        58
+      ]
+    },
+    "74": {
+      "name": "High",
+      "description": "Goal kick launched high; Shot off target over goal/hit crossbar.",
+      "eventTypes": [
+        1,
+        13,
+        14
+      ]
+    },
+    "75": {
+      "name": "Right",
+      "description": "Corner taken from attacking right; Shot off target right/hit right post; GK penalty dive right.",
+      "eventTypes": [
+        6,
+        13,
+        14,
+        58
+      ]
+    },
+    "76": {
+      "name": "Low Left",
+      "description": "Goalmouth zone. See Appendix 2.",
+      "eventTypes": [
+        15,
+        16
+      ]
+    },
+    "77": {
+      "name": "High Left",
+      "description": "Goalmouth zone. See Appendix 2.",
+      "eventTypes": [
+        13,
+        15,
+        16
+      ]
+    },
+    "78": {
+      "name": "Low Centre",
+      "description": "Goalmouth zone. See Appendix 2.",
+      "eventTypes": [
+        15,
+        16
+      ]
+    },
+    "79": {
+      "name": "High Centre",
+      "description": "Goalmouth zone. See Appendix 2.",
+      "eventTypes": [
+        15,
+        16
+      ]
+    },
+    "80": {
+      "name": "Low Right",
+      "description": "Goalmouth zone. See Appendix 2.",
+      "eventTypes": [
+        15,
+        16
+      ]
+    },
+    "81": {
+      "name": "High Right",
+      "description": "Goalmouth zone. See Appendix 2.",
+      "eventTypes": [
+        13,
+        15,
+        16
+      ]
+    },
+    "82": {
+      "name": "Blocked",
+      "description": "The shot is blocked.",
+      "eventTypes": [
+        15
+      ]
+    },
+    "83": {
+      "name": "Close Left",
+      "description": "Goalmouth zone. See Appendix 2.",
+      "eventTypes": [
+        13
+      ]
+    },
+    "84": {
+      "name": "Close Right",
+      "description": "Goalmouth zone. See Appendix 2.",
+      "eventTypes": [
+        13
+      ]
+    },
+    "85": {
+      "name": "Close High",
+      "description": "Goalmouth zone. See Appendix 2.",
+      "eventTypes": [
+        13
+      ]
+    },
+    "86": {
+      "name": "Close Left and High",
+      "description": "Goalmouth zone. See Appendix 2.",
+      "eventTypes": [
+        13
+      ]
+    },
+    "87": {
+      "name": "Close Right and High",
+      "description": "Goalmouth zone. See Appendix 2.",
+      "eventTypes": [
+        13
+      ]
+    },
+    "88": {
+      "name": "High claim",
+      "description": "Goalkeeper attempts to claim a high ball.",
+      "eventTypes": [
+        11
+      ]
+    },
+    "89": {
+      "name": "1 on 1",
+      "description": "Player was 'one-on-one' with GK during shot/missed chance.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16,
+        60
+      ]
+    },
+    "90": {
+      "name": "Deflected save",
+      "description": "No longer collected.",
+      "eventTypes": [
+        10
+      ]
+    },
+    "91": {
+      "name": "Dive and deflect",
+      "description": "No longer collected.",
+      "eventTypes": [
+        10
+      ]
+    },
+    "92": {
+      "name": "Catch",
+      "description": "No longer collected.",
+      "eventTypes": [
+        10
+      ]
+    },
+    "93": {
+      "name": "Dive and catch",
+      "description": "No longer collected.",
+      "eventTypes": [
+        10
+      ]
+    },
+    "94": {
+      "name": "Def block",
+      "description": "Shot blocked by outfield player/defender.",
+      "eventTypes": [
+        10
+      ]
+    },
+    "95": {
+      "name": "Back pass",
+      "description": "Free kick awarded for illegal back pass handled by GK.",
+      "eventTypes": [
+        4
+      ]
+    },
+    "96": {
+      "name": "Corner situation",
+      "description": "No longer used.",
+      "eventTypes": [
+        1,
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "97": {
+      "name": "Direct free",
+      "description": "Used only with Opta GoalData (game system 4), not full data.",
+      "eventTypes": [
+        1
+      ]
+    },
+    "98": {
+      "name": "Pitch X Coordinate",
+      "description": "No longer used.",
+      "eventTypes": [
+        1
+      ]
+    },
+    "99": {
+      "name": "Pitch Y Coordinate",
+      "description": "No longer used.",
+      "eventTypes": [
+        1
+      ]
+    },
+    "100": {
+      "name": "Six Yard Blocked",
+      "description": "Attempt blocked by defender inside six yard box.",
+      "eventTypes": [
+        15
+      ]
+    },
+    "101": {
+      "name": "Saved Off Line",
+      "description": "Last line block prevents certain goal (GK couldn't save).",
+      "eventTypes": [
+        15
+      ]
+    },
+    "102": {
+      "name": "Goalmouth Y Coordinate",
+      "description": "Y-coordinate (0-100) where shot crossed/projected cross goal line. See Appendix 2.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "103": {
+      "name": "Goalmouth Z Coordinate",
+      "description": "Z-coordinate (height, 0-100) where shot crossed/projected cross goal line. See Appendix 2.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "104": {
+      "name": "Attempt Position X Coordinate",
+      "description": "No longer used.",
+      "eventTypes": []
+    },
+    "105": {
+      "name": "Attempt Position Y Coordinate",
+      "description": "No longer used.",
+      "eventTypes": []
+    },
+    "106": {
+      "name": "Attacking Pass",
+      "description": "No longer collected.",
+      "eventTypes": [
+        1
+      ]
+    },
+    "107": {
+      "name": "Throw in",
+      "description": "The pass was a throw-in.",
+      "eventTypes": [
+        1
+      ]
+    },
+    "108": {
+      "name": "Volley",
+      "description": "Shot was a volley (ball doesn't bounce first).",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "109": {
+      "name": "Overhead",
+      "description": "No longer collected.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "110": {
+      "name": "Half Volley",
+      "description": "No longer used.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "111": {
+      "name": "Diving Header",
+      "description": "No longer used.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "112": {
+      "name": "Scramble",
+      "description": "No longer used.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "113": {
+      "name": "Strong",
+      "description": "Shot subjectively judged strong.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "114": {
+      "name": "Weak",
+      "description": "Shot subjectively judged weak.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "115": {
+      "name": "Rising",
+      "description": "No longer collected.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "116": {
+      "name": "Dipping",
+      "description": "No longer collected.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "117": {
+      "name": "Lob",
+      "description": "No longer collected.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "118": {
+      "name": "One Bounce",
+      "description": "No longer used.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "119": {
+      "name": "Few Bounces",
+      "description": "No longer used.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "120": {
+      "name": "Swerve Left",
+      "description": "Shot swerves left (attacker perspective).",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "121": {
+      "name": "Swerve Right",
+      "description": "Shot swerves right (attacker perspective).",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "122": {
+      "name": "Swerve Moving",
+      "description": "Shot swerves in multiple directions.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "123": {
+      "name": "Keeper Throw",
+      "description": "Goalkeeper throws out ball (Pass event).",
+      "eventTypes": [
+        1,
+        2
+      ]
+    },
+    "124": {
+      "name": "Goal Kick",
+      "description": "Goal kick taken (Pass event).",
+      "eventTypes": [
+        1
+      ]
+    },
+    "125": {
+      "name": "Free Kick Position X Coordinate",
+      "description": "No longer used.",
+      "eventTypes": []
+    },
+    "126": {
+      "name": "Free Kick Position Y Coordinate",
+      "description": "No longer used.",
+      "eventTypes": []
+    },
+    "127": {
+      "name": "Direction of Play",
+      "description": "Actual direction relative to TV camera (Left to Right or Right to Left). Coords always L->R.",
+      "eventTypes": [
+        32
+      ]
+    },
+    "128": {
+      "name": "Punch",
+      "description": "Goalkeeper clears ball with clenched fist(s).",
+      "eventTypes": [
+        10,
+        11,
+        12
+      ]
+    },
+    "129": {
+      "name": "Ten Minute Possession",
+      "description": "No longer used.",
+      "eventTypes": [
+        26
+      ]
+    },
+    "130": {
+      "name": "Team Formation",
+      "description": "ID of team formation. See Appendix 5.",
+      "eventTypes": [
+        34,
+        40
+      ]
+    },
+    "131": {
+      "name": "Team Player Formation",
+      "description": "Position of players in formation (0-11). See Appendix 5.",
+      "eventTypes": [
+        34,
+        40
+      ]
+    },
+    "132": {
+      "name": "Simulation",
+      "description": "Free kick or card reason: diving/faking injury.",
+      "eventTypes": [
+        4,
+        17
+      ]
+    },
+    "133": {
+      "name": "Deflection",
+      "description": "Attempt deflected by opposition outfield player, outcome unchanged.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "134": {
+      "name": "Far Wide Left",
+      "description": "No longer used.",
+      "eventTypes": []
+    },
+    "135": {
+      "name": "Far Wide Right",
+      "description": "No longer used.",
+      "eventTypes": []
+    },
+    "136": {
+      "name": "Keeper Touched",
+      "description": "Goal scored, but goalkeeper touched ball.",
+      "eventTypes": [
+        16
+      ]
+    },
+    "137": {
+      "name": "Keeper Saved",
+      "description": "Shot was going off target but saved by GK anyway.",
+      "eventTypes": [
+        10,
+        13
+      ]
+    },
+    "138": {
+      "name": "Hit Woodwork",
+      "description": "Event where ball hits post or crossbar (not 'Post' events).",
+      "eventTypes": [
+        1,
+        3,
+        8,
+        12,
+        13,
+        15,
+        16,
+        58,
+        61
+      ]
+    },
+    "139": {
+      "name": "Own Player",
+      "description": "Shot saved by GK was deflected by defender/teammate.",
+      "eventTypes": [
+        10,
+        15
+      ]
+    },
+    "140": {
+      "name": "Pass End X",
+      "description": "X pitch coordinate (0-100) for pass/clearance end point.",
+      "eventTypes": [
+        1,
+        2,
+        12
+      ]
+    },
+    "141": {
+      "name": "Pass End Y",
+      "description": "Y pitch coordinate (0-100) for pass/clearance end point.",
+      "eventTypes": [
+        1,
+        2,
+        12
+      ]
+    },
+    "142": {
+      "name": "Flag to Checker",
+      "description": "No longer used.",
+      "eventTypes": []
+    },
+    "143": {
+      "name": "Star Rating",
+      "description": "No longer used.",
+      "eventTypes": []
+    },
+    "144": {
+      "name": "Deleted Event Type",
+      "description": "Value gives Event Type ID of deleted event.",
+      "eventTypes": [
+        43
+      ]
+    },
+    "145": {
+      "name": "Formation slot",
+      "description": "Position in formation (1-11) assumed by substitute. See Appendix 5.",
+      "eventTypes": [
+        19
+      ]
+    },
+    "146": {
+      "name": "Blocked X Coordinate",
+      "description": "X-coordinate where shot blocked or off-target attempt touched.",
+      "eventTypes": [
+        13,
+        15
+      ]
+    },
+    "147": {
+      "name": "Blocked Y Coordinate",
+      "description": "Y-coordinate where shot blocked or off-target attempt touched.",
+      "eventTypes": [
+        13,
+        15
+      ]
+    },
+    "148": {
+      "name": "Danger",
+      "description": "No longer used.",
+      "eventTypes": []
+    },
+    "149": {
+      "name": "Inside",
+      "description": "No longer used.",
+      "eventTypes": []
+    },
+    "150": {
+      "name": "Outside",
+      "description": "No longer used.",
+      "eventTypes": []
+    },
+    "151": {
+      "name": "Short",
+      "description": "No longer used.",
+      "eventTypes": []
+    },
+    "152": {
+      "name": "Direct",
+      "description": "A direct free kick.",
+      "eventTypes": [
+        1,
+        2,
+        4
+      ]
+    },
+    "153": {
+      "name": "Not past goal line",
+      "description": "Off-target shot fails to go past goal line.",
+      "eventTypes": [
+        13
+      ]
+    },
+    "154": {
+      "name": "Intentional Assist",
+      "description": "Pass creates goal scoring chance (cross, through ball).",
+      "eventTypes": [
+        1,
+        13,
+        14,
+        15,
+        16,
+        60
+      ]
+    },
+    "155": {
+      "name": "Chipped",
+      "description": "Pass chipped/played through air.",
+      "eventTypes": [
+        1
+      ]
+    },
+    "156": {
+      "name": "Lay-off",
+      "description": "First-time pass played back with back to goal under pressure.",
+      "eventTypes": [
+        1
+      ]
+    },
+    "157": {
+      "name": "Launch",
+      "description": "Long, high ball from own half towards zone, not player.",
+      "eventTypes": [
+        1
+      ]
+    },
+    "158": {
+      "name": "Persistent Infringement",
+      "description": "Card given for persistent fouls.",
+      "eventTypes": [
+        17
+      ]
+    },
+    "159": {
+      "name": "Foul and Abusive Language",
+      "description": "Card given for persistent foul/abusive language.",
+      "eventTypes": [
+        17
+      ]
+    },
+    "160": {
+      "name": "Throw-in set piece",
+      "description": "Shot/pass came from a throw-in.",
+      "eventTypes": [
+        1,
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "161": {
+      "name": "Encroachment",
+      "description": "Card given for encroachment (not 10 yards from free kick).",
+      "eventTypes": [
+        17
+      ]
+    },
+    "162": {
+      "name": "Leaving field",
+      "description": "Card given for leaving field without permission.",
+      "eventTypes": [
+        17
+      ]
+    },
+    "163": {
+      "name": "Entering field",
+      "description": "Card given for entering field during play without permission.",
+      "eventTypes": [
+        17
+      ]
+    },
+    "164": {
+      "name": "Spitting",
+      "description": "Card given for spitting.",
+      "eventTypes": [
+        17
+      ]
+    },
+    "165": {
+      "name": "Professional Foul Last Man",
+      "description": "Card given for deliberate tactical foul.",
+      "eventTypes": [
+        17
+      ]
+    },
+    "166": {
+      "name": "Professional Foul Handball",
+      "description": "Card for deliberate handball preventing goal.",
+      "eventTypes": [
+        17
+      ]
+    },
+    "167": {
+      "name": "Out of play",
+      "description": "Tackle or clearance results in ball going out of play.",
+      "eventTypes": [
+        7,
+        12,
+        65
+      ]
+    },
+    "168": {
+      "name": "Flick-on",
+      "description": "First time pass (head/foot) with back to goal, helping ball to teammate.",
+      "eventTypes": [
+        1
+      ]
+    },
+    "169": {
+      "name": "Leading to attempt",
+      "description": "Player error led to opposition shot (not scored).",
+      "eventTypes": [
+        51
+      ]
+    },
+    "170": {
+      "name": "Leading to goal",
+      "description": "Player error led to opposition goal.",
+      "eventTypes": [
+        51
+      ]
+    },
+    "171": {
+      "name": "Rescinded Card",
+      "description": "No longer used. Card rescinded post-match.",
+      "eventTypes": [
+        17
+      ]
+    },
+    "173": {
+      "name": "Parried safe",
+      "description": "GK saves shot, parries ball to safety.",
+      "eventTypes": [
+        10
+      ]
+    },
+    "174": {
+      "name": "Parried danger",
+      "description": "GK saves shot, parries ball into dangerous area (to opponent).",
+      "eventTypes": [
+        10
+      ]
+    },
+    "175": {
+      "name": "Fingertip",
+      "description": "GK saves shot using fingertips.",
+      "eventTypes": [
+        10
+      ]
+    },
+    "176": {
+      "name": "Caught",
+      "description": "GK saves shot by catching ball.",
+      "eventTypes": [
+        10
+      ]
+    },
+    "177": {
+      "name": "Collected",
+      "description": "GK saves by collecting ball (from shot along ground).",
+      "eventTypes": [
+        10
+      ]
+    },
+    "178": {
+      "name": "Standing",
+      "description": "Player involved is standing. Added Live or Post-match.",
+      "eventTypes": [
+        10,
+        58
+      ]
+    },
+    "179": {
+      "name": "Diving",
+      "description": "GK dives for save or penalty face. Added Live or Post-match.",
+      "eventTypes": [
+        10,
+        58
+      ]
+    },
+    "180": {
+      "name": "Stooping",
+      "description": "GK makes save while stooping.",
+      "eventTypes": [
+        10
+      ]
+    },
+    "181": {
+      "name": "Reaching",
+      "description": "GK makes save by reaching.",
+      "eventTypes": [
+        10
+      ]
+    },
+    "182": {
+      "name": "Hands",
+      "description": "GK makes save with hand(s).",
+      "eventTypes": [
+        10
+      ]
+    },
+    "183": {
+      "name": "Feet",
+      "description": "GK makes save using foot/feet.",
+      "eventTypes": [
+        10
+      ]
+    },
+    "184": {
+      "name": "Dissent",
+      "description": "Card or free kick given for dissent towards official.",
+      "eventTypes": [
+        4,
+        17
+      ]
+    },
+    "185": {
+      "name": "Blocked cross",
+      "description": "Defending player blocks opponent's cross attempt.",
+      "eventTypes": [
+        12
+      ]
+    },
+    "186": {
+      "name": "Scored",
+      "description": "GK faces penalty, does not save (goal scored).",
+      "eventTypes": [
+        58
+      ]
+    },
+    "187": {
+      "name": "Saved",
+      "description": "GK faces penalty and saves it.",
+      "eventTypes": [
+        58
+      ]
+    },
+    "188": {
+      "name": "Missed",
+      "description": "GK faces penalty, shot went wide/over (no save needed).",
+      "eventTypes": [
+        58
+      ]
+    },
+    "189": {
+      "name": "Not visible",
+      "description": "Event occurred off camera (e.g., during replay).",
+      "eventTypes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        13,
+        15,
+        16,
+        17,
+        18,
+        19,
+        27,
+        28,
+        30,
+        40,
+        41,
+        44,
+        45,
+        49,
+        50,
+        51,
+        52,
+        55,
+        57,
+        61,
+        65,
+        67,
+        68,
+        69,
+        74
+      ]
+    },
+    "190": {
+      "name": "From shot off target",
+      "description": "GK saves shot that was already going off target.",
+      "eventTypes": [
+        10
+      ]
+    },
+    "191": {
+      "name": "Off the ball foul",
+      "description": "Foul committed by/on player not in possession.",
+      "eventTypes": [
+        17
+      ]
+    },
+    "192": {
+      "name": "Block by hand",
+      "description": "Outfield player blocks shot with hand.",
+      "eventTypes": [
+        15
+      ]
+    },
+    "193": {
+      "name": "Goal measure",
+      "description": "No longer used. Subjective goal quality rating.",
+      "eventTypes": [
+        16
+      ]
+    },
+    "194": {
+      "name": "Captain",
+      "description": "Player is team captain. Value: player UUID.",
+      "eventTypes": [
+        34,
+        40
+      ]
+    },
+    "195": {
+      "name": "Pull back",
+      "description": "Player near by-line passes ball backwards to teammate.",
+      "eventTypes": [
+        1
+      ]
+    },
+    "196": {
+      "name": "Switch of play",
+      "description": "Pass crosses center zone, length > 60 on y-axis.",
+      "eventTypes": [
+        1
+      ]
+    },
+    "197": {
+      "name": "Team kit",
+      "description": "ID of kit used by team.",
+      "eventTypes": [
+        34
+      ]
+    },
+    "198": {
+      "name": "GK hoof",
+      "description": "GK drops ball, kicks long towards zone, not player.",
+      "eventTypes": [
+        1
+      ]
+    },
+    "199": {
+      "name": "GK kick from hands",
+      "description": "GK kicks ball forward straight out of hands.",
+      "eventTypes": [
+        1
+      ]
+    },
+    "200": {
+      "name": "Referee stop",
+      "description": "Referee stops play.",
+      "eventTypes": [
+        27
+      ]
+    },
+    "201": {
+      "name": "Referee delay",
+      "description": "Delay instructed by referee.",
+      "eventTypes": [
+        27
+      ]
+    },
+    "202": {
+      "name": "Weather problem",
+      "description": "Delay due to adverse weather.",
+      "eventTypes": [
+        27,
+        75
+      ]
+    },
+    "203": {
+      "name": "Crowd trouble",
+      "description": "Delay due to crowd trouble.",
+      "eventTypes": [
+        27,
+        75
+      ]
+    },
+    "204": {
+      "name": "Fire",
+      "description": "Delay due to fire in stadium.",
+      "eventTypes": [
+        27
+      ]
+    },
+    "205": {
+      "name": "Object thrown on pitch",
+      "description": "Delay due to object on pitch.",
+      "eventTypes": [
+        27
+      ]
+    },
+    "206": {
+      "name": "Spectator on pitch",
+      "description": "Delay due to spectator on pitch.",
+      "eventTypes": [
+        27
+      ]
+    },
+    "207": {
+      "name": "Awaiting official's decision",
+      "description": "Delay awaiting referee decision.",
+      "eventTypes": [
+        27
+      ]
+    },
+    "208": {
+      "name": "Referee injury",
+      "description": "Delay due to official's injury.",
+      "eventTypes": [
+        27
+      ]
+    },
+    "209": {
+      "name": "Game end",
+      "description": "Associated 'End' event (typeId 30) is at end of match.",
+      "eventTypes": [
+        30
+      ]
+    },
+    "210": {
+      "name": "Assist",
+      "description": "Pass assisted a shot (incl. goals) or chance missed. Value: Outcome typeId (13-16).",
+      "eventTypes": [
+        1
+      ]
+    },
+    "211": {
+      "name": "Overrun",
+      "description": "Player attempting take-on overhits ball out/to opponent.",
+      "eventTypes": [
+        3
+      ]
+    },
+    "212": {
+      "name": "Length",
+      "description": "Estimated length (meters) of pass/clearance.",
+      "eventTypes": [
+        1,
+        12
+      ]
+    },
+    "213": {
+      "name": "Angle",
+      "description": "Angle (radians, 0-6.28) of pass/clearance relative to play direction.",
+      "eventTypes": [
+        1,
+        12
+      ]
+    },
+    "214": {
+      "name": "Big chance",
+      "description": "Shot judged excellent goal-scoring opportunity (clear cut chance).",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "215": {
+      "name": "Individual play",
+      "description": "Player created shot chance by themselves (e.g., dribble).",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "216": {
+      "name": "2nd related event ID",
+      "description": "Event ID of 2nd assist (MLS, Bundesliga 1&2). Value: eventId.",
+      "eventTypes": [
+        16
+      ]
+    },
+    "217": {
+      "name": "2nd assisted",
+      "description": "Shot had significant pass creating opportunity for assist pass.",
+      "eventTypes": [
+        16
+      ]
+    },
+    "218": {
+      "name": "2nd assist",
+      "description": "Pass deemed 2nd assist (created opportunity for assist pass).",
+      "eventTypes": [
+        1
+      ]
+    },
+    "219": {
+      "name": "Players on both posts",
+      "description": "Defending team had players on both posts at corner. Post-match.",
+      "eventTypes": [
+        6
+      ]
+    },
+    "220": {
+      "name": "Player on near post",
+      "description": "Defending team had player on near post only at corner. Post-match.",
+      "eventTypes": [
+        6
+      ]
+    },
+    "221": {
+      "name": "Player on far post",
+      "description": "Defending team had player on far post only at corner. Post-match.",
+      "eventTypes": [
+        6
+      ]
+    },
+    "222": {
+      "name": "No players on posts",
+      "description": "Defending team had no players on posts at corner. Post-match.",
+      "eventTypes": [
+        6
+      ]
+    },
+    "223": {
+      "name": "In-swinger",
+      "description": "Corner cross swerves towards goal. Added Live or Post-match.",
+      "eventTypes": [
+        1
+      ]
+    },
+    "224": {
+      "name": "Out-swinger",
+      "description": "Corner cross swerves away from goal. Added Live or Post-match.",
+      "eventTypes": [
+        1
+      ]
+    },
+    "225": {
+      "name": "Straight",
+      "description": "Corner cross flight was straight. Added Live or Post-match.",
+      "eventTypes": [
+        1
+      ]
+    },
+    "226": {
+      "name": "Suspended",
+      "description": "Game not finished but suspended.",
+      "eventTypes": [
+        27
+      ]
+    },
+    "227": {
+      "name": "Resume",
+      "description": "Team setup for match resuming after suspension.",
+      "eventTypes": [
+        34
+      ]
+    },
+    "228": {
+      "name": "Own shot blocked",
+      "description": "Player unintentionally blocks teammate's shot.",
+      "eventTypes": [
+        61
+      ]
+    },
+    "229": {
+      "name": "Post match complete",
+      "description": "Collection finished, reviewed, post-match checks done.",
+      "eventTypes": [
+        37
+      ]
+    },
+    "230": {
+      "name": "GK X Coordinate",
+      "description": "X-coordinate of GK position for shot. Added Live or Post-match.",
+      "eventTypes": [
+        14,
+        16
+      ]
+    },
+    "231": {
+      "name": "GK Y Coordinate",
+      "description": "Y-coordinate of GK position for shot. Added Live or Post-match.",
+      "eventTypes": [
+        14,
+        16
+      ]
+    },
+    "232": {
+      "name": "Unchallenged",
+      "description": "GK smothers ball unchallenged by opponent.",
+      "eventTypes": [
+        54
+      ]
+    },
+    "233": {
+      "name": "Opposite related event ID",
+      "description": "Links paired events (e.g., Aerial Duels). Value: Event ID of corresponding event.",
+      "eventTypes": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        27,
+        28,
+        41,
+        44,
+        45,
+        50,
+        54,
+        58,
+        67,
+        69,
+        74
+      ]
+    },
+    "234": {
+      "name": "Home Team Possession",
+      "description": "No longer used.",
+      "eventTypes": [
+        66
+      ]
+    },
+    "235": {
+      "name": "Away Team Possession",
+      "description": "No longer used.",
+      "eventTypes": [
+        66
+      ]
+    },
+    "236": {
+      "name": "Blocked pass",
+      "description": "Pass blocked by opponent in close proximity.",
+      "eventTypes": [
+        1
+      ]
+    },
+    "237": {
+      "name": "Low",
+      "description": "Indicates a low goal kick.",
+      "eventTypes": [
+        1
+      ]
+    },
+    "238": {
+      "name": "Fair Play",
+      "description": "Ball deliberately put out/returned for fair play.",
+      "eventTypes": [
+        1,
+        61
+      ]
+    },
+    "239": {
+      "name": "By Wall",
+      "description": "Block made by wall in free kick situation.",
+      "eventTypes": [
+        10
+      ]
+    },
+    "240": {
+      "name": "GK Start",
+      "description": "Automated qualifier on GK pass after collecting and putting ball on ground.",
+      "eventTypes": [
+        1
+      ]
+    },
+    "241": {
+      "name": "Indirect",
+      "description": "Free kick was indirect.",
+      "eventTypes": [
+        1,
+        2,
+        4
+      ]
+    },
+    "242": {
+      "name": "Obstruction",
+      "description": "Foul committed was for obstruction.",
+      "eventTypes": [
+        4
+      ]
+    },
+    "243": {
+      "name": "Unsporting behaviour",
+      "description": "Card given for unsporting behaviour.",
+      "eventTypes": [
+        17
+      ]
+    },
+    "244": {
+      "name": "Not Retreating",
+      "description": "Card given for not retreating appropriate distance.",
+      "eventTypes": [
+        17
+      ]
+    },
+    "245": {
+      "name": "Serious Foul",
+      "description": "Card given for serious foul.",
+      "eventTypes": [
+        17
+      ]
+    },
+    "246": {
+      "name": "Drinks Break",
+      "description": "Delay due to drinks break.",
+      "eventTypes": [
+        27
+      ]
+    },
+    "247": {
+      "name": "Offside",
+      "description": "Contentious referee decision relating to offside.",
+      "eventTypes": [
+        65
+      ]
+    },
+    "248": {
+      "name": "Goal line",
+      "description": "Contentious referee decision relating to ball crossing goal line.",
+      "eventTypes": [
+        65
+      ]
+    },
+    "249": {
+      "name": "Temp Shot On",
+      "description": "Shot occurred, pending details.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "250": {
+      "name": "Temp Blocked",
+      "description": "Block occurred, pending details.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "251": {
+      "name": "Temp Post",
+      "description": "Shot hit post, pending details.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "252": {
+      "name": "Temp Missed",
+      "description": "Shot missed, pending details.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "253": {
+      "name": "Temp Miss Not Passed Goal Line",
+      "description": "Shot missed (not past goal line), pending details.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "254": {
+      "name": "Follows a Dribble",
+      "description": "Goal followed a dribble by goalscorer.",
+      "eventTypes": [
+        16
+      ]
+    },
+    "255": {
+      "name": "Open Roof",
+      "description": "No longer used.",
+      "eventTypes": [
+        24
+      ]
+    },
+    "256": {
+      "name": "Air Humidity",
+      "description": "No longer used.",
+      "eventTypes": [
+        24
+      ]
+    },
+    "257": {
+      "name": "Air Pressure",
+      "description": "No longer used.",
+      "eventTypes": [
+        24
+      ]
+    },
+    "258": {
+      "name": "Sold Out",
+      "description": "No longer used.",
+      "eventTypes": [
+        24
+      ]
+    },
+    "259": {
+      "name": "Celsius degrees",
+      "description": "No longer used.",
+      "eventTypes": [
+        24
+      ]
+    },
+    "260": {
+      "name": "Floodlight",
+      "description": "No longer used.",
+      "eventTypes": [
+        24
+      ]
+    },
+    "261": {
+      "name": "1 on 1 chip",
+      "description": "No longer collected.",
+      "eventTypes": [
+        16
+      ]
+    },
+    "262": {
+      "name": "Back heel",
+      "description": "No longer collected.",
+      "eventTypes": [
+        16
+      ]
+    },
+    "263": {
+      "name": "Direct corner",
+      "description": "Shot or goal directly from a corner.",
+      "eventTypes": [
+        15,
+        16
+      ]
+    },
+    "264": {
+      "name": "Aerial Foul",
+      "description": "Foul committed aerially.",
+      "eventTypes": [
+        4
+      ]
+    },
+    "265": {
+      "name": "Attempted Tackle",
+      "description": "Foul committed via attempted tackle.",
+      "eventTypes": [
+        4
+      ]
+    },
+    "266": {
+      "name": "Put Through",
+      "description": "No longer used.",
+      "eventTypes": [
+        1,
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "267": {
+      "name": "Right Arm",
+      "description": "No longer used.",
+      "eventTypes": [
+        10
+      ]
+    },
+    "268": {
+      "name": "Left Arm",
+      "description": "No longer used.",
+      "eventTypes": [
+        10
+      ]
+    },
+    "269": {
+      "name": "Both Arms",
+      "description": "No longer used.",
+      "eventTypes": [
+        10
+      ]
+    },
+    "270": {
+      "name": "Right Leg",
+      "description": "No longer used.",
+      "eventTypes": [
+        10
+      ]
+    },
+    "271": {
+      "name": "Left Leg",
+      "description": "No longer used.",
+      "eventTypes": [
+        10
+      ]
+    },
+    "272": {
+      "name": "Both Legs",
+      "description": "No longer used. Goalkeeper uses both legs.",
+      "eventTypes": [
+        10
+      ]
+    },
+    "273": {
+      "name": "Hit Right Post",
+      "description": "Shot hit right post following save.",
+      "eventTypes": [
+        10,
+        13,
+        15,
+        16
+      ]
+    },
+    "274": {
+      "name": "Hit Left Post",
+      "description": "Shot hit left post following save.",
+      "eventTypes": [
+        10,
+        13,
+        15,
+        16
+      ]
+    },
+    "275": {
+      "name": "Hit Bar",
+      "description": "Shot hit crossbar following save.",
+      "eventTypes": [
+        10,
+        13,
+        15,
+        16
+      ]
+    },
+    "276": {
+      "name": "Out on sideline",
+      "description": "Missed/off-target shot went out for throw-in.",
+      "eventTypes": [
+        13
+      ]
+    },
+    "277": {
+      "name": "Minutes",
+      "description": "Number of minutes of injury time.",
+      "eventTypes": [
+        70,
+        75
+      ]
+    },
+    "278": {
+      "name": "Tap",
+      "description": "Ball tapped to teammate (kick-off, free kick).",
+      "eventTypes": [
+        1
+      ]
+    },
+    "279": {
+      "name": "Kick Off",
+      "description": "Starting pass/kick off. Value: S=Start period, G=After goal.",
+      "eventTypes": [
+        1,
+        13
+      ]
+    },
+    "280": {
+      "name": "Fantasy Assist Type",
+      "description": "Type of Fantasy Assist for goal.",
+      "eventTypes": [
+        16
+      ]
+    },
+    "281": {
+      "name": "Fantasy Assisted By",
+      "description": "Player credited with Fantasy Assist. Value: player UUID.",
+      "eventTypes": [
+        16
+      ]
+    },
+    "282": {
+      "name": "Fantasy Assist Team",
+      "description": "Team credited with Fantasy Assist. Value: team UUID.",
+      "eventTypes": [
+        16
+      ]
+    },
+    "283": {
+      "name": "Coach ID",
+      "description": "ID of team coach.",
+      "eventTypes": [
+        17
+      ]
+    },
+    "284": {
+      "name": "Duel",
+      "description": "No longer used.",
+      "eventTypes": [
+        10,
+        12,
+        15
+      ]
+    },
+    "285": {
+      "name": "Defensive",
+      "description": "Indicates a defensive duel.",
+      "eventTypes": [
+        3,
+        4,
+        7,
+        10,
+        12,
+        44,
+        45,
+        50,
+        67,
+        69,
+        74
+      ]
+    },
+    "286": {
+      "name": "Offensive",
+      "description": "Indicates an offensive duel.",
+      "eventTypes": [
+        1,
+        3,
+        4,
+        7,
+        13,
+        14,
+        15,
+        16,
+        44,
+        45,
+        50,
+        67
+      ]
+    },
+    "287": {
+      "name": "Over-arm",
+      "description": "Goalkeeper over-arm throw out.",
+      "eventTypes": [
+        1
+      ]
+    },
+    "288": {
+      "name": "Out of Play Secs",
+      "description": "No longer used.",
+      "eventTypes": [
+        66
+      ]
+    },
+    "289": {
+      "name": "Denied goal-scoring opp",
+      "description": "Foul denies goal-scoring opportunity.",
+      "eventTypes": [
+        4,
+        17
+      ]
+    },
+    "290": {
+      "name": "Coach types",
+      "description": "IDs of coach types/roles in setup.",
+      "eventTypes": [
+        71
+      ]
+    },
+    "291": {
+      "name": "Other Ball Contact Type",
+      "description": "No longer used.",
+      "eventTypes": [
+        61,
+        73
+      ]
+    },
+    "292": {
+      "name": "Detailed Position ID",
+      "description": "Detailed position substitute comes on in.",
+      "eventTypes": [
+        19
+      ]
+    },
+    "293": {
+      "name": "Position Side ID",
+      "description": "Side of pitch substitute comes on in.",
+      "eventTypes": [
+        19
+      ]
+    },
+    "294": {
+      "name": "Shove/Push",
+      "description": "Foul given for shove/push.",
+      "eventTypes": [
+        4
+      ]
+    },
+    "295": {
+      "name": "Shirt Pull/Holding",
+      "description": "Foul given for shirt pulling/holding.",
+      "eventTypes": [
+        4
+      ]
+    },
+    "296": {
+      "name": "Elbow/Violent Conduct",
+      "description": "Foul given for elbowing/violent conduct.",
+      "eventTypes": [
+        4
+      ]
+    },
+    "297": {
+      "name": "Follows Shot Rebound",
+      "description": "Offside pass follows rebounded shot.",
+      "eventTypes": [
+        2
+      ]
+    },
+    "298": {
+      "name": "Follows Shot Blocked",
+      "description": "Offside pass follows blocked shot.",
+      "eventTypes": [
+        2
+      ]
+    },
+    "299": {
+      "name": "Clock Affecting",
+      "description": "Delay affected match clock.",
+      "eventTypes": [
+        27,
+        28
+      ]
+    },
+    "300": {
+      "name": "Solo Run",
+      "description": "Goal came from solo run.",
+      "eventTypes": [
+        16
+      ]
+    },
+    "301": {
+      "name": "Shot from cross",
+      "description": "Attempt came from shot from cross (saved).",
+      "eventTypes": [
+        15
+      ]
+    },
+    "302": {
+      "name": "Checks complete/Live collection checks complete",
+      "description": "Data collection ended, initial post-match checks done.",
+      "eventTypes": [
+        37
+      ]
+    },
+    "303": {
+      "name": "Floodlight failure",
+      "description": "Delay due to floodlight failure.",
+      "eventTypes": [
+        27
+      ]
+    },
+    "304": {
+      "name": "Ball In Play",
+      "description": "Player off pitch, ball in play.",
+      "eventTypes": [
+        77
+      ]
+    },
+    "305": {
+      "name": "Ball Out of Play",
+      "description": "Ball out of play due to player off pitch.",
+      "eventTypes": [
+        77
+      ]
+    },
+    "306": {
+      "name": "Kit change",
+      "description": "Player off pitch for kit change.",
+      "eventTypes": [
+        77
+      ]
+    },
+    "307": {
+      "name": "Phase of possession ID",
+      "description": "No longer used.",
+      "eventTypes": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        8,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        41,
+        42,
+        50,
+        54,
+        57,
+        61,
+        74
+      ]
+    },
+    "308": {
+      "name": "Goes to Extra Time",
+      "description": "Match will go to extra time.",
+      "eventTypes": [
+        30
+      ]
+    },
+    "309": {
+      "name": "Goes to Penalties",
+      "description": "Match will go to penalties.",
+      "eventTypes": [
+        30
+      ]
+    },
+    "310": {
+      "name": "Player goes out",
+      "description": "Player leaves pitch.",
+      "eventTypes": [
+        77
+      ]
+    },
+    "311": {
+      "name": "Player comes back",
+      "description": "Player comes back onto pitch.",
+      "eventTypes": [
+        77
+      ]
+    },
+    "312": {
+      "name": "Phase of possession start",
+      "description": "No longer used.",
+      "eventTypes": [
+        3,
+        7,
+        8,
+        10,
+        11,
+        54,
+        74
+      ]
+    },
+    "313": {
+      "name": "Illegal Restart",
+      "description": "Foul given for illegal restart.",
+      "eventTypes": [
+        4
+      ]
+    },
+    "314": {
+      "name": "End of Offside",
+      "description": "Foul given for shot hitting offside player.",
+      "eventTypes": [
+        13,
+        15
+      ]
+    },
+    "315": {
+      "name": "Related Event Player ID",
+      "description": "No longer used.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "316": {
+      "name": "Passed Penalty",
+      "description": "Player passed ball instead of shooting penalty.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "317": {
+      "name": "Penalty Set Piece",
+      "description": "Shot/chance missed from situation where penalty taken but not directly shot/scored.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16,
+        60
+      ]
+    },
+    "319": {
+      "name": "Captain change",
+      "description": "Team changed captain.",
+      "eventTypes": [
+        40
+      ]
+    },
+    "323": {
+      "name": "Follows a Rebound",
+      "description": "No longer used.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "324": {
+      "name": "Follows a Take On",
+      "description": "No longer used.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "325": {
+      "name": "Abandonment To Follow",
+      "description": "Flags game about to be abandoned in collection system.",
+      "eventTypes": [
+        30,
+        32,
+        34,
+        36,
+        40,
+        71
+      ]
+    },
+    "328": {
+      "name": "First Touch",
+      "description": "Shot attempted first time/on first touch.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "329": {
+      "name": "VAR - Goal Awarded",
+      "description": "VAR asked to look at goal awarded by referee.",
+      "eventTypes": [
+        65
+      ]
+    },
+    "330": {
+      "name": "VAR - Penalty Awarded",
+      "description": "VAR asked to look at penalty awarded by referee.",
+      "eventTypes": [
+        65
+      ]
+    },
+    "331": {
+      "name": "VAR - Penalty Not Awarded",
+      "description": "VAR asked to look at penalty not awarded by referee.",
+      "eventTypes": [
+        65
+      ]
+    },
+    "332": {
+      "name": "VAR - (Red) Card Upgrade",
+      "description": "VAR asked to look at event where red card not originally awarded.",
+      "eventTypes": [
+        65
+      ]
+    },
+    "333": {
+      "name": "VAR - Mistaken Identity",
+      "description": "VAR asked to clarify mistaken identity.",
+      "eventTypes": [
+        65
+      ]
+    },
+    "334": {
+      "name": "VAR - Other",
+      "description": "VAR asked to look at another situation.",
+      "eventTypes": [
+        65
+      ]
+    },
+    "335": {
+      "name": "Referee Decision Confirmed",
+      "description": "VAR confirms referee decision.",
+      "eventTypes": [
+        65
+      ]
+    },
+    "336": {
+      "name": "Referee Decision Cancelled",
+      "description": "VAR cancels referee decision.",
+      "eventTypes": [
+        65
+      ]
+    },
+    "338": {
+      "name": "Follows a Rebound Event ID",
+      "description": "Reference to previous shot this rebound followed.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "341": {
+      "name": "VAR - Goal Not Awarded",
+      "description": "VAR asked to look at event not originally awarded as goal.",
+      "eventTypes": []
+    },
+    "342": {
+      "name": "VAR - Red Card Given",
+      "description": "VAR asked to look at event where red card awarded.",
+      "eventTypes": []
+    },
+    "343": {
+      "name": "Review",
+      "description": "Attached to event related to VAR investigation. Value: 1=Under review, 2=Reviewed, 3=Event added post review.",
+      "eventTypes": []
+    },
+    "344": {
+      "name": "Video coverage lost",
+      "description": "Game/coverage/analysis interrupted. outcome: 0=Start, 1=End.",
+      "eventTypes": [
+        79
+      ]
+    },
+    "345": {
+      "name": "Overhit cross",
+      "description": "Cross clearly went over intended target area.",
+      "eventTypes": [
+        1
+      ]
+    },
+    "346": {
+      "name": "Next event Goal-Kick",
+      "description": "Next event will be goal-kick.",
+      "eventTypes": [
+        5
+      ]
+    },
+    "347": {
+      "name": "Next event Throw-In",
+      "description": "Next event will be throw-in.",
+      "eventTypes": [
+        5
+      ]
+    },
+    "348": {
+      "name": "Penalty taker ID",
+      "description": "ID of player taking penalty (on attacking team's Foul event).",
+      "eventTypes": [
+        4
+      ]
+    },
+    "349": {
+      "name": "Goalkeeper punch outcome",
+      "description": "End xy coords for GK punch event (via qualifiers 140, 141).",
+      "eventTypes": [
+        41
+      ]
+    },
+    "353": {
+      "name": "Second (2nd) opposite related event ID",
+      "description": "Links second opposite event (e.g., Penalty Saved -> Penalty Faced).",
+      "eventTypes": []
+    },
+    "354": {
+      "name": "Ball hits referee",
+      "description": "Added to drop ball if caused by ball hitting referee.",
+      "eventTypes": [
+        68
+      ]
+    },
+    "355": {
+      "name": "Entering referee review area",
+      "description": "Card for entering referee review area (VAR related).",
+      "eventTypes": [
+        17
+      ]
+    },
+    "356": {
+      "name": "Excessive usage of review signal",
+      "description": "Card for excessive use of review signal (VAR related).",
+      "eventTypes": [
+        17
+      ]
+    },
+    "357": {
+      "name": "Entering video operations room",
+      "description": "Card for entering video operations room (VAR related).",
+      "eventTypes": [
+        17
+      ]
+    },
+    "358": {
+      "name": "Official body: Reviewed and confirmed",
+      "description": "Goal/assist reviewed post-match by official body, scorer/assister unchanged.",
+      "eventTypes": [
+        16,
+        1
+      ]
+    },
+    "359": {
+      "name": "Official body: Reviewed and changed",
+      "description": "Goal/assist reviewed post-match by official body, scorer/assister changed.",
+      "eventTypes": [
+        16,
+        1
+      ]
+    },
+    "361": {
+      "name": "Incorrect out of play decision",
+      "description": "Analysts clear official gave wrong goal kick/corner decision.",
+      "eventTypes": [
+        5,
+        6
+      ]
+    },
+    "362": {
+      "name": "Viral",
+      "description": "Interesting event for video clipping. Value: Category (1-5).",
+      "eventTypes": []
+    },
+    "363": {
+      "name": "Away attendance",
+      "description": "Number of away fans (England/Scotland only).",
+      "eventTypes": [
+        24
+      ]
+    },
+    "364": {
+      "name": "VAR Delay",
+      "description": "Used with 'Start delay' (typeId 27) for VAR delays.",
+      "eventTypes": [
+        27
+      ]
+    },
+    "365": {
+      "name": "Reviewed event ID",
+      "description": "Used with 'Contentious referee decision' (typeId 65), links to event under review.",
+      "eventTypes": [
+        65
+      ]
+    },
+    "374": {
+      "name": "Goal shot timestamp",
+      "description": "Actual timestamp of shot for goal event. Post-match.",
+      "eventTypes": [
+        16
+      ]
+    },
+    "375": {
+      "name": "Goal shot game clock",
+      "description": "Match time of shot for goal event. Post-match.",
+      "eventTypes": [
+        16
+      ]
+    },
+    "376": {
+      "name": "Low GK intervention",
+      "description": "GK touched ball below hip height. Post-match.",
+      "eventTypes": [
+        10,
+        11,
+        41,
+        52
+      ]
+    },
+    "377": {
+      "name": "Medium GK intervention",
+      "description": "GK touched ball between hip and shoulder. Post-match.",
+      "eventTypes": [
+        10,
+        11,
+        41,
+        52
+      ]
+    },
+    "378": {
+      "name": "High GK intervention",
+      "description": "GK touched ball above shoulder height. Post-match.",
+      "eventTypes": [
+        10,
+        11,
+        41,
+        5
+      ]
+    },
+    "380": {
+      "name": "Other obstacle",
+      "description": "Ball hit referee, corner flag, other non-player object.",
+      "eventTypes": [
+        81
+      ]
+    },
+    "381": {
+      "name": "Fumble",
+      "description": "GK attempts catch during save but drops ball.",
+      "eventTypes": [
+        10
+      ]
+    },
+    "383": {
+      "name": "Touch type control",
+      "description": "Tackle/interception intention: keep ball close. Post-match.",
+      "eventTypes": [
+        7,
+        8,
+        10,
+        11
+      ]
+    },
+    "384": {
+      "name": "Touch type pass",
+      "description": "Tackle/interception intention: direct ball to teammate. Post-match.",
+      "eventTypes": [
+        7,
+        8
+      ]
+    },
+    "385": {
+      "name": "Touch type clearance",
+      "description": "Tackle/interception intention: direct ball away. Post-match.",
+      "eventTypes": [
+        7,
+        8
+      ]
+    },
+    "386": {
+      "name": "Driven cross",
+      "description": "Cross struck hard and straight. Post-match.",
+      "eventTypes": [
+        1
+      ]
+    },
+    "387": {
+      "name": "Floated cross",
+      "description": "Cross in air long time (stood up). Post-match.",
+      "eventTypes": [
+        1
+      ]
+    },
+    "388": {
+      "name": "Jumping",
+      "description": "Touch event performed while jumping. Post-match.",
+      "eventTypes": [
+        61,
+        73
+      ]
+    },
+    "389": {
+      "name": "Sliding",
+      "description": "Save or touch event performed while sliding. Live or Post-match.",
+      "eventTypes": [
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        63
+      ]
+    },
+    "390": {
+      "name": "Causing player",
+      "description": "ID of player who conceded penalty. Post-match.",
+      "eventTypes": [
+        13,
+        14,
+        16
+      ]
+    },
+    "391": {
+      "name": "Mis-hit",
+      "description": "Attempt where player hits ball poorly, sending in unintended direction.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "392": {
+      "name": "Reckless offence",
+      "description": "Card for foul committed recklessly.",
+      "eventTypes": [
+        17
+      ]
+    },
+    "393": {
+      "name": "Tactical Foul",
+      "description": "Card interfering/stopping promising attack (except penalty attempts on ball).",
+      "eventTypes": [
+        17
+      ]
+    },
+    "394": {
+      "name": "Corner not taken",
+      "description": "Corner awarded but whistle blew before taken. Post-match.",
+      "eventTypes": [
+        6
+      ]
+    },
+    "395": {
+      "name": "GK x coordinate time of goal",
+      "description": "GK X-coord when ball crossed line. Post-match.",
+      "eventTypes": [
+        16
+      ]
+    },
+    "396": {
+      "name": "GK y coordinate time of goal",
+      "description": "GK Y-coord when ball crossed line. Post-match.",
+      "eventTypes": [
+        16
+      ]
+    },
+    "397": {
+      "name": "Blocked clearance",
+      "description": "Added on Clearance/Blocked Pass events.",
+      "eventTypes": [
+        12,
+        74
+      ]
+    },
+    "398": {
+      "name": "GK Challenge",
+      "description": "Goalkeeper Challenge. Added on Foul events (rare).",
+      "eventTypes": [
+        4
+      ]
+    },
+    "399": {
+      "name": "Intended tackle target",
+      "description": "ID of player who was intended target of attempted tackle. Post-match.",
+      "eventTypes": [
+        83
+      ]
+    },
+    "406": {
+      "name": "Collection complete",
+      "description": "Phase 5 (ms timestamps, control touches) post-match collection done. Tiers 14/15 only.",
+      "eventTypes": [
+        37
+      ]
+    },
+    "436": {
+      "name": "Pre-Review Event Type",
+      "description": "Value indicates typeId of event before deletion after VAR review (eventId 84).",
+      "eventTypes": [
+        84
+      ]
+    },
+    "458": {
+      "name": "Not assisted",
+      "description": "Indicates attempt was not assisted.",
+      "eventTypes": [
+        16
+      ]
+    },
+    "459": {
+      "name": "Event type review",
+      "description": "Identifies potential data point that may change after review.",
+      "eventTypes": [
+        1,
+        3,
+        8,
+        13,
+        14,
+        15,
+        61
+      ]
+    },
+    "464": {
+      "name": "Take on space",
+      "description": "Take-on attempting to move into empty space sideways/backwards.",
+      "eventTypes": []
+    },
+    "465": {
+      "name": "Take on overtake",
+      "description": "Take-on attempting to progress past opponent towards opposition goal.",
+      "eventTypes": []
+    },
+    "467": {
+      "name": "Defensive 1 v 1",
+      "description": "Attempted dribble stopped by defender without tackle. Value: Defender ID.",
+      "eventTypes": []
+    },
+    "468": {
+      "name": "Related error 1 ID",
+      "description": "Link to error event leading to shot/goal. Value: Event ID.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "472": {
+      "name": "Fantasy assist ID",
+      "description": "Link to fantasy assist event. Value: Event ID.",
+      "eventTypes": [
+        16
+      ]
+    },
+    "474": {
+      "name": "Related error 2 ID",
+      "description": "Link to additional error leading to shot/goal. Value: Event ID.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "476": {
+      "name": "New start time",
+      "description": "Expected new match start time after delay. Value: Timestamp.",
+      "eventTypes": [
+        75
+      ]
+    },
+    "478": {
+      "name": "Officially announced",
+      "description": "Source of delay info: official announcement.",
+      "eventTypes": [
+        75
+      ]
+    },
+    "479": {
+      "name": "Estimated",
+      "description": "Source of delay info: estimation.",
+      "eventTypes": [
+        75
+      ]
+    },
+    "484": {
+      "name": "Dubious scorer",
+      "description": "Goalscorer decision under review.",
+      "eventTypes": [
+        16
+      ]
+    },
+    "485": {
+      "name": "Advantage played",
+      "description": "Card shown with delay after advantage signaled.",
+      "eventTypes": [
+        17
+      ]
+    },
+    "486": {
+      "name": "Concussion",
+      "description": "Substitution related to concussion.",
+      "eventTypes": [
+        18,
+        19
+      ]
+    },
+    "487": {
+      "name": "Panenka",
+      "description": "Penalty taken using 'Panenka' technique.",
+      "eventTypes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "488": {
+      "name": "8-Second Violation",
+      "description": "Goalkeeper held ball >= 8s, corner awarded to opposition.",
+      "eventTypes": [
+        6
+      ]
+    }
+  }
+}

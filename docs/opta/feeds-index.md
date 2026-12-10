@@ -83,9 +83,9 @@ that only one source names without a description.
 | Feed | Use | Read by |
 |---|---|---|
 | F1 | Fixtures | socceraction (`json` parser) |
-| F7 | Match results and lineups | socceraction (`xml` parser), kloppy |
+| F7 | Match results and lineups. Layout: `f24-f7-xml-format.md` | socceraction (`xml` parser), kloppy |
 | F9 | Match stats | socceraction (`json` parser) |
-| F24 | Events. MA3 uses the same typeIds and qualifiers | socceraction, kloppy |
+| F24 | Events. MA3 uses the same typeIds and qualifiers. Layout: `f24-f7-xml-format.md` | socceraction, kloppy |
 
 ## Endpoints without a confirmed code
 

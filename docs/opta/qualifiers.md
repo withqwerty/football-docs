@@ -11,6 +11,9 @@ Qualifiers add context to events. Each event has a `qualifier[]` array where eac
 The IDs and names below are checked against Stats Perform's qualifier table for the
 MA36 feed (August 2025). The camelCase names in the Name column are labels for this
 doc, not field names: the feed carries only the numeric `qualifierId`.
+Exception: qualifiers 23, 155, 157, 168 and 218 come from kloppy's names and
+penaltyblog's descriptions, not from MA36.
+For every other qualifier, see `qualifiers-full.md` (from penaltyblog).
 Each qualifier in this table that kloppy 3.19.1 (`statsperform` deserializer) or
 socceraction 1.5.3 (`spadl/opta.py`) also reads has the same meaning in that code.
 
@@ -33,6 +36,10 @@ socceraction 1.5.3 (`spadl/opta.py`) also reads has the same meaning in that cod
 | 196 | switchOfPlay | Pass crossing centre zone, y-distance > 60 |
 | 212 | length | Estimated distance in metres that the ball travelled on the pass or clearance |
 | 213 | angle | Direction of the pass or clearance relative to the direction of play, in radians (0.00 to 6.28) |
+| 155 | chipped | Pass chipped or played through the air. kloppy maps it to `PassType.CHIPPED_PASS` |
+| 157 | launch | Long, high ball from the team's own half towards a zone, not a player. kloppy maps it to `PassType.LAUNCH` |
+| 168 | flickOn | First-time pass, with the head or foot, by a player with their back to goal. kloppy maps it to `PassType.FLICK_ON` |
+| 218 | secondAssist | The pass set up the assisting pass. kloppy maps it to `PassType.ASSIST_2ND` |
 
 ## Location Qualifiers
 
@@ -103,6 +110,7 @@ charting-shot-placement for the full zone list.
 
 | ID | Name | Notes |
 |----|------|-------|
+| 23 | fastBreak | The event was part of, or followed, a fast break in open play. kloppy reads it as a counter-attack (`EVENT_QUALIFIER_COUNTER_ATTACK`) |
 | 30 | involved | Player (or coach) IDs as a list, on team set-up and formation-change events |
 | 44 | playerPosition | Player positions in the team formation, on set-up, formation-change and substitution events |
 | 130 | teamFormation | Formation ID (on lineup events) |

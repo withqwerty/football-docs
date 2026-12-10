@@ -57,4 +57,5 @@ jobs:
           key: metric-fixtures-${{ hashFiles('metrics/fixtures.json') }}
       - run: pip install pytest==8.4.2
       - run: python scripts/gen_metric_cards.py --check
+      - run: python scripts/gen_opta_penaltyblog.py --check
       - run: python -m pytest -q metrics/tests

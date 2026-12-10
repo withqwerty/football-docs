@@ -64,6 +64,7 @@ matchPossessionValues            (XML only)
                                  overtimeLength, varEnabled, lastUpdated
     description, sport, ruleset, competition (+ country), tournamentCalendar,
     stage, series, contestants/contestant (+ country), venue
+    (source unclear: MA30 prints the series path as matches/match/matchInfo/series, copied from another feed)
   possessionValue
     contestant                   id, opId, ocId
       pvCategories               team totals (below)
