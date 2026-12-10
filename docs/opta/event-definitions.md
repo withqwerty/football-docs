@@ -107,7 +107,9 @@ after a penalty is Set piece, not Penalty. A passed penalty is Penalty.
 
 ## Goalkeepers
 
-- A save needs an intentional attempt. If a teammate's action after the keeper's
+- A save is against an intentional attempt by an opponent. It also counts against
+  an accidental or misplaced effort on target by the keeper's own teammate, unless
+  the keeper only collects the ball routinely. If a teammate's action after the keeper's
   touch is what stops the goal, the teammate gets a block, not the keeper a save.
   If the ball goes behind, the officials must give a corner for it to be a save.
 - Save attributes: body part (Hands, Feet, Body, Fist), type (Caught, Collected,

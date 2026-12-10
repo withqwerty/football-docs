@@ -169,6 +169,15 @@ describe("golden retrieval evals", () => {
       expected: ["Crosses, keeper throws and throw-ins are not passes"],
     },
     {
+      id: "opta-save-from-teammate-effort",
+      args: {
+        query: "Does Opta count a goalkeeper save when the shot on target came from his own teammate?",
+        provider: "opta",
+        max_results: 5,
+      },
+      expected: ["accidental or misplaced effort on target by the keeper's own teammate"],
+    },
+    {
       id: "socceraction-optaloader-ma3-parser",
       args: {
         query: "socceraction OptaLoader parser for Stats Perform MA1 MA3 feeds",
