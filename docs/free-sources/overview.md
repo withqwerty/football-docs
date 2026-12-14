@@ -11,7 +11,6 @@
 | football-data.co.uk | Match results + odds | CSV download | 25+ leagues, 20+ seasons | None |
 | engsoccerdata | Historical league results | R package / GitHub data | England 1888+, Spain 1928+, other leagues | None |
 | Transfermarkt | Market values, transfers, injuries | Web scrape | All professional leagues | Strict |
-| WhoScored | Match ratings, event-level (limited) | Web scrape (headed browser) | Top leagues | Strict, requires JS rendering |
 | European Football Statistics | Historical results | CSV download | Many European leagues | None |
 
 ## StatsBomb Open Data
@@ -189,23 +188,6 @@ it in public analysis.
 
 **Caveats**: Transfermarkt explicitly prohibits automated scraping in their ToS. Use responsibly with generous rate limiting and caching.
 
-## WhoScored
-
-**What it provides**: Match ratings, player ratings, event-level data (passes, shots, tackles, etc.) derived from Opta. Also provides match statistics, heat maps, and chalkboard visualisations.
-
-**Coverage**: Top European leagues, Champions League, Europa League, international tournaments.
-
-**Access**: Web scraping with a **headed browser** (JavaScript rendering required). The match data is embedded in the page as JavaScript objects.
-
-**Data extraction**: Match event data is embedded in `matchCentreData` JavaScript variable. Requires executing JS or extracting from page source. See `docs/WHOSCORED_EVENT_DATA.md` for the full event type and qualifier reference.
-
-**Key data points**: Full event stream (Opta-derived), player ratings (0-10), team statistics, formation data, touch heat maps.
-
-**Caveats**:
-- Requires headed browser (Puppeteer/Playwright) -- no simple HTTP scraping
-- Rate limiting is strict; adding delays between requests is essential
-- Data is Opta-sourced, so event types and qualifier IDs match Opta's system
-
 ## European Football Statistics
 
 **What it provides**: Historical match results for European leagues.
@@ -216,13 +198,13 @@ it in public analysis.
 
 ## Comparison Matrix
 
-| Feature | StatsBomb Open | FBref | Understat | ClubElo | football-data.co.uk | engsoccerdata | Transfermarkt | WhoScored |
-|---|---|---|---|---|---|---|---|---|
-| Event-level data | Full | No | Shot-level | No | No | No | No | Full |
-| Aggregated stats | Via events | Yes | Yes | No | Basic | No | No | Yes |
-| xG | Yes | Yes (Opta) | Yes (own model) | No | Not yet (`HxG`/`AxG` listed in notes.txt, in no file checked on 2026-11-16) | No | No | No |
-| Coordinates | Yes | No | Shot coords | No | No | No | No | Yes |
-| Historical depth | Limited | 2017+ detailed | 2014+ | ~2022+ public (1946+ via API) | 1993+ | 1888+ England | 2004+ | ~2010+ |
-| League coverage | Select | Top 5+ | Top 5 | Europe | 25+ | England + selected global leagues | Global | Top 5+ |
-| Commercial use | No | No | Unclear | Yes | Yes | Non-commercial attribution expected | No | No |
-| API available | GitHub | No | No | Behind auth (section frozen) | CSV download | R/GitHub data | No | No |
+| Feature | StatsBomb Open | FBref | Understat | ClubElo | football-data.co.uk | engsoccerdata | Transfermarkt |
+|---|---|---|---|---|---|---|---|
+| Event-level data | Full | No | Shot-level | No | No | No | No |
+| Aggregated stats | Via events | Yes | Yes | No | Basic | No | No |
+| xG | Yes | Yes (Opta) | Yes (own model) | No | Not yet (`HxG`/`AxG` listed in notes.txt, in no file checked on 2026-11-16) | No | No |
+| Coordinates | Yes | No | Shot coords | No | No | No | No |
+| Historical depth | Limited | 2017+ detailed | 2014+ | ~2022+ public (1946+ via API) | 1993+ | 1888+ England | 2004+ |
+| League coverage | Select | Top 5+ | Top 5 | Europe | 25+ | England + selected global leagues | Global |
+| Commercial use | No | No | Unclear | Yes | Yes | Non-commercial attribution expected | No |
+| API available | GitHub | No | No | Behind auth (section frozen) | CSV download | R/GitHub data | No |

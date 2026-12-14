@@ -214,7 +214,7 @@ I need to create docs for [PROVIDER NAME] in docs/[provider-name]/.
 Read CONTRIBUTING.md in this repo for the exact format and quality rules.
 
 Then read these existing docs as examples of the style and detail level we need:
-- docs/opta/api-access.md (for API documentation style)
+- docs/fantasy-premier-league/api-access.md (for API documentation style)
 - docs/statsbomb/event-types.md (for event type documentation style)
 - docs/statsbomb/data-model.md (for data model documentation style)
 

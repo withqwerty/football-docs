@@ -4,34 +4,34 @@
 
 Use this recipe when an agent asks for corner delivery zones, set-piece shot
 quality, second-phase corner shots, near-post/far-post targeting, short-corner
-rates, or delivery-to-shot sequence charts from Opta/WhoScored-shaped event data.
+rates, or delivery-to-shot sequence charts from Opta-shaped event data.
 
 | Need | Opta surface | Implementation note |
 |---|---|---|
-| Corner delivery event | `matchevent/{token}?fx={matchId}` pass events with qualifier `6` (`cornerTaken`) | Treat typeId `1` + Q6 as the delivery, not typeId `6` (`Corner awarded`). |
+| Corner delivery event | the MA3 match events feed pass events with qualifier `6` (`cornerTaken`) | Treat typeId `1` + Q6 as the delivery, not typeId `6` (`Corner awarded`). |
 | Delivery endpoint | qualifiers `140` (`passEndX`) and `141` (`passEndY`) | Fall back to provider `endX`/`endY` fields only when the qualifier values are absent and the export defines those fields. |
 | Corner-sourced shots | shot events typeIds `13`, `14`, `15`, `16` with qualifier `25` (`fromCorner`) | Use this for shot/result counts; it does not identify the delivery by itself. |
 | Body part | qualifiers `15` head, `20` right foot, `72` left foot, `21` other body part | `22` is regular (open) play, not a body part, and `56` is a pitch-zone qualifier. |
 | Direct corner / Olimpico | qualifier `263` where present | Keep direct corners separate from normal delivery-to-shot sequences because timestamp order can look like a near-zero-second shot. |
 
-For xG or xGOT, join the shot row to `matchexpectedgoals/{token}?fx={matchId}`
+For xG or xGOT, join the shot row to the MA12 expected goals feed
 and use qualifiers `321`/`322` from that endpoint when available. The standard
-`matchevent` feed should still drive the corner delivery, event clock, body part,
+MA3 feed should still drive the corner delivery, event clock, body part,
 and sequence context.
 
 ## Build a long-throw analysis
 
 Use this recipe when an agent asks for long-throw threat, throw-in set-piece
 shots, direct throw-to-shot chains, goals per long throw, or throw-in xG from an
-Opta/WhoScored-style event stream.
+Opta-style event stream.
 
 | Need | Opta surface | Implementation note |
 |---|---|---|
-| Throw-in delivery | `matchevent/{token}?fx={matchId}` pass events with qualifier `107` (`throwIn`) | Treat the throw as a pass-like restart. Filter to attacking-third or box-targeted throws before calling them dangerous set pieces. |
+| Throw-in delivery | the MA3 match events feed pass events with qualifier `107` (`throwIn`) | Treat the throw as a pass-like restart. Filter to attacking-third or box-targeted throws before calling them dangerous set pieces. |
 | Throw-in set-piece flag | qualifier `160` where present | Q160 marks a shot or pass that came from a throw-in set piece. It does not measure throw length, so a long-throw cut still needs a geometric rule, such as throw origin and endpoint into the box. |
 | Delivery endpoint | qualifiers `140` (`passEndX`) and `141` (`passEndY`) | Fall back to event `endX`/`endY` only when the export defines those fields. |
 | Throw-sourced shot | shot typeIds `13`, `14`, `15`, `16` after the throw | Link by related event when present, otherwise by same-team time proximity in the same period. |
-| Shot quality | `matchexpectedgoals` qualifiers `321`/`322` joined to shot rows | Keep xG per throw, shots per throw, and goals per throw as separate denominators. |
+| Shot quality | MA12 qualifiers `321`/`322` joined to shot rows | Keep xG per throw, shots per throw, and goals per throw as separate denominators. |
 
 Implementation notes:
 
@@ -99,7 +99,7 @@ Useful public chart fields:
 | shot outcome | shot typeId plus goal/post/saved/miss/block handling |
 | body-part split | Q15 head, Q20 right foot, Q72 left foot, Q21 other |
 | phase | direct related-event link versus inferred time-window link |
-| xG / xGOT | Q321/Q322 from `matchexpectedgoals` when joined |
+| xG / xGOT | Q321/Q322 from MA12 when joined |
 
 For team or season stories, separate counts by denominator: deliveries, linked
 shots, goals, xG, and goals per delivery answer different questions. A chart

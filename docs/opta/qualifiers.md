@@ -101,10 +101,10 @@ charting-shot-placement for the full zone list.
 
 | ID | Name | Notes |
 |----|------|-------|
-| 321 | expectedGoals | xG value (on `matchexpectedgoals` endpoint only, NOT on standard `matchevent`) |
-| 322 | expectedGoalsOnTarget | xGOT value (on `matchexpectedgoals` endpoint only) |
+| 321 | expectedGoals | xG value (on MA12 endpoint only, NOT on standard MA3) |
+| 322 | expectedGoalsOnTarget | xGOT value (on MA12 endpoint only) |
 
-**Important:** Qualifier 213 is the pass angle, not xG. Use qualifiers 321/322 from the separate `matchexpectedgoals` endpoint for xG.
+**Important:** Qualifier 213 is the pass angle, not xG. Use qualifiers 321/322 from the separate MA12 endpoint for xG.
 
 ## Context Qualifiers
 

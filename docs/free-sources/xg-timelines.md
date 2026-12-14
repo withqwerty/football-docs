@@ -32,7 +32,7 @@ or compares models, expose the model name in the data and chart notes.
 |---|---|
 | Understat | `minute`, `X`, `Y`, `xG`, `result`, `h_a`, `player`, `situation`, `shotType` |
 | StatsBomb | shot event `minute`/`second`, `team`, `shot.statsbomb_xg`, `shot.outcome`, `shot.type`, `shot.body_part` |
-| Opta / WhoScored-style events | shot event types `13`-`16`, xG qualifier where licensed, body-part/context qualifiers, goal-mouth qualifiers where available |
+| Opta events | shot event types `13`-`16`, xG qualifier where licensed, body-part/context qualifiers, goal-mouth qualifiers where available |
 | FBref | season/match aggregates only; not enough for a shot-by-shot timeline |
 
 For Opta-derived feeds, distinguish shot outcomes from score attribution. Type

@@ -21,7 +21,6 @@ KLOPPY = "https://raw.githubusercontent.com/PySport/kloppy/v3.19.1/kloppy/tests/
 MCFC = "https://raw.githubusercontent.com/imrankhan17/Parsing-Opta-files/02702fef7133b31beee99274b890ca6de2b332b6/"
 
 FEEDS = {
-    "ma1": {"page": "docs/opta/feed-ma1-fixtures-results.md", "samples": [KLOPPY + "statsperform_event_ma1.json"]},
     "f24": {
         "page": "docs/opta/f24-f7-xml-format.md",
         "samples": [KLOPPY + "opta_f24.xml", MCFC + "Bolton_ManCityF24.xml"],

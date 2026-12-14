@@ -130,7 +130,7 @@ describe("golden retrieval evals", () => {
         provider: "opta",
         max_results: 5,
       },
-      expected: ["321", "322", "matchexpectedgoals", "213"],
+      expected: ["321", "322", "MA12", "213"],
     },
     {
       id: "opta-goal-kick-story-qualifiers",
@@ -169,15 +169,6 @@ describe("golden retrieval evals", () => {
       expected: ["Crosses, keeper throws and throw-ins are not passes"],
     },
     {
-      id: "opta-possession-value-categories",
-      args: {
-        query: "Opta possession value MA30 positive and negative PV categories per player",
-        provider: "opta",
-        max_results: 5,
-      },
-      expected: ["totalPlusPass", "next 10 seconds"],
-    },
-    {
       id: "opta-metric-recipe-passes",
       args: {
         query: "How to count Opta passes from event data: typeId and qualifiers to exclude",
@@ -194,16 +185,6 @@ describe("golden retrieval evals", () => {
         max_results: 5,
       },
       expected: ["Add: qualifier 2 (`cross`) present"],
-    },
-    {
-      id: "opta-feed-for-pass-networks",
-      args: {
-        query: "Which Opta feed gives pass matrix and average formation for pass networks?",
-        provider: "opta",
-        max_results: 5,
-      },
-      // The feed index row or the MA4 endpoint section both name the feed.
-      expected: ["MA4", "Pass Matrix"],
     },
     {
       id: "opta-f24-event-id-not-unique",
@@ -224,24 +205,6 @@ describe("golden retrieval evals", () => {
       expected: ["| `TeamData/Substitution` |"],
     },
     {
-      // sportlich's OpenAPI spec tags matchexpectedgoals MA12; its section lists the path.
-      id: "opta-sdapi-ma12-expected-goals-endpoint",
-      args: { query: "Opta SDAPI MA12 match expected goals endpoint path parameters", provider: "opta", max_results: 5 },
-      expected: ["### MA12: Match expected goals", "- `/matchexpectedgoals/{outletAuthKey}/{matchUuid}`"],
-    },
-    {
-      // The token request comes from sportlich's auth.ts; Stats Perform's pages here do not show it.
-      id: "opta-sdapi-oauth-token-request",
-      args: { query: "Opta Stats Perform SDAPI OAuth token request outlet key secret", provider: "opta", max_results: 5 },
-      expected: ["/oauth/token/{outletAuthKey}?_rt=b&_fmt=json", "grant_type=client_credentials&scope=b2b-feeds-auth"],
-    },
-    {
-      // Real MA1 responses spell card reasons differently from the knowledge base.
-      id: "opta-ma1-card-reason-real-responses",
-      args: { query: "Opta MA1 cardReason values seen in real responses Handball", provider: "opta", max_results: 5 },
-      expected: ["`Professional Foul Last Man`", "`Tactical Foul`"],
-    },
-    {
       id: "opta-qualifier-second-assist",
       args: {
         query: "Opta qualifier 218 second assist",
@@ -258,24 +221,6 @@ describe("golden retrieval evals", () => {
         max_results: 5,
       },
       expected: ["| 79 | Coverage interruption |"],
-    },
-    {
-      id: "opta-ma1-delta-updates",
-      args: {
-        query: "Stats Perform MA1 fixtures feed _dlt delta parameter incremental polling",
-        provider: "opta",
-        max_results: 5,
-      },
-      expected: ["_dlt"],
-    },
-    {
-      id: "opta-legacy-id-urn",
-      args: {
-        query: "Query Stats Perform SDAPI with an Opta legacy fixture ID urn",
-        provider: "opta",
-        max_results: 5,
-      },
-      expected: ["urn:perform:opta:fixture:"],
     },
     {
       id: "opta-save-from-teammate-effort",
@@ -362,14 +307,14 @@ describe("golden retrieval evals", () => {
       id: "opta-passmap-receiver-surfaces",
       args: {
         query:
-          "Opta pass map receiver playerPass passmatrix passEndX 140 141 formationPlace matchstats inferred receiver xT game-state",
-        provider: "WhoScored",
+          "Opta pass map receiver playerPass pass matrix passEndX 140 141 formationPlace match stats inferred receiver xT game-state",
+        provider: "opta",
         max_results: 5,
       },
       expectedProvider: "opta",
       expected: [
         "Pass-map data surfaces",
-        "`passmatrix/{token}?fx={matchId}`",
+        "the MA4 pass matrix feed",
         "`playerPass[]`",
         "not the receiving player",
         "infer the receiver",
@@ -381,7 +326,7 @@ describe("golden retrieval evals", () => {
       args: {
         query:
           "Opta season pass map gameStateAggregates gameStateMinutes winning losing level0 drawing state minutes denominator pass network edges nodes xT filter before aggregation empty state",
-        provider: "WhoScored",
+        provider: "opta",
         max_results: 8,
       },
       expectedProvider: "opta",
@@ -402,14 +347,14 @@ describe("golden retrieval evals", () => {
       args: {
         query:
           "build a goalmouth shot chart with GoalMouthY GoalMouthZ xGOT PSxG marker size outcome colours saved goal post crossbar post distance Opta qualifiers 102 103 321 322",
-        provider: "WhoScored",
+        provider: "opta",
         max_results: 8,
       },
       expectedProvider: "opta",
       expected: [
         "Build a goalmouth shot chart",
         "**Category:** charting-shot-placement",
-        "`matchexpectedgoals/{token}?fx={matchId}`",
+        "the MA12 expected goals feed",
         "`GoalMouthY`",
         "`GoalMouthZ`",
         "not pitch coordinates",
@@ -423,7 +368,7 @@ describe("golden retrieval evals", () => {
       args: {
         query:
           "Opta worst shots wide miss distance GoalMouthY GoalMouthZ outside posts off target angular deviation spectacle score paired ball out event touchline byline clipped coordinates true endpoint",
-        provider: "WhoScored",
+        provider: "opta",
         max_results: 8,
       },
       expectedProvider: "opta",
@@ -444,7 +389,7 @@ describe("golden retrieval evals", () => {
       args: {
         query:
           "build corner delivery set piece analysis second phase shots FromCorner qualifier 25 CornerTaken 6 PassEndX 140 PassEndY 141 Head 15 right foot left foot DirectCorner 263 delivery zone near post far post short corner link delivery to shot relatedEventId time window",
-        provider: "WhoScored",
+        provider: "opta",
         max_results: 10,
       },
       expectedProvider: "opta",
@@ -465,7 +410,7 @@ describe("golden retrieval evals", () => {
       args: {
         query:
           "Opta event stream validation duplicate events missing goals impossible state transitions chronological order period clock relatedEventId scoreline consistency coordinate bounds raw corrected quality flags data quality",
-        provider: "WhoScored",
+        provider: "opta",
         max_results: 8,
       },
       expectedProvider: "opta",
@@ -486,7 +431,7 @@ describe("golden retrieval evals", () => {
       args: {
         query:
           "game state running scoreline goal events disallowed goal qualifier 8 own goal qualifier 28 expandedMinute winning losing level0 pass maps minute filter",
-        provider: "WhoScored",
+        provider: "opta",
         max_results: 5,
       },
       expectedProvider: "opta",
@@ -504,7 +449,7 @@ describe("golden retrieval evals", () => {
       args: {
         query:
           "Opta ball in play approximation dead time barcode restart gap goalkeeper hold time wasting split event timeline typeId 5 ball out 16 goal 27 start delay 28 end delay qualifier 107 throw in 124 goal kick",
-        provider: "WhoScored",
+        provider: "opta",
         max_results: 8,
       },
       expectedProvider: "opta",
@@ -525,7 +470,7 @@ describe("golden retrieval evals", () => {
       args: {
         query:
           "Opta match lineups team sheet starters bench captain formation q130 q131 q194 shirt number q59 formation slot q145 substitutions ratings",
-        provider: "WhoScored",
+        provider: "opta",
         max_results: 5,
       },
       expectedProvider: "opta",
@@ -537,7 +482,6 @@ describe("golden retrieval evals", () => {
         "`131` | team-player formation",
         "`145` | formation slot",
         "`194` | captain",
-        "Treat ratings as optional enrichment",
       ],
     },
     {
@@ -642,21 +586,6 @@ describe("golden retrieval evals", () => {
       },
       expectedProvider: "fmdb-pro",
       expected: ["FMDB (fmdb-pro)", "**Provider:** fmdb-pro", "x-api-key"],
-    },
-    {
-      id: "whoscored-opta-family-alias",
-      args: {
-        query: "WhoScored shot event types qualifiers body part xG fallback",
-        provider: "WhoScored",
-        max_results: 5,
-      },
-      expectedProvider: "opta",
-      expected: [
-        "WhoScored (opta)",
-        "**Provider:** opta",
-        "Provider-first xG service recipe",
-        "Body part and play-kind filters",
-      ],
     },
     {
       id: "sofascore-soccerdata-alias",
@@ -1285,15 +1214,6 @@ describe("golden retrieval evals", () => {
       expected: ["PPDA", "passes allowed per defensive action", "defensive action"],
     },
     {
-      id: "pass-network",
-      args: {
-        query: "passing network pass matrix average positions player connections",
-        max_results: 5,
-      },
-      expectedProvider: "opta",
-      expected: ["Pass matrix", "average positions", "Passing networks"],
-    },
-    {
       id: "set-piece-shot-quality",
       args: {
         query: "corner shots set piece xG shot quality restart types Opta qualifiers",
@@ -1447,7 +1367,7 @@ describe("golden retrieval evals", () => {
     const text = result.content[0].text;
 
     expect(text).toContain("**statsbomb** (298 chunks)");
-    expect(text).toContain("charting-lineups (6)");
+    expect(text).toContain("charting-lineups (5)");
     expect(text).toContain("aliases: stats-bomb, statsbomb-open-data, statsbomb-open");
     expect(text).toContain("**wyscout** (165 chunks)");
     expect(text).toContain("api-endpoints (13)");
@@ -1460,21 +1380,21 @@ describe("golden retrieval evals", () => {
     expect(text).toContain("**transferroom** (75 chunks)");
     expect(text).toContain("charting-availability (5)");
     expect(text).toContain("aliases: transfer-room");
-    expect(text).toContain("**free-sources** (70 chunks)");
+    expect(text).toContain("**free-sources** (69 chunks)");
     expect(text).toContain("contextual-story-joins (8)");
     expect(text).toContain("xg-timelines (8)");
     expect(text).toContain(
       "aliases: fbref, football-reference, understat, clubelo, club-elo, football-data, football-data-uk, football-data-co-uk, engsoccerdata",
     );
-    expect(text).toContain("**opta** (289 chunks)");
+    expect(text).toContain("**opta** (102 chunks)");
     expect(text).toContain("charting-game-state (9)");
-    expect(text).toContain("charting-lineups (6)");
+    expect(text).toContain("charting-lineups (5)");
     expect(text).toContain("charting-passmaps (6)");
     expect(text).toContain("charting-set-pieces (6)");
     expect(text).toContain("charting-shot-placement (10)");
     expect(text).toContain("event-types (6)");
-    expect(text).toContain("aliases: statsperform, stats-perform, opta-f24, whoscored, who-scored");
-    expect(text).toContain("**soccerdata** (40 chunks)");
+    expect(text).toContain("aliases: statsperform, stats-perform, opta-f24");
+    expect(text).toContain("**soccerdata** (36 chunks)");
     expect(text).toContain("aliases: soccer-data, sofascore, sofa-score");
     expect(text).toContain("**espn** (21 chunks)");
     expect(text).toContain("aliases: espn-soccer, espn-fc");
@@ -1866,7 +1786,7 @@ describe("golden retrieval evals", () => {
   it("compares shot placement fields across charting providers", () => {
     const result = compareProviders(db, {
       topic: "shot placement goal mouth coordinates xG xGOT body part blocked shot charts",
-      providers: ["WhoScored", "StatsBomb", "Sportradar"],
+      providers: ["Opta", "StatsBomb", "Sportradar"],
     });
     const text = result.content[0].text;
 
@@ -1907,7 +1827,7 @@ describe("golden retrieval evals", () => {
   it("compares event-timeline game state with live-score providers", () => {
     const result = compareProviders(db, {
       topic: "game state running scoreline live scores final status disallowed own goals",
-      providers: ["WhoScored", "TheSportsDB", "SportMonks"],
+      providers: ["Opta", "TheSportsDB", "SportMonks"],
     });
     const text = result.content[0].text;
 
@@ -1942,28 +1862,10 @@ describe("golden retrieval evals", () => {
     expect(text).toContain("idEvent");
   });
 
-  it("routes WhoScored project adapter questions to Opta-family docs", () => {
-    const result = compareProviders(db, {
-      topic: "WhoScored Opta shot event qualifiers body part xG fallback",
-      providers: ["WhoScored", "Opta"],
-    });
-    const text = result.content[0].text;
-
-    expect(result.isError).toBeUndefined();
-    expect(text).toContain("across 1 provider(s)");
-    expect(text).toContain("## opta");
-    expect(text).toContain("Shot placement data surfaces");
-    // The query also asks about xG fallback; assert on that rather than a second
-    // shot-placement heading, which sat close enough to its neighbours in the
-    // ranking to move on unrelated edits elsewhere in the Opta corpus.
-    expect(text).toContain("Provider-first xG service recipe");
-    expect(text).not.toContain("No matching docs found for requested provider(s): whoscored");
-  });
-
   it("compares pass-map data extraction with rendering libraries", () => {
     const result = compareProviders(db, {
-      topic: "pass maps passmatrix playerPass receiver inferred xT formationPlace lineup",
-      providers: ["WhoScored", "mplsoccer"],
+      topic: "pass maps pass matrix playerPass receiver inferred xT formationPlace lineup",
+      providers: ["Opta", "mplsoccer"],
     });
     const text = result.content[0].text;
 

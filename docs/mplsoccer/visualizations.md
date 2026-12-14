@@ -291,7 +291,7 @@ Provider caveats:
   `pass_recipient`, and `outcome` in event data. Its angles are radians, but a
   charting adapter should still standardise coordinates first.
 - Opta F24 pass events need qualifiers `140` and `141` for end coordinates.
-  `passmatrix` is useful for player-to-player connection counts, but it is not
+  MA4 is useful for player-to-player connection counts, but it is not
   enough for directional sonars or flow fields because it lacks event-level
   vectors.
 - Wyscout pass `angle` is degrees with `0°` as forward, positive values to the
@@ -579,7 +579,7 @@ Provider surfaces:
   gives round standings after fetching season rounds.
 - Wyscout: `/seasons/{wyId}/standings` and `/seasons/{wyId}/career` can supply
   standings and gameweek-filtered history where licensed.
-- Opta: `/standings/{token}?tmcl={seasonId}` gives league-table views; a
+- Opta: the TM2 standings feed gives league-table views; a
   rank-over-time chart still needs snapshots per round or a local history table.
 - soccerdata/Sofascore can provide season schedule plus final/current league
   table, but round-by-round reconstruction may need completed fixtures and

@@ -3,7 +3,7 @@
 ## Reconstructing running scoreline
 
 Game-state charts, pass-map filters, and win-probability stories often need a
-minute-by-minute scoreline reconstructed from the Opta/WhoScored event stream.
+minute-by-minute scoreline reconstructed from the Opta event stream.
 Use the goal events rather than final-score fields when you need the state at a
 specific match minute.
 
@@ -14,16 +14,13 @@ specific match minute.
 | qualifier `28` | own goal; credit the opposing team, not the event `contestantId` |
 | event `contestantId` / `teamId` | team attached to the event |
 | `timeMin` + `timeSec` | event clock in the Opta feed |
-| `minute` + `second` / `expandedMinute` | common WhoScored-shaped equivalents |
 
-When consuming a WhoScored-shaped event payload, prefer `expandedMinute` for
-game-state filters because it keeps stoppage-time order usable. A pass at 45+3
-should sort after minute 45 events, not collapse into the same minute bucket.
+For game-state filters, keep stoppage-time order: a pass at 45+3 should sort
+after minute 45 events, not collapse into the same minute bucket.
 
 Recommended scoreline reconstruction:
 
-1. Select goal events: Opta typeId `16`, or `isGoal === true` in a WhoScored-shaped
-   event model.
+1. Select goal events: Opta typeId `16`.
 2. As a guard, drop any goal event that carries qualifier `8` (`goalDisallowed`).
    Stats Perform's MA36 table lists Q8 only on the offside pass (typeId `2`) that
    led to a disallowed goal, so in a clean feed this step removes nothing. A goal
@@ -60,7 +57,7 @@ before applying states such as "after minute 60" or "while losing".
 
 Use this recipe when an agent asks for a minutes-ahead chart, percent of season
 spent leading, time spent drawing/trailing, comeback-rate panel, or club dashboard
-from Opta/WhoScored-style event timelines.
+from Opta-style event timelines.
 
 | Aggregate | Minute states to include | Display |
 |---|---|---|
@@ -107,7 +104,7 @@ classifications layered on top of the Opta event stream, not provider event type
 
 Use this recipe when an agent asks for a post-match entertainment score, drama
 ranking, blockbuster index, weekend replay chart, or match receipt from
-Opta/WhoScored-style event timelines.
+Opta-style event timelines.
 
 | Component | Source | Rule |
 |---|---|---|
@@ -139,7 +136,7 @@ Implementation notes:
 
 Use this recipe when an agent asks for a ball-in-play approximation, dead-time
 barcode, restart-gap chart, goalkeeper hold-time chart, or time-wasting split
-from Opta/WhoScored-style event streams.
+from Opta-style event streams.
 
 This is an event-derived model, not official Opta ball-in-play data. Label it as
 `event_derived_dead_time` or similar unless your feed explicitly provides
@@ -174,7 +171,7 @@ Implementation notes:
 
 Use this recipe when an agent asks for a dense match timeline, video-synced
 event list, clustered moments, playhead marker, seek-to-event behaviour, or
-automatic clip ranges from an Opta/WhoScored-style event feed.
+automatic clip ranges from an Opta-style event feed.
 
 | Output field | Source | Rule |
 |---|---|---|

@@ -128,7 +128,6 @@ looks for these file names under `root`:
 | `"xml"` (default) | F7, F24 | `f7-{competition_id}-{season_id}-{game_id}.xml`, `f24-{competition_id}-{season_id}-{game_id}.xml` |
 | `"json"` | F1, F9, F24 | `f1-{competition_id}-{season_id}.json`, `f9-{competition_id}-{season_id}-{game_id}.json`, `f24-{competition_id}-{season_id}-{game_id}.json` |
 | `"statsperform"` | MA1, MA3 | `ma1-{competition_id}-{season_id}.json`, `ma3-{competition_id}-{season_id}-{game_id}.json` |
-| `"whoscored"` | WhoScored match JSON | `{competition_id}-{season_id}-{game_id}.json` |
 | a dict | your own `OptaParser` subclasses, keyed by feed name | the keys of `feeds` must match the keys of the dict |
 
 Any other `parser` value raises `ValueError`. If your files have other names, pass
