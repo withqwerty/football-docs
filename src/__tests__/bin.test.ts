@@ -187,7 +187,7 @@ describe("npm bin entrypoint", () => {
       expect(searchTool?.inputSchema?.properties?.provider?.description).toContain("Common aliases");
       expect(searchTool?.inputSchema?.properties?.provider?.description).toContain("FMDB");
       expect(searchTool?.inputSchema?.properties?.provider?.description).toContain("Sofascore");
-      expect(searchTool?.inputSchema?.properties?.provider?.description).toContain("WhoScored");
+      expect(searchTool?.inputSchema?.properties?.provider?.description).toContain("Opta F24");
       expect(searchTool?.inputSchema?.properties?.provider?.description).toContain("ClubElo");
       expect(searchTool?.inputSchema?.properties?.provider?.description).toContain("football-data.co.uk");
       expect(searchTool?.inputSchema?.properties?.provider?.description).toContain("engsoccerdata");
@@ -205,7 +205,7 @@ describe("npm bin entrypoint", () => {
       // The server registers exactly the tools the README documents (corpus-contract checks the README).
       expect([...names].sort()).toEqual([...TOOL_NAMES].sort());
       expect(compareTool?.inputSchema?.properties?.providers?.description).toContain("Sofascore");
-      expect(compareTool?.inputSchema?.properties?.providers?.description).toContain("WhoScored");
+      expect(compareTool?.inputSchema?.properties?.providers?.description).toContain("Opta F24");
       expect(compareTool?.inputSchema?.properties?.providers?.description).toContain("ClubElo");
       expect(compareTool?.inputSchema?.properties?.providers?.description).toContain("football-data.co.uk");
       expect(compareTool?.inputSchema?.properties?.providers?.description).toContain("Sportec");

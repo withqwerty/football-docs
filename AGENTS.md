@@ -44,7 +44,6 @@ regenerated on each release and this file is not kept in lockstep with it.
 | `src/metrics.ts` | Metric card format, get_metric and list_metrics |
 | `metrics/` | Metric cards (`cards/*.toml`), the generated `cards.json`, Python reference code and its tests |
 | `src/statsbomb-truth.ts` | Validates StatsBomb ID tables against a sample of the open data |
-| `src/opta-truth.ts` | Holds Opta ID tables to the hand-checked `data/opta-truth.json` |
 | `src/sportmonks-truth.ts` | Holds SportMonks ID tables to its published definitions |
 | `src/__tests__/` | Vitest tests |
 | `scripts/` | Ground-truth generators (Python), live checks, and the data-release scripts (`write-data-manifest.mjs`, `check-data-compat.mjs`) |

@@ -144,7 +144,7 @@ Values 10 to 13 are from the MA30 and MA32 pages.
 
 ## Event-stream validation recipe
 
-Use this recipe when an agent asks for Opta/WhoScored event-feed validation,
+Use this recipe when an agent asks for Opta event-feed validation,
 logical event checks, state-transition tests, duplicate event handling, missing
 goal detection, or data-quality gates before deriving metrics such as xT, VAEP,
 PPDA, pass maps, dead-time, or game-state timelines.

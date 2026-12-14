@@ -21,7 +21,6 @@ soccerdata is a Python library that scrapes football data from popular websites 
 |---|---|---|---|---|
 | `sd.FBref` | fbref.com (Opta/StatsBomb data) | Selenium (Chrome) | 7s between requests | Top leagues + many more, 2017/18+ for detailed stats |
 | `sd.Understat` | understat.com | HTTP (JSON API) | None explicit | Big 5 European leagues only |
-| `sd.WhoScored` | whoscored.com (Opta data) | Selenium (Chrome) | 5s + 0-5s random | Top leagues, detailed event data |
 | `sd.Sofascore` | sofascore.com | HTTP (JSON API) | None explicit | Wide coverage |
 | `sd.ESPN` | ESPN public API | HTTP (JSON API) | None explicit | Top leagues |
 | `sd.ClubElo` | clubelo.com | HTTP (CSV API) | None explicit | All European clubs, 1939-present |
@@ -30,16 +29,16 @@ soccerdata is a Python library that scrapes football data from popular websites 
 
 ## Built-in League Support
 
-| League ID | FBref | Understat | WhoScored | ESPN | Sofascore | ClubElo | MatchHistory | SoFIFA |
-|---|---|---|---|---|---|---|---|---|
-| ENG-Premier League | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| ESP-La Liga | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| ITA-Serie A | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| GER-Bundesliga | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| FRA-Ligue 1 | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| INT-World Cup | Yes | - | Yes | - | - | - | - | - |
-| INT-European Championship | Yes | - | Yes | - | Yes | - | - | - |
-| INT-Women's World Cup | Yes | - | Yes | - | - | - | - | - |
+| League ID | FBref | Understat | ESPN | Sofascore | ClubElo | MatchHistory | SoFIFA |
+|---|---|---|---|---|---|---|---|
+| ENG-Premier League | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| ESP-La Liga | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| ITA-Serie A | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| GER-Bundesliga | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| FRA-Ligue 1 | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| INT-World Cup | Yes | - | - | - | - | - | - |
+| INT-European Championship | Yes | - | - | Yes | - | - | - |
+| INT-Women's World Cup | Yes | - | - | - | - | - | - |
 
 Custom leagues can be added via `~/soccerdata/config/league_dict.json`.
 
@@ -47,15 +46,15 @@ Custom leagues can be added via `~/soccerdata/config/league_dict.json`.
 
 Two base reader classes:
 - **`BaseRequestsReader`** -- uses `tls_requests` (TLS-fingerprint-resistant HTTP client, not standard `requests`). Used by: Understat, ClubElo, ESPN, Sofascore, MatchHistory.
-- **`BaseSeleniumReader`** -- uses SeleniumBase with undetected-chromedriver (Chrome). Used by: FBref, SoFIFA, WhoScored. Constructor accepts `path_to_browser` and `headless` (default `False`).
+- **`BaseSeleniumReader`** -- uses SeleniumBase with undetected-chromedriver (Chrome). Used by: FBref, SoFIFA. Constructor accepts `path_to_browser` and `headless` (default `False`).
 
 Both inherit from abstract `BaseReader` which provides caching, proxy management, league/season selection.
 
 ## Limitations and Caveats
 
 - **Web scraping is fragile**: The README warns "any changes to the scraped websites will break the package."
-- **Anti-scraping / IP blocking**: WhoScored uses Incapsula protection (code checks for "Incapsula incident ID"). FBref enforces strict 7s rate limits. All HTTP scrapers use TLS-fingerprint-resistant requests.
-- **WhoScored, FBref, and SoFIFA require Chrome browser**: Slower, more resource-intensive, harder to run in CI. Headless mode may trigger anti-bot detection.
+- **Anti-scraping / IP blocking**: FBref enforces strict 7s rate limits. All HTTP scrapers use TLS-fingerprint-resistant requests.
+- **FBref and SoFIFA require Chrome browser**: Slower, more resource-intensive, harder to run in CI. Headless mode may trigger anti-bot detection.
 - **Limited built-in leagues**: Only 5+3 leagues built-in. Understat only covers Big 5 European leagues.
 - **No authentication required**: All scrapers use public-facing websites/APIs.
 - **FBref multi-level columns**: Returns DataFrames with multi-level column headers (category + stat) that can be tricky to work with.

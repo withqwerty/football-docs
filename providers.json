@@ -104,7 +104,7 @@
     "opta": {
       "description": "Stats Perform event data (F24/F7 XML format)",
       "display_name": "Opta",
-      "aliases": ["statsperform", "stats-perform", "opta-f24", "whoscored", "who-scored"],
+      "aliases": ["statsperform", "stats-perform", "opta-f24"],
       "access_level": "licensed",
       "licence_status": "No complete public API contract; curated notes must avoid restricted payloads.",
       "public_safety_notes": "Keep examples general and public-safe; do not include customer feeds or private paths.",

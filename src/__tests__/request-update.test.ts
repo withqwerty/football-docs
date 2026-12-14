@@ -34,9 +34,9 @@ describe("requestUpdate", () => {
       db,
       {
         type: "new_provider",
-        provider: "WhoScored",
-        reason: "Agents need WhoScored event/touch data docs for chart adapters.",
-        suggested_urls: ["https://example.com/whoscored-docs"],
+        provider: "Acme",
+        reason: "Agents need Acme event docs for chart adapters.",
+        suggested_urls: ["https://example.com/acme-docs"],
       },
       { now: new Date("2026-07-09T10:00:00Z"), requestId: "req_test_1" },
     );
@@ -51,18 +51,18 @@ describe("requestUpdate", () => {
     };
 
     expect(result.isError).toBeUndefined();
-    expect(text).toContain('New provider request queued for "WhoScored"');
-    expect(text).toContain("https://example.com/whoscored-docs");
+    expect(text).toContain('New provider request queued for "Acme"');
+    expect(text).toContain("https://example.com/acme-docs");
     expect(text).toContain("template=new-provider.md");
-    expect(text).toContain("New+provider%3A+WhoScored");
+    expect(text).toContain("New+provider%3A+Acme");
     expect(row).toMatchObject({
       type: "new_provider",
-      provider: "whoscored",
-      reason: "Agents need WhoScored event/touch data docs for chart adapters.",
+      provider: "acme",
+      reason: "Agents need Acme event docs for chart adapters.",
       requested_at: "2026-07-09T10:00:00.000Z",
       status: "pending",
     });
-    expect(JSON.parse(row.suggested_urls)).toEqual(["https://example.com/whoscored-docs"]);
+    expect(JSON.parse(row.suggested_urls)).toEqual(["https://example.com/acme-docs"]);
   });
 
   it("enforces duplicate cooldown against the injected clock", () => {

@@ -9,42 +9,42 @@ plot, post-distance view, or crossbar/goal-frame analysis.
 
 | Chart field | Opta source | Implementation note |
 |---|---|---|
-| Shot outcome | `matchevent/{token}?fx={matchId}` typeIds `13`, `14`, `15`, `16` | Encode miss, post/woodwork, saved, blocked, and goal as separate outcomes before styling markers. |
+| Shot outcome | the MA3 match events feed typeIds `13`, `14`, `15`, `16` | Encode miss, post/woodwork, saved, blocked, and goal as separate outcomes before styling markers. |
 | Goal-mouth endpoint | qualifiers `102` (`GoalMouthY`) and `103` (`GoalMouthZ`) | These are goal-mouth coordinates, not pitch coordinates. Missing values mean the shot is not plottable in the goal frame. |
-| xG / PSxG / xGOT | `matchexpectedgoals/{token}?fx={matchId}` qualifiers `321` and `322` | Use xGOT/PSxG for marker radius only when present; missing xGOT should become an unavailable/default size, not zero danger. |
+| xG / PSxG / xGOT | the MA12 expected goals feed qualifiers `321` and `322` | Use xGOT/PSxG for marker radius only when present; missing xGOT should become an unavailable/default size, not zero danger. |
 | Marker style | derived from outcome plus xGOT | Goals, saved shots, posts, misses, and blocks should have distinct colour/shape/fill treatment; keep opacity low enough for clustered shots. |
 | Frame metrics | `GoalMouthY`, `GoalMouthZ`, goal-post/crossbar constants | Calculate post distance or frame distance only after declaring the coordinate scale and conversion. |
 
-Prefer a direct event-id join between `matchevent` shots and
-`matchexpectedgoals` rows. If that ID is not present in your feed, fall back to a
+Prefer a direct event-id join between MA3 shots and
+MA12 rows. If that ID is not present in your feed, fall back to a
 strict match on match, team, player, period, clock, and shot order, then flag the
 join as inferred.
 
 ## Shot placement data surfaces
 
-Opta/WhoScored-style shot placement charts need the F24 event stream plus, when
+Opta-style shot placement charts need the F24 event stream plus, when
 available, the separate expected-goals endpoint:
 
 | Need | Best Opta surface | Notes |
 |---|---|---|
-| Shot origin, body part, outcome, and goal-mouth endpoint | `matchevent/{token}?fx={matchId}` | Shot events are typeIds `13`, `14`, `15`, and `16`; goal-mouth coordinates are qualifiers `102` and `103`. |
-| Continuous provider xG and xGOT | `matchexpectedgoals/{token}?fx={matchId}` | Use qualifiers `321` (`expectedGoals`) and `322` (`expectedGoalsOnTarget`) from this endpoint when present. |
-| Lineups and player labels | `matchstats/{token}?fx={matchId}` | Join by `playerId`; use `matchName`, position, and lineup fields for display. |
+| Shot origin, body part, outcome, and goal-mouth endpoint | the MA3 match events feed | Shot events are typeIds `13`, `14`, `15`, and `16`; goal-mouth coordinates are qualifiers `102` and `103`. |
+| Continuous provider xG and xGOT | the MA12 expected goals feed | Use qualifiers `321` (`expectedGoals`) and `322` (`expectedGoalsOnTarget`) from this endpoint when present. |
+| Lineups and player labels | the MA2 match stats feed | Join by `playerId`; use `matchName`, position, and lineup fields for display. |
 
-Do not read qualifier `213` as xG: it is the pass or clearance angle. The public
-Opta Analyst-style feed supplies xG as qualifier `321` on `matchexpectedgoals`.
+Do not read qualifier `213` as xG: it is the pass or clearance angle. xG is qualifier `321` on the MA12
+expected goals feed.
 
 ## Provider-first xG service recipe
 
 Use this recipe when an agent asks for an xG service, xG API response, provider
 xG fallback, local model fallback, penalty xG rule, or source caption for an
-Opta/WhoScored-style shot feed.
+Opta-style shot feed.
 
 Resolve each shot in an explicit order:
 
 | Priority | Source | Handling |
 |---|---|---|
-| 1 | provider xG from `matchexpectedgoals` qualifier `321` | Prefer the licensed provider value when present and numeric. Do not overwrite it with a local model. |
+| 1 | provider xG from MA12 qualifier `321` | Prefer the licensed provider value when present and numeric. Do not overwrite it with a local model. |
 | 2 | penalty rule | If the shot is a penalty and no provider value is available, use a declared constant or provider policy; record the source as a rule, not a model. |
 | 3 | local fallback model | Only use a trained fallback for non-penalty shots without provider xG. Expose model version/training metadata when returning the value. |
 | 4 | unavailable | If no source resolves the shot, return an unavailable reason rather than `0`. |
@@ -169,7 +169,7 @@ Do not calculate these metrics unless both qualifiers `102` and `103` are presen
 
 Use this recipe when an agent asks for worst-shot charts, wide-miss bands,
 off-target shot placement, angular deviation, spectacle scores, miss-distance
-rankings, or any Opta/WhoScored-style chart that mixes shots on the goal frame
+rankings, or any Opta-style chart that mixes shots on the goal frame
 with shots that went wide, high, or out of play.
 
 | Output field | Source fields | Rule |
@@ -228,7 +228,7 @@ proxy, but label the result as a proxy rather than xG:
 | `214` | big chance; usually exclude from low-xG placement-skill cuts |
 | `9` | penalty; exclude or analyse separately |
 
-For a robust first pass, join continuous xG from `matchexpectedgoals` where possible.
-If you only have `matchevent`, a low-xG proxy can exclude small-box, big-chance, and
+For a robust first pass, join continuous xG from MA12 where possible.
+If you only have MA3, a low-xG proxy can exclude small-box, big-chance, and
 penalty qualifiers, then report zone-adjusted residuals so wide-angle geometry does
 not masquerade as finishing skill.

@@ -7,14 +7,12 @@ crawled_at: 2026-12-10
 
 # Opta / Stats Perform Identity Surfaces
 
-Opta identifiers are opaque provider keys used across the SDAPI feeds and
-Opta Analyst public surfaces.
+Opta identifiers are opaque provider keys used across the Stats Perform feeds.
 
 ## Access surface
 
-Primary access is through licensed Stats Perform / Opta feeds or customer
-exports. Public-facing Opta Analyst pages expose some of the same entities
-at a lower level of detail.
+Access is through a licence with Stats Perform. This index does not
+describe any other route to Opta data.
 
 ## Entity ID fields
 
@@ -33,10 +31,10 @@ separate attribute rather than a distinct ID space. Contestant UUIDs can
 represent clubs, national teams, youth teams, reserve sides, or historical
 contestants, distinguished by type/scope attributes.
 
-## ID attributes in the Stats Perform feeds (SDAPI)
+## ID attributes in the Stats Perform feeds
 
-Source: Stats Perform's public knowledge base pages for MA1, MA30, MA32 and the
-prediction feeds (June 2026).
+Source: Stats Perform's public knowledge base pages for MA1 and MA32
+(June 2026).
 
 | Attribute | Meaning |
 |---|---|
@@ -47,22 +45,6 @@ prediction feeds (June 2026).
 | event `id` | Unique across Opta's whole event database (integer) |
 | event `eventId` | Sequence number per contestant within a match, from 1. Unique only together with `contestantId` |
 | `stage@formatId` | The kind of stage. It stays the same across seasons, while the stage `id` changes each season |
-
-Legacy IDs go into query parameters as URNs:
-
-| Namespace | Example |
-|---|---|
-| Opta legacy fixture | `fx=urn:perform:opta:fixture:{optaMatchId}` |
-| Opta Core legacy stage | `stg=urn:perform:optacore:stage:{ocId}` |
-| Stats legacy fixture, contestant, tournament calendar | `urn:perform:stats:fixture:{statsId}`, `urn:perform:stats:contestant:{statsId}`, `urn:perform:stats:tournamentCalendar:{statsId}` |
-
-Rules:
-
-- In one request, every ID filter must use the same ID type: all UUIDs, all Opta
-  Core IDs or all Opta IDs. Mixed types return an error.
-- `fx` takes one legacy ID only, not a comma-separated list.
-- `_lcl=en-op` returns Opta names in English in place of Opta Core names. Do not
-  combine it with another `_lcl` value (error `10203`).
 
 ## Other fields
 

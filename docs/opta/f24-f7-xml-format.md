@@ -7,7 +7,7 @@ crawled_at: 2026-12-10
 # Opta F24 and F7 XML format
 
 F24 (event details) and F7 (match results and line-ups) are the older Opta XML
-feeds. The SDAPI feeds MA3 and MA1 replace them (see `feeds-index.md`), but many
+feeds. The newer MA3 and MA1 feeds replace them, but many
 archives and clubs still hold F24 and F7 files.
 
 Sources (all public):

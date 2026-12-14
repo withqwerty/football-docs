@@ -11,8 +11,6 @@ source_type: curated
 ```bash
 pip install soccerdata
 
-# With SPADL conversion support (for WhoScored events)
-pip install soccerdata[socceraction]
 ```
 
 ## Basic Usage Pattern
@@ -60,7 +58,7 @@ All data returns as pandas DataFrames with **MultiIndex**. Common index patterns
 
 **Game ID format**: `"YYYY-MM-DD home_team-away_team"` (constructed by `make_game_id()`).
 
-**Column naming**: Most scrapers convert columns to snake_case via `standardize_colnames` (used by FBref, SoFIFA, ClubElo, ESPN, WhoScored). `MatchHistory.read_games()` is the exception -- it only renames 6 columns (`Div`, `Date`, `Time`, `HomeTeam`, `AwayTeam`, `Referee`); every other column (e.g. `FTHG`, `HS`, `HY`, bookmaker odds columns like `B365H`) passes through unmodified in its original football-data.co.uk casing. FBref often has multi-level column headers (level 0 = stat category, level 1 = specific stat).
+**Column naming**: Most scrapers convert columns to snake_case via `standardize_colnames` (used by FBref, SoFIFA, ClubElo, ESPN). `MatchHistory.read_games()` is the exception -- it only renames 6 columns (`Div`, `Date`, `Time`, `HomeTeam`, `AwayTeam`, `Referee`); every other column (e.g. `FTHG`, `HS`, `HY`, bookmaker odds columns like `B365H`) passes through unmodified in its original football-data.co.uk casing. FBref often has multi-level column headers (level 0 = stat category, level 1 = specific stat).
 
 ## Team Name Standardization
 
@@ -125,26 +123,8 @@ fbref = sd.FBref('ENG-Premier League', proxy=my_proxy_function)
 | Scraper | Rate Limit | Retry Behaviour |
 |---|---|---|
 | FBref | 7s between requests | Up to 5 retries |
-| WhoScored | 5s + 0-5s random delay | 5 retries with exponential backoff (0s, 10s, 20s, 30s, 40s) |
 | SoFIFA | 1s between requests | Up to 5 retries |
 | Others | No explicit rate limit | Up to 5 retries |
-
-## WhoScored-Specific Setup
-
-WhoScored requires a browser for Selenium-based scraping:
-
-```python
-ws = sd.WhoScored(
-    'ENG-Premier League', '2023-2024',
-    path_to_browser='/usr/bin/chromium',  # optional, path to the Chrome executable
-    headless=False  # headless may trigger anti-bot detection
-)
-
-# Get Opta event data
-events = ws.read_events(output_fmt='events')  # DataFrame
-raw = ws.read_events(output_fmt='raw')         # JSON dict
-spadl = ws.read_events(output_fmt='spadl')      # SPADL format (needs socceraction)
-```
 
 ## Cross-Source Workflow Example
 

@@ -50,29 +50,6 @@ Source: understat.com. HTTP-based JSON API with initial cookie-setting request. 
 
 **Shot event fields**: `body_part` (Right Foot / Left Foot / Other), `situation` (Open Play / From Corner / Set Piece / Direct Freekick), `result` (Goal / Blocked Shot / Saved Shot / Missed Shot / Shot On Post / Own Goal).
 
-## WhoScored (sd.WhoScored)
-
-Source: whoscored.com (Opta event data). Selenium-based, requires Chrome/Chromium. Rate limit: 5s + 0-5s random delay. Constructor: `sd.WhoScored(leagues, seasons, path_to_browser=None, headless=False)`.
-
-**Methods**:
-
-| Method | Returns | Index | Notes |
-|---|---|---|---|
-| `read_leagues()` | League metadata with region info | -- | |
-| `read_seasons()` | Seasons with region/league/season IDs | -- | |
-| `read_season_stages()` | Stages within seasons | -- | Group stages, knockouts, etc. |
-| `read_schedule()` | Match schedule | `[league, season, game]` | |
-| `read_missing_players()` | Injured/suspended players | `[league, season, game, team, player]` | Includes reason and status |
-| `read_events()` | Detailed Opta event stream | `[league, season, game]` | See output formats below |
-
-**Event output formats** (`output_fmt` parameter):
-- `'events'`: DataFrame with columns: game_id, period, minute, second, expanded_minute, type, outcome_type, team, player, x, y, end_x, end_y, goal_mouth_y/z, blocked_x/y, qualifiers, is_touch, is_shot, is_goal, card_type, related_event_id
-- `'raw'`: Original WhoScored JSON dict
-- `'spadl'`: SPADL format (requires socceraction package)
-- `'atomic-spadl'`: Atomic-SPADL format (requires socceraction package)
-- `'loader'`: Returns socceraction OptaLoader instance
-- `None`: Cache only, no return
-
 ## ClubElo (sd.ClubElo)
 
 Source: clubelo.com. Note that the ClubElo CSV API moved behind authentication in September 2026 (registration is not open yet), so this reader no longer returns data. See the ClubElo section of `free-sources/overview.md`. HTTP-based CSV API. Does not filter by league (global data). Elo scores available from 1939 (provisional before 1960).
